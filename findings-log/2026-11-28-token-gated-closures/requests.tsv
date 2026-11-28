@@ -1,0 +1,17 @@
+1	GET	carelink.minimed.eu	/connect/data	404	#74 which host serves connect/data
+2	GET	clcloud.minimed.eu	/connect/data	403	#74 which host serves connect/data
+3	GET	carelink.minimed.eu	/patient/monitor/data	200	#81 deviceFamily value + casing
+4	GET	carelink.minimed.eu	/patient/m2m/links/patients	403	#140 lastDeviceFamily
+5	POST	clcloud.minimed.eu	/connect/carepartner/v11/display/message	400	version axis — EMPTY body (invalid probe, see note)
+6	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	version axis — EMPTY body
+7	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	400	version axis — EMPTY body (invalid probe, see note)
+8	GET	carelink.minimed.eu	/patient/reports/report	404	#76 reports body
+9	GET	carelink.minimed.eu	/patient/reports	404	#76 reports body
+10	GET	clcloud.minimed.eu	/connect/data	403	#74 repeat, bridge user agent
+11	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	VALID body — overturns requests 5 and 7
+12	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	VALID body
+13	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	VALID body, the bridge's normal route
+14	GET	carelink.minimed.eu	/patient/monitor/data	200	#81 second read, casing confirmed
+15	GET	carelink.minimed.eu	/patient/countries/settings?countryCode=GB&language=en	200	blePereodicDataEndpoint still advertises v6
+16	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	full capture, /tmp only (clinical data)
+17	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	full capture, /tmp only (clinical data)

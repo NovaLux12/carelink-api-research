@@ -123,6 +123,17 @@ which cumulus the returned document references.
 | **v13** | **401** | **200 + CORS** | live, GET-capable, token-gated |
 | v14 – v16 | 403 | not probed | no GET route |
 
+✅ **2026-11-28 — OBSERVED with a valid body: v11, v12 and v13 ALL return 200 and
+serve data.** The version axis is not a gate. A probe that returned `400` for
+`v11`/`v13` and `200` for `v12` was **malformed** — it sent an empty `username`
+and `patientId`, so the 400s were body-shape validation, not version
+discrimination. With a real body all three answer identically. Ledger:
+findings-log/2026-11-28-token-gated-closures.
+
+**v6, v12 and v13 do not return the same shape.** v6 is flat (70 top-level keys);
+**v12/v13 return `{metadata, patientData}`** — two top-level keys with 64 inside.
+Full structural diff: [source: findings-log/2026-11-28-v13-envelope/FINDINGS.md].
+
 `display/message` at v6/v11/v13 is byte-identical on all three hosts (v6 403, v11 401,
 v13 401); `v12/discover` is 401 on all three. **There is no region split on the data leg.**
 
