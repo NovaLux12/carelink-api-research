@@ -154,11 +154,24 @@ flowchart LR
     style E fill:#3b3b2f,stroke:#fd6,color:#fff
 ```
 
-**`v12/display/message` is live** and was in no prior note. The downstream fork's
-`BLE_API_VERSIONS = [13, 11, 6, 5]`
-([src/carelink/client.ts:741](https://github.com/NovaLux12/carelink-bridge/blob/main/src/carelink/client.ts))
-therefore contains a permanently dead `v5` and omits a live `v12` — nothing that
-changes behaviour today (v13 answers first), but the list is inaccurate.
+**`v12/display/message` is live** and was in no prior note. ✅ **All three versions
+are now confirmed to SERVE DATA** — v11, v12 and v13 each return `200` to a valid
+body, so the version axis is not a gate; the body is (OBSERVED 2026-11-28, ledger
+in `findings-log/2026-11-28-token-gated-closures`).
+
+Two corrections to the paragraph below:
+
+- **The version list is accurate at bridge HEAD.** `BLE_API_VERSIONS` is
+  `[13, 12, 11, 6]` — the `[13, 11, 6, 5]` quoted here is stale, and `v12` is not
+  omitted.
+- **The list does not govern this account's path at all.** The bridge reads
+  `blePereodicDataEndpoint` from country settings and posts that URL verbatim;
+  for GB it is still **v6**. So whether `v12` appears in the list changes nothing
+  about GB.
+
+⚠ **v12/v13 return a different payload SHAPE**, not a newer version of the same
+one: `{metadata, patientData}`, two top-level keys against v6's flat 70. See
+`docs/06` and [source: findings-log/2026-11-28-v13-envelope/FINDINGS.md].
 
 Re-evidenced 2026-10-12: the "live on all three hosts" half of that claim had **one**
 raw row behind it (`.eu` only) and is now **3 of 3** — `401` + `x-ca-err: 990` on each
