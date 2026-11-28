@@ -1,0 +1,21 @@
+1	GET	carelink.minimed.eu	/patient/users/me	200	identity + full keys
+2	GET	carelink.minimed.eu	/patient/monitor/data	200	monitor/data full shape
+3	GET	carelink.minimed.eu	/connect/data	404	connect/data valid body (clean line)
+4	GET	carelink.minimed.eu	/connect/carepartner/v12/discover/android/3.6	404	v12/discover contents
+5	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	400	appVersion=3.6
+6	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	400	appVersion=3.6.9
+7	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	400	appVersion=3.7
+8	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	400	appVersion=3.8.0
+9	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	400	appVersion absent (the bridge's shape?)
+10	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=absent
+11	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.6
+12	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.6.9
+13	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.6.10
+14	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.7
+15	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.8.0
+16	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=1.0
+17	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=2.0
+18	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.0
+19	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.5
+20	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=3.6.8
+21	POST	clcloud.minimed.eu	/connect/carepartner/v6/display/message	200	appVersion=0.1
