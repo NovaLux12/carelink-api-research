@@ -1,0 +1,61 @@
+{
+  "users_me": {
+    "status": 200,
+    "keys": [
+      "accountId",
+      "accountSuspended",
+      "country",
+      "cpRegistrationStatus",
+      "firstName",
+      "id",
+      "language",
+      "lastName",
+      "loginDateUTC",
+      "mfaEnabled",
+      "mfaRequired",
+      "needToReconsent",
+      "role"
+    ]
+  },
+  "monitor_data": {
+    "status": 200,
+    "keys": [
+      "deviceFamily"
+    ]
+  },
+  "connect_data_clean": {
+    "status": 404,
+    "keys": null
+  },
+  "v12_discover": {
+    "status": 404,
+    "keys": null
+  },
+  "appVersion_gate": {
+    "3.6": {
+      "status": 400,
+      "message": "Bad Request",
+      "has_patientData": false
+    },
+    "3.6.9": {
+      "status": 400,
+      "message": "Bad Request",
+      "has_patientData": false
+    },
+    "3.7": {
+      "status": 400,
+      "message": "Bad Request",
+      "has_patientData": false
+    },
+    "3.8.0": {
+      "status": 400,
+      "message": "Bad Request",
+      "has_patientData": false
+    }
+  },
+  "appVersion_absent": {
+    "status": 400,
+    "message": "Bad Request",
+    "has_data": false
+  }
+}
