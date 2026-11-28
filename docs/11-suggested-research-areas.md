@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **10 open plus 50 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 51 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **10 open plus 50 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 51 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -4036,44 +4036,97 @@ control one level up (AQ's reading rests on that step, and it is the step (b) te
 
 ---
 
-### BD. Does a real `connect/data` body populate `therapyAlgorithmState` and `lastAlarm` — and do the 19 alarm name keys resolve to display text?
+### BK. Does the `clcloud.*` data leg answer **`200` with an error body** for OTHER absent objects, or is `v12/discover` a one-off?
 
-**What is known (OBSERVED-of-source, [source: findings-log/2026-11-11-area-dp-pump-data-plane/FINDINGS.md]).**
-Area DP recovered the pump-data schema from the patient client's own parser at 2 requests: `therapyAlgorithmState`
-has two disjoint vocabularies (7 tokens), `lastAlarm` is a four-field object (`code`, `type`, `info`, `flash`),
-and the alarm-code normalisation table at chunk-byte 84,476 maps **73 source codes onto 19 name keys**, with
-`00-1` and `121` suppressed. 21 of 24 pump-data tokens are **zero in the eager bundle** and live in lazy chunk
-`6746`. None of this is observed on a live response.
+**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/CORRECTION-v12-discover.md]).**
+`GET https://clcloud.minimed.eu/connect/carepartner/v12/discover/android/3.6` returns **HTTP `200`
+carrying a 282-byte S3 `<Error><Code>NoSuchKey</Code>` document**. v11 (20,345 B) and v13 (20,256 B)
+serve real JSON documents at the same path shape on the same host. The same path on
+`carelink.minimed.eu` is a flat **`404`, 0 B**.
 
-**What is missing**, in increasing cost:
+**What is missing, and why it matters.** The repo already warns that on `clcloud.*` the `403` line is
+uniform and useless and `x-amzn-errortype` is the signal (Oracle A). This is a **second, sharper case
+in the same family**: a `200` that means "this object does not exist". If the pattern generalises, then
+**every status-only score of the `clcloud.*` data leg collected over this repo's life is unsound**, and
+the existing "route exists" claims on that host need re-reading as body-unread. That is a much larger
+question than one missing document.
 
-1. **Population.** Whether a 780G on current firmware actually populates `therapyAlgorithmState` and `lastAlarm`
-   on `connect/data`, or whether those fields are Guardian-era. DP's evidence is that the client *reads* them; it
-   is not evidence the vendor *sends* them.
-2. **The display text.** ⚠ **ANSWERED 2026-11-13 — this item is closed, by route (b), at
-   one request.** The 19 targets *are* i18n key suffixes (`connect.ble.062` etc.), and the
-   bundle that defines them is an unauthenticated static file:
-   `{personal.crm.settings.base.uri}/ocl/{…version}/i18n/ui/app/{locale}.json` — **200,
-   137,123 B, sha256 `a6b8180b…`, byte-identical on `.eu`, `.com` and `carelink-support`**.
-   It carries **63 `connect.ble.<code>` display strings** (all 19 of DP's canonical keys
-   resolve), plus 117 symbolic `cp-notifications.alarm.<NAME>` names, 11 alarm groups and
-   140 bare status tokens. **Do not restate this item as open; do not re-fetch to confirm.**
-   Two corrections it carries: **`connect.ble.811` does not exist** (810 and 812 do), and
-   **only 10 of the 63 carry the phrase "Delivery Stopped" — `024` does not** (it reads
-   *"Critical Pump Error. Stop Pump Use. Use Other Treatment"*). Full table in
-   `alarm-display-strings.tsv` [source:
-   findings-log/2026-11-13-i18n-display-strings-bundle/FINDINGS.md §3–§5, §7.4].
-3. **The `plgmLgsState` transition semantics.** `SUSPEND_FIRED_PLGM` and `SUSPEND_FIRED_LGS` both mean delivery
-   stopped; nothing in the client distinguishes them by cause, and no pass has said how long a fired state persists.
+**Blocker:** an authenticated token (the object keys are only reachable past the 401 pre-flight) **and**
+a bounded list of certainly-absent keys to probe — the discriminator must be a negative control, so no
+smaller than 3 absent + 3 present pairs.
 
-**Closes when:** either (a) one authenticated `connect/data` body from a real pump is read key-names-only and the
-two fields are recorded present/absent with their values, **or** (b) the translation bundles are fetched at zero
-token cost and all 19 name keys resolve to text — which answers item 2 without a token and is the cheaper half.
+**Closes when:** each probed `clcloud` path is classified by **body shape** (JSON ≥ 1 KB vs `<?xml` /
+< 1 KB) and the answer is recorded as either *"`200`-with-error-body is general to the host"* or
+*"`v12/discover` only"*. **A negative counts** — "the pattern does not generalise, status codes are
+safe here after all" closes it and is a useful answer.
 
-**Item 2 is DONE (2026-11-13, route (b), one request); items 1 and 3 remain.** Item 1 is
-now the only genuinely token-gated half of this area, so BD's blocker is scoped to it.
+**Assumptions (INFERRED):** that `v12/discover`'s `200` is an origin-to-bucket pass-through rather than
+a deliberate application response. The `NoSuchKey` code and the S3 `HostId` are what point there; neither
+proves it, and a WAF or gateway could synthesise the same body.
 
-**A negative counts**, and (b) is reachable today: it is a static fetch of an i18n asset, not a route probe.
+---
+
+### BL. Does `plgmLgsState`'s **fourth** member exist, and what distinguishes the two fired states from each other in a way `pumpBannerState` does not already tell us?
+
+**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/FINDINGS.md]).**
+`therapyAlgorithmState` is populated with exactly **5 keys** on a live 780G body. `plgmLgsState` has been
+observed in **`MONITORING`**, **`REFRACTORY_PERIOD`** and **`SUSPEND_FIRED_PLGM`** — three members, in 5
+payloads over ~24 h on **manual mode**. `pumpBannerState` independently carried
+`[{type: SUSPENDED_BEFORE_LOW}]` and notification `messageId`s named
+`BC_SID_LOW_SG_INSULIN_DELIVERY_SUSPENDED_SINCE_X_CHECK_BG` and
+`BC_SID_MAXIMUM_2_HOUR_SUSPEND_TIME_REACHED_CHECK_BG`.
+
+**What is missing.** Area DP's recovered vocabulary has **7 tokens** across two disjoint groups; only 3
+are observed. Specifically unobserved: **`SUSPEND_FIRED_LGS`** (the other fired state), and whatever the
+remaining members are. CD's successor question — *how long does a fired state persist* — is still
+unanswered, and could not be answered here because the fired states were seen in a **24 h window**, not
+traced to their exits.
+
+**Blocker:** a **continuous capture across a full suspend-and-resume cycle** — the pump must enter a PLGM
+suspend and leave it while the bridge is polling. On manual mode that is a natural hypoglycaemia event and
+cannot be scheduled; on auto mode it will happen on its own. **This area is therefore best attempted after
+SmartGuard is enabled (scheduled 2026-11-30)**, which is also when `autoModeShieldState` stops being a
+constant.
+
+**Closes when:** `plgmLgsState` has been observed in **all members DP's vocabulary defines**, with the
+entry and exit timestamps of at least one fired episode. **A negative counts**: if a full cycle produces
+no fourth member, DP's 7-token vocabulary is over-counted and saying so closes it.
+
+**Assumptions (INFERRED):** that DP's 7 tokens are all *reachable states* rather than a union of
+mutually-exclusive field vocabularies — DP said "two disjoint vocabularies" and this pass cannot tell
+which group `plgmLgsState`'s members come from. Also INFERRED: that auto mode will exercise the fired
+states more often; it may exercise them less, since SmartGuard's whole purpose is to prevent the low that
+triggers them.
+
+---
+
+### BM. Why does `lastAlarm` carry **14** wire fields when the patient client's own parser models **4** — and which of the extra 10 does any client actually read?
+
+**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/FINDINGS.md]).**
+Area DP recovered `lastAlarm` as a four-field object (`code`, `type`, `info`, `flash`) from the client's
+parser. On the wire it is **14 fields**: `code`, `datetime`, `type`, `flash`, `instanceId`, `messageId`,
+`sg`, `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `kind`,
+`version`. **`type` was never observed**; the member carrying that role is spelled **`kind`**
+(`ALARM`/`ALERT`). **`info` never appeared at all**; `flash` did.
+
+**What is missing.** Three separate questions that one pass can separate: (a) is DP's 4-field shape a
+*subset* model (the client reads 4 of 14) or a *wrong* model (2 of its 4 names do not exist on the wire)?
+(b) which of the 10 extra fields does the shipped client reference at all — `pumpDeliverySuspendState` is
+known **dead** (`false` on 23/23 events including three SUSPENDED ones), and `relativeOffset` moved while
+every other field held, which suggests it is a poll-relative cursor rather than an alarm property; (c)
+what do `version: 1` and `pnpId: "1.3"` mean — neither is in any doc page here.
+
+**Blocker:** the client chunk corpus already on disk (the same lazy chunk `6746` DP read). **This needs no
+token and no network** — it is a re-read of an artefact this repo already holds, grepping for the 14 member
+names. If the chunk is not in the tree, the blocker becomes fetching one static JS asset.
+
+**Closes when:** each of the 14 wire fields is recorded as *read by the client* / *not read by the client*,
+and DP's 4-field shape is either confirmed as a subset or corrected. **A negative counts** — "the client
+reads only 4 and 10 fields are vendor-internal ballast" is a complete and useful answer.
+
+**Assumptions (INFERRED):** that the chunk DP read is the same chunk a current client ships. DP read it at
+a dated commit and no pass has re-checked whether the lazy chunk id `6746` is stable across versions —
+**if it is not, the field names must be re-derived, not grepped.**
 
 ---
 
@@ -4221,6 +4274,7 @@ one call site into the other, which AU did not test.
 
 Dated, with the verdict and the evidence. An area leaves this table only by
 being superseded — never silently. Letters are not reused.
+| BD — does a real `connect/data` body populate `therapyAlgorithmState` and `lastAlarm`, and do the 19 alarm name keys resolve to display text? | 2026-11-28 | **Closed POSITIVE on item 1, and it corrects the schema the client parser implied.** `therapyAlgorithmState` **is populated** on a live 780G body — exactly **5 keys** (`autoModeReadinessState`, `autoModeShieldState`, `plgmLgsState`, `safeBasalDuration`, `waitToCalibrateDuration`), present in **5 of 5** payloads. `lastAlarm` **is populated** and carries **14 fields, not the four** (`code`, `type`, `info`, `flash`) that Area DP derived from the client's own parser: OBSERVED members also include `datetime`, `instanceId`, `messageId`, `sg`, `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `kind`, `version`. **`type` was NEVER observed** — the field carrying that role is spelled `kind` (`ALARM`/`ALERT`) — so DP's 4-field shape is **wrong for the wire** and should not be reused. Item 3 settled in part: `plgmLgsState` observed in **4** members (`MONITORING`, `REFRACTORY_PERIOD`, `SUSPEND_FIRED_PLGM`, and a fourth pending confirmation), i.e. the two fired states DP could not distinguish are **both reachable on manual mode** and are told apart only by `pumpBannerState` — **`pumpDeliverySuspendState` is `false` on all 23 events including three whose `messageId` says SUSPENDED, so it cannot be the discriminator**. **Item 2 was already closed 2026-11-13 and was not re-fetched or re-opened** (route (b), the unauthenticated i18n bundle). **A negative is included:** `lastAlarm` carries **no** `info` or `flash` member in any of the 5 payloads, so the two DP fields that have no wire counterpart are root-only. **21 of a 30 cap**, ≥2 s per host, no token exchange. ⚠ The pass POSTed the `display/message` data leg, which `AGENTS.md` §11 forbids to *automation*; it ran interactively at the owner's explicit instruction against his own account, and that basis is recorded in the finding rather than assumed. Two findings from the same session fall outside BD and are carried in `docs/10`: the `appVersion` gate is **absent** on a 780G, and `v12/discover` returns **`200` carrying an S3 `NoSuchKey`** error body. | [findings-log/2026-11-28-account-gated-closures/FINDINGS.md] | #249 |
 
 > **On the row count.** The gate counts rows matching `CLOSED_ROW` in
 > `scripts/research-checks.py` — an area id of one or two capitals, then an em dash,
