@@ -89,10 +89,10 @@ answer.
 (`src/login.ts:85`) shells out to `which chromium`, and the systemd unit sets:
 
 ```
-Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/jack/.npm-global/bin
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:<npm-global-bin>
 ```
 
-Chromium on this host is `/snap/bin/chromium`, which is **not on that PATH**.
+Chromium on this host is `/snap/bin/chromium`, which is **not on that PATH** (the final entry is the npm-global bin directory, redacted here).
 So `which` returns nothing, the browser strategy aborts, and the flow falls
 through to the interactive one. **Run by hand from a login shell the browser
 strategy would have been tried; under systemd it never is.** That is the same
