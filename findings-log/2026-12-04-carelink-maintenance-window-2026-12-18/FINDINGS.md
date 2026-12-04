@@ -1,5 +1,29 @@
 # Planned CareLink maintenance, 2026-12-18 17:00–17:45: the version gate is the risk, not the 45-minute gap
 
+> ## Correction (2026-12-04, same day, after a live probe)
+>
+> **§3 of this document is WRONG and is superseded.** A live probe run later on
+> 2026-12-04 (`findings-log/2026-12-04-release-readiness-live-probe/`) measured
+> the `appVersion` body axis directly and found **there is no gate** on this
+> route and account: `3.6.9`, `3.7`, `3.8.0`, `4.0.0`, `10.0.0`, `99.0.0` and
+> absent-with-`android` all returned **200 with a byte-identical payload**. The
+> `206 {"message":"Upgrade application"}` this document reasons from is a
+> **retired-route** signal from `v11`, not a version gate — proven by raising the
+> declared version to `10.0.0` and watching the response not move.
+>
+> **Consequently:** the "one minor version of headroom" framing in §3.3 is
+> withdrawn; `CARELINK_APP_VERSION` is not a risk for this deployment; and the
+> recommendation in §8 step 4 ("suspect the version floor") is replaced by the
+> probe document's §3 map, where the real fallback if `v13` dies is that **`v12` is live
+> and serves the identical envelope**.
+>
+> **What survives unchanged:** the 170-minute refresh beat (§4), the credential
+> deletion on any `4xx` (§4), the backfill measurements (§2), and the phone-app
+> instruction split (§5). Those are the parts this document was actually right
+> about. Kept in place rather than rewritten because the reasoning error is
+> itself the finding: a plausible inference from a third-party report, which a
+> 30-minute measurement would have settled before it was published.
+
 **Evidence class: PUBLISHED** for the notice text (quoted below); **OBSERVED**
 where a stored record or a compiled-module behaviour is cited, each naming the
 query or the call that produced it; **INFERRED** for every statement about what

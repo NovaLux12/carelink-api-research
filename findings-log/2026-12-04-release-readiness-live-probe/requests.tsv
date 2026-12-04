@@ -1,0 +1,31 @@
+# 24 automated requests, one row each. Plus 4 hand-issued follow-ups listed below the blank line.
+1	GET	carelink.minimed.eu	/configs/v1/carepartner_auth0_ous_sso_config_v1.json	200	cfg_sso_eu
+2	GET	carelink.minimed.com	/configs/v1/carepartner_auth0_us_sso_config_v1.json	200	cfg_sso_us
+3	GET	carelink.minimed.eu	/patient/configuration/system/config.json?countryCode=gb&language=en	404	cfg_bulk_eu
+4	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.4	200	disc_v13_3_4
+5	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.5	200	disc_v13_3_5
+6	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.6	200	disc_v13_3_6
+7	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.7	200	disc_v13_3_7
+8	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.8	200	disc_v13_3_8
+9	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.9	200	disc_v13_3_9
+10	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/4.0	200	disc_v13_4_0
+11	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/4.1	200	disc_v13_4_1
+12	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/5.0	200	disc_v13_5_0
+13	POST	clcloud.minimed.eu	/connect/carepartner/v11/display/message	206	dm_v11_probe
+14	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	dm_v12_probe
+15	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	dm_v13_probe
+16	POST	clcloud.minimed.eu	/connect/carepartner/v14/display/message	403	dm_v14_probe
+17	POST	clcloud.minimed.eu	/connect/carepartner/v15/display/message	403	dm_v15_probe
+18	POST	clcloud.minimed.eu	/connect/carepartner/v16/display/message	403	dm_v16_probe
+19	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_3_6_9
+20	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_3_7
+21	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_3_8_0
+22	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_4_0_0
+23	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_10_0_0
+24	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	av_absent
+
+# hand-issued follow-ups (same token, >2s apart), from the v11/v12/v13 investigation:
+25	POST	clcloud.minimed.eu	/connect/carepartner/v11/display/message (appVersion 3.8.0)	206	retired-route proof
+26	POST	clcloud.minimed.eu	/connect/carepartner/v11/display/message (appVersion 10.0.0)	206	retired-route proof: same answer
+27	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message (appVersion 3.8.0)	200	v12 serves full envelope
+28	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message (appVersion 99.0.0)	200	no upper bound
