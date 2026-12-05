@@ -1,0 +1,46 @@
+== carelink.medtronic.eu: controls first ==
+seq=1 GET carelink.medtronic.eu/hcp/configuration/public/pow.crm.settings -> 200 ct=application/octet-stream bytes=96 allow=- sha=a977733a53ee0d5f
+seq=2 GET carelink.medtronic.eu/hcp/zz-bb-absent-3141 -> 404 ct=- bytes=0 allow=- sha=-
+  C1: 200 / 96 B / a977733a53ee
+  C2: 404 / 0 B / ct=(none)
+  controls PASS on carelink.medtronic.eu
+== carelink.medtronic.eu: pair cells ==
+seq=3 GET carelink.medtronic.eu/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=4 GET carelink.medtronic.eu// -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=5 GET carelink.medtronic.eu/app -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=6 GET carelink.medtronic.eu/app/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=7 GET carelink.medtronic.eu/hcp/configuration -> 404 ct=- bytes=0 allow=- sha=-
+seq=8 GET carelink.medtronic.eu/hcp/configuration/ -> 404 ct=- bytes=0 allow=- sha=-
+seq=9 GET carelink.medtronic.eu/hcp -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=10 GET carelink.medtronic.eu/hcp/ -> 404 ct=- bytes=0 allow=- sha=-
+== carelink-support.medtronic.com: controls first ==
+seq=11 GET carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings -> 200 ct=application/octet-stream bytes=97 allow=- sha=370e3bba0d28c540
+seq=12 GET carelink-support.medtronic.com/hcp/zz-bb-absent-3141 -> 404 ct=- bytes=0 allow=- sha=-
+  C1: 200 / 97 B / 370e3bba0d28
+  C2: 404 / 0 B / ct=(none)
+  controls PASS on carelink-support.medtronic.com
+== carelink-support.medtronic.com: pair cells ==
+seq=13 GET carelink-support.medtronic.com/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=f637c8d0cd4ec6bc
+seq=14 GET carelink-support.medtronic.com// -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=f637c8d0cd4ec6bc
+seq=15 GET carelink-support.medtronic.com/app -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=f637c8d0cd4ec6bc
+seq=16 GET carelink-support.medtronic.com/app/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=f637c8d0cd4ec6bc
+seq=17 GET carelink-support.medtronic.com/hcp/configuration -> 404 ct=- bytes=0 allow=- sha=-
+seq=18 GET carelink-support.medtronic.com/hcp/configuration/ -> 404 ct=- bytes=0 allow=- sha=-
+seq=19 GET carelink-support.medtronic.com/hcp -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=f637c8d0cd4ec6bc
+seq=20 GET carelink-support.medtronic.com/hcp/ -> 404 ct=- bytes=0 allow=- sha=-
+== carelinkhp.minimed.eu: controls first ==
+seq=21 GET carelinkhp.minimed.eu/hcp/configuration/public/pow.crm.settings -> 200 ct=application/octet-stream bytes=96 allow=- sha=a977733a53ee0d5f
+seq=22 GET carelinkhp.minimed.eu/hcp/zz-bb-absent-3141 -> 404 ct=- bytes=0 allow=- sha=-
+  C1: 200 / 96 B / a977733a53ee
+  C2: 404 / 0 B / ct=(none)
+  controls PASS on carelinkhp.minimed.eu
+== carelinkhp.minimed.eu: pair cells ==
+seq=23 GET carelinkhp.minimed.eu/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=24 GET carelinkhp.minimed.eu// -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=25 GET carelinkhp.minimed.eu/app -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=26 GET carelinkhp.minimed.eu/app/ -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=27 GET carelinkhp.minimed.eu/hcp/configuration -> 404 ct=- bytes=0 allow=- sha=-
+seq=28 GET carelinkhp.minimed.eu/hcp/configuration/ -> 404 ct=- bytes=0 allow=- sha=-
+seq=29 GET carelinkhp.minimed.eu/hcp -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
+seq=30 GET carelinkhp.minimed.eu/hcp/ -> 404 ct=- bytes=0 allow=- sha=-
+DONE: 30 of 30 rows in /home/jack/projects/carelink-api-research/.loop/worktrees/bb/findings-log/2026-12-05-bb-trailing-slash-hosts/results.jsonl

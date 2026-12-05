@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 51 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 52 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 51 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 52 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -3953,42 +3953,64 @@ an argument binder is stable enough across deployments to be compared, which a s
 
 ---
 
-### BB. Does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts?
+> **Area BB is CLOSED** (2026-12-05, claim #255) — see the Closed table at the foot of
+> this page and
+> [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md](../../findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md).
+> **NEGATIVE, and the negative is the finding: the result holds on all three hosts.**
+> `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu` all answer
+> `/app` and `/app/` byte-identically, both forms of `/hcp/configuration` with `404` / 0 B / no
+> `Content-Type`, `/` and `//` byte-identically, and only `/hcp` vs `/hcp/` disagree (`200` entry
+> vs `404`) — so AX's `/hcp`-specific result is a property of the **deployment family across four
+> clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu` /
+> `carelinkhp`, `f637c8d0…` on support). **30 of a 30 cap**, GET only, ≥ 2.5 s same-host (kernel-mtime
+> floors `.eu` 2.596 s, support 2.665 s, `carelinkhp` 2.603 s, 0 gaps under 2.5 s; the ledger
+> `t_sent` clock carries 4 short gaps and 3 corrupt negative durations, disclosed in §1a of the log,
+> no cause asserted), 6 of 6 controls first, 0 failures. **Not claimed:** a census of all prefixes,
+> or any mechanism (INFERRED in the log). **Not a disclosure** — an SPA entry document at unmatched
+> paths is ordinary configuration.
 
-**What is known (OBSERVED, [source: findings-log/2026-11-11-area-ax-trailing-slash/FINDINGS.md §4]).**
-On `carelink.medtronic.com`, the trailing-slash sensitivity area AN found is **`/hcp`-specific, not a
-deployment-wide rule**: bare `/app` and `/app/` are the **same** `200` / 5518 B / `0f2c5f62…`
-(`cmp`-equal), bare and slashed `/hcp/configuration` are the **same** `404` / 0 B / no `Content-Type`,
-and `/` and `//` are the **same** `200` / 5518 B / `0f2c5f62…`, while `/hcp` is the **only** prefix
-whose two forms disagree. AX's generalisation therefore **does not hold**, and the repository's
-recorded `/prefix/` verdicts do **not** acquire an unmeasured counterpart.
+### BG. Does the `/hcp` trailing-slash pair survive on a **deeper** `/hcp/<subtree>` path?
 
-**What is missing.** That result is **one host**. AX's own stated assumption — that a single host
-establishes a general property — is exactly what it could not satisfy, and the per-host part is the
-cheapest remaining half: is `/hcp` the only asymmetric prefix on `.eu`, on `carelink-support`, and on
-`carelinkhp` too, or does the asymmetry sit in a different prefix on a different build
-(`carelink-support` serves `f637c8d0…`, not `0f2c5f62…`, per area AN)?
+**What is known, labelled and cited.** On each of the four clinic hosts, `/hcp` (bare) answers
+`200` + the host's own 5518 B entry document while `/hcp/` answers a real `404`, 0 B, no
+`Content-Type` (OBSERVED, three pair cells in one run plus area AN's fourth host,
+[source: findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] §4 rows 9/10, 19/20, 29/30;
+[source: findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md] §4 cells 2/3). At the
+`/hcp/configuration` subtree **root**, both bare and slashed forms answer `404` (OBSERVED, §4 rows
+7/8, 17/18, 27/28), and the `405 + Allow: POST, OPTIONS` anchor AX measured lives **one segment
+below** that root (OBSERVED by AX, carried and not re-bought here —
+[source: findings-log/2026-11-11-area-ax-trailing-slash/FINDINGS.md] §1a, §5).
 
-**Blocker:** none — GET only, no token, no cookie, no auth, no wordlist; a request-budget question.
+**What is missing, and why it matters.** Every pair cell BB bought sits at a prefix root or the
+apex. The family's `/hcp/` selector is anchored at the literal string with the slash (area AN §6,
+INFERRED), but whether the *bare-vs-slashed pair* still disagrees one segment inside a real
+`/hcp/<subtree>` is unmeasured. That decides whether a client normalising a trailing slash can
+read existence from a deeper `/hcp` path at all — the root cell may be a special case of the
+selector rather than a rule for the whole subtree. **A negative counts.**
 
-**Closes when:** each of `carelink.medtronic.eu`, `carelink-support.medtronic.com` and
-`carelinkhp.minimed.eu` is asked the same four pair cells — `/app` vs `/app/`, `/hcp/configuration`
-vs `/hcp/configuration/`, `/` vs `//`, and `/hcp` as the in-run anchor — beside **that host's own**
-two controls (`pow.crm.settings` with `X-System-ID: ProWeb`; a fabricated `/hcp/<absent>` `404`), and
-every pair's verdict is recorded. **≤ 18 requests**, `sleep 2.5` inside the per-host `flock`.
-**A negative counts:** if `/hcp` is the only asymmetric prefix on all three, AX's result is a
-property of the **deployment family** rather than of one host, which is a stronger finding than
-AX's. If a second host shows the asymmetry at a **different** prefix, that refutes the
-`/hcp`-specific reading and is the more important result.
+**Blocker:** a request budget, not a token — **12 requests**, GET only, ≥2.5 s inside the per-host
+`flock`: two hosts (`carelink.medtronic.eu`, `carelink-support.medtronic.com`, to cross the
+`0f2c5f62…`/`f637c8d0…` build split), each with its own two controls first (`pow.crm.settings` +
+`X-System-ID: ProWeb`; a fabricated `/hcp/<absent>` `404`), then two pair cells on named subtrees
+(`/hcp/user` vs `/hcp/user/`, `/hcp/clinics` vs `/hcp/clinics/`) = 4 per host, 8 + 4 controls = 12.
+No POST, no token, no wordlist, no new host.
 
-**Assumptions (INFERRED):** that the other three hosts behave as `carelink.medtronic.com` does —
-`0f2c5f62…` appears on `.eu` and `carelinkhp` in area AN and `f637c8d0…` on `carelink-support`, which
-makes per-host agreement plausible and does **not** establish it; and that `carelinkhp.minimed.eu`,
-the documented baseline, is safe to re-probe for pair cells rather than read from a ledger, which
-area AL's precedent permits (it was read, not re-probed, there) but which is a **budget** decision
-this successor makes rather than inherits.
+**Closes when:** on each of the two hosts, each named subtree pair is scored identical (`200` vs
+`200`, or `404` vs `404`) or asymmetric (`200` vs `404`), and the result is compared with the root
+pair. **A negative counts** — if every deeper pair is slash-insensitive, the asymmetry is a
+root-only cell and the client caveat narrows to `/hcp` itself; if a deeper pair is asymmetric, the
+root result generalises into the subtree and the earlier "root-only" reading is refuted.
 
----
+**Non-duplicate:** BB measured four pairs at prefix roots plus the apex, not a subtree child; BC
+asks about the `/hcp/configuration/` 405's *mechanism* and `hcp/patients/` at depth 2 with empty-body
+OPTIONS, a different question on a different subtree — neither sends a bare/slashed pair on
+`/hcp/user` or `/hcp/clinics`.
+
+**Assumptions (INFERRED):** that a deeper subtree follows the same selector as the root — this is
+exactly what the pair tests and is not established by BB; that the named subtrees are still mounted
+on both hosts (BC/AR observed them on two of the four hosts, not on the two this area names); and
+that a bare-deeper `200` would be the host's entry document rather than a routed page, which BB's
+root cells make plausible and do not prove for any child path.
 
 ---
 
@@ -4345,6 +4367,7 @@ being superseded — never silently. Letters are not reused.
 | S-L1 — the `cluster.idx`-level "is this crawl served at all" instrument, and the verdict on `CC-MAIN-2014-23` | 2026-10-19 | **Closed on its close condition, and the target retired on the SERVED side.** The instrument is committed (`servedness.py`, `pass`/`classify`/`selftest`) and answers served/unserved for any named crawl in **one ranged read**, classified correctly on both controls (`CC-MAIN-2022-27` and `CC-MAIN-2024-42` both **SERVED**) against the absent-id oracle (`CC-MAIN-9999-99` → `404 NoSuchKey`). **`CC-MAIN-2014-23` is SERVED** — `206`, `Content-Range: bytes 0-8191/153 902 243` — and its `minimed.eu` `404` now sits behind a **`200`** control **on that same crawl** (**1 785 B** of `google.com` records), so the standing **indeterminate cell retires as served-but-empty, NOT as "unservable"**; `AGENTS.md` §7 records `index.commoncrawl.org` TLS-dropping from some hosts, so a connection-level failure is a statement about *this box* and discharges nothing. **15 of a 15 cap**, GET only, `data.commoncrawl.org` (11) + `index.commoncrawl.org` (4), **0 to any Medtronic host**, `t_sent` floor **3.537 s** (0 gaps under 3.5 s), **0 retries** at `E[N]` 1.00. **The locate half is the recorded negative: `UNCONVERGED` on both controls** at a 3-page budget, so the control gate withheld every family verdict and the target's locate never ran — `UNCONVERGED` is not a negative. ⚠ **Corrects claim #152's own descriptor**: the readable-absence control is **`CC-MAIN-2024-42`** (area M row 25 `200` / row 45 `404`), **not** `CC-MAIN-2024-22`, whose S-L2 row 45 is a **`200`** with 13 records — a positive-adjacent crawl. Successor: **AD**, the locate with a seed derived from the head read (**0 requests** once the instrument exists). | [findings-log/2026-10-18-sl1-cluster-servedness/FINDINGS.md] | #152 |
 | AE — is the `android/<app-version>` tail a lookup table, or a threshold? | 2026-11-10 | **Closed POSITIVE: it is a table keyed on the string, not a threshold — and the discriminator is the ORDER of the documents along the ladder, not the status line and not the document count.** **OBSERVED, 18 of a 20 cap** (2 unspent, GET only, no failures, no retries), controls **first** on each host — `v99` absent -> `403` at the corpus no-route digest `f249b63cb2fc…` on both, `v11` served -> `200` on both — measured same-host floor **3.427 s** over **16** gaps, **0** under 2.5 s. Seven tails strictly inside `(3.6,3.9)` at base `v13` on **both** hosts produce one class sequence, identical on `.com` and `-trials`: `3.61`->L, `3.65`->L, `3.7`->**C**, `3.75`->L, `3.8`->**C**, `3.85`->L, `3.89`->L, where **C** is the `v13`/carelink-v2/CP-3/109-country document (20256 B) and **L** the `v2`/v1/CP-2 one (99 countries on `.com`, 76 on `-trials`). **A threshold is a monotone step function, and a monotone step function that leaves the legacy branch at `3.65`->`3.7` cannot return to it at `3.75` — this sequence returns twice, so no MONOTONE threshold over the numeric value can produce these cells (INFERRED; the sequence it refutes is OBSERVED).** ⚠ **Bound corrected before merge, from a verifier finding:** a *union of disjoint intervals* (`[3.7,3.71) ∪ [3.8,3.81)`) is a step function of the numeric value, is not monotone, and fits all seven cells — so the refuted class is **monotone / single-boundary** thresholds, not every numeric rule; what survives is a string-keyed table **or** a non-monotone interval set, and these cells do not separate them. The current-generation entries among the strings tested are **`{3.6,3.7,3.8}`** — the row `docs/03` §3 carried for `.eu` all along, which retires the generation-step reading AA's two-endpoint sample made possible. **The echo trap held and was defeated:** all 16 `200` bodies echo the requested tail exactly once (`echo_n=1`) and the status is a constant `200` across the whole ladder, so **nothing here is readable from a status code** — the discriminator is the tail-erased digest, computed at send time on the transient body, and no raw body is committed. `3.7` and `3.8` each re-derive AA's `3.6` digest `7ad212402d7f`; the other five re-derive AA's `3.9` digests `7ac09335c7e4` / `9962b3db79b1` (OBSERVED; a **re-derivation — one source**, `§2.1`, no strength word). **A negative stated as one: the ladder found TWO classes, both already known, and NO fourth document** — the verdict rests on ordering alone, and a reader should hold exactly that. **Not measured:** membership across string forms (`3.60`, `3.700`, `3.6.0` — unobserved on this path) and completeness above `3.9`; carried to the AE successor addendum. Truncation to one decimal **is excluded** by the cells themselves (`3.75`/`3.85` -> legacy while `3.7`/`3.8` -> current). **No pin added** — the tempting `3.75`/`3.8` pair would cost 2 requests on every PR gate *and* per weekly sweep while firing on the wrong change; the change that matters is the `3.6`-class entry departing. `docs/03` §3b.5 carries the synthesis | [findings-log/2026-11-10-area-ae-appversion-tail/FINDINGS.md] | #161 |
 | AH — do the `android/4.x` discovery cells still serve cumulus v2, and is the Instinct track still reachable? | 2026-11-10 | **Closed: the OBSERVATION holds and the READING does not — and the control, not the candidates, is what decides it.** **The fallback finding comes first because it inverts the question.** The certainly-absent control `android/zz-absent-8713` and a tail above every string this axis has ever served (`99.99`, against a recorded maximum of `12.0`) both answered **`200`** and returned **the same document as all four 4.x cells** — after the echoed tail is replaced with a fixed marker, all six bodies are `cmp`-identical per host (18 104 B on `.com`, 16 368 B on `-trials`, **zero byte delta**). So **`baseUrlCumulus` `/connect/carepartner/v2` is the DEFAULT document, not a version selection**, and *"the 4.x cells return cumulus v2"* carries no more information than *"4.x is not in the table"*. **Only two tails were keyed: `3.4` → cumulus `v11`, `CP[]` 3 with **CLINICAL**, `baseUrlPde` `v2`, 109 countries; `3.6` → cumulus `v13`, `CP[]` 3 with CLINICAL, `baseUrlPde` `v3`, 109 countries** — both byte-identical across the two hosts, and `3.6` re-derives area AE's `7ad212402d7f…` exactly (the same one source). The fallback document is host-specific: 99 countries with an EU SSO entry on `.com`, 76 with a US-only entry on `-trials`. **The spike's Instinct INFERENCE is WITHDRAWN, by this pass, dated 2026-11-10** — `findings-log/cumulus-v2-spike.md:16` argued *"the cumulus-v2 shape may be the transport the Instinct-era Cumulus API rides on"* from the 4.x cells' v2 selection, and that step takes a property **every string** has as evidence about **one string**. The spike file is superseded, **not edited** (append-only). The hypothesis is **not refuted**: it now rests on the xDrip #4318 report alone, which is where it should have been recorded. The same reasoning supersedes the 2026-08-05 note that `4.1` "confirms 4.x is a distinct legacy product track" — **4.x is indistinguishable from a tail the server does not know.** **Two `docs/03` claims refuted and corrected in place:** `docs/03:164`'s *"`Auth0SSOConfiguration` key now exists on every version 3.4 → 5.0"* — measured **present on `3.6` only**, absent on `3.4`/`4.0`/`4.1`/`4.2`/`5.0` and on both fabricated tails, by CP-entry key membership rather than substring; and `docs/03:156`'s grouping of `3.4` with the v2 cells, which its own source (`PROBE-FINDINGS:63`, "3.3, 3.4 → v11, 3 regions") always contradicted. Consequence for the ADR 0002 guard: the `??` fallback has nothing to fall back to on those five cells, so the described failure mode cannot run there — the guard's inertness is **unscoped, not known**, and the five unmeasured tails (`3.5`, `3.7`, `3.8`, `3.9`, `3.10`) are carried to **AM**. **16 of a 20 cap**, GET only, `sleep 2.5` inside the per-host `flock`, **≥ 2.5 s between requests to the same host**, controls first per host, **0 failures, 0 retries**; 4 held back and unspent. The cap was never revised: 12 for the sweep + 2 for the `docs/03:164` lower bound + 2 for the fallback confirmation, both addenda recorded in `probe.sh` **before** sending. Measured same-host floor **2.962 s** (`.com`) / **2.986 s** (`-trials`) by kernel body-mtime, **0 gaps under 2.5 s on either host**; the ledger clock reads 2.399 s with **two negative durations** (seq 4, 5 — the known corrupt-`t0` class, **no cause asserted**). **No pin added** — a 4-cell pin costs 4 requests on every PR gate *and* per weekly sweep to guard a value that no client reads, since the fallback document is not a version selection. **One source** — no strength word used (`AGENTS.md` §2.1) | [findings-log/2026-11-10-area-ah-discovery-4x/FINDINGS.md] | #180 |
+| BB — does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts? | 2026-12-05 | **NEGATIVE, and the negative is the finding: AX's result holds on all three.** On `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu`, `/app` vs `/app/` and `/` vs `//` are byte-identical `200` / `text/html; charset=UTF-8` / 5518 B, both `/hcp/configuration` forms answer `404` / 0 B / no `Content-Type`, and `/hcp` alone disagrees with `/hcp/` (`200` entry vs real `404`, 0 B, no CT) — so the `/hcp`-specific asymmetry is a property of the **deployment family across four clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu`/`carelinkhp`, `f637c8d0…` on support, 96/97 B control split `a977733a…`/`370e3bba…`), which a 5518 B size alone would not discriminate. **30 of a 30 cap**, GET only, 6 of 6 controls first, 0 failures, 0 retries; kernel-mtime spacing floors `.eu` 2.596 s / support 2.665 s / `carelinkhp` 2.603 s, 0 gaps under 2.5 s on all three, 10/10 distinct mtimes per host. ⚠ The ledger `t_sent` clock shows 4 short gaps (`.eu` 2.485 s; support 1.927/2.072 s; `carelinkhp` 2.136 s) and 3 corrupt negative durations (seq 13/16/24) — the known corrupt-`t0` class, **no cause asserted**, values written live and not edited; clock B proves no delay rule was breached. **Not claimed:** a census of all prefixes, or any mechanism (INFERRED; AN §6). Successor minted as **BG** (deeper `/hcp/<subtree>` pairs). **Not a disclosure** — an SPA serving its entry document at unmatched paths is ordinary configuration | [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] | #255 |
 
 
 ---

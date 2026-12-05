@@ -1,0 +1,53 @@
+--- leak scan (mode: diff) ---
+  ok   vendor API key literal
+  ok   reports-broker key fragments
+  ok   reCAPTCHA site keys
+  ok   AWS VPC endpoint service name
+  ok   internal Grafana/K8s/GitLab/DB/Prometheus host
+  ok   internal .corp host
+  ok   machine-specific paths
+  ok   live jsession values
+  ok   live sessionData values
+  ok   credential prefixes
+--- citation integrity ---
+  ok   all citation paths resolve
+--- vendor assertion suite ---
+  ok   85 passed, 0 failed
+--- counting-rule self-test ---
+  ok   self-test passed (16 shapes)
+--- numbers / findings-log / priorities ---
+--- numbers (rule: 154 predicates + 63 check sites (static); 96 HTTP lines; 05 executes 85) ---
+  ok README.md carries the machine-written count badge
+  ok static assertion count is 217 everywhere it is stated
+  ok runtime statement at README.md:413 matches (431)
+  ok runtime statement at docs/09-methodology-and-oracles.md:316 matches (431)
+  ok 12 open areas listed in docs/11; config.yml agrees
+--- prose counts ---
+  ok docs/11:3627 prose count 12 + 52 agrees with the page
+  ok docs/11:3639 prose count 12 + 52 agrees with the page
+  ok docs/11: 64 area ids, all unique across headings and closed rows
+--- findings-log citations ---
+  ok all findings-log cites resolve or carry a reasoned exemption
+--- findings-log hygiene ---
+  warn 2026-11-03-report-list-drift/FINDINGS.md accounts for 6 of a 20 cap but results.jsonl holds 1 row(s) — the claim is larger than the ledger. If that sentence counts a different population (gate runs, retries, a multi-document pass), say which and add `<!-- cap-counts: ledger-rows -->` beside it with the reason; otherwise the figure overstates the pass
+  warn 2026-10-13-pool-k-clinic-url-form/FINDINGS.md accounts for 4 of a 4 cap but results.jsonl holds 0 row(s) — the claim is larger than the ledger. If that sentence counts a different population (gate runs, retries, a multi-document pass), say which and add `<!-- cap-counts: ledger-rows -->` beside it with the reason; otherwise the figure overstates the pass
+  warn 2026-10-15-pool-l-ipro-census-cont/FINDINGS.md accounts for 200 of a 240 cap but results.jsonl holds 188 row(s) — the claim is larger than the ledger. If that sentence counts a different population (gate runs, retries, a multi-document pass), say which and add `<!-- cap-counts: ledger-rows -->` beside it with the reason; otherwise the figure overstates the pass
+  warn 2026-11-12-registration-endpoint-withdrawn/FINDINGS.md accounts for 3 of a 60 cap but results.jsonl holds 0 row(s) — the claim is larger than the ledger. If that sentence counts a different population (gate runs, retries, a multi-document pass), say which and add `<!-- cap-counts: ledger-rows -->` beside it with the reason; otherwise the figure overstates the pass
+  warn 2026-10-11-pde-csr-oracle/FINDINGS.md accounts for 30 of a 30 cap but results.jsonl holds 26 row(s) — the claim is larger than the ledger. If that sentence counts a different population (gate runs, retries, a multi-document pass), say which and add `<!-- cap-counts: ledger-rows -->` beside it with the reason; otherwise the figure overstates the pass
+  ok 118 dated log dir(s) carry their accounting; no archive captures
+--- priorities sync ---
+  ok no findings-log closure contradicts docs/11
+--- prompt parity ---
+  ok prompt wiring agrees (AGENTS cites + loop report contract)
+--- findings-log append-only ---
+  ok no findings-log changes in this diff
+--- ledger census ---
+  warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1426 states 50 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)
+  warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1447 states 50 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)
+  warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1484-1496 states 36 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)
+  warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1490 states 36 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)
+  ok 84 committed ledgers at this head, derived; findings-log/ has 4 anchored-or-superseded statement(s) (warning-only, append-only tree)
+
+CHECKS PASS — numbers, prose counts, log cites, log hygiene, priorities, prompts, the ledger census and append-only all agree.
+
+GATE PASS — safe to open a PR.
