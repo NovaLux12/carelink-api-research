@@ -233,3 +233,28 @@ a digest, not credential material.
   `findings-log/2026-10-17-discover-3host-matrix/results.jsonl` seq 2/4/19/21/36
   (the served/unrouted base axis); AO's and AH's ledgers (the 67-entry
   population); `docs/09-methodology-and-oracles.md` Oracle A and §4.
+
+## Correction (2026-12-05) — response tally
+
+A fresh-context `carelink-verifier` re-derived the response tally from the
+committed ledger and found the accounting row above wrong. The original line is
+kept visible here rather than deleted:
+
+> **Responses** | 12 × `200`, 4 × `403`; 0 × `000`, 0 × 5xx, 0 timeouts,
+> `curl_exit` 0 on every row that recorded it
+
+**Corrected value: 10 × `200`, 4 × `403` across 14 rows.** Command:
+
+```
+python3 -c "import json,collections; rows=[json.loads(l) for l in open('findings-log/2026-12-05-be-sso-base-axis/results.jsonl')]; print(len(rows), dict(collections.Counter(r['http_status'] for r in rows)))"
+# 14 {'200': 10, '403': 4}
+```
+
+The 14 retained response-header files give the same tally, and `12 + 4 = 16`
+was impossible against a 14-row ledger. The gate did not flag the line because
+its cap-count check reads `N of a M cap` phrasing, not a response tally; its
+silence is not corroboration. **Both values are given; no status, digest, key
+membership, spacing figure or verdict moved.** The verifier's verdict on the
+central co-presence claim was `CONFIRMS`; its other note — `t_sent` null on all
+14 rows after the disclosed harness defect, with the kernel-mtime floor
+recomputed at 2.712 s / 2.636 s — is unchanged and was judged non-blocking.
