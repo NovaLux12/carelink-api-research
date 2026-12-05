@@ -1,0 +1,3 @@
+2026-12-05T22:27:01.893Z seq=1 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/getPatient status=200 exit=0 tag=at-c1-getpatient-options
+2026-12-05T22:27:04.621Z seq=2 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/zz-at-absent-3141 status=404 exit=0 tag=at-c2-absent-options
+2026-12-05T22:27:07.325Z seq=3 OPTIONS https://carelinkhp.minimed.eu/hcp/patients status=404 exit=0 tag=at-s1-bare-options
