@@ -1,0 +1,8 @@
+# Recovery test, 2026-12-04. Two chains, counted by chain not by socket.
+# Each row is one request issued by the bridge's own ensureLogin() -> login() path
+# during a single restart with logindata.json absent. No /oauth/token call: the
+# automated login never reached a code exchange.
+1	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.6	200	discovery config, fetched by login()
+2	GET	carelink-login.minimed.eu	/configs/v1/carepartner_auth0_ous_sso_config_v1.json	200	Auth0 SSO config
+3	GET	carelink-login.minimed.eu	/authorize (PKCE, state, code_challenge)	302	login page redirect chain
+4	POST	carelink-login.minimed.eu	/usernamepassword/login or tenant form	200	credential submission, accepted (no wrong-password, no CAPTCHA)
