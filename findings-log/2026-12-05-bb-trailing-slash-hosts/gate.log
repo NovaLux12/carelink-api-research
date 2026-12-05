@@ -40,7 +40,7 @@
 --- prompt parity ---
   ok prompt wiring agrees (AGENTS cites + loop report contract)
 --- findings-log append-only ---
-  ok no findings-log changes in this diff
+  ok findings-log changes are append-only (additions + dated corrections)
 --- ledger census ---
   warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1426 states 50 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)
   warn findings-log/2026-10-15-area-l4-ledger-reader/FINDINGS.md:1447 states 50 committed ledgers with no resolving commit anchor beside it — the population is derived from the tree and is 84 at this head, so the figure is false one merge later; write "measured at `<sha>`" or state it as command output (findings-log/ is append-only — supersede with a dated correction, do not rewrite in place)

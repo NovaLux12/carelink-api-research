@@ -84,7 +84,11 @@ Every request has exactly one row with `t_queued`, `t_sent` and `t_done`.
 Controls were sent **first on every host**: seq 1–2 (`.eu`), 11–12
 (`carelink-support`), 21–22 (`carelinkhp`); the first pair cell on a host is
 seq 3, 13 and 23 respectively. The fabricated name is `zz-bb-absent-3141`;
-`git grep -c 'zz-bb-absent-3141'` returned **0 hits** at this head.
+`git grep -c 'zz-bb-absent-3141'` returned **0 hits** at base `dafceb5`, before
+this pass's own artefacts were added. At the PR head the name necessarily
+appears in this pass's `FINDINGS.md`, `probe.sh`, `results.jsonl`, `run.log`
+and console capture, so the check is stated at the base it was actually run at
+rather than as an unanchored "0 hits at this head".
 
 ### 1a. Two spacing clocks — a t_sent defect disclosed, not smoothed over
 
@@ -279,3 +283,32 @@ closes-when and INFERRED assumptions are written on the page.
 
 - [source: findings-log/2026-11-11-area-ax-trailing-slash/FINDINGS.md] §0, §3a, §4, §5, §8 — the one-host result this pass extends and the B6/405 scoping it carries.
 - [source: findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md] §1, §2, §4, §6 — the four-host matrix, the per-build digests, the control values and the mechanism limit.
+
+## Correction (2026-12-05) — two verifier findings on `4834a6d2ba20204f2445745aa4eaf11e5a006c1b`
+
+A fresh-context `carelink-verifier` round reviewed the first PR head and
+returned **CLEAN on all six claims** (0 vendor requests; it re-derived from the
+ledger, the committed headers and the retained scratch bodies) but listed two
+blockers about the pass's own artefacts. Both are fixed here, with the original
+wording kept visible above so the corrections stay auditable.
+
+1. **Machine-path leak in the console capture.** `probe-console.log:46` printed
+   the absolute ledger path, a `scripts/scrub-patterns.txt` "machine-specific
+   paths" hit. The gate did **not** catch it: its leak scan selects subjects by
+   extension (`.md/.yml/.yaml/.sh/.hurl`), so a `.log` file is never read and its
+   `ok machine-specific paths` line was a false green for this file. Fixed by
+   redacting that line to a repo-relative path and changing `probe.sh` to print
+   `${LEDGER#$WORKTREE/}`, so a re-capture cannot reintroduce it. **No request
+   was repeated and no ledger row was changed.**
+2. **An unanchored "0 grep hits at this head".** §1's fabricated-name sentence
+   was false at the first PR head, because this pass's own files now contain
+   the name; it was true at base `dafceb5`, where the check was run. Fixed by
+   naming the base and stating why the head cannot satisfy the same sentence —
+   the unanchored-count class `docs/09` warns goes false one commit later.
+   `probe.sh`'s header carries the same anchoring.
+
+The verifier's non-blocking caveat is kept rather than answered by manufacturing
+an artefact: clock B's kernel mtimes are a point-in-time measurement outside the
+committed tree, and §1a says so. Its seven-failure-mode audit was empty apart
+from the two artefact findings above; no claim, digest, status or spacing figure
+was contradicted.

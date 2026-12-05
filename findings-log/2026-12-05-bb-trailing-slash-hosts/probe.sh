@@ -76,7 +76,8 @@
 # GET only. No POST, no OPTIONS, no token, no cookie, no auth, no wordlist.
 # The one header sent is `X-System-ID: ProWeb` on C1 of each host, because
 # without it that key answers 412 (area AB). Fabricated name:
-# `zz-bb-absent-3141`, checked for 0 git grep hits in FINDINGS.md.
+# `zz-bb-absent-3141`, checked for 0 git grep hits at base dafceb5 BEFORE this
+# pass's files existed (the name necessarily appears in them afterwards).
 #
 # Usage: probe.sh all
 set -uo pipefail
@@ -206,7 +207,7 @@ run() {
   run_host carelink-support.medtronic.com host-carelink-support.medtronic.com.lock || return 1
   run_host carelinkhp.minimed.eu      host-carelinkhp.minimed.eu.lock || return 1
   local n; n=$(ledger_len)
-  echo "DONE: $n of $CAP rows in $LEDGER"
+  echo "DONE: $n of $CAP rows in ./${LEDGER#$WORKTREE/}"
   log "DONE: $n of $CAP"
   [ "$n" -eq "$CAP" ] || { echo "ROW COUNT $n != CAP $CAP" >&2; return 1; }
 }

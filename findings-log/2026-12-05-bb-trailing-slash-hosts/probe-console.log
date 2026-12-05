@@ -43,4 +43,4 @@ seq=27 GET carelinkhp.minimed.eu/hcp/configuration -> 404 ct=- bytes=0 allow=- s
 seq=28 GET carelinkhp.minimed.eu/hcp/configuration/ -> 404 ct=- bytes=0 allow=- sha=-
 seq=29 GET carelinkhp.minimed.eu/hcp -> 200 ct=text/html; charset=UTF-8 bytes=5518 allow=- sha=0f2c5f6257a6fc6a
 seq=30 GET carelinkhp.minimed.eu/hcp/ -> 404 ct=- bytes=0 allow=- sha=-
-DONE: 30 of 30 rows in /home/jack/projects/carelink-api-research/.loop/worktrees/bb/findings-log/2026-12-05-bb-trailing-slash-hosts/results.jsonl
+DONE: 30 of 30 rows in ./findings-log/2026-12-05-bb-trailing-slash-hosts/results.jsonl
