@@ -8,7 +8,6 @@
 [![read-only](https://img.shields.io/badge/method-read--only%20%C2%B7%20unauthenticated-8A2BE2)](https://github.com/NovaLux12/carelink-api-research/blob/main/docs/09-methodology-and-oracles.md)
 [![research-gate](https://github.com/NovaLux12/carelink-api-research/actions/workflows/research-gate.yml/badge.svg)](https://github.com/NovaLux12/carelink-api-research/actions/workflows/research-gate.yml)
 [![assertions](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNovaLux12%2Fcarelink-api-research%2Fcounts%2Fcounts.json&query=%24.assertions.static&label=regression&suffix=%20assertions&color=brightgreen)](https://github.com/NovaLux12/carelink-api-research/blob/counts/counts.json)
-[![loopwise.uk](https://img.shields.io/badge/part%20of-loopwise.uk-8A2BE2)](https://loopwise.uk)
 
 [**Start with the map →**](docs/00-summary-the-map.md) · [**Help out →**](#contribute)
 
@@ -487,7 +486,7 @@ Full list: [`AGENTS.md`](AGENTS.md) §7.
 
 <div align="center">
 
-**MIT · a research artefact by [loopwise.uk](https://loopwise.uk) · read-only, no credentials used**
+**MIT · a research artefact by [Nova Lux](https://github.com/NovaLux12) · read-only, no credentials used**
 
 *Derived from the notes of [`NovaLux12/carelink-bridge`](https://github.com/NovaLux12/carelink-bridge).*
 
