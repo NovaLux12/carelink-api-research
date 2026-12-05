@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 56 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 57 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 56 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved at that head; the 2026-12-05 BH close re-derived the live figures to **12 open plus 57 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -4328,35 +4328,64 @@ and area AA record only a 100-byte body head and digests for `v11`). No
 
 ---
 
-### BH. Do the four `PUMP` codes longer than 8 characters ever get a name, given the resolver reads only `SENSOR` and `StandaloneCGM`?
+> **Area BH is CLOSED** (2026-12-05, claim #262) — see the Closed table at the foot of
+> this page and
+> [findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md](../../findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md).
+> **Split verdict: negative on the resolver, positive on reachability.** Both build digests were
+> asserted before extraction. All **10 export call sites per build** (20 total, from three
+> importing modules per build) were enumerated by byte offset: the `AI` export reads only
+> `SENSOR`/`StandaloneCGM` and returns **null** for all four long keys, but `dZ` flattens
+> `Object.entries(I.PUMP)` and `checkDeviceModel` reads the static table through
+> `97298.Zc → 42205.Zc → 68462.Z`, returning the label **`Pump`** for each. `dZ`→`Mk` yields
+> `MiniMed™ 780G` if the runtime config table carries the rows (INFERRED). **0 of a 0 cap** —
+> no GET, no OPTIONS, no network; `results.jsonl` empty because no request was sent. Controls:
+> `MMT-5100JC1` → `Synergy Sensor` through `AI`, fabricated `MMT-9999XZZ` → null on both readers.
+> The area's own "three call sites" premise was the three *importing modules*, not three
+> invocations; no lazy chunk was read. The question as it stood before the run is preserved in
+> issue #262; what the run changed is the successor below.
 
-**What is known (OBSERVED, [source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md §6]).**
-Module `68462`'s device table is read by module `1287`, whose name lookup is
-`H.SENSOR[U] || H.SENSOR[U.slice(0,8)] || H.StandaloneCGM[U] || H.StandaloneCGM[U.slice(0,8)]`
-at byte 55 700 of both portal builds — **`PUMP` is never consulted by that function**. Four table
-keys live only in `PUMP` and are longer than 8 characters: `MMT-1884XCU`, `MMT-1885XCE`,
-`MMT-1886XCE`, `MMT-1886XCF`. Simulated against the extracted table, all four resolve to `null`.
-Area G recorded those four as present in the table with display names ("MiniMed™ 780G"); a key
-whose name exists and is unreachable by this reader are not the same claim, and only the first has
-been verified.
+---
 
-**What is missing.** Whether a *second* reader names them — a report renderer, a CSV export, a
-different selector in the same bundle — or whether the four are display-dead in the clinic portal.
-If they are dead, that is a **published-byte observation about a live product page**, which is worth
-more than the table row it would annotate.
+### BP. Does any committed patient lazy chunk name the four long `PUMP` keys, or is `"Pump"` the only label the shipped clients can produce?
 
-**Blocker:** nothing on the request side — this is a **static** question over the two committed
-builds' bytes, and `extract.sh` plus the `1287` call sites it already locates are the whole
-instrument. The blocker is that the answer lives in how the bundles' three call sites of that
-export set are wired, which needs reading rather than probing.
+**What is known, labelled and cited.** Area BH enumerated every export call site of module `1287`
+in both digest-asserted builds and found **10 per build**: `AI` never consults `PUMP` (all four
+keys → null), while `dZ` flattens `I.PUMP` and `checkDeviceModel` iterates all sections of the
+static table, returning `83562.B.PUMP === "Pump"` for each of `MMT-1884XCU`, `MMT-1885XCE`,
+`MMT-1886XCE`, `MMT-1886XCF` (OBSERVED,
+[source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md] §3–§6). The `dZ`→`Mk` path
+would yield the product name `MiniMed™ 780G` if `configState.deviceModelMapping` carries those
+rows — INFERRED, because that value is populated from an authenticated profile this pass did not
+read. Area AU fetched **211 chunks under a 225 cap** on `carelink.minimed.eu` and swept them for
+`7896`, finding no SKU-tail code and one zxcvbn false-hit class — it did **not** sweep for these
+`MMT-` keys ([source: findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] §5).
 
-**Closes when:** every call site of module `1287`'s name-lookup exports in both builds is
-enumerated by byte offset and either names a `PUMP` key by another path or is shown not to, and the
-verdict states which of the four is reachable. **A negative counts** — "all four are unreachable by
-every reader in both builds" is a complete and useful answer.
+**What is missing, and why it matters.** Whether a fourth reader in the chunk corpus names these
+four keys with the *product* name rather than the section label. This is the last place a
+display name could live without a token: the eager builds are fully enumerated, and the runtime
+config half is unobservable at 0 requests.
 
-**Assumptions (INFERRED):** that no *lazy* chunk carries a fourth reader — the two eager builds are
-the only two files this area has, and area AU's 211 chunks were never swept for this token.
+**Blocker:** nothing external for the offline half — the two bodies and area AU's chunk corpus are
+already on disk with committed digests. What stops it is that BH read **no** lazy chunk and AU
+swept a different token; a bounded census for the four literal keys, with digest assertions and
+the `7896` false-hit class separated by form, has never been run.
+
+**Closes when:** every chunk body with a committed digest is enumerated for the four keys by byte
+offset and either a reader that names one is quoted with its code, or **0 quoted-pair hits / 0
+readers across the whole corpus** is reported. **A negative counts** — "`"Pump"` is the only label
+the shipped clients produce" is a complete answer. Keep raw substring hits labelled separately:
+`78963`/`78965` once counted as codes were zxcvbn dictionary entries in module `14520`
+([source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md] §3).
+
+**Assumptions (INFERRED):** that area AU's 211 bodies are the complete lazy set for this question —
+the clinic build loads its own runtime, so a patient-plane chunk may never be reachable there; that
+a literal hit is a reader rather than dictionary noise, which is why the close condition requires
+the form to be separated; and that no authenticated configuration supplies a name the bundles
+cannot (unobserved at 0 requests).
+
+**Non-duplicate:** area BJ asks whether chunk `7187`'s `mapDeviceModelName` copy has a router edge
+and how `shortName` falls back; it does not census the four `MMT-` PUMP keys, and BH did not read
+any chunk. Neither `docs/10` §1 nor the Closed table carries this token set.
 
 ---
 
@@ -4451,6 +4480,7 @@ being superseded — never silently. Letters are not reused.
 
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
+| BH — do the four `PUMP` codes longer than 8 characters ever get a name, given the resolver reads only `SENSOR` and `StandaloneCGM`? | 2026-12-05 | **Split: NEGATIVE on the resolver, POSITIVE on reachability in both builds.** Both digests asserted before extraction: clinic A 3 397 615 B `2a7fa8e7…`, support B 3 410 666 B `a054555a…`. **10 export call sites per build (20 total)** from 3 importing modules each — A `r(1287)` at bytes 2 952 146 / 3 290 770 / 3 325 483; B at 3 092 694 / 3 127 407 / 3 347 861 — enumerated in `call-sites.tsv`. Export `AI` (at byte 55 732: `const R=` in build A, `const j=` in build B — corrected in a dated section of the log) reads `SENSOR[U]`, `SENSOR[U.slice(0,8)]`, `StandaloneCGM[U]`, `StandaloneCGM[U.slice(0,8)]` and **never `PUMP`**, so all four keys → **null**. But `dZ` flattens `Object.entries(I.PUMP)` at A byte 3 295 937 / B 3 097 861, and `Mk` looks up that map at A 3 295 975 / B 3 097 899; and the **second reader** `checkDeviceModel` iterates every section of the static table through `97298.Zc → 42205.Zc → 68462.Z` (method at A 2 961 343 / B 3 357 058, call inside `generateReport` at 2 958 750 / 3 354 465), returning `83562.B.PUMP === "Pump"` for each. All four keys sit in `PUMP` exactly once per body (A bytes 3 001 658 / 3 001 819 / 3 001 980 / 3 002 062; B 2 803 501 / 2 803 662 / 2 803 823 / 2 803 905). Applying `dZ`→`Mk` to the extracted table gives `MiniMed™ 780G` for each — **INFERRED** for the runtime because `configState.deviceModelMapping` comes from an unread authenticated profile. Controls: `MMT-5100JC1` → `Synergy Sensor` via `AI`'s 8-char prefix; fabricated `MMT-9999XZZ` → null/`--` on both readers, 0 literal hits in both bodies. **0 of a 0 cap**, no GET/OPTIONS/POST/network, `results.jsonl` empty because no request was sent; ≥2 s same-host rule vacuous at zero requests. **Not claimed:** any lazy-chunk reader (none read), a rendered clinician view of `"Pump"`, or a runtime config value. Successor **BP**. One source — the two vendor builds | [findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md] | #262 |
 | BM — why does `lastAlarm` carry **14** wire fields when the client parser models **4**, and which of the extra fields does the client read? | 2026-12-05 | **Closed: 5 of 14 wire fields are read by the client, 9 are not, and DP's 4-field shape is WRONG for the wire rather than a subset.** SOURCE-OBSERVED over two digest-asserted local bodies (lazy chunk `6746` `eee8093c…`, 101,594 B, and eager patient main `0fb4fbd4…`, 3,417,255 B; both asserted before any content was read). Reads with `file:line`: `code` at `6746…:1:76337`/`:76415`/`:83465`/`:83545`; `datetime` at `:1:75892`/`:75908`/`:75957`/`:75997`/`:76134`/`:83567`; `type` at `:1:76441`; `flash` at `:1:76490`/`:83608`; `kind` at `:1:76265`. No read: `instanceId`, `messageId`, `sg` (as an alarm member), `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `version` — seven are 0 raw hits in both bodies, `version` 0 in the chunk, and `sg`'s 19 chunk hits are `lastSG`/`sgs`/`sgBelowLimit`/`msgType`; the eager bundle has 0 `lastAlarm` occurrences at all. Generic-token hits (`e.$C({type:r})`, `:first-of-type`, `xAxis:{type:"datetime"}`, `typeof`, `encodeURIComponent`) are definitions or false hits, not reads, and `O[`/`lastAlarm[` are 0 (the three illustrative columns were corrected in a dated section of the log after verification). **DP verdict:** all four of its names are client reads, but `type` was never observed on a live payload (role spelled `kind`) and `info` never appeared, while the client also reads `datetime` and `kind`; `flash` is read and integrity-checked yet absent from area BD's 5 payloads, so client-read and wire-present are separate axes. **`version: 1` and `pnpId: "1.3"` are explicitly uninterpreted** — neither has a definition in these artefacts. **0 of a 0 cap**, no GET/OPTIONS/POST or network of any kind, no `results.jsonl` by design, offline `audit.py`/`census.json` with fail-closed digest checks. Negatives are scoped to two bodies, not the client fleet; whole-corpus sweep is successor **BO**. INFERRED, stated: static grep cannot see a computed access, and digest match proves bytes rather than provenance | [findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md] | #261 |
 | BE — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too? | 2026-12-05 | **Closed on the negative — co-presence is not a v13 artefact in this sample.** At both served bases, `v13` and `v11`, on `clcloud.minimed.com` and `clcloud.minimed.eu`, the two keys co-vary on every `CP[]` entry: 19 entries this pass, 0 carrying one key without the other, including the load-bearing `.eu` `v11/android/3.6` cell — a **different** 20 345 B document (`a8acd4223ab8` tail-erased, re-deriving the matrix's `v11` document) that still carries both keys on all three entries. Base `v2` serves no document on either host (`403 MissingAuthenticationTokenException`, 42 B, `f249b63cb2fc…`), so it gives no key verdict. With AO/AH's 67 `v13` entries: **86 entries across three bases, 0 lone keys** — one lane, one ledger, one author, no strength word. **Kept apart as required:** key co-variation is answered; the guard's **runtime inertness is NOT established** — that needs a `carelink-bridge` run, not a `GET`. **14 of a 14 cap**, GET only, `sleep 2.5` inside the per-host flock, controls first, 0 failures/retries; kernel header-mtime spacing floor **2.712 s** (`.com`, 7 gaps) / **2.636 s** (`.eu`, 5 gaps), **0 of 12 under 2.5 s**. ⚠ Two harness defects disclosed rather than smoothed over in the log §1a: a projection `AttributeError` lost the controls' bodies and a recovery re-run overwrote rows 3–14, so `t_sent` is unrecoverable and only 12-character digest prefixes are claimed. No pin added (8 cells per gate). Successor: **BN** (the literal `UseSSOConfiguration` value at `v11`, 1 bounded GET). | [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md] | #256 |
 | BA — do the two `GET`-capable `hcp/patients/` routes answer the same way on the other three clinic hosts? | 2026-12-05 | **Positive on portability, with one byte-level split recorded rather than collapsed.** On `carelink.medtronic.com`, `carelink.medtronic.eu` and `carelink-support.medtronic.com`, `GET hcp/patients/care-partner/search` + `X-System-ID: ProWeb` answers **`400`, 237 B, `application/json`** on all three and `GET hcp/patients/otc-linking/allowed` answers **`401`, 48 B** at digest `247825a426460798…`; both flip to **`412`, 0 B, no `Content-Type`** without the header, and both answer a header-less empty-body `OPTIONS` **`200`, 18 B, `Allow: HEAD, GET, OPTIONS`** at one digest `0f06a4c8d34690d4…`. So AS's `Allow` value is **not** `carelinkhp`-only and **no per-deployment downgrade is owed**. The certainly-absent `hcp/patients/zz-ba-absent-3141` child controls each host with a real `404`, 0 B, no `Content-Type` first (6 of 6 controls first). **The split:** the `.eu` `400` body is `0a6863f954e81eca…` while `.com`/support are `c9481609f74aa447…` — same two field names and messages, **field order reversed**; **INFERRED** that this is a per-deployment serialisation choice, cause unobserved (successor **BF** tests stability). **24 of a 24 cap**, `GET` + empty-body `OPTIONS` only, no POST/token/cookie/patient id; the claim's ninth cell (`OPTIONS` on the absent child) was never bought because the claim's own arithmetic fixes 24. Spacing: `sleep 2.6` inside per-host `flock`; kernel-body clock **21 gaps, 0 under 2.5 s, floors 2.764/2.702/2.767 s with 8/8 distinct bodies per host**, while the `t_sent` clock shows one sub-2.5 s gap on `.eu` and one on support, **exactly the two rows with impossible negative durations** (seq 9 −0.687 s, seq 20 −0.204 s) — the known corrupt-`t0` class, **no delay rule breached, no cause asserted**. **Not established:** any `carelinkhp` re-probe, `carelink-support.medtronic.eu`, `clcloud.*`, a `POST`, temporal stability, or a mechanism. **Not a disclosure** — every cell is an unauthenticated `GET`/empty-body `OPTIONS` and every quoted byte is a public error envelope | [findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md] | #254 |
