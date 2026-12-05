@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 51 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 52 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 51 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 52 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -4130,7 +4130,36 @@ a dated commit and no pass has re-checked whether the lazy chunk id `6746` is st
 
 ---
 
-### BE. Is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too?
+### BE (closed 2026-12-05) — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too?
+
+> **Area BE is CLOSED** (2026-12-05, claim #256) — see the Closed table at the foot
+> of this page and
+> [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md](../../findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md).
+> **Closed on the negative: co-presence is not a v13 artefact in this sample.**
+> **OBSERVED, 14 of a 14 cap, GET only, `sleep 2.5` inside the per-host flock,
+> controls first on the first host** — at both served bases measured, `v13` and
+> `v11`, on both `clcloud.minimed.com` and `clcloud.minimed.eu`, the two keys
+> appear together on every `CP[]` entry and no entry carries one without the
+> other. The load-bearing cell is `.eu` `v11/android/3.6`: a **different**
+> document (20 345 B, raw digest prefix `94b739dda478`, re-deriving the 3-host
+> matrix's `.eu`/`-trials` `v11` document) that still carries both keys on all
+> three entries. Base `v2` serves **no document** on either host
+> (`403 MissingAuthenticationTokenException`, 42 B, no-route digest
+> `f249b63cb2fc…`), so it contributes no key verdict. **The two halves are kept
+> apart as the close condition demands:** *the keys co-vary at every base where a
+> document was served* is answered; *the ADR 0002 guard is inert at runtime* is
+> **not**, because that needs a `carelink-bridge` run and no `GET` observes it.
+> **19 entries this pass**, plus AO/AH's 67 at `v13`, give **86 entries across
+> three bases with 0 lone keys** — one lane, one ledger, one author, no strength
+> word (`AGENTS.md` §2.1). ⚠ Two harness defects are disclosed in the log §1a:
+> a projection `AttributeError` destroyed the two controls' body projections and
+> a recovery re-run overwrote rows 3–14, so `t_sent` is unrecoverable and spacing
+> is measured from the kernel header-mtime series (`.com` floor 2.712 s, 7 gaps;
+> `.eu` floor 2.636 s, 5 gaps; 0 of 12 under 2.5 s). The log records exactly
+> which fields were lost and claims no digest beyond the 12-character prefixes
+> printed at send time. Successor: **BN**.
+>
+> ---
 
 **What is known (OBSERVED).** At base `v13`, across `clcloud.minimed.com`,
 `clcloud.minimed.eu` and `clcloud-trials.minimed.com`, **67 `CP[]` entries** — 31 from area AO,
@@ -4166,6 +4195,61 @@ guard inert *at runtime* needs a `carelink-bridge` run, not a `GET`.
 establish; and that a 3-base sample can distinguish "invariant" from "coincidence at `v13`",
 which it cannot in general — a positive at one other base is evidence of non-invariance, while
 a negative at every base probed is bounded by the bases probed.
+
+---
+
+### BN. Does the literal `UseSSOConfiguration` value stay `Auth0SSOConfiguration` at base `v11`, and does the `v11` document differ from the `v13` one on any other axis?
+
+**What is known (labelled and cited).** At base `v13` every present
+`UseSSOConfiguration` holds the literal `Auth0SSOConfiguration` (OBSERVED,
+[findings-log/2026-11-11-area-ao-adr-pin-guard/FINDINGS.md §4]). At base `v11`
+the two keys still co-vary on every `CP[]` entry measured — `.com` has neither
+key on either tail, `.eu` has both on all three entries of `android/3.6` — and
+that `.eu` document is **byte-distinct** from the `v13` present class
+(20 345 B, tail-erased digest prefix `a8acd4223ab8` against `7850cce693d1`,
+re-deriving the 3-host matrix's `v11` document) (OBSERVED,
+[findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md §3, §4]). The literal
+**value** at `v11` is **not** recorded: it was in the body projection destroyed
+by that pass's ledger-overwrite defect, and the log says so rather than
+back-filling it (same source, §1a, §4).
+
+**What is missing, and why it matters.** `??` resolves on its left operand
+whenever the selector is present, but the *name* it resolves to is the
+`UseSSOConfiguration` value. A non-`v13` document that uses a different literal
+would change which config file the client looks up even though the key-membership
+invariant holds — which is exactly the distinction BE kept open. The second
+half is smaller: the `v11` `.eu` document advertises a `-trials` base and 109
+countries, against `.com`'s fallback document's 99; whether that is one more
+axis on the document family or a consequence of the base is unmeasured.
+
+**Blocker:** a **bounded re-read of one cell** —
+`GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.6`,
+GET only, ≥2.5 s, no token, with the body reduced to per-entry
+`UseSSOConfiguration` values, bytes and a tail-erased digest. The 0-request
+re-read the claim contemplated is **not available**: bodies were transient and
+the values were lost, so the log records the loss and this area buys exactly one
+new observation. Do not commit the raw body.
+
+**Closes when:** every present `UseSSOConfiguration` in that document holds the
+literal `Auth0SSOConfiguration`, **or** a different literal is named with its
+`file:line` in the projection. **A negative counts** — "the literal does not
+change with the base" closes it as firmly as a difference. The advertised-base
+and country-count half closes when the one re-derived document records both
+values alongside the literal.
+
+**Assumptions (INFERRED):** that the `v11` document is stable between the
+2026-12-05 pass and the one re-read — one earlier pass re-derived the same raw
+digest, which makes this likely but does not establish it; that the literal is a
+function of `(host, base, tail)` with no fourth input, which the key-membership
+cross-product is consistent with but does not test; and that the literal at
+`v11` is a statement about lookup values rather than a second gate elsewhere in
+the request path — no cell varies anything but the base and tail.
+
+**Non-duplicate:** AO and BE measured membership across three bases and two
+hosts, but the only recorded *literal* is AO's at `v13`; no committed ledger
+carries a `v11` `UseSSOConfiguration` value (`2026-10-17-discover-3host-matrix`
+and area AA record only a 100-byte body head and digests for `v11`). No
+`### BN.` heading or `| BN —` row exists elsewhere on this page.
 
 ---
 
@@ -4292,6 +4376,7 @@ being superseded — never silently. Letters are not reused.
 
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
+| BE — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too? | 2026-12-05 | **Closed on the negative — co-presence is not a v13 artefact in this sample.** At both served bases, `v13` and `v11`, on `clcloud.minimed.com` and `clcloud.minimed.eu`, the two keys co-vary on every `CP[]` entry: 19 entries this pass, 0 carrying one key without the other, including the load-bearing `.eu` `v11/android/3.6` cell — a **different** 20 345 B document (`a8acd4223ab8` tail-erased, re-deriving the matrix's `v11` document) that still carries both keys on all three entries. Base `v2` serves no document on either host (`403 MissingAuthenticationTokenException`, 42 B, `f249b63cb2fc…`), so it gives no key verdict. With AO/AH's 67 `v13` entries: **86 entries across three bases, 0 lone keys** — one lane, one ledger, one author, no strength word. **Kept apart as required:** key co-variation is answered; the guard's **runtime inertness is NOT established** — that needs a `carelink-bridge` run, not a `GET`. **14 of a 14 cap**, GET only, `sleep 2.5` inside the per-host flock, controls first, 0 failures/retries; kernel header-mtime spacing floor **2.712 s** (`.com`, 7 gaps) / **2.636 s** (`.eu`, 5 gaps), **0 of 12 under 2.5 s**. ⚠ Two harness defects disclosed rather than smoothed over in the log §1a: a projection `AttributeError` lost the controls' bodies and a recovery re-run overwrote rows 3–14, so `t_sent` is unrecoverable and only 12-character digest prefixes are claimed. No pin added (8 cells per gate). Successor: **BN** (the literal `UseSSOConfiguration` value at `v11`, 1 bounded GET). | [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md] | #256 |
 | AU — were the 211 patient lazy chunks ever swept for the `INSTINCT` range tail, and does a `model-mapping` route exist in any chunk the eager bundle does not reach? | 2026-11-11 | **Negative on both halves, positive on one thing the question did not name.** No `7896` SKU-tail occurrence appears in the **211 lazy chunks fetched from `carelink.minimed.eu`** on their **emitted** names: `7896[0-9]` is 6 hits, all 6 inside one zxcvbn password dictionary in `8141.650c358996e4c19a.js`, and `sku_like` (not a pure digit run) is **0 of 211**; bare `7896` is 15, all in the same list. `SKU-` **0**, `marketingName` **0**, `Instinct` case-sensitive **0** (the 4 insensitive hits are `instinct/instincts/instinctive/instinctively` in the same word list), `model-mapping` **0**, `configuration/system` **0**. The one `deviceModelMapping` in the corpus (chunk `7187`, offset 83 219) is a **property read** off `userService`, not a route — the eager bundle is the only body in this corpus that names `patient/configuration/system/model-mapping/${V}` (byte 3 374 413, reproduced as control 3). **The positive:** chunk `7187.87daa49216a1a9ef.js` **re-implements** `mapDeviceModelName` at offset 80 246 with **arity 1**, a different property test, and a fallback chain `features.dataCalendar` → **`shortName`** → raw code, where the eager copy (byte 581 725, arity 2) returns `null` — and `shortName` is 1 hit in all 211 bodies, inside that function. **OBSERVED, 214 of a 225 cap**, GET only, one host, controls first with **asserted digests** (control 1 `common.206e355a4a593fbd.js` 200/21 157 B/`de1f782d…`; control 2 runtime 200/8 268 B/`0dfea208…`; control 3 eager 200/3 417 255 B/`0fb4fbd4…` **and** `Instinct`=2 non-zero with `7896[0-9]`=0 in the same body, so the matcher is proven able to return both answers), run **aborts** on any disagreement; 214 of 214 = `200`, all `application/javascript`, **211 distinct digests, 0 fallbacks**. The list was **re-derived from `f.u` in the fetched runtime** (211 entries, asserted), and the offline diff measures the committed list's one defect: `common.*` vs `2076.*`, **same hash, one name** — the rest of area K's corpus is unchanged, **213 of 213 digests identical**. **Spacing 2.641 s floor, 213 gaps, 0 under 2.5 s by kernel body-mtime**; the `t_sent` series is **disqualified not smoothed** — it reads 30 gaps under 2.5 s and 26 rows with `t_done` < `t_sent`, and `clock-proof.sh` reproduces a **0.804 s backward `date` jump in 5 of 200 trials with zero network**, so those negatives are a harness artefact (no cause asserted). Bare `7896` is a **coordinate fragment** in the eager bundle (8 SVG path hits, `C151.607628,35.1487896`) — the digit-anchored form is the SKU test, and both are counted so the difference cannot be swallowed. Successor: **BJ** (is the chunk-local copy reachable from a router entry) — static, 0 requests | [findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] | #217 |
 | AV — has the portal device table (module `68462`) grown past `78960` since the 2026-10-13 build, and what does it name the four tail codes? | 2026-11-11 | **Negative on growth, and the negative is the finding: all five pinned build digests reproduce EXACTLY, so the table is still the 2026-10-13 artefact and still stops at `78960`.** `carelinkhp.minimed.eu`, `carelink.medtronic.{com,eu}` serve build A at **3 397 615 B `2a7fa8e7af519c2b…`** and `carelink-support.medtronic.{eu,com}` serve build B at **3 410 666 B `a054555a0f22176e…`**, each asserted against its pinned value **before** anything in the body was read (`probe.sh` exits 4 on `MOVED`); the entry-document control (**5518 B `0f2c5f62…`**) reproduced area G seq 2 in full first. So **the config drift of 2026-11-03 did NOT carry the JS bundle with it** — one moved, the other did not. Module `68462` is **9 172 B at byte 2 999 302 (A) / 2 801 145 (B)**, four sections `PUMP`/`SENSOR`/`StandaloneCGM`/`InsulinDelivery`, **97 named pairs** — identical to area G. Its `INSTINCT` rows are **unchanged: 6 codes → `Instinct™ Sensor`, 3 → `Instinct™ Go`** (`78954`/`78956`/`78958` are the Go three), plus `MMT-5420` → Sensor, identical in both builds and all five bodies. **All four tail codes are absent from all five bodies in all three code forms** — 0 quoted-pair, 0 `SKU-` string, 0 bare `NNNNN-01` hits — and `78961/78962/78966/78967` are absent too, a **fourth** vendor artefact skipping them. ⚠ **A false-hit class caught in-run:** `78963` and `78965` *do* substring-hit every body (11 and 2), all inside **module `14520`'s zxcvbn password dictionary** at identical byte offsets — the first `extract.sh` counted them as codes; the committed census separates the three forms and carries the raw count in its own labelled column. **Does it now agree with `model-mapping`? No, on two independent axes:** coverage (the table omits 4 codes the document carries) and vocabulary (the document gives all 13 codes `name: "Instinct Sensor"` — PUBLISHED, area AM — while the table splits 9 of them 6/3 across two product names). **Zero-request side-finding that explains the shape:** module `1287` resolves a code by whole key **then by its first 8 characters**, in `SENSOR` then `StandaloneCGM`, **never `PUMP`** (byte 55 700, quoted verbatim) — so `MMT-5100JC1` → `Synergy Sensor` via prefix, `MMT-1884XCU` → null despite being a table key, and the four tail codes would need `SENSOR` rows to become nameable (*null* today). **6 of a 14 cap**, GET only, no POST/OPTIONS/token/cookie/auth/wordlist, control first and gating; same-host spacing floor **4.820 s** from `t_sent` (1 gap, 0 under 2.5 s), mtime clock **proven live** (6/6 distinct, ascending, all after `t_sent`, floor 4.975 s). **Not claimed:** that the table stops at `78960` in any later build — a digest change ends it, and the digest assertion is the check — or a product identity for `Instinct™ Go` | [findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md] | #223 |
 | AO — is the ADR 0002 pin guard inert on any cell the bridge could actually be pointed at? | 2026-11-11 | **Closed POSITIVE on the key question, and the answer splits in two.** The five tails the area was minted for, on both hosts, ten cells, one observation each: `android/3.5`, `android/3.7`, `android/3.8` **carry** `Auth0SSOConfiguration` on **all three** of their `CP[]` entries on `clcloud.minimed.com` and `clcloud.minimed.eu`; `android/3.9` and `android/3.10` **carry it on neither of their two entries** on either host — so the key is present on `3.5`/`3.7`/`3.8` and absent on `3.9`/`3.10` **in the five tails this pass measured, on two hosts, ten cells in total**. **The second result narrows the original code finding and is a different population from key absence:** the selector is `cpEntry.UseSSOConfiguration ?? 'Auth0SSOConfiguration'`, so the right operand is reachable only where the selector is **absent** while the Auth0 key is **present** — and in all **67 `CP[]` entries** area AO (31) and area AH (36) measured between them, at base `v13` on three hosts, the two keys appear **together or not at all**: **0 entries** carry one without the other, and every present `UseSSOConfiguration` holds the literal `Auth0SSOConfiguration` (OBSERVED). **INFERRED:** the `??` right operand is therefore dead on every cell measured so far. **Controls reproduced first, both passed:** positive `3.6` → `200`, key present **3 of 3** entries; certainly-absent `zz-ao-absent-3141` → `200`, key present **0 of 2** (a `200`, consistent with AA's echo-not-validation result, so it is read as a key-membership control and not a refusal control). **Kept apart as the close condition demands:** the guard's **runtime inertness is NOT established** — key presence is necessary and not sufficient, and whether a client on such a cell raises a *named* `NoAuth0SSOConfigurationError` or fails unnamed later at the data call is a property of `selectAuth0ConfigUrl()`'s caller in `carelink-bridge`, which this repo does not run and no `GET` can observe. `docs/03`'s "every version 3.4 → 5.0" stays refuted and is neither restored nor widened; what is added is that the key **is** on the pin's three near neighbours, so a bump to `3.5`/`3.7`/`3.8` would not be stopped by key absence while a bump to `3.9`/`3.10` would land on a keyless entry (OBSERVED for presence; consequence INFERRED). **12 of a 12 cap**, 0 unspent, GET only, `sleep 2.5` inside the per-host `flock`, **0 failures, 0 retries**; spacing floor **2.844 s** (`.com`, 6 gaps) / **2.577 s** (`.eu`, 4 gaps) on the ledger clock, **0 of 10 gaps under 2.5 s**, totals checked against `sum(rows_per_host − 1)`; kernel body-mtime oracle **live** (12 distinct mtimes) and reads **2.842 s** / **2.576 s**, 0 sub-2.5 s. Bodies byte-identical across the two hosts for all five tails once the echoed tail is erased, so ten cells are five documents seen twice. **No pin added** — 5 requests per PR gate and per weekly sweep to guard a boolean, and `docs/09` §4 makes widening a gate a maintainer decision. Successor: **BE**, whether the co-presence is a `v13` property or holds across the base axis | [findings-log/2026-11-11-area-ao-adr-pin-guard/FINDINGS.md] | lane lao, no claim issue |
