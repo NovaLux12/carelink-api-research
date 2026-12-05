@@ -244,6 +244,33 @@ return it. Worth noting for a client: the body parses as JSON but the *type* is
 `octet-stream`, so anything branching on `content-type` will not parse a working
 response.
 
+### The two `GET`-capable `hcp/patients/` routes across the clinic hosts (area BA, 2026-12-05)
+
+Area AS established both literals on `carelinkhp.minimed.eu`; area BA re-sent the same
+cells on the other three clinic hosts (**24 of a 24 cap**, `GET` + empty-body `OPTIONS`,
+controls first per host). **OBSERVED** on all three newly swept hosts, with the positive
+control `pow.crm.settings` + `X-System-ID: ProWeb` and a fabricated absent child first on
+each: [source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md §2–§5].
+
+| host | `GET care-partner/search` + header | `GET otc-linking/allowed` + header | both without header | both header-less `OPTIONS` |
+|---|---|---|---|---|
+| `carelink.medtronic.com` | **400**, 237 B, `c9481609f74aa447…` | **401**, 48 B, `247825a426460798…` | **412**, 0 B, no `Content-Type` | **200**, 18 B, `Allow: HEAD, GET, OPTIONS`, `0f06a4c8d34690d4…` |
+| `carelink.medtronic.eu` | **400**, 237 B, **`0a6863f954e81eca…`** | **401**, 48 B, `247825a426460798…` | **412**, 0 B, no `Content-Type` | **200**, 18 B, `Allow: HEAD, GET, OPTIONS`, `0f06a4c8d34690d4…` |
+| `carelink-support.medtronic.com` | **400**, 237 B, `c9481609f74aa447…` | **401**, 48 B, `247825a426460798…` | **412**, 0 B, no `Content-Type` | **200**, 18 B, `Allow: HEAD, GET, OPTIONS`, `0f06a4c8d34690d4…` |
+
+So AS's **status verdicts and its `Allow: HEAD, GET, OPTIONS` are portable**: the `Allow`
+value is not a `carelinkhp` deployment property. The absent child's real `404` on each host
+is a `GET` control that supports the route-specific reading (**INFERRED** here — no
+`OPTIONS` was sent to the absent child on these hosts; area AS observed that direct cell on
+`carelinkhp`, one source). The one split is byte-level: the
+`.eu` `400` envelope reverses the order of `searchCarePartners.arg0` and `arg2`, so its
+digest differs while its field names and messages do not
+([source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md §4];
+**INFERRED** that the ordering is a per-deployment serialisation choice, cause unobserved).
+A client comparing raw `400` bodies across deployments cannot assume one digest; a client
+reading the two field names can. No `POST` was sent, so what the routes *accept* is still
+settled only by `GET` and `OPTIONS`, and `Allow` is not a method register (area AG).
+
 ### Portal existence oracle — full
 
 | response | meaning on `…/configuration/public/<key>` |
