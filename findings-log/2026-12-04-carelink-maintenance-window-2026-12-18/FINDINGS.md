@@ -190,18 +190,31 @@ stateless, and that is where a permanent loss lives.
 | Refreshes per 14 days | ≈ **119** |
 | Probability a 45-min window contains a refresh attempt, cadence uniform | **≈ 26%** |
 
-**`src/refresh-failure.ts:103` returns `true` for any `4xx` without a
-`Retry-After`, and `src/carelink/client.ts:206-210` treats that as permanent:
+**`src/refresh-failure.ts` used to return `true` for any `4xx` without a
+`Retry-After`, and `src/carelink/client.ts` treated that as permanent:
 `fs.unlinkSync(this.loginDataPath)` — deleting the only stored credential — then
-throws.** `src/main.ts:436-447` calls `ensureLogin()` exactly once, at startup,
-and never again, so nothing in-process recreates the file. Verified by driving
-the compiled predicate: `400/401/403/404/408/425/429` without `Retry-After`
-delete; `5xx`, transport errors and 429-*with*-`Retry-After` keep.
+throws.** `src/main.ts` calls `ensureLogin()` exactly once, at startup, and never
+again, so nothing in-process recreates the file.
 
-**A `404` is therefore the status to fear.** It is equally consistent with "the
-route is briefly withdrawn while the new version deploys" and with "your
-credential is dead", and this client cannot tell them apart — it deletes the
-file on the first and asks for a human.
+> **⚠ SUPERSEDED 2026-12-04 by carelink-bridge #319 (shipped v0.5.9).** The
+> predicate was narrowed to *positive evidence the token is dead*: `401`/`403`
+> (body irrelevant — Auth0 returns an empty body on an out-of-band revocation),
+> or `400`/`422` carrying `invalid_grant` / `invalid_client`. Everything else —
+> `408`, `425`, `429`, **`404`**, `410`, a bare `400`, `5xx` — now **retains the
+> file** and retries. Verified by driving the fixed predicate.
+>
+> So the exposure below has **closed for a `404`**: a route briefly withdrawn
+> during a deploy is now a recoverable condition, not a credential wipe. What
+> remains is that ANY permanent failure still requires an interactive
+> `npm run login`, which is the second half of this section and is unchanged.
+
+**A `404` was the status to fear, and no longer is.** Under the old predicate it
+was equally consistent with "the route is briefly withdrawn while the new version
+deploys" and with "your credential is dead", and the client could not tell them
+apart — it deleted the file on the first and asked for a human. Under the fixed
+predicate it is treated as evidence about the *endpoint*, not the credential,
+which is the correct reading: deleting a working refresh token cannot fix a moved
+`token_url`.
 
 **Recovery is `npm run login`, which is interactive.** It needs a terminal and,
 in the observed configuration, an X display: `DISPLAY` is unset on the host,
@@ -296,4 +309,6 @@ freeze. The gap is not the problem. The words "releasing an updated version"
 are — because this client declares its own version to the server, sits one minor
 release above the last reported floor, and would be refused silently and without
 retry if that floor moved. And a single `404` on a token refresh in the same
-window would delete the only credential and put a human at a terminal.**
+window *would have* deleted the only credential and put a human at a terminal —
+**until carelink-bridge #319 narrowed the predicate, after which a `404` retains
+the file.** The version-floor exposure is the one that remains open.**
