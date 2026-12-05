@@ -3,6 +3,11 @@ a-hp-main	body_sha256	0	2a7fa8e7af519c2b493caf62c00b46c5e75a357048444dbf7abff613
 a-hp-main	module_1287_table_entry	53447	unique occurrence
 a-hp-main	module_92582_table_entry	3289830	unique occurrence
 a-hp-main	module_58964_table_entry	2642287	unique occurrence
+a-hp-main	resolver_export_AI	53483	unique occurrence
+a-hp-main	selector_definition	3296398	unique occurrence
+a-hp-main	sensorModel_read	2642371	one of exactly three wire-field reads in this bundle
+a-hp-main	sensorModel_read	3296604	one of exactly three wire-field reads in this bundle
+a-hp-main	sensorModel_read	3296885	one of exactly three wire-field reads in this bundle
 a-hp-main	resolver_slice_SENSOR	55805	U.slice(0,8) in SENSOR fallback
 a-hp-main	resolver_slice_StandaloneCGM	55902	U.slice(0,8) in StandaloneCGM fallback
 a-hp-main	r(1287)	2952146	webpack require of module 1287
@@ -27,6 +32,11 @@ a-sup-main	body_sha256	0	a054555a0f22176ecb51d8f6439680a394e2be5e889494bec5004c9
 a-sup-main	module_1287_table_entry	53447	unique occurrence
 a-sup-main	module_92582_table_entry	3091754	unique occurrence
 a-sup-main	module_58964_table_entry	2642327	unique occurrence
+a-sup-main	resolver_export_AI	53483	unique occurrence
+a-sup-main	selector_definition	3098322	unique occurrence
+a-sup-main	sensorModel_read	2642411	one of exactly three wire-field reads in this bundle
+a-sup-main	sensorModel_read	3098528	one of exactly three wire-field reads in this bundle
+a-sup-main	sensorModel_read	3098809	one of exactly three wire-field reads in this bundle
 a-sup-main	resolver_slice_SENSOR	55805	U.slice(0,8) in SENSOR fallback
 a-sup-main	resolver_slice_StandaloneCGM	55902	U.slice(0,8) in StandaloneCGM fallback
 a-sup-main	r(1287)	3092694	webpack require of module 1287

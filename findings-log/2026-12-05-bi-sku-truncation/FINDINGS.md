@@ -38,7 +38,7 @@ and is not re-read here.
 ## 2. The resolver and its configuration source
 
 Module `1287` sits at **byte 53 447 in both builds** (0-based, decompressed body), exported as
-`AI:()=>P` at byte 54 483. The resolver is `function P(I,H,V=[])` at byte 55 574 (identical
+`AI:()=>P` at byte 53 483. The resolver is `function P(I,H,V=[])` at byte 55 574 (identical
 offset in both bodies; minified parameter names differ — `I,H,V` in A, `L,W,H` in B):
 
 ```js
@@ -71,13 +71,13 @@ There is exactly one `AI` call in each build, in module `92582`'s selector (`Ha`
 | `(0,w.AI)` call | 3 296 556 | 3 098 480 | `(0,w.AI)(Qe,vn)` — argument is the array above |
 | `deviceModel` → `(0,w.rM)` | 3 296 674 | 3 098 598 | `((Qe?.deviceModel??"").split(","))??[]` — whole values |
 | `(0,w.U4)` call | 3 296 802 | 3 098 726 | passes `sensorModel.split(",")` as `j`→`P`'s `I`, `deviceModel.split(",")` as `U` |
-| selector definition | 3 296 398 | 3 098 342 | `Ha=Qe=>…` / `$a=Qe=>…`; `Qe` is the patient object carrying the wire fields |
+| selector definition | 3 296 398 | 3 098 322 | `Ha=Qe=>…` / `$a=Qe=>…`; `Qe` is the patient object carrying the wire fields |
 
 `P`'s two inputs are therefore: `I` = `Qe.sensorModel.split(",")` (codes to name), and `V` =
 `Qe.deviceModel.split(",")` (the `StandaloneCGM` membership test). **Neither is truncated before
 the call.** The chain inside `P` then tries the whole element first and only then `slice(0,8)`.
-`sensorModel` has exactly **three** reads in each bundle (3 296 604 / 3 298 885 / 2 642 371 in A;
-3 098 528 / 3 098 809 / 2 642 411 in B) — the `AI` argument, the `U4` argument, and module
+`sensorModel` has exactly **three** reads in each bundle (2 642 371 / 3 296 604 / 3 296 885 in A;
+2 642 411 / 3 098 528 / 3 098 809 in B, sorted by offset) — the `AI` argument, the `U4` argument, and module
 `58964`'s display helper. All three are traced here; none truncates.
 
 ## 4. Two other whole-value paths (same builds)
@@ -188,3 +188,21 @@ change the whole-vs-8-char result (12 > 8 either way). Recorded rather than sile
 | The `SKU-` literal is 12 bytes, not 13 | OBSERVED | §5 correction; `SKU-[0-9]{5}-01` in AV's `extract.sh` |
 | A real wire carries the whole 12-byte SKU form | INFERRED | untruncated call expression + 12-byte table keys; no captured payload |
 | No rendered string is claimed | — | no authenticated render in this repository; §6 |
+
+## Correction (2026-12-05, fresh-context verifier round 1)
+
+The first verifier confirmed the WHOLE-CODE verdict by independent byte reads at
+`a2ead5acf258206a7b2b0e44d63a7720cc5e9354` and reported three offset transcriptions in this log,
+each of which pointed at the wrong bytes. They are corrected above rather than silently
+replaced, and `trace.py` now asserts all three so a recurrence fails the instrument:
+
+| Where | Written | Correct (re-derived) |
+|---|---|---|
+| §2 `AI:()=>P` export | 54 483 | **53 483** in both builds |
+| §3 build-B selector definition | 3 098 342 | **3 098 322** (`$a=Qe=>`) |
+| §3 third A `sensorModel` read | 3 298 885 | **3 296 885** (3 298 885 is unrelated UI copy) |
+
+None of the three touched the resolver chain, the call-site argument, the controls, or the
+verdict; the verifier's verdict on the claim was **CONFIRMS**, with three blocking citation
+defects. The seven-mode audit triggered modes 1 and 5 on those offsets only. No rendered string
+was claimed and the request count stands at 0 of a 0 cap.

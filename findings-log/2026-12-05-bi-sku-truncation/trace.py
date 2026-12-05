@@ -97,6 +97,17 @@ for tag, asset, digest, size, designation in BUILD:
     m92582 = one(text, r"92582:\(ct,Z,r\)", tag, "module_92582_table_entry")
     m58964 = one(text, r"58964:\(ct,Z,r\)", tag, "module_58964_table_entry")
     assert m1287 == 53447, f"{tag}: module 1287 moved to {m1287}"
+    ai_export = one(text, r"AI:\(\)=>P", tag, "resolver_export_AI")
+    assert ai_export == 53483, f"{tag}: AI export moved to {ai_export}"
+    selector = one(text, r"(?:Ha|\$a)=Qe=>", tag, "selector_definition")
+    expect_selector = {"a-hp-main": 3296398, "a-sup-main": 3098322}[tag]
+    assert selector == expect_selector, f"{tag}: selector moved to {selector}"
+    sensor_reads = [m.start() for m in re.finditer("sensorModel", text)]
+    expect_reads = {"a-hp-main": [2642371, 3296604, 3296885],
+                    "a-sup-main": [2642411, 3098528, 3098809]}[tag]
+    assert sensor_reads == expect_reads, f"{tag}: sensorModel reads moved: {sensor_reads}"
+    for o in sensor_reads:
+        emit(tag, "sensorModel_read", o, "one of exactly three wire-field reads in this bundle")
 
     # The resolver's two truncating fallbacks live inside module 1287.
     slices = [m.start() for m in re.finditer(r"slice\(0,8\)", text)]
