@@ -1,0 +1,21 @@
+2026-12-05T22:28:17.966Z run mode=all fabricated-tail git-grep hits=0
+2026-12-05T22:28:17.979Z seq 1 queued 2026-12-05T22:28:17.976Z GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/3.6 [CONTROL-positive: AO §2 recorded key present 3/3 at v13/android/3.6]
+2026-12-05T22:28:21.934Z seq 2 queued 2026-12-05T22:28:21.911Z GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/zz-be-absent-3141 [CONTROL-absent: fabricated tail, key absent, 200 echo trap (AA)]
+2026-12-05T22:28:24.100Z control gate failed — no question cell spent
+2026-12-05T22:29:50.716Z preflight rows recovered from headers + run.log; harness projection bug fixed; resuming with question cells 3-14
+2026-12-05T22:29:55.258Z run mode=com fabricated-tail git-grep hits=0
+2026-12-05T22:29:55.271Z seq 3 queued 2026-12-05T22:29:55.268Z GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/3.6 [Q: v13/android/3.6 re-observation of the control cell — same-cell stability]
+2026-12-05T22:29:58.310Z seq 4 queued 2026-12-05T22:29:58.308Z GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/3.9 [Q: v13/android/3.9, AO's absent class, at the control base]
+2026-12-05T22:30:01.323Z seq 5 queued 2026-12-05T22:30:01.320Z GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.6 [Q: v11/android/3.6 — AO's present tail at a recorded served non-v13 base]
+2026-12-05T22:30:10.611Z seq 6 queued 2026-12-05T22:30:10.609Z GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.9 [Q: v11/android/3.9 — AO's absent tail at a recorded served non-v13 base]
+2026-12-05T22:30:18.623Z seq 7 queued 2026-12-05T22:30:18.621Z GET https://clcloud.minimed.com/connect/carepartner/v2/discover/android/3.6 [Q: v2/android/3.6 — advertised base in the 3.9-class document]
+2026-12-05T22:30:21.440Z seq 8 queued 2026-12-05T22:30:21.438Z GET https://clcloud.minimed.com/connect/carepartner/v2/discover/android/3.9 [Q: v2/android/3.9 — same advertised base, absent-class tail]
+2026-12-05T22:30:24.147Z done: 8 of a 14 cap
+2026-12-05T22:30:24.180Z run mode=eu fabricated-tail git-grep hits=0
+2026-12-05T22:30:24.196Z seq 9 queued 2026-12-05T22:30:24.193Z GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/3.6 [Q: v13/android/3.6 — reproduces AO's positive state on host 2]
+2026-12-05T22:30:26.896Z seq 10 queued 2026-12-05T22:30:26.894Z GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/3.9 [Q: v13/android/3.9 — AO's absent class on host 2]
+2026-12-05T22:30:29.622Z seq 11 queued 2026-12-05T22:30:29.620Z GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.6 [Q: v11/android/3.6 — present-class tail at non-v13 base on host 2]
+2026-12-05T22:30:32.378Z seq 12 queued 2026-12-05T22:30:32.376Z GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.9 [Q: v11/android/3.9 — absent-class tail at non-v13 base on host 2]
+2026-12-05T22:30:35.711Z seq 13 queued 2026-12-05T22:30:35.682Z GET https://clcloud.minimed.eu/connect/carepartner/v2/discover/android/3.6 [Q: v2/android/3.6 — advertised base on host 2]
+2026-12-05T22:30:37.748Z seq 14 queued 2026-12-05T22:30:37.745Z GET https://clcloud.minimed.eu/connect/carepartner/v2/discover/android/3.9 [Q: v2/android/3.9 — advertised base, absent-class tail, host 2]
+2026-12-05T22:30:40.366Z done: 14 of a 14 cap

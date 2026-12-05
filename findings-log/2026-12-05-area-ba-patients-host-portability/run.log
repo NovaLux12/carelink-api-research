@@ -1,0 +1,33 @@
+2026-12-05T22:26:54.363Z --- host carelink.medtronic.com: controls first ---
+2026-12-05T22:26:57.405Z seq 1 GET carelink.medtronic.com /hcp/configuration/public/pow.crm.settings hdr=Y status=200
+2026-12-05T22:27:00.219Z seq 2 GET carelink.medtronic.com /hcp/patients/zz-ba-absent-3141 hdr=N status=404
+2026-12-05T22:27:00.347Z CONTROL OK on carelink.medtronic.com: pow=200/370e3bba0d28 absent=404/0 B/no Content-Type
+2026-12-05T22:27:00.350Z --- host carelink.medtronic.com: question cells ---
+2026-12-05T22:27:03.119Z seq 3 GET carelink.medtronic.com /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-05T22:27:06.342Z seq 4 GET carelink.medtronic.com /hcp/patients/otc-linking/allowed hdr=Y status=401
+2026-12-05T22:27:08.996Z seq 5 GET carelink.medtronic.com /hcp/patients/care-partner/search hdr=N status=412
+2026-12-05T22:27:11.908Z seq 6 GET carelink.medtronic.com /hcp/patients/otc-linking/allowed hdr=N status=412
+2026-12-05T22:27:14.707Z seq 7 OPTIONS carelink.medtronic.com /hcp/patients/care-partner/search hdr=N status=200
+2026-12-05T22:27:17.471Z seq 8 OPTIONS carelink.medtronic.com /hcp/patients/otc-linking/allowed hdr=N status=200
+2026-12-05T22:27:17.474Z --- host carelink.medtronic.eu: controls first ---
+2026-12-05T22:27:20.218Z seq 9 GET carelink.medtronic.eu /hcp/configuration/public/pow.crm.settings hdr=Y status=200
+2026-12-05T22:27:22.941Z seq 10 GET carelink.medtronic.eu /hcp/patients/zz-ba-absent-3141 hdr=N status=404
+2026-12-05T22:27:23.707Z CONTROL OK on carelink.medtronic.eu: pow=200/a977733a53ee absent=404/0 B/no Content-Type
+2026-12-05T22:27:23.732Z --- host carelink.medtronic.eu: question cells ---
+2026-12-05T22:27:25.807Z seq 11 GET carelink.medtronic.eu /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-05T22:27:28.509Z seq 12 GET carelink.medtronic.eu /hcp/patients/otc-linking/allowed hdr=Y status=401
+2026-12-05T22:27:31.236Z seq 13 GET carelink.medtronic.eu /hcp/patients/care-partner/search hdr=N status=412
+2026-12-05T22:27:33.939Z seq 14 GET carelink.medtronic.eu /hcp/patients/otc-linking/allowed hdr=N status=412
+2026-12-05T22:27:36.666Z seq 15 OPTIONS carelink.medtronic.eu /hcp/patients/care-partner/search hdr=N status=200
+2026-12-05T22:27:39.404Z seq 16 OPTIONS carelink.medtronic.eu /hcp/patients/otc-linking/allowed hdr=N status=200
+2026-12-05T22:27:39.407Z --- host carelink-support.medtronic.com: controls first ---
+2026-12-05T22:27:42.502Z seq 17 GET carelink-support.medtronic.com /hcp/configuration/public/pow.crm.settings hdr=Y status=200
+2026-12-05T22:27:45.474Z seq 18 GET carelink-support.medtronic.com /hcp/patients/zz-ba-absent-3141 hdr=N status=404
+2026-12-05T22:27:45.605Z CONTROL OK on carelink-support.medtronic.com: pow=200/370e3bba0d28 absent=404/0 B/no Content-Type
+2026-12-05T22:27:45.608Z --- host carelink-support.medtronic.com: question cells ---
+2026-12-05T22:27:48.440Z seq 19 GET carelink-support.medtronic.com /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-05T22:27:51.368Z seq 20 GET carelink-support.medtronic.com /hcp/patients/otc-linking/allowed hdr=Y status=401
+2026-12-05T22:27:54.144Z seq 21 GET carelink-support.medtronic.com /hcp/patients/care-partner/search hdr=N status=412
+2026-12-05T22:27:56.912Z seq 22 GET carelink-support.medtronic.com /hcp/patients/otc-linking/allowed hdr=N status=412
+2026-12-05T22:27:59.831Z seq 23 OPTIONS carelink-support.medtronic.com /hcp/patients/care-partner/search hdr=N status=200
+2026-12-05T22:28:02.652Z seq 24 OPTIONS carelink-support.medtronic.com /hcp/patients/otc-linking/allowed hdr=N status=200
