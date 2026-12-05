@@ -161,3 +161,20 @@ presence from area BD's account, not a semantics claim
   `pumpDeliverySuspendState`, `lastAlarm.code` and `messageId` on a real body.
   The 14-name enumeration itself comes from claim #261's explicit list and
   docs/11 BM. No older log was edited.
+
+## Correction (2026-12-05) — three illustrative false-hit coordinates
+
+A fresh-context `carelink-verifier` confirmed the central 5-of-14 / 9-of-14
+verdict, but found that three *illustrative* false-hit examples in §2 carried
+mis-transcribed columns. They are not load-bearing — each false-hit class was
+also counted independently — but `AGENTS.md` §1 requires every `file:line:col`
+to resolve, so the original lines are kept above and corrected here:
+
+| Example | Published (wrong) | Corrected (re-derived by seek) |
+|---|---|---|
+| Angular metadata | `VBU({type:r})` at `:1:387` | that column holds `e.$C({type:r})`; `VBU({type:r})` has **0** occurrences (`{type:r}` at cols 386, 6 455, 32 011) |
+| CSS pseudo-class | `:first-of-type` at `:1:29,512` | the only occurrence is at col **29,320**; col 29,512 holds `:last-of-type` |
+| chart option | `xAxis:{type:"datetime"}` at `:1:96,067` | the token starts at col **96,054**; 96,067 is 13 characters into it |
+
+The 14 field classifications, counts, digests, classes and the verdict are
+unchanged. No request was sent to correct these examples.
