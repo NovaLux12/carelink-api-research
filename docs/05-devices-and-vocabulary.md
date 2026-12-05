@@ -129,6 +129,25 @@ SIMPLERACC  SIMPLERACCOLID  NMX7  CC840  CC880  NMX8  INSTINCT  EAGLE
 > are the only thing standing between the tail codes and a name
 > [source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md §2, §4, §6].
 >
+> **✓ Traced 2026-12-05 (area BI, claim #263) — the value reaching that resolver is WHOLE, not
+> truncated.** The digests above were asserted again before any byte was read (clinic
+> `2a7fa8e7…` / 3 397 615 B; support `a054555a…` / 3 410 666 B). In both builds module `1287`
+> sits at byte 53 447 and its two `slice(0,8)` fallbacks at bytes 55 805 and 55 902; its only
+> caller is module `92582`'s selector, where `(0,w.AI)` is passed
+> `(Qe?.sensorModel ?? "").split(",")` — byte 3 296 604 → 3 296 556 (clinic) and 3 098 528 →
+> 3 098 480 (support). No truncation is applied before the call: `sensorModel.split(",")` feeds
+> `P`'s `I`, `deviceModel.split(",")` its `V` membership list, and the table itself is
+> `configState.deviceModelMapping` (byte 3 290 926 / 3 092 850). The 8-character cut is therefore
+> a *fallback inside* the resolver, reached only after a whole-key miss; simulating `P` against
+> the re-derived table gives `SKU-78954-01` → `Instinct™ Go` (whole) but `SKU-7896` → *null*
+> (truncated), so a truncated SKU would lose the split to a null rather than rename it. A second
+> whole-key path exists in the same builds: the class `mapDeviceModelName` at byte 3 127 967 /
+> 2 929 810 does a `hasOwnProperty` lookup on the wire `deviceModel` with no `slice` at all.
+> **The hazard is retired as a negative, but no rendered string is claimed** — no authenticated
+> render exists here and no committed capture shows `sensorModel`'s value. ⚠ The claim's
+> "13-character `SKU-`" premise is off by one: the committed literal `SKU-7895x-01` is **12
+> bytes** (`SKU-` + 5 digits + `-01`); 12 > 8 either way, so the verdict is unchanged
+> [source: findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md §1–§6].
 > **⚠ Correction / extension (2026-12-05, area BH; 0 requests).** The "never `PUMP`" sentence
 > above is true of the **export `AI` only**, not of the bundle. Both digest-asserted builds
 > also export `dZ`, which flattens `Object.entries(I.PUMP)` (plus `StandaloneCGM` and

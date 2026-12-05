@@ -1,0 +1,59 @@
+build	element	byte_offset	detail
+a-hp-main	body_sha256	0	2a7fa8e7af519c2b493caf62c00b46c5e75a357048444dbf7abff6136bfc02ba / 3397615 B / main.fb5f8cb7eb60c4d5.js / A (pow, clinic)
+a-hp-main	module_1287_table_entry	53447	unique occurrence
+a-hp-main	module_92582_table_entry	3289830	unique occurrence
+a-hp-main	module_58964_table_entry	2642287	unique occurrence
+a-hp-main	resolver_export_AI	53483	unique occurrence
+a-hp-main	selector_definition	3296398	unique occurrence
+a-hp-main	sensorModel_read	2642371	one of exactly three wire-field reads in this bundle
+a-hp-main	sensorModel_read	3296604	one of exactly three wire-field reads in this bundle
+a-hp-main	sensorModel_read	3296885	one of exactly three wire-field reads in this bundle
+a-hp-main	resolver_slice_SENSOR	55805	U.slice(0,8) in SENSOR fallback
+a-hp-main	resolver_slice_StandaloneCGM	55902	U.slice(0,8) in StandaloneCGM fallback
+a-hp-main	r(1287)	2952146	webpack require of module 1287
+a-hp-main	r(1287)	3290770	webpack require of module 1287
+a-hp-main	r(1287)	3325483	webpack require of module 1287
+a-hp-main	call_of_resolver_AI	3296556	unique occurrence
+a-hp-main	AI_arg_sensorModel	3296604	wire field, comma-split, no pre-truncation
+a-hp-main	call_of_module_1287_U4	3296802	unique occurrence
+a-hp-main	call_of_module_1287_rM	3296674	unique occurrence
+a-hp-main	config_source_deviceModelMapping	3290926	unique occurrence
+a-hp-main	display_helper_58964	2642287	deviceModel || sensorModel.trim(), whole values
+a-hp-main	class_mapDeviceModelName_call	3127718	called with CommonCore wire deviceModel, whole key
+a-hp-main	class_mapDeviceModelName_def	3127967	hasOwnProperty lookup, no slice
+a-hp-main	control:SKU-78960-01	0	positive whole-key SKU literal (claim says 13 chars; literal is 12 bytes) => name='Instinct™ Sensor' via=SENSOR[whole]; len=12
+a-hp-main	control:SKU-78954-01	0	positive whole-key, split survives (Go) => name='Instinct™ Go' via=SENSOR[whole]; len=12
+a-hp-main	control:SKU-7895	0	8-byte string, NOT a table key — truncation control => name=None via=none; len=8
+a-hp-main	control:MMT-5100	0	known 8-byte table key — truncation target => name='Synergy Sensor' via=SENSOR[whole]; len=8
+a-hp-main	control:MMT-5100JC1	0	long variant that truncates to MMT-5100 => name='Synergy Sensor' via=SENSOR[slice(0,8)]->MMT-5100; len=11
+a-hp-main	control:SKU-78963-01	0	absent tail code — null is a lookup miss, not a harness failure => name=None via=none; len=12
+a-hp-main	control:SKU-7896	0	counterfactual: SKU literal truncated to 8 bytes => name=None via=none; len=8
+a-sup-main	body_sha256	0	a054555a0f22176ecb51d8f6439680a394e2be5e889494bec5004c93be28c954 / 3410666 B / main.759cddab23085086.js / B (cua, support)
+a-sup-main	module_1287_table_entry	53447	unique occurrence
+a-sup-main	module_92582_table_entry	3091754	unique occurrence
+a-sup-main	module_58964_table_entry	2642327	unique occurrence
+a-sup-main	resolver_export_AI	53483	unique occurrence
+a-sup-main	selector_definition	3098322	unique occurrence
+a-sup-main	sensorModel_read	2642411	one of exactly three wire-field reads in this bundle
+a-sup-main	sensorModel_read	3098528	one of exactly three wire-field reads in this bundle
+a-sup-main	sensorModel_read	3098809	one of exactly three wire-field reads in this bundle
+a-sup-main	resolver_slice_SENSOR	55805	U.slice(0,8) in SENSOR fallback
+a-sup-main	resolver_slice_StandaloneCGM	55902	U.slice(0,8) in StandaloneCGM fallback
+a-sup-main	r(1287)	3092694	webpack require of module 1287
+a-sup-main	r(1287)	3127407	webpack require of module 1287
+a-sup-main	r(1287)	3347861	webpack require of module 1287
+a-sup-main	call_of_resolver_AI	3098480	unique occurrence
+a-sup-main	AI_arg_sensorModel	3098528	wire field, comma-split, no pre-truncation
+a-sup-main	call_of_module_1287_U4	3098726	unique occurrence
+a-sup-main	call_of_module_1287_rM	3098598	unique occurrence
+a-sup-main	config_source_deviceModelMapping	3092850	unique occurrence
+a-sup-main	display_helper_58964	2642327	deviceModel || sensorModel.trim(), whole values
+a-sup-main	class_mapDeviceModelName_call	2929561	called with CommonCore wire deviceModel, whole key
+a-sup-main	class_mapDeviceModelName_def	2929810	hasOwnProperty lookup, no slice
+a-sup-main	control:SKU-78960-01	0	positive whole-key SKU literal (claim says 13 chars; literal is 12 bytes) => name='Instinct™ Sensor' via=SENSOR[whole]; len=12
+a-sup-main	control:SKU-78954-01	0	positive whole-key, split survives (Go) => name='Instinct™ Go' via=SENSOR[whole]; len=12
+a-sup-main	control:SKU-7895	0	8-byte string, NOT a table key — truncation control => name=None via=none; len=8
+a-sup-main	control:MMT-5100	0	known 8-byte table key — truncation target => name='Synergy Sensor' via=SENSOR[whole]; len=8
+a-sup-main	control:MMT-5100JC1	0	long variant that truncates to MMT-5100 => name='Synergy Sensor' via=SENSOR[slice(0,8)]->MMT-5100; len=11
+a-sup-main	control:SKU-78963-01	0	absent tail code — null is a lookup miss, not a harness failure => name=None via=none; len=12
+a-sup-main	control:SKU-7896	0	counterfactual: SKU literal truncated to 8 bytes => name=None via=none; len=8
