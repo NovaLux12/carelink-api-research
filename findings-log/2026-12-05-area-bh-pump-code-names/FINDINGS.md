@@ -150,3 +150,22 @@ python3 findings-log/2026-12-05-area-bh-pump-code-names/enumerate.py \
 The scratch bodies are the gitignored area-AV bodies named in
 `findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md` §2; they are never committed.
 Exits 4 if either digest moved, so the enumeration cannot silently read a different build.
+
+## Correction (2026-12-05) — two byte-literal defects
+
+A fresh-context `carelink-verifier` re-derived the split verdict independently
+and CONFIRMED it, but found two byte-level literals that a reader would grep.
+The original wording is kept above; both are corrected here:
+
+1. **`const R=` at byte 55 732 in both** is false. At A 55 732 the bytes are
+   `const R=`; at B 55 732 they are `const j=`:
+   `python3 -c "t=open('.../a-sup-main.b','rb').read().decode('utf-8','replace'); print(repr(t[55732:55745]))"`
+   → `'const j=(null'`. Both builds perform the identical
+   `SENSOR`/`StandaloneCGM` reads at that site, so the conclusion "AI never
+   reads `PUMP`" is unchanged; only the quoted identifier was wrong.
+2. **"B byte 3 242 ?"** in §"Not established" was an unresolved placeholder.
+   The verified offset is **B byte 3 112 804**, already stated in the same
+   sentence for `deviceModelMapping` and re-derived by the verifier.
+
+No field classification, call-site offset, control or verdict changed, and no
+request was sent to make these corrections.
