@@ -159,3 +159,44 @@ Gap count checked against the ledger rather than carried: 8 rows per host → `s
 | It is a per-route answer, not a subtree constant | INFERRED (direct `OPTIONS` absence cell observed only by AS on `carelinkhp`) | `results.jsonl:2,10,18` (`GET` absence controls) |
 | Per-deployment serialisation causes the field-order split | INFERRED | `headers/eu-cps-with.b:3,7` vs `headers/com-cps-with.b:3,7` — same names and messages, order only |
 | Spacing floors and corrupt-`t0` rows | OBSERVED | `results.jsonl` (`t_sent`, `t_done`, `body_mtime_ns`); `verify.py` | 
+
+## Correction (2026-12-05) — append-only restoration of the pre-verifier wording
+
+A fresh-context `carelink-verifier` found that commit `b77204e` rewrote this
+file in place relative to its add commit `0afd9a6` (4 insertions, 3 deletions)
+with no dated Correction section. The rewrite made the claims **more** honest —
+it downgraded "per-route, not a subtree constant" from OBSERVED to INFERRED,
+because this pass sent no `OPTIONS` to the absent child on these three hosts —
+but `AGENTS.md` §3 preserves the retraction history rather than smoothing it
+over. The three replaced passages are kept verbatim here; the current wording
+above stands as the corrected reading.
+
+1. **§"The answer in one paragraph", superseded sentence (OBSERVED as first
+   published):**
+   > The certainly-absent child answers `404`, 0 B, no `Content-Type` on each
+   > host first, so the `Allow` value is route-specific rather than a subtree
+   > constant on these three hosts (OBSERVED, same ledger lines 2, 10, 18).
+
+   **Corrected reading:** the `404` is a `GET` control; the route-specific
+   reading is **INFERRED** here, and the direct `OPTIONS` absence cell was
+   observed only by area AS on `carelinkhp` (one source, not re-run here).
+
+2. **§5, superseded sentence (OBSERVED as first published):**
+   > The absent child's `404` on each host is the control that keeps this from
+   > being a subtree constant.
+
+   **Corrected reading:** it is a control bearing on that reading, not a direct
+   `OPTIONS` absence control; "route-specific rather than a subtree constant"
+   is INFERRED on these three hosts.
+
+3. **Evidence table, superseded row (OBSERVED as first published):**
+   > `OPTIONS 200 + Allow: HEAD, GET, OPTIONS` is a per-route answer, not a
+   > subtree constant | OBSERVED | `results.jsonl:2,7,8,10,15,16,18,23,24`
+
+   **Corrected rows:** the `OPTIONS` reproduction on all three hosts stays
+   OBSERVED (`results.jsonl:7,8,15,16,23,24`); the per-route/not-subtree-constant
+   inference is labelled INFERRED and cites the `GET` absence controls at
+   `results.jsonl:2,10,18`.
+
+No status, digest, byte count, spacing figure or verdict changed. The central
+portability claim was independently re-derived by the verifier and CONFIRMS.
