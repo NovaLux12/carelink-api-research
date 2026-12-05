@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 52 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 53 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 52 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 53 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -3662,6 +3662,11 @@ carried no `### AZ.` heading before this PR, and pool lane AT was explicitly res
 This PR's AZ is the **bare-collection `OPTIONS` portability** question; AY's intended successor
 question stays unnamed. The older sentences are preserved as written; the id now resolves to
 this area, and that is a mismatch, not an agreement.
+
+**Amendment (2026-12-05, from area BJ's close on claim #264).** BJ closed **positive on
+reachability and negative on both gating readings** at 0 requests; its successor **BR** was minted,
+so `### ` headings stay at **12** and the Closed table rises to **53**. Both live count sentences
+above were re-derived, not inherited; the config.yml `about:` list was re-derived with them.
 
 The authoritative figures are whatever `python3 scripts/research-checks.py` prints — the two
 numbers above are quoted from its output at this head, not computed here.
@@ -4275,43 +4280,38 @@ form on the patient side) is evidence about the *patient* plane, not the clinic 
 
 ---
 
-### BJ. Is the chunk-local `mapDeviceModelName` reachable from a router entry — and does its `shortName` fallback render a label the eager path drops?
+### BR. How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both?
 
-**What is known (OBSERVED).** Area AU swept all 211 patient lazy chunks on `carelink.minimed.eu`
-on their emitted names and found **two implementations of one function**. The eager bundle's
-version takes the mapping as a parameter and returns `features.dataCalendar` or `null`; lazy
-chunk `7187.87daa49216a1a9ef.js` (117 821 B, `a0017511…`) re-implements it at offset 80 246
-with **arity 1**, reading `this.deviceModelConfig` (bound at offset 83 184 to
-`this.userService.deviceModelMapping`), and its fallback chain is
-`features.dataCalendar` → **`shortName`** → the raw model code. `shortName` is **1 hit in all
-211 bodies**, inside that function [source:
-findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md §5]. The corpus carries **no**
-`7896[0-9]` SKU tail (`sku_like = 0` of 211) and **no** `model-mapping` literal — so the
-naming question is closed on this corpus and this is what is left of it.
+**What is known (SOURCE-OBSERVED, static).** Area BJ tied chunk `7187`'s second `mapDeviceModelName`
+to the eager `reports` route (byte 2 161 615) and confirmed the two implementations differ at
+exactly one fallback link: the chunk returns `features.dataCalendar || shortName || t`, the eager
+copy returns `features.dataCalendar || null` and its caller keeps `an.deviceModelAlias`
+[source: findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md §4–6]. Area AM's
+committed `instinct-model-mapping.tsv` holds 124 deployment/country rows from the live
+`model-mapping/{US,GB,DE}` documents; `shortName` is populated on 124 and `dataCalendar` on 120.
+The 4 rows with `shortName` set and `dataCalendar` absent are all `MMT-5420` (`Instinct™ Sensor`)
+[source: findings-log/2026-11-11-area-am-instinct-name-hunt/instinct-model-mapping.tsv]. So a label
+difference is possible on committed data, but whether it is exhaustive — or whether any row has
+**both** fields with different values, which would also split the two implementations — was not
+measured.
 
-**What is missing.** Whether the chunk copy is reachable at all, and if so whether that route is
-one the eager copy cannot serve. The eager copy is called at byte 581 419 from the `CommonCore`
-graph path; the chunk copy is called at 74 109 / 77 084 / 80 015 inside one report-graph
-component that is **not** in the eager bundle. So the two are in different code regions, and
-nothing yet ties the chunk's component to a router entry.
+**What is missing.** A row-level census: per deployment/country/code, which of the three branches
+the chunk takes and which the eager copy takes, including the `both`-set-and-different case. That
+settles whether `MMT-5420` is the only code on which the two paths disagree and gives the exact
+labels each would render, instead of extrapolating from one code.
 
-**Blocker:** **nobody has run the pass, and it needs no requests.** Chunk `7187` and the eager
-bundle are both already on disk with committed digests, and area S4 proved this corpus supports
-control-flow recovery at 0 requests. What stops it is not access — it is that AU was scoped to a
-census and stopped at one, and the follow-up is a different method (selector → module id →
-`loadComponent`/`loadChildren` edge in the eager router).
+**Blocker:** **none — 0 requests.** The TSV is committed and the branch order is quoted in BJ's
+log; what stops the answer is that AM's extract wrote columns (`shortName`, `dataCalendar`) without
+classifying them into the two functions' branch order.
 
-**Closes when:** a static pass (a) names the router path, or the absence of one, that reaches
-chunk `7187`'s component, quoting the `loadChildren`/`loadComponent` edge and its byte offset in
-the eager bundle, **and** (b) states whether that path is gated on `csrEnabled` or on the
-`deviceModelMapping` resolver `Gd`. **A negative counts** — "chunk 7187's component has no
-router edge in the eager bundle" is a complete answer and it closes the two-label question.
+**Closes when:** an offline re-read publishes the counts (rows taking `dataCalendar`, rows taking
+`shortName`, rows falling through to raw code, rows with both set) and the list of codes in each,
+with the label each implementation returns. **A negative counts** — "no row has both set and
+different" or "`MMT-5420` is the only shortName row" is a complete answer.
 
-**Assumptions (INFERRED):** that the chunk copy is a *separate* implementation rather than the
-same function moved by a build step. The reasoning is that both appear in the same shipped tree
-with different arity, different property-test spelling and different fallbacks, and a minifier
-does not change arity; the assumption this rests on is that no build step in this tree rewrites
-one call site into the other, which AU did not test.
+**Assumptions (INFERRED):** that a report segment's `deviceModel` is drawn from this same mapping
+document, and that `features.dataCalendar` is the field the eager caller reads — BJ observed no
+live segment and did not exercise either function at runtime.
 
 ---
 
@@ -4337,6 +4337,7 @@ being superseded — never silently. Letters are not reused.
 
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
+| BJ — is the chunk-local `mapDeviceModelName` reachable from a router entry — and does its `shortName` fallback render a label the eager path drops? | 2026-12-05 | **Positive on reachability; negative on both gating readings, positive on the fallback.** The eager patient bundle at the recomputed `0fb4fbd4…` digest names the edge `{path:bi.S.REPORTS,loadChildren:()=>Promise.all([i.e(2076),i.e(7187)]).then(i.bind(i,47187)).then(D=>D.ReportsModule),…}` at byte **2 161 615** — selector `reports` (1 532 305) → chunk id `7187` (2 161 674) / module id `47187` (2 161 691) → `ReportsModule` (2 161 716). The route is in the shared `th` child array mounted under a parent in **both** branches of `Jc=pn.c.csrEnabled?wg:…` (2 174 095), so it is **not gated on `csrEnabled`**; `Gd` (2 165 734) resolves `deviceModelMapping` on the *parent* in both tables (2 166 205 / 2 174 149), not on this route. The chunk's `shortName` branch **can render** where the eager copy returns `null`: 4 committed deployment/country rows for `MMT-5420` have `shortName` = `Instinct™ Sensor` with `dataCalendar` absent. **SOURCE-OBSERVED (static), 0 of a 0 cap** — no `GET`/`OPTIONS`, no network; positive control the eager call site at byte 581 419, negative control a fabricated module id returning 0 hits as absence. Chunk digest `a0017511…` asserted from K/AU (body not committed), eager digest recomputed on disk. **INFERRED:** that a report segment's `deviceModel` is ever `MMT-5420`. Successor **BR** | [findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md] | #264 |
 | AT — does `hcp/patients` (the bare collection) have a handler that a `GET` cannot see? | 2026-12-05 | **Negative, and the negative closes it: the bare collection is unrouted, so area AQ's `GET 404` was the whole answer and `docs/09`'s "`GET 404` ⇒ absent" needs no scope note for a path that is also a prefix.** `OPTIONS /hcp/patients` → **`404`, 0 B, no `Content-Type`, no `Allow`**, identical on every load-bearing field to the certainly-absent child `…/zz-at-absent-3141` in the same run, while the positive sibling `OPTIONS /hcp/patients/getPatient` → **`200` + `Allow: POST, OPTIONS`, 13 B, `text/plain;charset=UTF-8`, sha256 `16f1efa415bfdd7abcf8fdd76cc05ae6fa66ffdfdc730368ecea89ecfe5c3a12`** — so a mounted handler would have answered `200` with an `Allow` (or `405`/`403`) and none did. **3 of a 3 cap**, empty-body `OPTIONS` only, **no GET/POST/token/cookie/auth/wordlist/patient id**, 2 of 2 controls first per the claim, one host (`carelinkhp.minimed.eu`); every request has a `t_queued`/`t_sent`/`t_done` row and `results.jsonl` has 3 lines = the 3 accounted. Spacing, two live clocks: `t_sent` floor **2.728 s**, kernel body-mtime floor **2.708 s**, **0 of 2** same-host gaps under 2.5 s on either, 3 distinct ascending mtimes, per-gap disagreement max **0.037 s**, 0 impossible negative durations; `sleep 2.6` was inside the per-host `flock -w 120`. The 13-byte positive-control body was transient; only its size, digest and `Allow` are committed, and its content is not claimed. **Not established:** the other three clinic hosts (successor **AZ**), the `{patientId}` subtree, any accepted method (no `POST` sent, and `Allow` is not read as a method register), any mechanism behind the `404` (area AW untouched), or an authenticated caller's view (no token). One source; no strength word used for cross-cell agreement. **Not a disclosure** — every cell is an unauthenticated empty-body `OPTIONS` on a public host | [findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md] | #253 |
 | AU — were the 211 patient lazy chunks ever swept for the `INSTINCT` range tail, and does a `model-mapping` route exist in any chunk the eager bundle does not reach? | 2026-11-11 | **Negative on both halves, positive on one thing the question did not name.** No `7896` SKU-tail occurrence appears in the **211 lazy chunks fetched from `carelink.minimed.eu`** on their **emitted** names: `7896[0-9]` is 6 hits, all 6 inside one zxcvbn password dictionary in `8141.650c358996e4c19a.js`, and `sku_like` (not a pure digit run) is **0 of 211**; bare `7896` is 15, all in the same list. `SKU-` **0**, `marketingName` **0**, `Instinct` case-sensitive **0** (the 4 insensitive hits are `instinct/instincts/instinctive/instinctively` in the same word list), `model-mapping` **0**, `configuration/system` **0**. The one `deviceModelMapping` in the corpus (chunk `7187`, offset 83 219) is a **property read** off `userService`, not a route — the eager bundle is the only body in this corpus that names `patient/configuration/system/model-mapping/${V}` (byte 3 374 413, reproduced as control 3). **The positive:** chunk `7187.87daa49216a1a9ef.js` **re-implements** `mapDeviceModelName` at offset 80 246 with **arity 1**, a different property test, and a fallback chain `features.dataCalendar` → **`shortName`** → raw code, where the eager copy (byte 581 725, arity 2) returns `null` — and `shortName` is 1 hit in all 211 bodies, inside that function. **OBSERVED, 214 of a 225 cap**, GET only, one host, controls first with **asserted digests** (control 1 `common.206e355a4a593fbd.js` 200/21 157 B/`de1f782d…`; control 2 runtime 200/8 268 B/`0dfea208…`; control 3 eager 200/3 417 255 B/`0fb4fbd4…` **and** `Instinct`=2 non-zero with `7896[0-9]`=0 in the same body, so the matcher is proven able to return both answers), run **aborts** on any disagreement; 214 of 214 = `200`, all `application/javascript`, **211 distinct digests, 0 fallbacks**. The list was **re-derived from `f.u` in the fetched runtime** (211 entries, asserted), and the offline diff measures the committed list's one defect: `common.*` vs `2076.*`, **same hash, one name** — the rest of area K's corpus is unchanged, **213 of 213 digests identical**. **Spacing 2.641 s floor, 213 gaps, 0 under 2.5 s by kernel body-mtime**; the `t_sent` series is **disqualified not smoothed** — it reads 30 gaps under 2.5 s and 26 rows with `t_done` < `t_sent`, and `clock-proof.sh` reproduces a **0.804 s backward `date` jump in 5 of 200 trials with zero network**, so those negatives are a harness artefact (no cause asserted). Bare `7896` is a **coordinate fragment** in the eager bundle (8 SVG path hits, `C151.607628,35.1487896`) — the digit-anchored form is the SKU test, and both are counted so the difference cannot be swallowed. Successor: **BJ** (is the chunk-local copy reachable from a router entry) — static, 0 requests | [findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] | #217 |
 | AV — has the portal device table (module `68462`) grown past `78960` since the 2026-10-13 build, and what does it name the four tail codes? | 2026-11-11 | **Negative on growth, and the negative is the finding: all five pinned build digests reproduce EXACTLY, so the table is still the 2026-10-13 artefact and still stops at `78960`.** `carelinkhp.minimed.eu`, `carelink.medtronic.{com,eu}` serve build A at **3 397 615 B `2a7fa8e7af519c2b…`** and `carelink-support.medtronic.{eu,com}` serve build B at **3 410 666 B `a054555a0f22176e…`**, each asserted against its pinned value **before** anything in the body was read (`probe.sh` exits 4 on `MOVED`); the entry-document control (**5518 B `0f2c5f62…`**) reproduced area G seq 2 in full first. So **the config drift of 2026-11-03 did NOT carry the JS bundle with it** — one moved, the other did not. Module `68462` is **9 172 B at byte 2 999 302 (A) / 2 801 145 (B)**, four sections `PUMP`/`SENSOR`/`StandaloneCGM`/`InsulinDelivery`, **97 named pairs** — identical to area G. Its `INSTINCT` rows are **unchanged: 6 codes → `Instinct™ Sensor`, 3 → `Instinct™ Go`** (`78954`/`78956`/`78958` are the Go three), plus `MMT-5420` → Sensor, identical in both builds and all five bodies. **All four tail codes are absent from all five bodies in all three code forms** — 0 quoted-pair, 0 `SKU-` string, 0 bare `NNNNN-01` hits — and `78961/78962/78966/78967` are absent too, a **fourth** vendor artefact skipping them. ⚠ **A false-hit class caught in-run:** `78963` and `78965` *do* substring-hit every body (11 and 2), all inside **module `14520`'s zxcvbn password dictionary** at identical byte offsets — the first `extract.sh` counted them as codes; the committed census separates the three forms and carries the raw count in its own labelled column. **Does it now agree with `model-mapping`? No, on two independent axes:** coverage (the table omits 4 codes the document carries) and vocabulary (the document gives all 13 codes `name: "Instinct Sensor"` — PUBLISHED, area AM — while the table splits 9 of them 6/3 across two product names). **Zero-request side-finding that explains the shape:** module `1287` resolves a code by whole key **then by its first 8 characters**, in `SENSOR` then `StandaloneCGM`, **never `PUMP`** (byte 55 700, quoted verbatim) — so `MMT-5100JC1` → `Synergy Sensor` via prefix, `MMT-1884XCU` → null despite being a table key, and the four tail codes would need `SENSOR` rows to become nameable (*null* today). **6 of a 14 cap**, GET only, no POST/OPTIONS/token/cookie/auth/wordlist, control first and gating; same-host spacing floor **4.820 s** from `t_sent` (1 gap, 0 under 2.5 s), mtime clock **proven live** (6/6 distinct, ascending, all after `t_sent`, floor 4.975 s). **Not claimed:** that the table stops at `78960` in any later build — a digest change ends it, and the digest assertion is the check — or a product identity for `Instinct™ Go` | [findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md] | #223 |
