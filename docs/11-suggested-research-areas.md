@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 55 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 56 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 55 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 56 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -4170,33 +4170,38 @@ triggers them.
 
 ---
 
-### BM. Why does `lastAlarm` carry **14** wire fields when the patient client's own parser models **4** — and which of the extra 10 does any client actually read?
+### BO. Does any other named client corpus read the nine unread `lastAlarm` members — and do `version` / `pnpId` have a definition anywhere offline?
 
-**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/FINDINGS.md]).**
-Area DP recovered `lastAlarm` as a four-field object (`code`, `type`, `info`, `flash`) from the client's
-parser. On the wire it is **14 fields**: `code`, `datetime`, `type`, `flash`, `instanceId`, `messageId`,
-`sg`, `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `kind`,
-`version`. **`type` was never observed**; the member carrying that role is spelled **`kind`**
-(`ALARM`/`ALERT`). **`info` never appeared at all**; `flash` did.
+**What is known (SOURCE-OBSERVED, [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
+§3–§5]).** In the two digest-asserted bodies BM read, the client reads **5 of the 14** wire members
+(`code`, `datetime`, `type`, `flash`, `kind`) and shows no read of **9**: `instanceId`, `messageId`, `sg`
+(as an alarm member), `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`,
+`alertSilenced`, `version`. Seven of the nine are **0 raw hits in both bodies**; `version` is 0 in the
+chunk and `sg`'s hits all belong to `lastSG`/`sgs`/`sgBelowLimit`/`msgType`. `pnpId` and `version` have
+no client-side definition in either body, so BM left both explicitly uninterpreted. Both bodies are
+one lazy chunk plus the eager patient main bundle — **not** the whole shipped client.
 
-**What is missing.** Three separate questions that one pass can separate: (a) is DP's 4-field shape a
-*subset* model (the client reads 4 of 14) or a *wrong* model (2 of its 4 names do not exist on the wire)?
-(b) which of the 10 extra fields does the shipped client reference at all — `pumpDeliverySuspendState` is
-known **dead** (`false` on 23/23 events including three SUSPENDED ones), and `relativeOffset` moved while
-every other field held, which suggests it is a poll-relative cursor rather than an alarm property; (c)
-what do `version: 1` and `pnpId: "1.3"` mean — neither is in any doc page here.
+**What is missing.** The 211 patient lazy chunks, the 225 clinic chunks and the two portal builds are
+named corpora on this page with recorded digests, but none was swept for these nine names. If any of
+them reads `relativeOffset`, `pnpId`, `referenceGUID` or `messageId`, BM's "not read" is a two-body
+observation rather than a client-wide fact. Likewise, a definition of `version: 1` or `pnpId: "1.3"` in
+another artefact would settle what BM had to leave open.
 
-**Blocker:** the client chunk corpus already on disk (the same lazy chunk `6746` DP read). **This needs no
-token and no network** — it is a re-read of an artefact this repo already holds, grepping for the 14 member
-names. If the chunk is not in the tree, the blocker becomes fetching one static JS asset.
+**Blocker:** no token and no network are needed, but the corpora's **bodies are not tracked by git** — only
+their digests are recorded in the closed rows (AU, AV). A verifier needs digest-asserted local copies of
+those named corpora before any offline grep; without them the question is unanswerable, not answered no.
 
-**Closes when:** each of the 14 wire fields is recorded as *read by the client* / *not read by the client*,
-and DP's 4-field shape is either confirmed as a subset or corrected. **A negative counts** — "the client
-reads only 4 and 10 fields are vendor-internal ballast" is a complete and useful answer.
+**Closes when:** each of the nine fields carries a `read` / `not read` row per named corpus, with
+`file:line` for every read and an asserted digest for the body it came from. **A negative counts** —
+zero reads for all nine across every named corpus closes it as firmly as a positive. Separately, record
+either a `file:line` definition of `version: 1` / `pnpId: "1.3"` or an explicit "no definition in any
+named corpus, both uninterpreted" negative.
 
-**Assumptions (INFERRED):** that the chunk DP read is the same chunk a current client ships. DP read it at
-a dated commit and no pass has re-checked whether the lazy chunk id `6746` is stable across versions —
-**if it is not, the field names must be re-derived, not grepped.**
+**Assumptions (INFERRED):** that zero textual hits mean no read — a computed property access
+(`O[<dynamic>]`) would evade the grep, though BM measured 0 such accesses in the chunk; that a digest
+match establishes which bytes were read but not where the local cache obtained them; and that these
+bodies belong to the same client generation as the captured `lastAlarm` payload — no version-stability
+check was made.
 
 ---
 
@@ -4446,6 +4451,7 @@ being superseded — never silently. Letters are not reused.
 
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
+| BM — why does `lastAlarm` carry **14** wire fields when the client parser models **4**, and which of the extra fields does the client read? | 2026-12-05 | **Closed: 5 of 14 wire fields are read by the client, 9 are not, and DP's 4-field shape is WRONG for the wire rather than a subset.** SOURCE-OBSERVED over two digest-asserted local bodies (lazy chunk `6746` `eee8093c…`, 101,594 B, and eager patient main `0fb4fbd4…`, 3,417,255 B; both asserted before any content was read). Reads with `file:line`: `code` at `6746…:1:76337`/`:76415`/`:83465`/`:83545`; `datetime` at `:1:75892`/`:75908`/`:75957`/`:75997`/`:76134`/`:83567`; `type` at `:1:76441`; `flash` at `:1:76490`/`:83608`; `kind` at `:1:76265`. No read: `instanceId`, `messageId`, `sg` (as an alarm member), `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `version` — seven are 0 raw hits in both bodies, `version` 0 in the chunk, and `sg`'s 19 chunk hits are `lastSG`/`sgs`/`sgBelowLimit`/`msgType`; the eager bundle has 0 `lastAlarm` occurrences at all. Generic-token hits (`e.$C({type:r})`, `:first-of-type`, `xAxis:{type:"datetime"}`, `typeof`, `encodeURIComponent`) are definitions or false hits, not reads, and `O[`/`lastAlarm[` are 0 (the three illustrative columns were corrected in a dated section of the log after verification). **DP verdict:** all four of its names are client reads, but `type` was never observed on a live payload (role spelled `kind`) and `info` never appeared, while the client also reads `datetime` and `kind`; `flash` is read and integrity-checked yet absent from area BD's 5 payloads, so client-read and wire-present are separate axes. **`version: 1` and `pnpId: "1.3"` are explicitly uninterpreted** — neither has a definition in these artefacts. **0 of a 0 cap**, no GET/OPTIONS/POST or network of any kind, no `results.jsonl` by design, offline `audit.py`/`census.json` with fail-closed digest checks. Negatives are scoped to two bodies, not the client fleet; whole-corpus sweep is successor **BO**. INFERRED, stated: static grep cannot see a computed access, and digest match proves bytes rather than provenance | [findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md] | #261 |
 | BE — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too? | 2026-12-05 | **Closed on the negative — co-presence is not a v13 artefact in this sample.** At both served bases, `v13` and `v11`, on `clcloud.minimed.com` and `clcloud.minimed.eu`, the two keys co-vary on every `CP[]` entry: 19 entries this pass, 0 carrying one key without the other, including the load-bearing `.eu` `v11/android/3.6` cell — a **different** 20 345 B document (`a8acd4223ab8` tail-erased, re-deriving the matrix's `v11` document) that still carries both keys on all three entries. Base `v2` serves no document on either host (`403 MissingAuthenticationTokenException`, 42 B, `f249b63cb2fc…`), so it gives no key verdict. With AO/AH's 67 `v13` entries: **86 entries across three bases, 0 lone keys** — one lane, one ledger, one author, no strength word. **Kept apart as required:** key co-variation is answered; the guard's **runtime inertness is NOT established** — that needs a `carelink-bridge` run, not a `GET`. **14 of a 14 cap**, GET only, `sleep 2.5` inside the per-host flock, controls first, 0 failures/retries; kernel header-mtime spacing floor **2.712 s** (`.com`, 7 gaps) / **2.636 s** (`.eu`, 5 gaps), **0 of 12 under 2.5 s**. ⚠ Two harness defects disclosed rather than smoothed over in the log §1a: a projection `AttributeError` lost the controls' bodies and a recovery re-run overwrote rows 3–14, so `t_sent` is unrecoverable and only 12-character digest prefixes are claimed. No pin added (8 cells per gate). Successor: **BN** (the literal `UseSSOConfiguration` value at `v11`, 1 bounded GET). | [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md] | #256 |
 | BA — do the two `GET`-capable `hcp/patients/` routes answer the same way on the other three clinic hosts? | 2026-12-05 | **Positive on portability, with one byte-level split recorded rather than collapsed.** On `carelink.medtronic.com`, `carelink.medtronic.eu` and `carelink-support.medtronic.com`, `GET hcp/patients/care-partner/search` + `X-System-ID: ProWeb` answers **`400`, 237 B, `application/json`** on all three and `GET hcp/patients/otc-linking/allowed` answers **`401`, 48 B** at digest `247825a426460798…`; both flip to **`412`, 0 B, no `Content-Type`** without the header, and both answer a header-less empty-body `OPTIONS` **`200`, 18 B, `Allow: HEAD, GET, OPTIONS`** at one digest `0f06a4c8d34690d4…`. So AS's `Allow` value is **not** `carelinkhp`-only and **no per-deployment downgrade is owed**. The certainly-absent `hcp/patients/zz-ba-absent-3141` child controls each host with a real `404`, 0 B, no `Content-Type` first (6 of 6 controls first). **The split:** the `.eu` `400` body is `0a6863f954e81eca…` while `.com`/support are `c9481609f74aa447…` — same two field names and messages, **field order reversed**; **INFERRED** that this is a per-deployment serialisation choice, cause unobserved (successor **BF** tests stability). **24 of a 24 cap**, `GET` + empty-body `OPTIONS` only, no POST/token/cookie/patient id; the claim's ninth cell (`OPTIONS` on the absent child) was never bought because the claim's own arithmetic fixes 24. Spacing: `sleep 2.6` inside per-host `flock`; kernel-body clock **21 gaps, 0 under 2.5 s, floors 2.764/2.702/2.767 s with 8/8 distinct bodies per host**, while the `t_sent` clock shows one sub-2.5 s gap on `.eu` and one on support, **exactly the two rows with impossible negative durations** (seq 9 −0.687 s, seq 20 −0.204 s) — the known corrupt-`t0` class, **no delay rule breached, no cause asserted**. **Not established:** any `carelinkhp` re-probe, `carelink-support.medtronic.eu`, `clcloud.*`, a `POST`, temporal stability, or a mechanism. **Not a disclosure** — every cell is an unauthenticated `GET`/empty-body `OPTIONS` and every quoted byte is a public error envelope | [findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md] | #254 |
 | AT — does `hcp/patients` (the bare collection) have a handler that a `GET` cannot see? | 2026-12-05 | **Negative, and the negative closes it: the bare collection is unrouted, so area AQ's `GET 404` was the whole answer and `docs/09`'s "`GET 404` ⇒ absent" needs no scope note for a path that is also a prefix.** `OPTIONS /hcp/patients` → **`404`, 0 B, no `Content-Type`, no `Allow`**, identical on every load-bearing field to the certainly-absent child `…/zz-at-absent-3141` in the same run, while the positive sibling `OPTIONS /hcp/patients/getPatient` → **`200` + `Allow: POST, OPTIONS`, 13 B, `text/plain;charset=UTF-8`, sha256 `16f1efa415bfdd7abcf8fdd76cc05ae6fa66ffdfdc730368ecea89ecfe5c3a12`** — so a mounted handler would have answered `200` with an `Allow` (or `405`/`403`) and none did. **3 of a 3 cap**, empty-body `OPTIONS` only, **no GET/POST/token/cookie/auth/wordlist/patient id**, 2 of 2 controls first per the claim, one host (`carelinkhp.minimed.eu`); every request has a `t_queued`/`t_sent`/`t_done` row and `results.jsonl` has 3 lines = the 3 accounted. Spacing, two live clocks: `t_sent` floor **2.728 s**, kernel body-mtime floor **2.708 s**, **0 of 2** same-host gaps under 2.5 s on either, 3 distinct ascending mtimes, per-gap disagreement max **0.037 s**, 0 impossible negative durations; `sleep 2.6` was inside the per-host `flock -w 120`. The 13-byte positive-control body was transient; only its size, digest and `Allow` are committed, and its content is not claimed. **Not established:** the other three clinic hosts (successor **AZ**), the `{patientId}` subtree, any accepted method (no `POST` sent, and `Allow` is not read as a method register), any mechanism behind the `404` (area AW untouched), or an authenticated caller's view (no token). One source; no strength word used for cross-cell agreement. **Not a disclosure** — every cell is an unauthenticated empty-body `OPTIONS` on a public host | [findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md] | #253 |

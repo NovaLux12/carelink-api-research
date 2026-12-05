@@ -1,0 +1,269 @@
+{
+  "pins": {
+    "6746.c6795ff7e9ff468d.js": "eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9",
+    "patient-main.js": "0fb4fbd483b5f5d21320ffc595e1befad999eac170d1e7d484fd1c9b09c8ebaa"
+  },
+  "fields": {
+    "code": {
+      "field": "code",
+      "chunk_raw_hits": 9,
+      "chunk_quoted_hits": 1,
+      "chunk_dot_hits": 4,
+      "main_raw_hits": 350,
+      "main_quoted_hits": 6,
+      "main_dot_hits": 102,
+      "reads": [
+        {
+          "offset": 76336,
+          "line": 1,
+          "col": 76337,
+          "site": "O.code"
+        },
+        {
+          "offset": 76414,
+          "line": 1,
+          "col": 76415,
+          "site": "O.code"
+        },
+        {
+          "offset": 83464,
+          "line": 1,
+          "col": 83465,
+          "site": "i.lastAlarm.hasOwnProperty(\"code\")"
+        },
+        {
+          "offset": 83544,
+          "line": 1,
+          "col": 83545,
+          "site": "i.lastAlarm.code"
+        }
+      ],
+      "main_lastAlarm_hits": 0
+    },
+    "datetime": {
+      "field": "datetime",
+      "chunk_raw_hits": 14,
+      "chunk_quoted_hits": 2,
+      "chunk_dot_hits": 12,
+      "main_raw_hits": 18,
+      "main_quoted_hits": 4,
+      "main_dot_hits": 0,
+      "reads": [
+        {
+          "offset": 75891,
+          "line": 1,
+          "col": 75892,
+          "site": "O.datetime"
+        },
+        {
+          "offset": 75907,
+          "line": 1,
+          "col": 75908,
+          "site": "O.datetime"
+        },
+        {
+          "offset": 75956,
+          "line": 1,
+          "col": 75957,
+          "site": "O.datetime"
+        },
+        {
+          "offset": 75996,
+          "line": 1,
+          "col": 75997,
+          "site": "O.datetime"
+        },
+        {
+          "offset": 76133,
+          "line": 1,
+          "col": 76134,
+          "site": "O.datetime"
+        },
+        {
+          "offset": 83566,
+          "line": 1,
+          "col": 83567,
+          "site": "i.lastAlarm.hasOwnProperty(\"datetime\")"
+        }
+      ],
+      "main_lastAlarm_hits": 0
+    },
+    "type": {
+      "field": "type",
+      "chunk_raw_hits": 62,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 17,
+      "main_raw_hits": 2635,
+      "main_quoted_hits": 114,
+      "main_dot_hits": 327,
+      "reads": [
+        {
+          "offset": 76440,
+          "line": 1,
+          "col": 76441,
+          "site": "O.type"
+        }
+      ],
+      "main_lastAlarm_hits": 0
+    },
+    "flash": {
+      "field": "flash",
+      "chunk_raw_hits": 2,
+      "chunk_quoted_hits": 1,
+      "chunk_dot_hits": 1,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [
+        {
+          "offset": 76489,
+          "line": 1,
+          "col": 76490,
+          "site": "O.flash"
+        },
+        {
+          "offset": 83607,
+          "line": 1,
+          "col": 83608,
+          "site": "i.lastAlarm.hasOwnProperty(\"flash\")"
+        }
+      ],
+      "main_lastAlarm_hits": 0
+    },
+    "instanceId": {
+      "field": "instanceId",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "messageId": {
+      "field": "messageId",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "sg": {
+      "field": "sg",
+      "chunk_raw_hits": 19,
+      "chunk_quoted_hits": 1,
+      "chunk_dot_hits": 15,
+      "main_raw_hits": 51,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 14,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "pumpDeliverySuspendState": {
+      "field": "pumpDeliverySuspendState",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "referenceGUID": {
+      "field": "referenceGUID",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "relativeOffset": {
+      "field": "relativeOffset",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "pnpId": {
+      "field": "pnpId",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "alertSilenced": {
+      "field": "alertSilenced",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 0,
+      "main_quoted_hits": 0,
+      "main_dot_hits": 0,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    },
+    "kind": {
+      "field": "kind",
+      "chunk_raw_hits": 3,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 3,
+      "main_raw_hits": 33,
+      "main_quoted_hits": 1,
+      "main_dot_hits": 9,
+      "reads": [
+        {
+          "offset": 76264,
+          "line": 1,
+          "col": 76265,
+          "site": "O.kind"
+        }
+      ],
+      "main_lastAlarm_hits": 0
+    },
+    "version": {
+      "field": "version",
+      "chunk_raw_hits": 0,
+      "chunk_quoted_hits": 0,
+      "chunk_dot_hits": 0,
+      "main_raw_hits": 171,
+      "main_quoted_hits": 3,
+      "main_dot_hits": 66,
+      "reads": [],
+      "main_lastAlarm_hits": 0
+    }
+  },
+  "read": [
+    "code",
+    "datetime",
+    "type",
+    "flash",
+    "kind"
+  ],
+  "not_read": [
+    "instanceId",
+    "messageId",
+    "sg",
+    "pumpDeliverySuspendState",
+    "referenceGUID",
+    "relativeOffset",
+    "pnpId",
+    "alertSilenced",
+    "version"
+  ]
+}

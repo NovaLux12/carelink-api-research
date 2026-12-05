@@ -543,6 +543,44 @@ Two corrections to the alias-table picture above fall out of this:
 Full field-level detail, including the decode of `referenceGUID` and the retention
 bracket: [source: findings-log/2026-11-28-alarm-semantics/FINDINGS.md].
 
+### Which of the 14 wire fields the patient client reads (2026-12-05, area BM)
+
+SOURCE-OBSERVED, from two digest-asserted local artefacts — lazy chunk
+`6746.c6795ff7e9ff468d.js` (`eee8093c…`, 101,594 B) and eager patient
+`main.6595daf83bd6d4b1.js` (`0fb4fbd4…`, 3,417,255 B) — **0 requests of a 0
+cap**. Both digests were asserted *before* the bodies were read
+[source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md §1].
+
+The client's transform binds `const O=i.lastAlarm` and reads **5 of the 14**
+wire members: `code` (`:1:76337`, `:1:76415`, plus two integrity checks at
+`:1:83465`/`:1:83545`), `datetime` (five reads at `:1:75892`–`:1:76134`, plus
+`:1:83567`), `type` (`:1:76441`), `flash` (`:1:76490`, plus `:1:83608`) and
+`kind` (`:1:76265`, on the `isGuardian` branch). All sites are in
+`6746.c6795ff7e9ff468d.js`; the eager bundle contains `lastAlarm` **0** times.
+
+**Not read by the client in these two artefacts — 9 of 14:** `instanceId`,
+`messageId`, `sg` (19 chunk hits, all `lastSG.sg`/`sgs[].sg`/`sgBelowLimit` or
+the `msgType` substring), `pumpDeliverySuspendState`, `referenceGUID`,
+`relativeOffset`, `pnpId`, `alertSilenced`, `version` (0 chunk hits; 171 eager
+hits, none in a `lastAlarm` context). There are **0** computed-key reads
+(`O[`/`lastAlarm[`) in the chunk, so the negatives are not an artefact of a
+different access shape. Generic-token hits such as `VBU({type:r})`,
+`:first-of-type`, `xAxis:{type:"datetime"}`, `typeof` and
+`encodeURIComponent` are definitions or substring false hits, not wire reads
+[source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md §2–§3].
+
+**DP's four-field model is WRONG for the wire, not a subset.** All four of its
+names are client reads, but `type` was never observed on a live payload (the
+role is spelled `kind`) and `info` never appeared at all, while the client also
+reads `datetime` and `kind`. `flash` is read and integrity-checked yet absent
+from the 5 observed payloads — "client reads it" and "pump sends it" are
+different axes [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
+§4]. `version: 1` and `pnpId: "1.3"` remain **uninterpreted**: neither token
+appears in the chunk in a `lastAlarm` context, so this artefact supplies no
+meaning for either [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
+§5]. The negatives are scoped to two bodies; the whole-corpus sweep is
+successor **BO** (INFERRED).
+
 ## The field name: reported by three clients, observed on no response
 
 > ⚠ **Heading corrected 2026-10-14 (area R).** It read "The field name is
