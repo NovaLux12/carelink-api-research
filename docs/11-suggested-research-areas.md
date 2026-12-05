@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 52 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 53 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 52 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 53 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -3662,6 +3662,15 @@ carried no `### AZ.` heading before this PR, and pool lane AT was explicitly res
 This PR's AZ is the **bare-collection `OPTIONS` portability** question; AY's intended successor
 question stays unnamed. The older sentences are preserved as written; the id now resolves to
 this area, and that is a mismatch, not an agreement.
+
+**Amendment (2026-12-05, from area BI's close).** BI closed **negative** on claim #263 — the
+resolver's argument is the whole wire value, not a truncated prefix — and the next bounded
+successor was minted as **`BQ`** (comma-split item trimming on that same call). The `### BI.`
+heading was renamed to `### BI (closed …)` so it no longer counts as open; `### BQ.` was added,
+so `### ` headings stay at **12** and the Closed table rises to **53**. Both live count sentences
+above were re-derived with the gate's own regexes, not inherited; the config `about:` list swaps
+`BI` for `BQ`. The earlier amendments' figures are live-count sentences the gate reads, which is
+why they carry today's numbers rather than the numbers at their own dates.
 
 The authoritative figures are whatever `python3 scripts/research-checks.py` prints — the two
 numbers above are quoted from its output at this head, not computed here.
@@ -4246,7 +4255,23 @@ the only two files this area has, and area AU's 211 chunks were never swept for 
 
 ---
 
-### BI. Does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix?
+### BI (closed 2026-12-05) Does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix?
+
+> **Area BI is CLOSED** (2026-12-05, claim #263) — see the Closed table at the foot of this page
+> and [findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md](../../findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md).
+> **Closed NEGATIVE on the hazard: the resolver's argument is the whole wire value, not a
+> truncated prefix.** The call sites pass `sensorModel.split(",")` / `deviceModel.split(",")`
+> straight from the patient object, with no pre-call cut, in both digest-asserted builds; module
+> 1287's `slice(0,8)` is a fallback *inside* the resolver after a whole-key miss. Simulating it
+> gives `SKU-78954-01` → `Instinct™ Go` on the whole path but `SKU-7896` → *null* on the truncated
+> one, so a truncated SKU would lose the split to a null rather than rename it. **No rendered
+> string is claimed** — no authenticated render and no captured `sensorModel` value exists here.
+> ⚠ The claim's "13-character" premise is off by one: the committed `SKU-7895x-01` literal is
+> **12 bytes**; 12 > 8 either way. Preserved below as the state of knowledge before the run; the
+> successor minted by this close is **BQ**.
+>
+
+---
 
 **What is known (OBSERVED, [source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md §6]).**
 The resolver accepts either form: a whole key wins, and `U.slice(0,8)` is the fallback. Every one of
@@ -4272,6 +4297,42 @@ field" retires the hazard.
 **Assumptions (INFERRED):** that the split's *display* is the only thing at stake, i.e. that no other
 client path maps these codes; and that area AI's family-map row (which publishes the 13-character
 form on the patient side) is evidence about the *patient* plane, not the clinic one this table serves.
+
+---
+
+### BQ. Does a comma-bearing `sensorModel` reach module 1287's resolver untrimmed, and does that drop a code from the name lookup?
+
+**What is known (OBSERVED, [source: findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md §3–§5]).**
+Area BI traced the only `AI` call in both digest-asserted builds to
+`(0,w.AI)((Qe?.sensorModel ?? "").split(","))` — byte 3 296 604 → 3 296 556 (clinic) and
+3 098 528 → 3 098 480 (support). The `.split(",")` produces the resolver's `I` array with
+**no `.trim()` on the split items**, while the separate display helper in module `58964` *does*
+`.trim()` the whole `sensorModel` field (bytes 2 642 287 / 2 642 327). Re-running module
+1287's `P` against the re-derived table with `SKU-7896` returns *null*, and with
+`SKU-78954-01` returns `Instinct™ Go`; a leading space on a code is not a table key.
+
+**What is missing, and why it matters.** Whether a multi-code `sensorModel` value ever reaches
+this call, and whether any step between the wire object and `P` normalises the split items. If
+it does not, a wire value like two comma-separated codes would name only the first and drop the
+second to *null* — a silent loss of one device name, in the same resolver BI just traced. No
+committed capture shows a comma-bearing `sensorModel`, so the payload half is unobserved.
+
+**Blocker:** none on access — both asserted bodies and `trace.py` are on disk and this is a
+zero-request read. What was never done is reading the split-item handling; that is the specific
+thing this area closes.
+
+**Closes when:** every `split` / `trim` on the `sensorModel` → `AI` path in both builds is
+enumerated by byte offset, and `P`'s result for a comma-plus-space input is stated from the
+re-derived table. **A negative counts** — if the items are normalised before `P`, or no path in
+either build can produce a multi-code value there, the hazard is retired.
+
+**Assumptions (INFERRED):** that the comma in `.split(",")` corresponds to a real multi-code
+wire value rather than a defensive idiom — no committed capture shows one; and that no upstream
+layer trims each item, since only the whole-field `.trim()` in module 58964 was observed.
+
+**Non-duplicate:** BI closed the argument's *provenance* and stopped at `.split(",")`; BJ covers
+the lazy-chunk reachability of a different `mapDeviceModelName`, not this call's item handling;
+neither `docs/10` §1 nor the Closed table names item trimming.
 
 ---
 
@@ -4391,6 +4452,7 @@ being superseded — never silently. Letters are not reused.
 | S-L1 — the `cluster.idx`-level "is this crawl served at all" instrument, and the verdict on `CC-MAIN-2014-23` | 2026-10-19 | **Closed on its close condition, and the target retired on the SERVED side.** The instrument is committed (`servedness.py`, `pass`/`classify`/`selftest`) and answers served/unserved for any named crawl in **one ranged read**, classified correctly on both controls (`CC-MAIN-2022-27` and `CC-MAIN-2024-42` both **SERVED**) against the absent-id oracle (`CC-MAIN-9999-99` → `404 NoSuchKey`). **`CC-MAIN-2014-23` is SERVED** — `206`, `Content-Range: bytes 0-8191/153 902 243` — and its `minimed.eu` `404` now sits behind a **`200`** control **on that same crawl** (**1 785 B** of `google.com` records), so the standing **indeterminate cell retires as served-but-empty, NOT as "unservable"**; `AGENTS.md` §7 records `index.commoncrawl.org` TLS-dropping from some hosts, so a connection-level failure is a statement about *this box* and discharges nothing. **15 of a 15 cap**, GET only, `data.commoncrawl.org` (11) + `index.commoncrawl.org` (4), **0 to any Medtronic host**, `t_sent` floor **3.537 s** (0 gaps under 3.5 s), **0 retries** at `E[N]` 1.00. **The locate half is the recorded negative: `UNCONVERGED` on both controls** at a 3-page budget, so the control gate withheld every family verdict and the target's locate never ran — `UNCONVERGED` is not a negative. ⚠ **Corrects claim #152's own descriptor**: the readable-absence control is **`CC-MAIN-2024-42`** (area M row 25 `200` / row 45 `404`), **not** `CC-MAIN-2024-22`, whose S-L2 row 45 is a **`200`** with 13 records — a positive-adjacent crawl. Successor: **AD**, the locate with a seed derived from the head read (**0 requests** once the instrument exists). | [findings-log/2026-10-18-sl1-cluster-servedness/FINDINGS.md] | #152 |
 | AE — is the `android/<app-version>` tail a lookup table, or a threshold? | 2026-11-10 | **Closed POSITIVE: it is a table keyed on the string, not a threshold — and the discriminator is the ORDER of the documents along the ladder, not the status line and not the document count.** **OBSERVED, 18 of a 20 cap** (2 unspent, GET only, no failures, no retries), controls **first** on each host — `v99` absent -> `403` at the corpus no-route digest `f249b63cb2fc…` on both, `v11` served -> `200` on both — measured same-host floor **3.427 s** over **16** gaps, **0** under 2.5 s. Seven tails strictly inside `(3.6,3.9)` at base `v13` on **both** hosts produce one class sequence, identical on `.com` and `-trials`: `3.61`->L, `3.65`->L, `3.7`->**C**, `3.75`->L, `3.8`->**C**, `3.85`->L, `3.89`->L, where **C** is the `v13`/carelink-v2/CP-3/109-country document (20256 B) and **L** the `v2`/v1/CP-2 one (99 countries on `.com`, 76 on `-trials`). **A threshold is a monotone step function, and a monotone step function that leaves the legacy branch at `3.65`->`3.7` cannot return to it at `3.75` — this sequence returns twice, so no MONOTONE threshold over the numeric value can produce these cells (INFERRED; the sequence it refutes is OBSERVED).** ⚠ **Bound corrected before merge, from a verifier finding:** a *union of disjoint intervals* (`[3.7,3.71) ∪ [3.8,3.81)`) is a step function of the numeric value, is not monotone, and fits all seven cells — so the refuted class is **monotone / single-boundary** thresholds, not every numeric rule; what survives is a string-keyed table **or** a non-monotone interval set, and these cells do not separate them. The current-generation entries among the strings tested are **`{3.6,3.7,3.8}`** — the row `docs/03` §3 carried for `.eu` all along, which retires the generation-step reading AA's two-endpoint sample made possible. **The echo trap held and was defeated:** all 16 `200` bodies echo the requested tail exactly once (`echo_n=1`) and the status is a constant `200` across the whole ladder, so **nothing here is readable from a status code** — the discriminator is the tail-erased digest, computed at send time on the transient body, and no raw body is committed. `3.7` and `3.8` each re-derive AA's `3.6` digest `7ad212402d7f`; the other five re-derive AA's `3.9` digests `7ac09335c7e4` / `9962b3db79b1` (OBSERVED; a **re-derivation — one source**, `§2.1`, no strength word). **A negative stated as one: the ladder found TWO classes, both already known, and NO fourth document** — the verdict rests on ordering alone, and a reader should hold exactly that. **Not measured:** membership across string forms (`3.60`, `3.700`, `3.6.0` — unobserved on this path) and completeness above `3.9`; carried to the AE successor addendum. Truncation to one decimal **is excluded** by the cells themselves (`3.75`/`3.85` -> legacy while `3.7`/`3.8` -> current). **No pin added** — the tempting `3.75`/`3.8` pair would cost 2 requests on every PR gate *and* per weekly sweep while firing on the wrong change; the change that matters is the `3.6`-class entry departing. `docs/03` §3b.5 carries the synthesis | [findings-log/2026-11-10-area-ae-appversion-tail/FINDINGS.md] | #161 |
 | AH — do the `android/4.x` discovery cells still serve cumulus v2, and is the Instinct track still reachable? | 2026-11-10 | **Closed: the OBSERVATION holds and the READING does not — and the control, not the candidates, is what decides it.** **The fallback finding comes first because it inverts the question.** The certainly-absent control `android/zz-absent-8713` and a tail above every string this axis has ever served (`99.99`, against a recorded maximum of `12.0`) both answered **`200`** and returned **the same document as all four 4.x cells** — after the echoed tail is replaced with a fixed marker, all six bodies are `cmp`-identical per host (18 104 B on `.com`, 16 368 B on `-trials`, **zero byte delta**). So **`baseUrlCumulus` `/connect/carepartner/v2` is the DEFAULT document, not a version selection**, and *"the 4.x cells return cumulus v2"* carries no more information than *"4.x is not in the table"*. **Only two tails were keyed: `3.4` → cumulus `v11`, `CP[]` 3 with **CLINICAL**, `baseUrlPde` `v2`, 109 countries; `3.6` → cumulus `v13`, `CP[]` 3 with CLINICAL, `baseUrlPde` `v3`, 109 countries** — both byte-identical across the two hosts, and `3.6` re-derives area AE's `7ad212402d7f…` exactly (the same one source). The fallback document is host-specific: 99 countries with an EU SSO entry on `.com`, 76 with a US-only entry on `-trials`. **The spike's Instinct INFERENCE is WITHDRAWN, by this pass, dated 2026-11-10** — `findings-log/cumulus-v2-spike.md:16` argued *"the cumulus-v2 shape may be the transport the Instinct-era Cumulus API rides on"* from the 4.x cells' v2 selection, and that step takes a property **every string** has as evidence about **one string**. The spike file is superseded, **not edited** (append-only). The hypothesis is **not refuted**: it now rests on the xDrip #4318 report alone, which is where it should have been recorded. The same reasoning supersedes the 2026-08-05 note that `4.1` "confirms 4.x is a distinct legacy product track" — **4.x is indistinguishable from a tail the server does not know.** **Two `docs/03` claims refuted and corrected in place:** `docs/03:164`'s *"`Auth0SSOConfiguration` key now exists on every version 3.4 → 5.0"* — measured **present on `3.6` only**, absent on `3.4`/`4.0`/`4.1`/`4.2`/`5.0` and on both fabricated tails, by CP-entry key membership rather than substring; and `docs/03:156`'s grouping of `3.4` with the v2 cells, which its own source (`PROBE-FINDINGS:63`, "3.3, 3.4 → v11, 3 regions") always contradicted. Consequence for the ADR 0002 guard: the `??` fallback has nothing to fall back to on those five cells, so the described failure mode cannot run there — the guard's inertness is **unscoped, not known**, and the five unmeasured tails (`3.5`, `3.7`, `3.8`, `3.9`, `3.10`) are carried to **AM**. **16 of a 20 cap**, GET only, `sleep 2.5` inside the per-host `flock`, **≥ 2.5 s between requests to the same host**, controls first per host, **0 failures, 0 retries**; 4 held back and unspent. The cap was never revised: 12 for the sweep + 2 for the `docs/03:164` lower bound + 2 for the fallback confirmation, both addenda recorded in `probe.sh` **before** sending. Measured same-host floor **2.962 s** (`.com`) / **2.986 s** (`-trials`) by kernel body-mtime, **0 gaps under 2.5 s on either host**; the ledger clock reads 2.399 s with **two negative durations** (seq 4, 5 — the known corrupt-`t0` class, **no cause asserted**). **No pin added** — a 4-cell pin costs 4 requests on every PR gate *and* per weekly sweep to guard a value that no client reads, since the fallback document is not a version selection. **One source** — no strength word used (`AGENTS.md` §2.1) | [findings-log/2026-11-10-area-ah-discovery-4x/FINDINGS.md] | #180 |
+| BI — does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix? | 2026-12-05 | **Closed NEGATIVE on the hazard — the argument is the WHOLE wire value, not a truncated prefix.** Both builds re-asserted against AV's pinned digests (`2a7fa8e7…` / 3 397 615 B clinic, `a054555a…` / 3 410 666 B support) before any byte was read; `trace.py` exits 0. Module `1287` sits at byte 53 447 in both, its two `slice(0,8)` fallbacks at 55 805 / 55 902; its one `AI` caller passes `(Qe?.sensorModel ?? "").split(",")` at byte 3 296 604 → 3 296 556 (A) / 3 098 528 → 3 098 480 (B), with `deviceModel.split(",")` as `V`, straight from the patient object. Table source is `configState.deviceModelMapping` (byte 3 290 926 / 3 092 850). Truncation is a fallback *inside* `P` after a whole-key miss, never an argument; a second class `mapDeviceModelName` (def 3 127 967 / 2 929 810) does a whole-key `hasOwnProperty` lookup on wire `deviceModel` with no `slice`. Simulated `P`: `SKU-78960-01` → `Instinct™ Sensor`, `SKU-78954-01` → `Instinct™ Go` (whole), `SKU-7895` / `SKU-7896` / `SKU-78963-01` → *null*, `MMT-5100JC1` → `MMT-5100` via the 8-char fallback — in both builds, so nulls are lookup misses, not harness failures. **No rendered string claimed** (no authenticated render, no captured `sensorModel`); that the wire carries the whole key is INFERRED. ⚠ The claim's "13-character" premise is off by one: the literal is **12 bytes** (`SKU-` + 5 digits + `-01`); 12 > 8 either way. **0 of a 0 cap**, `results.jsonl` empty. Successor minted: **BQ** (comma-split item trimming). | [findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md] | #263 |
 
 
 ---
