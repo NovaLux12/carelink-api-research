@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 52 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 53 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 52 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved to **12 open plus 53 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -3651,6 +3651,17 @@ and AS mean the `hcp/patients/` pass when they say "area `AQ`".
 **9 open** is unchanged while **closed** rose by one to **43**. A closing pass that mints a
 successor is count-neutral on the open figure by construction; the Closed table is the half a
 reader can check against the row count.
+
+**Amendment (2026-12-05, from area AT's close).** AT closed **negative** on claim #253 and the
+next bounded successor was minted as **AZ**, so `### ` headings stay at **12** and the Closed
+table rises to **52**; both live count sentences above were re-derived, not inherited.
+⚠ **An id collision in the older prose is disclosed rather than smoothed over.** The amendment
+above says AY's close "minting `AZ` added one", and the `| AY — |` closed row names **AZ** as
+its successor for *"whether the preflight is edge-generated or route-derived"* — but this head
+carried no `### AZ.` heading before this PR, and pool lane AT was explicitly reserved that id.
+This PR's AZ is the **bare-collection `OPTIONS` portability** question; AY's intended successor
+question stays unnamed. The older sentences are preserved as written; the id now resolves to
+this area, and that is a mismatch, not an agreement.
 
 The authoritative figures are whatever `python3 scripts/research-checks.py` prints — the two
 numbers above are quoted from its output at this head, not computed here.
@@ -3828,43 +3839,77 @@ than edited into a page whose subject is a different subtree.
 
 
 
-### AT. Does `hcp/patients` (the bare collection) have a handler that a `GET` cannot see?
-
-**What is known (OBSERVED, [source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md]
-§5).** `GET /hcp/patients` answered **`404`, 0 bytes, no `Content-Type`** on
-`carelinkhp.minimed.eu` — the same shape as the certainly-absent control, and **the only name
-in the claim's twelve that appears in no shipped bundle**. Every one of the 22 probeable
-literals the builds name sits *below* it; nothing names the collection itself. Under
-`/hcp/configuration/`, by contrast, an absent child answers `405 + Allow` (area AG), so a `404`
-here is already informative: the bare collection is **not** covered by a child-answering
-handler.
-
-**What is missing.** A `404` on `GET` says there is no `GET` handler. It does not say there is
-no handler: `/hcp/configuration/application` answers `405` to a `GET` and `200` to an
-`OPTIONS`, and area AB showed the method filter is real on this family. **The bare collection
-has never had an empty-body `OPTIONS` sent to it**, so "no route" and "a `POST`-only route a
-`GET` cannot reach" are not separated here — and they are separated on the sibling subtree by
-exactly that one cell.
-
-**Blocker:** none beyond the request budget. **3 cells** on `carelinkhp`: empty-body `OPTIONS`
-on `/hcp/patients`, plus `OPTIONS` on a known POST-only sibling (`/hcp/patients/getPatient`,
-which answered `405 + Allow: POST, OPTIONS` to a `GET`) as the positive that a preflight
-`200` is reachable on this subtree, plus the same `OPTIONS` on the absent control to show the
-subtree does not answer `200` to everything.
-
-**Closes when:** `OPTIONS /hcp/patients` answers **`405`/`403`, or an `Allow` other than
-`POST, OPTIONS`** — in which case the collection is unrouted and the `404` was the whole answer
-— **or** it answers **`200` with `Allow`**, in which case a handler is mounted on the collection
-and `docs/09`'s "`GET 404` ⇒ absent" reading needs a scope note for a path that is also a
-prefix. **A negative counts.**
-
-**Assumptions (INFERRED):** that an empty-body `OPTIONS` reaches the same handler layer a `GET`
-does on this subtree. That is established for `/hcp/configuration/` (area AB: 9 of 9 `OPTIONS`
-answered `200` with a 13-byte body) and **not** established for `hcp/patients/`, whose `405`
-cells carry `Allow` but were never preflighted.
+> **Area AT is CLOSED** (2026-12-05, claim #253) — see the Closed table at the foot of
+> this page and
+> [findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md](../../findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md).
+> **Negative: the bare collection is unrouted, and the `GET 404` was the whole answer.**
+> `OPTIONS /hcp/patients` answered **`404`, 0 bytes, no `Content-Type`, no `Allow`** on
+> `carelinkhp.minimed.eu` — identical on the load-bearing fields to the certainly-absent
+> child, while the sibling `OPTIONS /hcp/patients/getPatient` answered **`200` +
+> `Allow: POST, OPTIONS`, 13 bytes, sha256 `16f1efa4…`** in the same run. **3 of a 3 cap**,
+> empty-body `OPTIONS` only, controls first, measured same-host spacing floor
+> **2.728 s** (`t_sent`) / **2.708 s** (body mtime), 0 of 2 gaps under 2.5 s.
+> `docs/09`'s "`GET 404` ⇒ absent" reading therefore needs **no** scope note for a
+> path that is also a prefix — the positive branch that would have required one
+> did not occur. The question as it stood before the run is preserved in the log;
+> what the run changed is the successor below.
 
 
 ---
+
+### AZ. Does the bare `hcp/patients` `OPTIONS` `404` reproduce on the other three clinic hosts?
+
+**What is known, labelled and cited.** On `carelinkhp.minimed.eu`, empty-body
+`OPTIONS /hcp/patients` answered **`404`, 0 B, no `Content-Type`, no `Allow`**,
+the same shape as the certainly-absent child `…/zz-at-absent-3141`, while the
+positive sibling `…/getPatient` answered **`200` + `Allow: POST, OPTIONS`, 13 B,
+one digest** in the same run, controls first (OBSERVED,
+[source: findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md] §"Raw cells",
+§"Controls as gates"). The inherited `GET` verdict on the same collection is
+`404`, 0 B, no `Content-Type` ([source:
+findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md] §5). So the
+method axis added nothing on this host; under `/hcp/configuration/` the same
+question would have returned the subtree's `405 + Allow` constant for a path
+that cannot exist ([source:
+findings-log/2026-11-11-area-al-405-all-hosts/FINDINGS.md]).
+
+**What is missing, and why it matters.** One host, one run, three cells. The
+bare collection is the one literal in area AQ's twelve that no shipped bundle
+names, so a client cannot reach it by a documented route on this deployment —
+but AQ's candidate sweep and AS's preflight cells were both scoped to this one
+host, and area AB's `405` constant is the one `/hcp/` property already measured
+on all four clinic hosts. If the other three mount a handler on the bare
+collection while `carelinkhp` does not, the "no route" reading is a
+single-deployment fact and a client's host choice becomes load-bearing.
+
+**Blocker:** a request budget, not a token. **9 empty-body `OPTIONS` requests** —
+per host (`carelink.medtronic.com`, `carelink.medtronic.eu`,
+`carelink-support.medtronic.com`) the same three cells AT itemised on
+`carelinkhp`: positive sibling `OPTIONS /hcp/patients/getPatient`, absent child
+`OPTIONS /hcp/patients/zz-az-absent-3141`, subject `OPTIONS /hcp/patients`;
+controls first **on each host**, ≥2.5 s same-host spacing with the sleep inside
+each per-host `flock`, no `GET`, no `POST`, no token, no wordlist, no patient id.
+
+**Closes when:** on all three hosts the subject answers `404`, 0 B, no `Allow`
+while that host's positive sibling answers `200` + `Allow` and its absent child
+answers `404` — **a negative counts and closes the area**. If any host answers
+`200` with an `Allow` (or `405`/`403`) on the subject, that is the positive: a
+handler is mounted there, and the host split is the finding rather than a
+correction of AT, which is stated per host.
+
+**Non-duplicate:** area BA is probing the two *GET-capable leaves*
+(`care-partner/search`, `otc-linking/allowed`) on these three hosts with and
+without `X-System-ID: ProWeb`; it sends no `OPTIONS` to the bare collection or
+to `getPatient`. Area BB probes trailing-slash pairs, a different axis. Neither
+`docs/10` §1 nor the Closed table names this question. **Assumptions (INFERRED):**
+that the three other clinic deployments route `hcp/patients/` one segment below
+the collection as `carelinkhp` does — AQ measured its candidate literals on one
+host and its absence controls on four, so the child routes are evidenced on
+four and the bare collection on one; and that an empty-body `OPTIONS` reaches
+the same handler layer on each host, established for `/hcp/configuration/` (area
+AB) and for two `hcp/patients/` leaves on one host (area AS), and **not**
+established for the bare collection on the three untested hosts. The word
+"portable" is not used for any of the above: this pass has one source.
 
 
 ---
@@ -4296,6 +4341,7 @@ being superseded — never silently. Letters are not reused.
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
 | BA — do the two `GET`-capable `hcp/patients/` routes answer the same way on the other three clinic hosts? | 2026-12-05 | **Positive on portability, with one byte-level split recorded rather than collapsed.** On `carelink.medtronic.com`, `carelink.medtronic.eu` and `carelink-support.medtronic.com`, `GET hcp/patients/care-partner/search` + `X-System-ID: ProWeb` answers **`400`, 237 B, `application/json`** on all three and `GET hcp/patients/otc-linking/allowed` answers **`401`, 48 B** at digest `247825a426460798…`; both flip to **`412`, 0 B, no `Content-Type`** without the header, and both answer a header-less empty-body `OPTIONS` **`200`, 18 B, `Allow: HEAD, GET, OPTIONS`** at one digest `0f06a4c8d34690d4…`. So AS's `Allow` value is **not** `carelinkhp`-only and **no per-deployment downgrade is owed**. The certainly-absent `hcp/patients/zz-ba-absent-3141` child controls each host with a real `404`, 0 B, no `Content-Type` first (6 of 6 controls first). **The split:** the `.eu` `400` body is `0a6863f954e81eca…` while `.com`/support are `c9481609f74aa447…` — same two field names and messages, **field order reversed**; **INFERRED** that this is a per-deployment serialisation choice, cause unobserved (successor **BF** tests stability). **24 of a 24 cap**, `GET` + empty-body `OPTIONS` only, no POST/token/cookie/patient id; the claim's ninth cell (`OPTIONS` on the absent child) was never bought because the claim's own arithmetic fixes 24. Spacing: `sleep 2.6` inside per-host `flock`; kernel-body clock **21 gaps, 0 under 2.5 s, floors 2.764/2.702/2.767 s with 8/8 distinct bodies per host**, while the `t_sent` clock shows one sub-2.5 s gap on `.eu` and one on support, **exactly the two rows with impossible negative durations** (seq 9 −0.687 s, seq 20 −0.204 s) — the known corrupt-`t0` class, **no delay rule breached, no cause asserted**. **Not established:** any `carelinkhp` re-probe, `carelink-support.medtronic.eu`, `clcloud.*`, a `POST`, temporal stability, or a mechanism. **Not a disclosure** — every cell is an unauthenticated `GET`/empty-body `OPTIONS` and every quoted byte is a public error envelope | [findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md] | #254 |
+| AT — does `hcp/patients` (the bare collection) have a handler that a `GET` cannot see? | 2026-12-05 | **Negative, and the negative closes it: the bare collection is unrouted, so area AQ's `GET 404` was the whole answer and `docs/09`'s "`GET 404` ⇒ absent" needs no scope note for a path that is also a prefix.** `OPTIONS /hcp/patients` → **`404`, 0 B, no `Content-Type`, no `Allow`**, identical on every load-bearing field to the certainly-absent child `…/zz-at-absent-3141` in the same run, while the positive sibling `OPTIONS /hcp/patients/getPatient` → **`200` + `Allow: POST, OPTIONS`, 13 B, `text/plain;charset=UTF-8`, sha256 `16f1efa415bfdd7abcf8fdd76cc05ae6fa66ffdfdc730368ecea89ecfe5c3a12`** — so a mounted handler would have answered `200` with an `Allow` (or `405`/`403`) and none did. **3 of a 3 cap**, empty-body `OPTIONS` only, **no GET/POST/token/cookie/auth/wordlist/patient id**, 2 of 2 controls first per the claim, one host (`carelinkhp.minimed.eu`); every request has a `t_queued`/`t_sent`/`t_done` row and `results.jsonl` has 3 lines = the 3 accounted. Spacing, two live clocks: `t_sent` floor **2.728 s**, kernel body-mtime floor **2.708 s**, **0 of 2** same-host gaps under 2.5 s on either, 3 distinct ascending mtimes, per-gap disagreement max **0.037 s**, 0 impossible negative durations; `sleep 2.6` was inside the per-host `flock -w 120`. The 13-byte positive-control body was transient; only its size, digest and `Allow` are committed, and its content is not claimed. **Not established:** the other three clinic hosts (successor **AZ**), the `{patientId}` subtree, any accepted method (no `POST` sent, and `Allow` is not read as a method register), any mechanism behind the `404` (area AW untouched), or an authenticated caller's view (no token). One source; no strength word used for cross-cell agreement. **Not a disclosure** — every cell is an unauthenticated empty-body `OPTIONS` on a public host | [findings-log/2026-12-05-at-patients-bare-options/FINDINGS.md] | #253 |
 | AU — were the 211 patient lazy chunks ever swept for the `INSTINCT` range tail, and does a `model-mapping` route exist in any chunk the eager bundle does not reach? | 2026-11-11 | **Negative on both halves, positive on one thing the question did not name.** No `7896` SKU-tail occurrence appears in the **211 lazy chunks fetched from `carelink.minimed.eu`** on their **emitted** names: `7896[0-9]` is 6 hits, all 6 inside one zxcvbn password dictionary in `8141.650c358996e4c19a.js`, and `sku_like` (not a pure digit run) is **0 of 211**; bare `7896` is 15, all in the same list. `SKU-` **0**, `marketingName` **0**, `Instinct` case-sensitive **0** (the 4 insensitive hits are `instinct/instincts/instinctive/instinctively` in the same word list), `model-mapping` **0**, `configuration/system` **0**. The one `deviceModelMapping` in the corpus (chunk `7187`, offset 83 219) is a **property read** off `userService`, not a route — the eager bundle is the only body in this corpus that names `patient/configuration/system/model-mapping/${V}` (byte 3 374 413, reproduced as control 3). **The positive:** chunk `7187.87daa49216a1a9ef.js` **re-implements** `mapDeviceModelName` at offset 80 246 with **arity 1**, a different property test, and a fallback chain `features.dataCalendar` → **`shortName`** → raw code, where the eager copy (byte 581 725, arity 2) returns `null` — and `shortName` is 1 hit in all 211 bodies, inside that function. **OBSERVED, 214 of a 225 cap**, GET only, one host, controls first with **asserted digests** (control 1 `common.206e355a4a593fbd.js` 200/21 157 B/`de1f782d…`; control 2 runtime 200/8 268 B/`0dfea208…`; control 3 eager 200/3 417 255 B/`0fb4fbd4…` **and** `Instinct`=2 non-zero with `7896[0-9]`=0 in the same body, so the matcher is proven able to return both answers), run **aborts** on any disagreement; 214 of 214 = `200`, all `application/javascript`, **211 distinct digests, 0 fallbacks**. The list was **re-derived from `f.u` in the fetched runtime** (211 entries, asserted), and the offline diff measures the committed list's one defect: `common.*` vs `2076.*`, **same hash, one name** — the rest of area K's corpus is unchanged, **213 of 213 digests identical**. **Spacing 2.641 s floor, 213 gaps, 0 under 2.5 s by kernel body-mtime**; the `t_sent` series is **disqualified not smoothed** — it reads 30 gaps under 2.5 s and 26 rows with `t_done` < `t_sent`, and `clock-proof.sh` reproduces a **0.804 s backward `date` jump in 5 of 200 trials with zero network**, so those negatives are a harness artefact (no cause asserted). Bare `7896` is a **coordinate fragment** in the eager bundle (8 SVG path hits, `C151.607628,35.1487896`) — the digit-anchored form is the SKU test, and both are counted so the difference cannot be swallowed. Successor: **BJ** (is the chunk-local copy reachable from a router entry) — static, 0 requests | [findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] | #217 |
 | AV — has the portal device table (module `68462`) grown past `78960` since the 2026-10-13 build, and what does it name the four tail codes? | 2026-11-11 | **Negative on growth, and the negative is the finding: all five pinned build digests reproduce EXACTLY, so the table is still the 2026-10-13 artefact and still stops at `78960`.** `carelinkhp.minimed.eu`, `carelink.medtronic.{com,eu}` serve build A at **3 397 615 B `2a7fa8e7af519c2b…`** and `carelink-support.medtronic.{eu,com}` serve build B at **3 410 666 B `a054555a0f22176e…`**, each asserted against its pinned value **before** anything in the body was read (`probe.sh` exits 4 on `MOVED`); the entry-document control (**5518 B `0f2c5f62…`**) reproduced area G seq 2 in full first. So **the config drift of 2026-11-03 did NOT carry the JS bundle with it** — one moved, the other did not. Module `68462` is **9 172 B at byte 2 999 302 (A) / 2 801 145 (B)**, four sections `PUMP`/`SENSOR`/`StandaloneCGM`/`InsulinDelivery`, **97 named pairs** — identical to area G. Its `INSTINCT` rows are **unchanged: 6 codes → `Instinct™ Sensor`, 3 → `Instinct™ Go`** (`78954`/`78956`/`78958` are the Go three), plus `MMT-5420` → Sensor, identical in both builds and all five bodies. **All four tail codes are absent from all five bodies in all three code forms** — 0 quoted-pair, 0 `SKU-` string, 0 bare `NNNNN-01` hits — and `78961/78962/78966/78967` are absent too, a **fourth** vendor artefact skipping them. ⚠ **A false-hit class caught in-run:** `78963` and `78965` *do* substring-hit every body (11 and 2), all inside **module `14520`'s zxcvbn password dictionary** at identical byte offsets — the first `extract.sh` counted them as codes; the committed census separates the three forms and carries the raw count in its own labelled column. **Does it now agree with `model-mapping`? No, on two independent axes:** coverage (the table omits 4 codes the document carries) and vocabulary (the document gives all 13 codes `name: "Instinct Sensor"` — PUBLISHED, area AM — while the table splits 9 of them 6/3 across two product names). **Zero-request side-finding that explains the shape:** module `1287` resolves a code by whole key **then by its first 8 characters**, in `SENSOR` then `StandaloneCGM`, **never `PUMP`** (byte 55 700, quoted verbatim) — so `MMT-5100JC1` → `Synergy Sensor` via prefix, `MMT-1884XCU` → null despite being a table key, and the four tail codes would need `SENSOR` rows to become nameable (*null* today). **6 of a 14 cap**, GET only, no POST/OPTIONS/token/cookie/auth/wordlist, control first and gating; same-host spacing floor **4.820 s** from `t_sent` (1 gap, 0 under 2.5 s), mtime clock **proven live** (6/6 distinct, ascending, all after `t_sent`, floor 4.975 s). **Not claimed:** that the table stops at `78960` in any later build — a digest change ends it, and the digest assertion is the check — or a product identity for `Instinct™ Go` | [findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md] | #223 |
 | AO — is the ADR 0002 pin guard inert on any cell the bridge could actually be pointed at? | 2026-11-11 | **Closed POSITIVE on the key question, and the answer splits in two.** The five tails the area was minted for, on both hosts, ten cells, one observation each: `android/3.5`, `android/3.7`, `android/3.8` **carry** `Auth0SSOConfiguration` on **all three** of their `CP[]` entries on `clcloud.minimed.com` and `clcloud.minimed.eu`; `android/3.9` and `android/3.10` **carry it on neither of their two entries** on either host — so the key is present on `3.5`/`3.7`/`3.8` and absent on `3.9`/`3.10` **in the five tails this pass measured, on two hosts, ten cells in total**. **The second result narrows the original code finding and is a different population from key absence:** the selector is `cpEntry.UseSSOConfiguration ?? 'Auth0SSOConfiguration'`, so the right operand is reachable only where the selector is **absent** while the Auth0 key is **present** — and in all **67 `CP[]` entries** area AO (31) and area AH (36) measured between them, at base `v13` on three hosts, the two keys appear **together or not at all**: **0 entries** carry one without the other, and every present `UseSSOConfiguration` holds the literal `Auth0SSOConfiguration` (OBSERVED). **INFERRED:** the `??` right operand is therefore dead on every cell measured so far. **Controls reproduced first, both passed:** positive `3.6` → `200`, key present **3 of 3** entries; certainly-absent `zz-ao-absent-3141` → `200`, key present **0 of 2** (a `200`, consistent with AA's echo-not-validation result, so it is read as a key-membership control and not a refusal control). **Kept apart as the close condition demands:** the guard's **runtime inertness is NOT established** — key presence is necessary and not sufficient, and whether a client on such a cell raises a *named* `NoAuth0SSOConfigurationError` or fails unnamed later at the data call is a property of `selectAuth0ConfigUrl()`'s caller in `carelink-bridge`, which this repo does not run and no `GET` can observe. `docs/03`'s "every version 3.4 → 5.0" stays refuted and is neither restored nor widened; what is added is that the key **is** on the pin's three near neighbours, so a bump to `3.5`/`3.7`/`3.8` would not be stopped by key absence while a bump to `3.9`/`3.10` would land on a keyless entry (OBSERVED for presence; consequence INFERRED). **12 of a 12 cap**, 0 unspent, GET only, `sleep 2.5` inside the per-host `flock`, **0 failures, 0 retries**; spacing floor **2.844 s** (`.com`, 6 gaps) / **2.577 s** (`.eu`, 4 gaps) on the ledger clock, **0 of 10 gaps under 2.5 s**, totals checked against `sum(rows_per_host − 1)`; kernel body-mtime oracle **live** (12 distinct mtimes) and reads **2.842 s** / **2.576 s**, 0 sub-2.5 s. Bodies byte-identical across the two hosts for all five tails once the echoed tail is erased, so ten cells are five documents seen twice. **No pin added** — 5 requests per PR gate and per weekly sweep to guard a boolean, and `docs/09` §4 makes widening a gate a maintainer decision. Successor: **BE**, whether the co-presence is a `v13` property or holds across the base axis | [findings-log/2026-11-11-area-ao-adr-pin-guard/FINDINGS.md] | lane lao, no claim issue |
