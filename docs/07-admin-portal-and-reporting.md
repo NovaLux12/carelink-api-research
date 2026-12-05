@@ -259,8 +259,10 @@ each: [source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDING
 | `carelink-support.medtronic.com` | **400**, 237 B, `c9481609f74aa447…` | **401**, 48 B, `247825a426460798…` | **412**, 0 B, no `Content-Type` | **200**, 18 B, `Allow: HEAD, GET, OPTIONS`, `0f06a4c8d34690d4…` |
 
 So AS's **status verdicts and its `Allow: HEAD, GET, OPTIONS` are portable**: the `Allow`
-value is not a `carelinkhp` deployment property, and the absent child's real `404` on each
-host keeps that `OPTIONS` answer route-specific (OBSERVED). The one split is byte-level: the
+value is not a `carelinkhp` deployment property. The absent child's real `404` on each host
+is a `GET` control that supports the route-specific reading (**INFERRED** here — no
+`OPTIONS` was sent to the absent child on these hosts; area AS observed that direct cell on
+`carelinkhp`, one source). The one split is byte-level: the
 `.eu` `400` envelope reverses the order of `searchCarePartners.arg0` and `arg2`, so its
 digest differs while its field names and messages do not
 ([source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md §4];
