@@ -1,0 +1,15 @@
+build_tag	code	whole_file_hits	AI_P_name	dZ_then_Mk_name	checkDeviceModel_label
+a-hp-main	MMT-5100JC1	0	Synergy Sensor	--	None
+a-hp-main	SKU-78960-01	1	Instinct™ Sensor	--	Sensor
+a-hp-main	MMT-1884XCU	1	None	MiniMed™ 780G	Pump
+a-hp-main	MMT-1885XCE	1	None	MiniMed™ 780G	Pump
+a-hp-main	MMT-1886XCE	1	None	MiniMed™ 780G	Pump
+a-hp-main	MMT-1886XCF	1	None	MiniMed™ 780G	Pump
+a-hp-main	MMT-9999XZZ	0	None	--	None
+a-sup-main	MMT-5100JC1	0	Synergy Sensor	--	None
+a-sup-main	SKU-78960-01	1	Instinct™ Sensor	--	Sensor
+a-sup-main	MMT-1884XCU	1	None	MiniMed™ 780G	Pump
+a-sup-main	MMT-1885XCE	1	None	MiniMed™ 780G	Pump
+a-sup-main	MMT-1886XCE	1	None	MiniMed™ 780G	Pump
+a-sup-main	MMT-1886XCF	1	None	MiniMed™ 780G	Pump
+a-sup-main	MMT-9999XZZ	0	None	--	None

@@ -128,6 +128,25 @@ SIMPLERACC  SIMPLERACCOLID  NMX7  CC840  CC880  NMX8  INSTINCT  EAGLE
 > is why so many suffixed `MMT-` variants are nameable at all, and why the four absent `SKU-` rows
 > are the only thing standing between the tail codes and a name
 > [source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md §2, §4, §6].
+>
+> **⚠ Correction / extension (2026-12-05, area BH; 0 requests).** The "never `PUMP`" sentence
+> above is true of the **export `AI` only**, not of the bundle. Both digest-asserted builds
+> also export `dZ`, which flattens `Object.entries(I.PUMP)` (plus `StandaloneCGM` and
+> `InsulinDelivery`, **not** `SENSOR`), and `Mk`, a plain `H[U]` lookup on that flattened map;
+> they are called at bytes **3 295 937 → 3 295 975** (clinic A) and **3 097 861 → 3 097 899**
+> (support B). A second reader of the **static** table needs no config at all:
+> `checkDeviceModel` iterates every section (`for(const s in table) if(table[s][code]) return
+> 83562.B[s]`), and `83562.B.PUMP === "Pump"`; its definition is at byte **2 961 343 / 3 357 058**
+> and its call inside `generateReport` at **2 958 750 / 3 354 465**. All four long keys are in
+> `PUMP` once per body (A bytes 3 001 658 / 3 001 819 / 3 001 980 / 3 002 062; B bytes
+> 2 803 501 / 2 803 662 / 2 803 823 / 2 803 905), so each is **reachable in both builds**:
+> `AI` returns **null** (OBSERVED), `checkDeviceModel` returns the label **`Pump`** (OBSERVED),
+> and `dZ`→`Mk` yields **`MiniMed™ 780G`** if the runtime `deviceModelMapping` carries those
+> rows (INFERRED — it is populated from an authenticated profile, which was not read).
+> Controls: `MMT-5100JC1` resolves through `AI` to `Synergy Sensor` via the 8-char prefix,
+> while the fabricated `MMT-9999XZZ` returns null/`--` on both readers — so the verdicts are
+> lookups, not a broken instrument. **No lazy chunk was read and none is claimed.**
+> [source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md §1–§7]
 
 A second key of the same document corroborates the marketing name:
 
@@ -547,6 +566,44 @@ Two corrections to the alias-table picture above fall out of this:
 
 Full field-level detail, including the decode of `referenceGUID` and the retention
 bracket: [source: findings-log/2026-11-28-alarm-semantics/FINDINGS.md].
+
+### Which of the 14 wire fields the patient client reads (2026-12-05, area BM)
+
+SOURCE-OBSERVED, from two digest-asserted local artefacts — lazy chunk
+`6746.c6795ff7e9ff468d.js` (`eee8093c…`, 101,594 B) and eager patient
+`main.6595daf83bd6d4b1.js` (`0fb4fbd4…`, 3,417,255 B) — **0 requests of a 0
+cap**. Both digests were asserted *before* the bodies were read
+[source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md §1].
+
+The client's transform binds `const O=i.lastAlarm` and reads **5 of the 14**
+wire members: `code` (`:1:76337`, `:1:76415`, plus two integrity checks at
+`:1:83465`/`:1:83545`), `datetime` (five reads at `:1:75892`–`:1:76134`, plus
+`:1:83567`), `type` (`:1:76441`), `flash` (`:1:76490`, plus `:1:83608`) and
+`kind` (`:1:76265`, on the `isGuardian` branch). All sites are in
+`6746.c6795ff7e9ff468d.js`; the eager bundle contains `lastAlarm` **0** times.
+
+**Not read by the client in these two artefacts — 9 of 14:** `instanceId`,
+`messageId`, `sg` (19 chunk hits, all `lastSG.sg`/`sgs[].sg`/`sgBelowLimit` or
+the `msgType` substring), `pumpDeliverySuspendState`, `referenceGUID`,
+`relativeOffset`, `pnpId`, `alertSilenced`, `version` (0 chunk hits; 171 eager
+hits, none in a `lastAlarm` context). There are **0** computed-key reads
+(`O[`/`lastAlarm[`) in the chunk, so the negatives are not an artefact of a
+different access shape. Generic-token hits such as `VBU({type:r})`,
+`:first-of-type`, `xAxis:{type:"datetime"}`, `typeof` and
+`encodeURIComponent` are definitions or substring false hits, not wire reads
+[source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md §2–§3].
+
+**DP's four-field model is WRONG for the wire, not a subset.** All four of its
+names are client reads, but `type` was never observed on a live payload (the
+role is spelled `kind`) and `info` never appeared at all, while the client also
+reads `datetime` and `kind`. `flash` is read and integrity-checked yet absent
+from the 5 observed payloads — "client reads it" and "pump sends it" are
+different axes [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
+§4]. `version: 1` and `pnpId: "1.3"` remain **uninterpreted**: neither token
+appears in the chunk in a `lastAlarm` context, so this artefact supplies no
+meaning for either [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
+§5]. The negatives are scoped to two bodies; the whole-corpus sweep is
+successor **BO** (INFERRED).
 
 ## The field name: reported by three clients, observed on no response
 
