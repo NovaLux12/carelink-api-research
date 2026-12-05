@@ -165,6 +165,11 @@ is exactly why a matcher that greps for those two strings misses the device enti
 > different tables, both partial. Nobody should conclude the portal table is
 > authoritative [source: findings-log/probe-2026-10-08/PUBLIC-CONFIG-FINDINGS.md].
 
+### The patient reports route reaches the second `mapDeviceModelName` (area BJ, 2026-12-05)
+
+**SOURCE-OBSERVED (static, 0 of a 0 cap — no `GET`, no `OPTIONS`).** The richer naming function area AU found in lazy chunk `7187` is not orphaned. The eager patient bundle at the recomputed `0fb4fbd4…` digest carries
+`{path:bi.S.REPORTS,loadChildren:()=>Promise.all([i.e(2076),i.e(7187)]).then(i.bind(i,47187)).then(D=>D.ReportsModule),…}` at byte **2 161 615**: selector `reports` (byte 1 532 305) → chunk id `7187` (byte 2 161 674) / module id `47187` (byte 2 161 691) → `loadChildren` → `ReportsModule` (byte 2 161 716). The route lives in a shared child array that is mounted under a parent in **both** branches of `Jc=pn.c.csrEnabled?wg:…` (byte 2 174 095), so the edge is **not gated on `csrEnabled`**; the `Gd` resolver (byte 2 165 734) supplies `deviceModelMapping` on the *parent* in both tables (bytes 2 166 205 / 2 174 149), not on this route. The `shortName` fallback can render where the eager copy returns `null`: the committed mapping table has four deployment/country rows for `MMT-5420` whose `shortName` is `Instinct™ Sensor` with `dataCalendar` absent, so the chunk's chain returns that label while the eager caller keeps the raw alias. **INFERRED:** that a report segment's `deviceModel` is ever `MMT-5420` — this pass observed no live segment. [source: findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md §4–7]
+
 ## Why family matching is unreliable
 
 The patient portal's main bundle is served at the **domain root** of

@@ -3624,7 +3624,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 57 closed**
+**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 58 closed**
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3636,7 +3636,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved at that head; the 2026-12-05 BH close re-derived the live figures to **12 open plus 57 closed**, and
+**Amendment (2026-11-11, from area AY's close).** The count moved at that head; the 2026-12-05 BH close re-derived the live figures to **12 open plus 58 closed**, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
@@ -3662,6 +3662,11 @@ carried no `### AZ.` heading before this PR, and pool lane AT was explicitly res
 This PR's AZ is the **bare-collection `OPTIONS` portability** question; AY's intended successor
 question stays unnamed. The older sentences are preserved as written; the id now resolves to
 this area, and that is a mismatch, not an agreement.
+
+**Amendment (2026-12-05, from area BJ's close on claim #264).** BJ closed **positive on
+reachability and negative on both gating readings** at 0 requests; its successor **BR** was minted,
+so `### ` headings stay at **12** and the Closed table rises to **53**. Both live count sentences
+above were re-derived, not inherited; the config.yml `about:` list was re-derived with them.
 
 The authoritative figures are whatever `python3 scripts/research-checks.py` prints — the two
 numbers above are quoted from its output at this head, not computed here.
@@ -4418,43 +4423,38 @@ form on the patient side) is evidence about the *patient* plane, not the clinic 
 
 ---
 
-### BJ. Is the chunk-local `mapDeviceModelName` reachable from a router entry — and does its `shortName` fallback render a label the eager path drops?
+### BR. How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both?
 
-**What is known (OBSERVED).** Area AU swept all 211 patient lazy chunks on `carelink.minimed.eu`
-on their emitted names and found **two implementations of one function**. The eager bundle's
-version takes the mapping as a parameter and returns `features.dataCalendar` or `null`; lazy
-chunk `7187.87daa49216a1a9ef.js` (117 821 B, `a0017511…`) re-implements it at offset 80 246
-with **arity 1**, reading `this.deviceModelConfig` (bound at offset 83 184 to
-`this.userService.deviceModelMapping`), and its fallback chain is
-`features.dataCalendar` → **`shortName`** → the raw model code. `shortName` is **1 hit in all
-211 bodies**, inside that function [source:
-findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md §5]. The corpus carries **no**
-`7896[0-9]` SKU tail (`sku_like = 0` of 211) and **no** `model-mapping` literal — so the
-naming question is closed on this corpus and this is what is left of it.
+**What is known (SOURCE-OBSERVED, static).** Area BJ tied chunk `7187`'s second `mapDeviceModelName`
+to the eager `reports` route (byte 2 161 615) and confirmed the two implementations differ at
+exactly one fallback link: the chunk returns `features.dataCalendar || shortName || t`, the eager
+copy returns `features.dataCalendar || null` and its caller keeps `an.deviceModelAlias`
+[source: findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md §4–6]. Area AM's
+committed `instinct-model-mapping.tsv` holds 124 deployment/country rows from the live
+`model-mapping/{US,GB,DE}` documents; `shortName` is populated on 124 and `dataCalendar` on 120.
+The 4 rows with `shortName` set and `dataCalendar` absent are all `MMT-5420` (`Instinct™ Sensor`)
+[source: findings-log/2026-11-11-area-am-instinct-name-hunt/instinct-model-mapping.tsv]. So a label
+difference is possible on committed data, but whether it is exhaustive — or whether any row has
+**both** fields with different values, which would also split the two implementations — was not
+measured.
 
-**What is missing.** Whether the chunk copy is reachable at all, and if so whether that route is
-one the eager copy cannot serve. The eager copy is called at byte 581 419 from the `CommonCore`
-graph path; the chunk copy is called at 74 109 / 77 084 / 80 015 inside one report-graph
-component that is **not** in the eager bundle. So the two are in different code regions, and
-nothing yet ties the chunk's component to a router entry.
+**What is missing.** A row-level census: per deployment/country/code, which of the three branches
+the chunk takes and which the eager copy takes, including the `both`-set-and-different case. That
+settles whether `MMT-5420` is the only code on which the two paths disagree and gives the exact
+labels each would render, instead of extrapolating from one code.
 
-**Blocker:** **nobody has run the pass, and it needs no requests.** Chunk `7187` and the eager
-bundle are both already on disk with committed digests, and area S4 proved this corpus supports
-control-flow recovery at 0 requests. What stops it is not access — it is that AU was scoped to a
-census and stopped at one, and the follow-up is a different method (selector → module id →
-`loadComponent`/`loadChildren` edge in the eager router).
+**Blocker:** **none — 0 requests.** The TSV is committed and the branch order is quoted in BJ's
+log; what stops the answer is that AM's extract wrote columns (`shortName`, `dataCalendar`) without
+classifying them into the two functions' branch order.
 
-**Closes when:** a static pass (a) names the router path, or the absence of one, that reaches
-chunk `7187`'s component, quoting the `loadChildren`/`loadComponent` edge and its byte offset in
-the eager bundle, **and** (b) states whether that path is gated on `csrEnabled` or on the
-`deviceModelMapping` resolver `Gd`. **A negative counts** — "chunk 7187's component has no
-router edge in the eager bundle" is a complete answer and it closes the two-label question.
+**Closes when:** an offline re-read publishes the counts (rows taking `dataCalendar`, rows taking
+`shortName`, rows falling through to raw code, rows with both set) and the list of codes in each,
+with the label each implementation returns. **A negative counts** — "no row has both set and
+different" or "`MMT-5420` is the only shortName row" is a complete answer.
 
-**Assumptions (INFERRED):** that the chunk copy is a *separate* implementation rather than the
-same function moved by a build step. The reasoning is that both appear in the same shipped tree
-with different arity, different property-test spelling and different fallbacks, and a minifier
-does not change arity; the assumption this rests on is that no build step in this tree rewrites
-one call site into the other, which AU did not test.
+**Assumptions (INFERRED):** that a report segment's `deviceModel` is drawn from this same mapping
+document, and that `features.dataCalendar` is the field the eager caller reads — BJ observed no
+live segment and did not exercise either function at runtime.
 
 ---
 
@@ -4480,6 +4480,7 @@ being superseded — never silently. Letters are not reused.
 
 | Area | Closed | Verdict | Evidence | Closed by |
 |---|---|---|---|---|
+| BJ — is the chunk-local `mapDeviceModelName` reachable from a router entry — and does its `shortName` fallback render a label the eager path drops? | 2026-12-05 | **Positive on reachability; negative on both gating readings, positive on the fallback.** The eager patient bundle at the recomputed `0fb4fbd4…` digest names the edge `{path:bi.S.REPORTS,loadChildren:()=>Promise.all([i.e(2076),i.e(7187)]).then(i.bind(i,47187)).then(D=>D.ReportsModule),…}` at byte **2 161 615** — selector `reports` (1 532 305) → chunk id `7187` (2 161 674) / module id `47187` (2 161 691) → `ReportsModule` (2 161 716). The route is in the shared `th` child array mounted under a parent in **both** branches of `Jc=pn.c.csrEnabled?wg:…` (2 174 095), so it is **not gated on `csrEnabled`**; `Gd` (2 165 734) resolves `deviceModelMapping` on the *parent* in both tables (2 166 205 / 2 174 149), not on this route. The chunk's `shortName` branch **can render** where the eager copy returns `null`: 4 committed deployment/country rows for `MMT-5420` have `shortName` = `Instinct™ Sensor` with `dataCalendar` absent. **SOURCE-OBSERVED (static), 0 of a 0 cap** — no `GET`/`OPTIONS`, no network; positive control the eager call site at byte 581 419, negative control a fabricated module id returning 0 hits as absence. Chunk digest `a0017511…` asserted from K/AU (body not committed), eager digest recomputed on disk. **INFERRED:** that a report segment's `deviceModel` is ever `MMT-5420`. Successor **BR** | [findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md] | #264 |
 | BH — do the four `PUMP` codes longer than 8 characters ever get a name, given the resolver reads only `SENSOR` and `StandaloneCGM`? | 2026-12-05 | **Split: NEGATIVE on the resolver, POSITIVE on reachability in both builds.** Both digests asserted before extraction: clinic A 3 397 615 B `2a7fa8e7…`, support B 3 410 666 B `a054555a…`. **10 export call sites per build (20 total)** from 3 importing modules each — A `r(1287)` at bytes 2 952 146 / 3 290 770 / 3 325 483; B at 3 092 694 / 3 127 407 / 3 347 861 — enumerated in `call-sites.tsv`. Export `AI` (at byte 55 732: `const R=` in build A, `const j=` in build B — corrected in a dated section of the log) reads `SENSOR[U]`, `SENSOR[U.slice(0,8)]`, `StandaloneCGM[U]`, `StandaloneCGM[U.slice(0,8)]` and **never `PUMP`**, so all four keys → **null**. But `dZ` flattens `Object.entries(I.PUMP)` at A byte 3 295 937 / B 3 097 861, and `Mk` looks up that map at A 3 295 975 / B 3 097 899; and the **second reader** `checkDeviceModel` iterates every section of the static table through `97298.Zc → 42205.Zc → 68462.Z` (method at A 2 961 343 / B 3 357 058, call inside `generateReport` at 2 958 750 / 3 354 465), returning `83562.B.PUMP === "Pump"` for each. All four keys sit in `PUMP` exactly once per body (A bytes 3 001 658 / 3 001 819 / 3 001 980 / 3 002 062; B 2 803 501 / 2 803 662 / 2 803 823 / 2 803 905). Applying `dZ`→`Mk` to the extracted table gives `MiniMed™ 780G` for each — **INFERRED** for the runtime because `configState.deviceModelMapping` comes from an unread authenticated profile. Controls: `MMT-5100JC1` → `Synergy Sensor` via `AI`'s 8-char prefix; fabricated `MMT-9999XZZ` → null/`--` on both readers, 0 literal hits in both bodies. **0 of a 0 cap**, no GET/OPTIONS/POST/network, `results.jsonl` empty because no request was sent; ≥2 s same-host rule vacuous at zero requests. **Not claimed:** any lazy-chunk reader (none read), a rendered clinician view of `"Pump"`, or a runtime config value. Successor **BP**. One source — the two vendor builds | [findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md] | #262 |
 | BM — why does `lastAlarm` carry **14** wire fields when the client parser models **4**, and which of the extra fields does the client read? | 2026-12-05 | **Closed: 5 of 14 wire fields are read by the client, 9 are not, and DP's 4-field shape is WRONG for the wire rather than a subset.** SOURCE-OBSERVED over two digest-asserted local bodies (lazy chunk `6746` `eee8093c…`, 101,594 B, and eager patient main `0fb4fbd4…`, 3,417,255 B; both asserted before any content was read). Reads with `file:line`: `code` at `6746…:1:76337`/`:76415`/`:83465`/`:83545`; `datetime` at `:1:75892`/`:75908`/`:75957`/`:75997`/`:76134`/`:83567`; `type` at `:1:76441`; `flash` at `:1:76490`/`:83608`; `kind` at `:1:76265`. No read: `instanceId`, `messageId`, `sg` (as an alarm member), `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`, `version` — seven are 0 raw hits in both bodies, `version` 0 in the chunk, and `sg`'s 19 chunk hits are `lastSG`/`sgs`/`sgBelowLimit`/`msgType`; the eager bundle has 0 `lastAlarm` occurrences at all. Generic-token hits (`e.$C({type:r})`, `:first-of-type`, `xAxis:{type:"datetime"}`, `typeof`, `encodeURIComponent`) are definitions or false hits, not reads, and `O[`/`lastAlarm[` are 0 (the three illustrative columns were corrected in a dated section of the log after verification). **DP verdict:** all four of its names are client reads, but `type` was never observed on a live payload (role spelled `kind`) and `info` never appeared, while the client also reads `datetime` and `kind`; `flash` is read and integrity-checked yet absent from area BD's 5 payloads, so client-read and wire-present are separate axes. **`version: 1` and `pnpId: "1.3"` are explicitly uninterpreted** — neither has a definition in these artefacts. **0 of a 0 cap**, no GET/OPTIONS/POST or network of any kind, no `results.jsonl` by design, offline `audit.py`/`census.json` with fail-closed digest checks. Negatives are scoped to two bodies, not the client fleet; whole-corpus sweep is successor **BO**. INFERRED, stated: static grep cannot see a computed access, and digest match proves bytes rather than provenance | [findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md] | #261 |
 | BE — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too? | 2026-12-05 | **Closed on the negative — co-presence is not a v13 artefact in this sample.** At both served bases, `v13` and `v11`, on `clcloud.minimed.com` and `clcloud.minimed.eu`, the two keys co-vary on every `CP[]` entry: 19 entries this pass, 0 carrying one key without the other, including the load-bearing `.eu` `v11/android/3.6` cell — a **different** 20 345 B document (`a8acd4223ab8` tail-erased, re-deriving the matrix's `v11` document) that still carries both keys on all three entries. Base `v2` serves no document on either host (`403 MissingAuthenticationTokenException`, 42 B, `f249b63cb2fc…`), so it gives no key verdict. With AO/AH's 67 `v13` entries: **86 entries across three bases, 0 lone keys** — one lane, one ledger, one author, no strength word. **Kept apart as required:** key co-variation is answered; the guard's **runtime inertness is NOT established** — that needs a `carelink-bridge` run, not a `GET`. **14 of a 14 cap**, GET only, `sleep 2.5` inside the per-host flock, controls first, 0 failures/retries; kernel header-mtime spacing floor **2.712 s** (`.com`, 7 gaps) / **2.636 s** (`.eu`, 5 gaps), **0 of 12 under 2.5 s**. ⚠ Two harness defects disclosed rather than smoothed over in the log §1a: a projection `AttributeError` lost the controls' bodies and a recovery re-run overwrote rows 3–14, so `t_sent` is unrecoverable and only 12-character digest prefixes are claimed. No pin added (8 cells per gate). Successor: **BN** (the literal `UseSSOConfiguration` value at `v11`, 1 bounded GET). | [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md] | #256 |
