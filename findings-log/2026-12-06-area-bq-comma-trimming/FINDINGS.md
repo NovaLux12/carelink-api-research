@@ -107,3 +107,31 @@ Simulated inputs, **not observed wire values**. `V=[]` for every case (no `devic
 - `docs/11-suggested-research-areas.md` — close BQ into the dated Closed table and mint `### BZ.` at BQ's heading
 
 No change to `config.yml`, `README.md`, `regression/hurl/`, or the two blockquoted count sentences in `docs/11`.
+
+## Correction (2026-12-06) — three prose counts from the generated table
+
+A fresh-context `carelink-verifier` CONFIRMED the resolver hazard, the 62-row
+simulation and the seven BI controls, but found three sentences that contradict
+`simulation.tsv` and the committed builds. The originals stay visible above;
+corrected readings follow.
+
+1. **§4 table, claim's suggested pair.** "**1 of 2 by lookup**, 0 visible — both
+   keys name `Instinct™ Go` and `new Set` dedupes them" is internally false:
+   both `SKU-78954-01` and `SKU-78956-01` are real table keys and resolve whole
+   (`code_dropped=0` on all six rows in `simulation.tsv`). Corrected:
+   **0 of 2 dropped by lookup**; the single visible string is `Set` dedupe of
+   two identical display names.
+2. **§4 classification.** "Counterfactual per-item trimming removes all four
+   drops" overstates it. Per-item trimming removes exactly the **two whitespace
+   drops** (`comma-space`, `trailing-space`); the claim-pair case is unchanged
+   under both shipped and counterfactual logic, and clean-comma never drops.
+   Corrected: **two lookup drops removed**, not four.
+3. **docs/01 synthesis.** "the only `sensorModel` → resolver call passes
+   `.split(",")`" is too broad: the `AI` call BI traced is one such path, and
+   `(0,w.U4)` at byte 3 296 802 in build A passes `sensorModel.split(",")` as
+   `j` → `P`'s `I` as a **second** untrimmed path (raw byte at 3 296 885).
+   Corrected: **two** untrimmed `sensorModel` → `P` paths (`AI`, `U4`).
+
+No digest, offset, control, simulation row, cap figure or the conditional hazard
+verdict changed. No request was sent.
+
