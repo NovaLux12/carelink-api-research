@@ -4706,6 +4706,29 @@ literal as "read" from a minified call site is decidable offline. No runtime cla
 accounts for a `bolusAmount` read/render census. **Labelled:** all code facts are
 SOURCE-OBSERVED through dated logs; all runtime readings INFERRED.
 
+> **Support note (2026-12-06, claim #298) — CE REMAINS OPEN.** An offline,
+> digest-asserted census over the two **uncommitted local** client bodies
+> (`patient-main.js` `0fb4fbd4…`, 3,417,255 B; chunk `6746.c6795ff7e9ff468d.js`
+> `eee8093c…`, 101,594 B; both digests asserted before reading) counts
+> `bolusAmount` **0 / 0** in those two bodies, `dataValues` **0 / 0** and
+> `maxAutoBasalRate` **0 / 0**. Controls worked: `unfilteredEventMarkers` **7**
+> in the chunk (read site at byte 70,907, assignment at 77,961) and
+> `AUTO_BASAL_DELIVERY` **2** there, both in the enum definition at bytes
+> 65,511 / 65,532 — enum names, not a render; a fabricated token returned **0**.
+> So neither local body names `bolusAmount` in a schema, read or render context:
+> there is no line to classify. **OBSERVED-of-local-artifact**, not OBSERVED of
+> a live response or of any committed corpus. A companion REA 7.0.0 summary pass
+> was **PARTIAL** — `1/2` sources not semantically examined, `16259` semantic
+> unknowns, `truncated=true`, with REA's own "Graph coverage is incomplete;
+> unavailable facts remain explicit and must not be read as absence" — so the
+> byte census carries the negative and REA does not certify completeness. This
+> narrows CD's unread-body gap but **does not close CE**: CE's close condition
+> is a census over *committed* bodies, and repo rules forbid committing raw
+> captures. No area count, closed row or new area changes. **0 of a 0 cap**,
+> methods none, delay vacuous; 0 REA/vendor requests, no token exchange, no
+> amounts, identifiers or glucose values committed.
+> [source: findings-log/2026-12-06-area-ce-local-body-support/FINDINGS.md]
+
 
 ## Closed areas
 
