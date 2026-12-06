@@ -4741,9 +4741,9 @@ amount tokens (`bolusAmount`, `dataValues`, `maxAutoBasalRate`, `insulinUnits`,
 both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and the
 7 `unfilteredEventMarkers` hits resolve to two consumers that read only `index`,
 `type`, `value`, `deliverySuspended` (OBSERVED on the local body, not a live
-response; the dated v13-envelope log carries the live structure as SOURCE-OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
+response; the dated v13-envelope log carries the live structure as OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
 model is recorded in an **uncommitted live `POST display/message` capture** whose
-which is not in this repo (OBSERVED, live response recorded through the dated log; one source).
+body is not in this repo (OBSERVED, live response recorded through the dated log; one source).
 No client-side producer of that structure is reachable from the two bodies. REA is
 explicitly **PARTIAL**: `application.status=partial, truncated=false`,
 `semantic.status=partial, truncated=true`, **`16259 semantic_unknowns`**, 1 of 2
