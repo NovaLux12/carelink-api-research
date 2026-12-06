@@ -493,3 +493,35 @@ findings-log/probe-2026-10-08/AUTH-TENANT-FINDINGS.md].
 | Portal 200-for-everything | `carelinkhp.minimed.eu` returns **200 + `text/html` + exactly 5518 bytes** for every unknown path. Discriminate on `Content-Type`, never on status code — filtering on status alone would have stored 225 copies of `index.html` and reported a clean chunk sweep |
 | `*.carelink.{eu,com}`, `*.clcloud.eu` | **wildcard parking DNS**: a random string resolves and all 302 to a parked page. 49 collected names are false positives; never report one as a vendor asset |
 | Internal hostnames in CT logs | recorded and redacted to `<service>.<internal>.minimed.<tld>` — the finding that CT logs leak internal infrastructure names survives, the names do not |
+
+## 2026-12-06 — area BC: `hcp/patients/` answers an absent child at **depth 2** with the plain `/hcp/` `404`
+
+**OBSERVED.** Four anonymous `GET`s in one run: the fabricated child `hcp/patients/zz-bc3-absent-3141`
+at depth 1 and the same name with `/zz` at depth 2, on `carelink.medtronic.eu` and
+`carelink-support.medtronic.com`. All four answered **`404`, 0 bytes, no `Content-Type`**, no
+`Allow`, `curl_exit` 0. The verdict is read against controls established in the same two-host
+environment by area AR — `/hcp/<absent>` → `404` and `/hcp/configuration/<absent>` → `405` with
+`Allow: POST, OPTIONS` — which this four-cell pass adopts rather than re-sends, plus the depth-1
+`patients` cell sent first on each host as the near control for depth 2
+[source: findings-log/2026-12-06-area-bc-patients-depth2/FINDINGS.md §2–§3]. So the absence shape
+area AQ measured at depth 1 under `patients` also holds at depth 2 on these hosts, and area AR's
+"three subtrees 404 at both depths" result now has a fourth subtree on the same two hosts.
+
+**What this does not say.** One fabricated name at two depths on two hosts is not a statement
+about other names or about depth 3–4; it also says nothing about the 17 routed `405` routes area
+AQ found inside this subtree, which remain route-specific, or about any host outside these two
+[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5]. **No mechanism is
+claimed for the `/hcp/configuration/` `405` exception.** No unauthenticated `GET` and no shipped
+client file separates a handler mounted on that prefix from a rewrite rule that special-cases it;
+area AN reached the same limit for the `/hcp/` boundary and area AR for `configuration` itself
+[source: findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md §6;
+source: findings-log/2026-11-11-area-ar-third-subtree/FINDINGS.md §5]. **INFERRED**, and stated as
+a limit rather than filled in: the deployment configuration that would decide it is neither served
+publicly nor present in the bundles, so it was not probed for.
+
+**Accounting.** **4 of a 4 GET cap**, 0 revisions, no POST/OPTIONS/token/cookie/patient id, sleep
+**2.5 s** inside a per-host `flock`; same-host gaps 2, `t_sent` floor **2.693 s** and kernel
+body-write-mtime floor **2.678 s**, 0 under 2.5 s on either clock and no impossible negative
+durations. Successor **BT** asks whether an absent sibling at depth 4 under
+`hcp/patients/otc-linking/code/` also `404`s while the recorded `email/send` leaf still `405`s —
+the depth AQ's nested routes were never controlled at.
