@@ -1,0 +1,48 @@
+{
+  "area": "CB \u2014 marker gap semantics, repeated capture",
+  "capture_rule": "two read-only fetchDisplayMessage calls via carelink-bridge CareLinkClient.fetch(); dataPath=cumulus; only marker type + minute bucket emitted; no glucose values, device identifiers, serials, tokens or insulin amounts committed",
+  "captures": [
+    {
+      "capturedAt": "2026-12-06T09:07:40.937Z",
+      "markerCount": 170,
+      "autoBasalCount": 148,
+      "typeCounts": {
+        "AUTO_MODE_STATUS": 1,
+        "AUTO_BASAL_DELIVERY": 148,
+        "MEAL": 3,
+        "LOW_GLUCOSE_SUSPENDED": 1,
+        "INSULIN": 17
+      }
+    },
+    {
+      "capturedAt": "2026-12-06T09:17:09.855Z",
+      "markerCount": 172,
+      "autoBasalCount": 150,
+      "typeCounts": {
+        "AUTO_MODE_STATUS": 1,
+        "AUTO_BASAL_DELIVERY": 150,
+        "MEAL": 3,
+        "LOW_GLUCOSE_SUSPENDED": 1,
+        "INSULIN": 17
+      }
+    }
+  ],
+  "interval_minutes": 9.5,
+  "comparison": {
+    "counting_rule": "set of AUTO_BASAL_DELIVERY timestamp minute buckets (first 16 chars of ISO timestamp) per capture",
+    "buckets_capture_1": 148,
+    "buckets_capture_2": 150,
+    "added_in_capture_2": [
+      "2026-12-06T09:04",
+      "2026-12-06T09:09"
+    ],
+    "removed_in_capture_2": [],
+    "net_change": 2
+  },
+  "verdict": "OBSERVED: markers are appended into earlier gaps between captures; no marker was removed. A gap at time T is therefore not evidence of zero delivery \u2014 it may be a slot not yet populated. This does NOT settle whether a permanently absent slot means zero or unlogged delivery; it only refutes reading a present gap as final.",
+  "limits": [
+    "two captures, ~9 min apart, one account",
+    "minute-bucket granularity only; amounts deliberately not committed",
+    "no claim about cycle width, no claim about permanently missing slots"
+  ]
+}
