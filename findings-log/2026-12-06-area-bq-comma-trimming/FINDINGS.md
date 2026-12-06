@@ -135,3 +135,18 @@ corrected readings follow.
 No digest, offset, control, simulation row, cap figure or the conditional hazard
 verdict changed. No request was sent.
 
+## Correction (2026-12-06) — claim-pair row count and a stray parenthesis
+
+The same scoped round found two cosmetic leftovers from the correction above.
+The corrected values themselves are unchanged:
+
+1. The clause "`code_dropped=0` on **all six rows** in `simulation.tsv`" is a
+   subset count stated as the file's count. Re-derived from the committed TSV:
+   **12 claim-pair rows in the file (6 per build)**, all with `code_dropped=0`;
+   the counting rule is the `case=claim-pair` field grouped by `build`. The
+   verdict "0 of 2 dropped by lookup" is unaffected.
+2. `docs/01-hosts-and-estate.md:293` had a dangling `)` after the rewrite; it
+   is removed in this pass.
+
+No measurement, digest or verdict moved; no request was sent.
+
