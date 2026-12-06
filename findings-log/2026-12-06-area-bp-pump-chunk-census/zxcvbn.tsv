@@ -1,0 +1,6 @@
+body	token	hits	classification	first_offset	evidence
+a-hp-main	78963	11	zxcvbn_digit_run	208746	irgin,overlord,pebbles,sundance,emerald,doggy,racecar,irina,element,1478963,zipper,alpine,basket,goddess,poison,nipple,sakura,chichi,huskers
+a-hp-main	78965	2	zxcvbn_digit_run	214899	r,camels,iguana,looker,pinkfloy,moloko,qwerty123456,dannyboy,luckydog,789654,pistol,whocares,charmed,skiing,select,franky,puppy,daniil,vladi
+a-sup-main	78963	11	zxcvbn_digit_run	208746	irgin,overlord,pebbles,sundance,emerald,doggy,racecar,irina,element,1478963,zipper,alpine,basket,goddess,poison,nipple,sakura,chichi,huskers
+a-sup-main	78965	2	zxcvbn_digit_run	214899	r,camels,iguana,looker,pinkfloy,moloko,qwerty123456,dannyboy,luckydog,789654,pistol,whocares,charmed,skiing,select,franky,puppy,daniil,vladi
+6746	MMT-<any>	15	literal_array	44051	MMT-1800,MMT-1801,MMT-1805,MMT-1809,MMT-1810,MMT-1811,MMT-1812,MMT-1817,MMT-1818,MMT-1818A,MMT-1818B,MMT-1880,MMT-1881,MMT-1882,MMT-1883

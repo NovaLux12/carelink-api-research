@@ -1173,3 +1173,45 @@ unauthenticated `GET` of an already-published path shape, so this is not a
 disclosure. Successor **BV** asks whether the 109/99 split tracks host or base,
 offline over committed ledgers at 0 requests
 ([source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §5]).
+
+## 14. 2026-12-06 (area BP) — the four long `PUMP` keys on the client plane, and a digest-only corpus
+
+Area BH left two open halves: the resolver `AI` never reads `PUMP`, but `dZ` and
+`checkDeviceModel` do. The second half of area BP's question — whether `"Pump"` is the
+only label the shipped clients can produce for `MMT-1884XCU`, `MMT-1885XCE`,
+`MMT-1886XCE`, `MMT-1886XCF` — is **closed negative from BH's committed code reading**:
+`dZ` flattens `Object.entries(I.PUMP)` and `Mk` looks up the flattened map, yielding
+`MiniMed™ 780G` for all four (OBSERVED for the code path and the table rows; **INFERRED**
+only that the runtime `configState.deviceModelMapping` carries the keys — it is populated
+from an authenticated profile that no 0-request pass read)
+([source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md] §4–§6). No lazy
+chunk was needed to settle this half, and it corrects any reading that "`"Pump"` is the
+only label" describes the shipped client as a whole.
+
+The first half cannot be closed at 0 requests, and the reason is a correction to the
+area's own premise. `docs/11` §BP stated that AU's 211 patient chunk bodies were "already
+on disk with committed digests". AU records the opposite: *"Bodies are not committed.
+Digests, sizes and the census are; the bytes are not"*
+([source: findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] §6). Re-measured
+here: **1 of 211 bodies is present as a digest-asserted local copy
+(`6746.c6795ff7e9ff468d.js`, `eee8093c…`), 210 are absent**. A zero over one body is not
+a 211-body negative; the chunk half is **INCONCLUSIVE / BLOCKED**, not answered no
+(compare `docs/11` §BO, which names the same defect). All four keys are **0 in three
+separated forms** — quoted pair, `MMT-` literal, bare code — in the patient eager bundle
+(`0fb4fbd4…`) and in chunk `6746`, while each has **exactly 1 quoted-pair hit per key in
+each clinic build** at the `68462` `PUMP` rows already recorded by BH. The fabricated
+`MMT-9999XZZ` has **0 hits in 12 form×body cells**, and chunk `6746` names **15 other
+`MMT-` codes** in a literal array at byte 44 051 — so the census is proven able to see
+`MMT-` literals in a lazy chunk before its zeros are trusted. The zxcvbn false-hit class
+is separated by enclosing identifier: `78963`/`78965` are comma-separated password-list
+digit runs (11 and 2 hits in each clinic build), not device codes
+([source: findings-log/2026-12-06-area-bp-pump-chunk-census/FINDINGS.md] §2–§4).
+
+**Accounting.** **0 of a 0 cap** — no GET, no OPTIONS, no POST, no token, no network;
+the ≥ 2 s same-host delay rule is vacuous at zero requests and there is no request ledger
+by design. AU's 211-row population and all four local bodies were digest-asserted before
+extraction, with a fail-closed exit 4 on `MOVED` (**OBSERVED** of committed rows and
+bytes; **INFERRED** that the absent 210 bodies would behave like the one present body —
+the assumption that makes the successor worth claiming). Successor **BY** asks the same
+question of the clinic plane's 225 chunks, with the missing-bodies blocker stated rather
+than smoothed over.

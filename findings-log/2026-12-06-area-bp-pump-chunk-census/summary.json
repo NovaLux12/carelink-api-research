@@ -1,0 +1,11 @@
+{
+  "requests": 0,
+  "cap": 0,
+  "au_population": 211,
+  "au_bodies_present_locally": 1,
+  "au_bodies_absent_locally": 210,
+  "bodies_asserted_and_censused": 4,
+  "positive_control": "4/4 keys quoted_pair in both clinic builds",
+  "negative_control": "MMT-9999XZZ 0 in all forms in all bodies",
+  "lazy_matcher_control": "6746 has 15 distinct MMT- literals"
+}

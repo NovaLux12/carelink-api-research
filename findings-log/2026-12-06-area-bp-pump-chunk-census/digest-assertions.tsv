@@ -1,0 +1,5 @@
+label	path	expected_sha256	actual_sha256	bytes	verdict	pin_source
+a-hp-main	/home/jack/projects/carelink-api-research/.loop/av-scratch/a-hp-main.b	2a7fa8e7af519c2b493caf62c00b46c5e75a357048444dbf7abff6136bfc02ba	2a7fa8e7af519c2b493caf62c00b46c5e75a357048444dbf7abff6136bfc02ba	3397615	PASS	BH §1 / AV seq 2
+a-sup-main	/home/jack/projects/carelink-api-research/.loop/av-scratch/a-sup-main.b	a054555a0f22176ecb51d8f6439680a394e2be5e889494bec5004c93be28c954	a054555a0f22176ecb51d8f6439680a394e2be5e889494bec5004c93be28c954	3410666	PASS	BH §1 / AV seq 5
+patient-main	/home/jack/projects/carelink-api-research/.loop/av-assets/patient-main.js	0fb4fbd483b5f5d21320ffc595e1befad999eac170d1e7d484fd1c9b09c8ebaa	0fb4fbd483b5f5d21320ffc595e1befad999eac170d1e7d484fd1c9b09c8ebaa	3417255	PASS	AU §Method control 3
+6746	/home/jack/projects/carelink-api-research/.loop/av-assets/6746.c6795ff7e9ff468d.js	eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9	eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9	101594	PASS	BM §2 / DP seq 2

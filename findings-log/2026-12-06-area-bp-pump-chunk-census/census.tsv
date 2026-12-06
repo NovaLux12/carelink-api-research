@@ -1,0 +1,61 @@
+body	key	form	hits	first_offset	classification
+a-hp-main	MMT-1884XCU	quoted_pair	1	3001657	literal
+a-hp-main	MMT-1884XCU	prefixed	1	3001658	literal
+a-hp-main	MMT-1884XCU	bare	1	3001662	literal
+a-hp-main	MMT-1885XCE	quoted_pair	1	3001818	literal
+a-hp-main	MMT-1885XCE	prefixed	1	3001819	literal
+a-hp-main	MMT-1885XCE	bare	1	3001823	literal
+a-hp-main	MMT-1886XCE	quoted_pair	1	3001979	literal
+a-hp-main	MMT-1886XCE	prefixed	1	3001980	literal
+a-hp-main	MMT-1886XCE	bare	1	3001984	literal
+a-hp-main	MMT-1886XCF	quoted_pair	1	3002061	literal
+a-hp-main	MMT-1886XCF	prefixed	1	3002062	literal
+a-hp-main	MMT-1886XCF	bare	1	3002066	literal
+a-hp-main	MMT-9999XZZ	quoted_pair	0		
+a-hp-main	MMT-9999XZZ	prefixed	0		
+a-hp-main	MMT-9999XZZ	bare	0		
+a-sup-main	MMT-1884XCU	quoted_pair	1	2803500	literal
+a-sup-main	MMT-1884XCU	prefixed	1	2803501	literal
+a-sup-main	MMT-1884XCU	bare	1	2803505	literal
+a-sup-main	MMT-1885XCE	quoted_pair	1	2803661	literal
+a-sup-main	MMT-1885XCE	prefixed	1	2803662	literal
+a-sup-main	MMT-1885XCE	bare	1	2803666	literal
+a-sup-main	MMT-1886XCE	quoted_pair	1	2803822	literal
+a-sup-main	MMT-1886XCE	prefixed	1	2803823	literal
+a-sup-main	MMT-1886XCE	bare	1	2803827	literal
+a-sup-main	MMT-1886XCF	quoted_pair	1	2803904	literal
+a-sup-main	MMT-1886XCF	prefixed	1	2803905	literal
+a-sup-main	MMT-1886XCF	bare	1	2803909	literal
+a-sup-main	MMT-9999XZZ	quoted_pair	0		
+a-sup-main	MMT-9999XZZ	prefixed	0		
+a-sup-main	MMT-9999XZZ	bare	0		
+patient-main	MMT-1884XCU	quoted_pair	0		
+patient-main	MMT-1884XCU	prefixed	0		
+patient-main	MMT-1884XCU	bare	0		
+patient-main	MMT-1885XCE	quoted_pair	0		
+patient-main	MMT-1885XCE	prefixed	0		
+patient-main	MMT-1885XCE	bare	0		
+patient-main	MMT-1886XCE	quoted_pair	0		
+patient-main	MMT-1886XCE	prefixed	0		
+patient-main	MMT-1886XCE	bare	0		
+patient-main	MMT-1886XCF	quoted_pair	0		
+patient-main	MMT-1886XCF	prefixed	0		
+patient-main	MMT-1886XCF	bare	0		
+patient-main	MMT-9999XZZ	quoted_pair	0		
+patient-main	MMT-9999XZZ	prefixed	0		
+patient-main	MMT-9999XZZ	bare	0		
+6746	MMT-1884XCU	quoted_pair	0		
+6746	MMT-1884XCU	prefixed	0		
+6746	MMT-1884XCU	bare	0		
+6746	MMT-1885XCE	quoted_pair	0		
+6746	MMT-1885XCE	prefixed	0		
+6746	MMT-1885XCE	bare	0		
+6746	MMT-1886XCE	quoted_pair	0		
+6746	MMT-1886XCE	prefixed	0		
+6746	MMT-1886XCE	bare	0		
+6746	MMT-1886XCF	quoted_pair	0		
+6746	MMT-1886XCF	prefixed	0		
+6746	MMT-1886XCF	bare	0		
+6746	MMT-9999XZZ	quoted_pair	0		
+6746	MMT-9999XZZ	prefixed	0		
+6746	MMT-9999XZZ	bare	0		
