@@ -3658,7 +3658,7 @@ written:**
 
 #### Amendment (2026-10-16, maintainer): the namespace continues past Z — successors mint as `AA`, `AB`, …
 
-**The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 59 closed**
+> **The maintainer decision the paragraphs above deferred has been taken.** **12 open plus 59 closed** (stated at `eb65889`; the live figures are reported by `python3 scripts/research-checks.py`, not restated here)
 stand today (`AL` open — the `/hcp/configuration/` 405 across every host that mounts it;
 `AM` minted 2026-11-10 by the PR that closed `AK`, `AK` closed 2026-11-10 by claim #183,
 `AG` — `AD` minted 2026-10-19 by lane sl1 and closed 2026-11-10 on claim #164,
@@ -3670,7 +3670,7 @@ claim #161, `AF` closed 2026-11-10, `AG` closed 2026-11-10 by claim #179, `AI` c
 `^### [A-Z]{1,2}.` headings with
 `python3 scripts/research-checks.py`, not inherited).
 
-**Amendment (2026-11-11, from area AY's close).** The count moved at that head; the 2026-12-05 BH close re-derived the live figures to **12 open plus 59 closed**, and
+> **Amendment (2026-11-11, from area AY's close).** The count moved at that head; the 2026-12-05 BH close re-derived the live figures to **12 open plus 59 closed** at that time, and
 one thing about it is disclosed rather than smoothed over.
 
 **`AQ` was minted twice.** The `hcp/patients/` area **claimed it first (issue #199, 01:05:47)**
