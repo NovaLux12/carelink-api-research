@@ -183,3 +183,23 @@ cell is taken as evidence about a different literal.
 **Non-duplicate:** AZ closes only `getPatient` and the bare collection; BA sent
 no `OPTIONS` to a POST-only literal; AT owns `carelinkhp`; AW is the mechanism
 question. Neither `docs/10` §1 nor the Closed table names this third-host cell.
+
+## Correction (2026-12-06) — the pair named in the spacing prose
+
+A fresh-context `carelink-verifier` CONFIRMED the 12 cells, the two-host limit and
+the successor, but found that the explanatory sentence above names the wrong
+gap. The original stays visible; the corrected values are re-derived from
+`results.jsonl`:
+
+- `t_sent` gap **10→11 = 3.614 s** (the largest `.eu` gap, **not** sub-declared).
+- `t_sent` gap **11→12 = 2.062 s** — the **one** sub-2.5 s gap.
+- kernel mtime gaps on those pairs: **10→11 = 2.842 s**, **11→12 = 2.828 s**.
+  The figure **2.814 s** quoted in the original sentence is the `.eu` **floor**
+  at seq 8→9, not the value on the pair it names.
+
+The spacing table (:95-96) was already correct, as was the conclusion: the
+kernel clock shows 0 of 10 same-host gaps under 2.5 s and the ≥2 s rule is
+established on that clock. The corrupt row remains seq 11 with an impossible
+`−0.681 s` duration and no asserted cause. No status, digest, byte count, cap
+figure or verdict changed; no request was sent.
+
