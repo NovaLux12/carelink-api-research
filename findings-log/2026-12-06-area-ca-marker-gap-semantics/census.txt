@@ -1,0 +1,150 @@
+AUDIT BASE: 4e3321b (pinned bytes read from HEAD 4e3321b)
+DIGESTS: 6 of 6 asserted at 4e3321b
+SCOPE: cached tree at HEAD; this pass's log directory excluded; 0 requests
+
+TOKEN 'AUTO_BASAL_DELIVERY' (case-sensitive): 8 line(s) in 5 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative...
+  docs/11-suggested-research-areas.md:4590: ### CA. In a v13 `display/message` payload, what does a missing `AUTO_BASAL_DELIVERY` marker mean?
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/2026-10-13-area-k-patient-chunks/FINDINGS.md:352: > enum (`d.CALIBRATION="CALIBRATION"`, `d.AUTO_BASAL_DELIVERY…`). Bytes 66109, 67348,
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:250: CALIBRATION, AUTO_BASAL_DELIVERY, AUTO_MODE_STATUS, TIME_CHANGE,
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:254: `getMarkersBasedOnType` (byte 80,427) switches on **9** of the 11. `AUTO_BASAL_DELIVERY`
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:397: `AUTO_BASAL_DELIVERY`, `AUTO_MODE_STATUS`}; plus `index`, `value`, `kind`,
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:407: **`AUTO_BASAL_DELIVERY` + `autoModeOn` + `MarkerDataValues` map almost exactly
+
+TOKEN 'unfilteredEventMarkers' (case-sensitive): 12 line(s) in 3 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative...
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:23:    object and maps it to `unfilteredEventMarkers`, from which it reads four fields
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:207: | 1 | `n.unfilteredEventMarkers=i.markers` | **wire property read** |
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:213: `k-6746-c6795ff7e9ff468d-js.b` (the left-hand `n.unfilteredEventMarkers` begins at
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:215: response field onto the client's view model. `unfilteredEventMarkers` occurs **7**
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:221: n.unfilteredEventMarkers = i.markers;
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:223: for (const ue in i.unfilteredEventMarkers) {
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:224:   const ie = i.unfilteredEventMarkers[ue],
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:646: | 2 | `markers` is at byte 77,987, not 77,962 | fixed in two steps — §11b records the second: `77,984` was the `=`, the `i.markers` expression is a...
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:690: | `n.unfilteredEventMarkers` (LHS) | 77,962 | **77,960** |
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:765: | `n.unfilteredEventMarkers` 77,959 · `i.markers` 77,984 | 77,960 / 77,985 |
+  findings-log/2026-10-14-pool-s-independence-audit/FINDINGS.md:546: | **S4**, `:974` — the patient corpus | `findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/` (its own dated log, append-only per §3, untouche...
+
+TOKEN 'markers[]' (case-sensitive): 29 line(s) in 17 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative...
+  docs/11-suggested-research-areas.md:1895: Half of `docs/10`'s open questions — the `markers[]` per-entry field names, the
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/2026-10-13-area-p-static-schema-recovery/FINDINGS.md:5: **Verdict:** **Negative on recoverability.** No reproducible mobile-app binary is in the repository or anywhere cited by it. The two vendor web bun...
+  findings-log/2026-10-13-area-p-static-schema-recovery/FINDINGS.md:11: Per `docs/11` area P, the target is the CareLink mobile client's compiled request shape: the `markers[]` per-entry field names (`removalType`, `rem...
+  findings-log/2026-10-13-area-p-static-schema-recovery/FINDINGS.md:45: | markers[] per-entry payload schema (#76, docs/10:46) | Unchanged: 12 entry-type vocabulary settled and double-sourced; per-entry field names unob...
+  findings-log/2026-10-13-area-p-static-schema/FINDINGS.md:43: | `markers` | 1 | 2 | 2 | 4 | only as graph `eventMarkers`/zxcvbn wordlist noise; **no `markers[]` array property literal anywhere** |
+  findings-log/2026-10-13-area-p-static-schema/FINDINGS.md:227: | #76 — `markers[]` per-entry payload schema | **Partial positive:** nine entry-type wire payloads named with casing (§3); `timecapUnscrewed` → **`...
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:22: 1. **`markers[]` is NOT absent.** The patient client reads `markers` off a response
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:197: ## 5. `markers[]` — the negative is retracted
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:285: - **Not settled:** whether the **logbook entries** endpoint carries `markers[]`.
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:560: 2. Whether `markers[]` appears on the **logbook entries** response. §5 settles the
+  findings-log/2026-11-11-area-dp-pump-data-plane/FINDINGS.md:220: | `markers[]` | `/api/v1/treatments.json` | **P1.1** — the largest gap; the mapping is already written in `nightscout-connect` and could be ported |
+  findings-log/2026-11-14-first-authenticated-login/FINDINGS.md:16: data was fetched.** Everything about payload shape, endpoints, `markers[]`,
+  findings-log/2026-11-14-first-authenticated-login/FINDINGS.md:207: - whether `sensorState`, `limits[]`, `markers[]` are populated at all
+  findings-log/2026-11-28-alarm-semantics/FINDINGS.md:53: lands exactly on the same payload's `markers[]` `LOW_GLUCOSE_SUSPENDED` entry —
+  findings-log/2026-11-28-alarm-semantics/FINDINGS.md:115:   suspend windows that the *same payload's* `markers[] LOW_GLUCOSE_SUSPENDED`
+  findings-log/medtronic-carelink-2026-07-21/00-repo-state.md:62: Observed in public sources but NOT modeled (passes through `[key: string]: unknown`): `markers[]` (meal/insulin/bg readings), `limits[]` (BG-target...
+  findings-log/medtronic-carelink-2026-07-21/03-data-model-and-gaps.md:125: 3. `markers[]` from a 7xxG/780G account — treatment-event field set evolution; `bolusType` values, `effectiveDuration` semantics.
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:112: | `markers[]` for treatments | **`BOLUS_WIZARD_FOOD_BOLUS`** or **`LOGBOOK`** |
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:395: ### `Marker` — the treatments schema (`markers[]`), in full
+  findings-log/probe-2026-10-08/AUTH-TENANT-FINDINGS.md:196:   ROADMAP's deferred `markers[]` item. Never recorded before.
+  findings-log/probe-2026-10-08/CHUNK-CORPUS-FINDINGS.md:59: **Logbook / markers** — the read side of the ROADMAP's deferred `markers[]`, and
+  findings-log/probe-2026-10-08/CROSS-REGION-CONFIG-FINDINGS.md:43: schema on trials. This is **the schema issue #76's deferred `markers[]` work has
+  findings-log/probe-2026-10-08/PUBLIC-CONFIG-FINDINGS.md:72: ### #76 — logbook entry types (the ROADMAP's deferred `markers[]`)
+  findings-log/probe-2026-10-08/recon/HCP-CONFIG-SCHEMA.md:313: meaningfully stronger basis for shipping the ROADMAP's deferred `markers[]`
+  findings-log/probe-2026-10-08/recon/HCP-CONFIG-SCHEMA.md:424: ## 8. Verdict on **#76** (logbook entry types / `markers[]`) — **advanced, modestly**
+  findings-log/probe-2026-10-08/recon/HCP-CONFIG-SCHEMA.md:427: with byte-identical content (§6.2). The ROADMAP's deferred `markers[]`
+  findings-log/probe-2026-10-08/recon/JS-API-SURFACE.md:947: `markers[]` item is exactly "logbook entries". These are the *read* side of the
+
+TOKEN 'bolusAmount' (case-sensitive): 2 line(s) in 2 file(s)
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:402: `autoModeOn`, `bolusAmount`, `MarkerData data`.
+
+TOKEN 'maxAutoBasalRate' (case-sensitive): 4 line(s) in 3 file(s)
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/2026-11-12-minimed-packer-and-graph-vocab/FINDINGS.md:107: timeRange  maxAutoBasalRate  maxBolusAmount
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:371: | `float maxAutoBasalRate`, `float maxBolusAmount` | pump limits |
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:403: `MarkerData.dataValues` carries `maxAutoBasalRate`, `insulinType`,
+
+TOKEN 'autoModeOn' (case-sensitive): 6 line(s) in 3 file(s)
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:111: `amount`, `autoModeOn`, `bolusType`, `activationType`, `id`, `completed`,
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:122: marker `id`, `index`, `autoModeOn`, `previousDateTime`. `lastAlarm` likewise drops
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:145: | **Lost** | extended-bolus delivered/programmed amounts, marker ids, `index`, `autoModeOn` |
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:402: `autoModeOn`, `bolusAmount`, `MarkerData data`.
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:407: **`AUTO_BASAL_DELIVERY` + `autoModeOn` + `MarkerDataValues` map almost exactly
+
+TOKEN 'deliverySuspended' (case-sensitive): 9 line(s) in 5 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative...
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBas...
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:228:     (ie.value = ie.deliverySuspended ? 400 : 0,
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:238: | `deliverySuspended` | boolean; the corpus reads it exactly **once**, at byte 71,062 | OBSERVED |
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:763: | module `56358` 65,422 · `deliverySuspended` 71,062 · `parseJsonData` 74,235 · `n.deviceFamily=…` 74,265 | 65,423 / 71,063 / 74,236 / 74,266 |
+  findings-log/2026-11-28-alarm-semantics/FINDINGS.md:116:   records with `deliverySuspended: true`.
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:101: | 7 `LOW_GLUCOSE_SUSPENDED` markers gain `deliverySuspended` | v12 leaves these **null**; v13 populates them |
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:114: `calibrationSuccess`, `deliverySuspended`, `previousDateTime`, `index`,
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:146: | **Gained** | `isBackfill` (acquisition provenance), `approvedForTreatment` (bool, no v6 analogue), `sgs[].deliverySuspended` populated on v13 but...
+
+TOKEN 'isBackfill' (-i): 5 line(s) in 1 file(s)
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:72: | — | **`isBackfill`** bool |
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:82: **`isBackfill` is genuinely new and genuinely useful.** 273 of 288 slots carry it;
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:146: | **Gained** | `isBackfill` (acquisition provenance), `approvedForTreatment` (bool, no v6 analogue), `sgs[].deliverySuspended` populated on v13 but...
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:150: hints plus two silent timestamp/sentinel traps. `isBackfill` is the one genuine
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:158: - Whether `isBackfill` is populated for non-Instinct sensors.
+
+LIVE MARKER CAPTURE ARTEFACTS (rule: marker value seen in a response):
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md: 3 'markers' line(s)
+    :101: | 7 `LOW_GLUCOSE_SUSPENDED` markers gain `deliverySuspended` | v12 leaves these **null**; v13 populates them |
+    :107: ## 5. The real information loss is inside `markers` — and it is significant
+    :141: | **Breaks** | every top-level read (`sgs`, `lastAlarm`, `markers`, `reservoir*`, `cgmInfo`, …) — all move under `patientData` |
+  findings-log/2026-11-28-alarm-semantics/FINDINGS.md: 2 'markers' line(s)
+    :53: lands exactly on the same payload's `markers[]` `LOW_GLUCOSE_SUSPENDED` entry —
+    :115:   suspend windows that the *same payload's* `markers[] LOW_GLUCOSE_SUSPENDED`
+
+BACK-FILL LINES (classified; sgs/Nightscout is NOT marker evidence):
+  [other] docs/11-suggested-research-areas.md:1590: The pass above cannot be back-filled without re-fetching 240 bodies, which would break
+  [other] docs/11-suggested-research-areas.md:4359: back-filling it (same source, §1a, §4).
+  [sgs/Nightscout] docs/11-suggested-research-areas.md:4596: **Blocker:** no authenticated account access in a read-only pass. Settling it needs a repeated authenticated capture with gap/back-fill accounting, or
+  [sgs/Nightscout] docs/11-suggested-research-areas.md:4644: | AN — does the 5518 B fallback stop at `/hcp/` because of a mount, or because `/hcp/` holds a handler of its own? | 2026-11-11 | **The mechanisms are
+  [other] findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md:755: **cannot** be back-filled for this pass without re-fetching 240 bodies, which
+  [other] findings-log/2026-10-17-hcp-config-deployments/FINDINGS.md:231:    place: back-filling a timestamp the process did not record is the one thing a ledger must
+  [other] findings-log/2026-10-17-hcp-config-deployments/analyse.py:115:                f"back-filling a timestamp the process did not record is the one thing a "
+  [other] findings-log/2026-10-17-hcp-config-deployments/analysis.md:30: **51 of 61 rows carry a `t_queued` and `t_done` that contain a literal `%3N`** (seq 5–55). Python's `datetime.strftime` does not implement glibc's `%3
+  [other] findings-log/2026-10-18-sl1-cluster-servedness/FINDINGS.md:81:   uncheckable** — recorded as such rather than back-filled with an invented
+  [other] findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md:75: name the request rather than to inflate the ledger by back-filling a row this pass did not
+  [other] findings-log/2026-11-11-area-ax-trailing-slash/FINDINGS.md:79: ### 1b. A harness defect, recorded rather than back-filled
+  [other] findings-log/2026-11-11-area-az-options-stability/FINDINGS.md:75: this pass repeats it rather than back-filling a row.
+  [sgs/Nightscout] findings-log/2026-11-27-display-message-field-semantics/FINDINGS.md:118: **Why this matters downstream:** "does the bridge backfill missed readings?" is
+  [sgs/Nightscout] findings-log/2026-11-27-display-message-field-semantics/FINDINGS.md:124: backfills a down-bridge gap on the next successful poll.
+  [other] findings-log/2026-11-28-v13-envelope/FINDINGS.md:72: | — | **`isBackfill`** bool |
+  [other] findings-log/2026-11-28-v13-envelope/FINDINGS.md:82: **`isBackfill` is genuinely new and genuinely useful.** 273 of 288 slots carry it;
+  [sgs/Nightscout] findings-log/2026-11-28-v13-envelope/FINDINGS.md:146: | **Gained** | `isBackfill` (acquisition provenance), `approvedForTreatment` (bool, no v6 analogue), `sgs[].deliverySuspended` populated on v13 but nu
+  [other] findings-log/2026-11-28-v13-envelope/FINDINGS.md:150: hints plus two silent timestamp/sentinel traps. `isBackfill` is the one genuine
+  [sgs/Nightscout] findings-log/2026-11-28-v13-envelope/FINDINGS.md:158: - Whether `isBackfill` is populated for non-Instinct sensors.
+  [other] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:21: > deletion on any `4xx` (§4), the backfill measurements (§2), and the phone-app
+  [sgs/Nightscout] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:79: `sensorState: NO_ERROR_MESSAGE` — then resumed and backfilled.
+  [sgs/Nightscout] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:86: window, and the trailing readings were inserted behind it. Backfill is real.
+  [sgs/Nightscout] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:97: backfill, so they measure what was never offered (sensor dropouts, compression
+  [sgs/Nightscout] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:100: ### 2.3 The gap that was NOT backfilled
+  [other] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:105: That is the counter-example to hold onto: **backfill is not a guarantee.** §2.1
+  [other] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:280: - **Whether a planned 45-minute outage backfills.** §2.1 shows the cloud
+  [other] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:281:   backfills a freeze; §2.3 shows a hole can persist. The planned case is neither.
+  [other] findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md:307: UK working hours, against a feed that has already demonstrated it backfills a
+  [other] findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md:113: back-filled.
+  [sgs/Nightscout] findings-log/medtronic-carelink-2026-07-21/05-official-docs-matrix.md:29: Engineering implications: bridge does NOT generate CSV exports. For users who want a CSV: log into carelink.minimed.eu → Reports → Data export (CSV) →
+TOTAL back-fill lines: 30
+
+MARKER x (GAP|MISSING|ABSENT|BACK-FILL) LINES, jsession_markers excluded:
+  docs/11-suggested-research-areas.md:4590: ### CA. In a v13 `display/message` payload, what does a missing `AUTO_BASAL_DELIVERY` marker mean?
+  docs/11-suggested-research-areas.md:4592: **What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBasedO
+  docs/11-suggested-research-areas.md:4594: **What is missing, and why it matters.** The owner supplied a hypothesis from a live 780G capture: a marker stream much sparser than its SGV series, w
+  docs/11-suggested-research-areas.md:4596: **Blocker:** no authenticated account access in a read-only pass. Settling it needs a repeated authenticated capture with gap/back-fill accounting, or
+  docs/11-suggested-research-areas.md:4600: **Assumptions (INFERRED):** that the client's 300000 ms bucket applies to the v13 `display/message` marker stream (observed on periodic connect-data);
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:22: 1. **`markers[]` is NOT absent.** The patient client reads `markers` off a response
+  findings-log/2026-11-11-area-dp-pump-data-plane/FINDINGS.md:15: - **P1.1** — *"treatments (markers) upload is the single largest 'available but unused' gap"*
+  findings-log/2026-11-11-area-dp-pump-data-plane/FINDINGS.md:220: | `markers[]` | `/api/v1/treatments.json` | **P1.1** — the largest gap; the mapping is already written in `nightscout-connect` and could be ported |
+  findings-log/medtronic-carelink-2026-07-21/03-data-model-and-gaps.md:36: ### P1.1 — treatments (markers) upload is the single largest "available but unused" gap
+  findings-log/medtronic-carelink-2026-07-21/03-data-model-and-gaps.md:43: - Repo gap: `src/types/carelink.ts:51` has `[key: string]: unknown`, so `markers` passes through untyped and is silently ignored. No treatments upload
+  findings-log/probe-2026-10-08/recon/HCP-CONFIG-SCHEMA.md:219: | R2 | `/hcp/configuration/public/logbook.marker.types` | X-System-ID: ProWeb | 404 | — | 0 | absent |
+TOTAL marker-x-gap lines: 11
