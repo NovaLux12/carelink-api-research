@@ -1,0 +1,28 @@
+{
+  "rea_spec": "rea-agents@7.0.0",
+  "rea_version": "7.0.0",
+  "node_version": "v24.22.3",
+  "npm_version": "12.0.2",
+  "dist_tags": [
+    "7.0.0"
+  ],
+  "subject_sha256": "58528ee52ec028e1523563f17d8edce676d57c7678f06f52dbf4164cfa3293dc",
+  "digests": {
+    "view.json": "89e74086b082182a8037ec40e85ac5325b4dd20a6a8e646551eaf6c4699dfdf3"
+  },
+  "sizes_bytes": {
+    "view.json": 13070
+  },
+  "view_kind": "page-modules",
+  "view_request": {
+    "kind": "page",
+    "collection": "modules",
+    "offset": 0,
+    "limit": 32
+  },
+  "note": "Provenance derived from the summary pass manifest; evidence.json stays local. Commit only manifest.json + view.json.",
+  "analysis_evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
+  "view_evidence_id": "ev_639055032efa6a5df99936b0416854a05a6d636d7327a4429621f6381e70c451",
+  "parent_evidence_id": "ev_798b6cc4828fd37aaf760760fdf714dd317daacd24a4f4ec27d87801b69f8a7d",
+  "redaction": "scratch absolute artifact path replaced with \"app\" at commit time; committed view digest differs from scratch original"
+}

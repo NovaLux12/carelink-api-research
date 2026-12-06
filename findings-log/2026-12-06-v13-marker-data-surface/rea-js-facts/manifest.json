@@ -1,0 +1,26 @@
+{
+  "rea_spec": "rea-agents@7.0.0",
+  "rea_version": "7.0.0",
+  "node_version": "v24.22.3",
+  "npm_version": "12.0.2",
+  "dist_tags": [
+    "7.0.0"
+  ],
+  "subject_sha256": "58528ee52ec028e1523563f17d8edce676d57c7678f06f52dbf4164cfa3293dc",
+  "digests": {
+    "evidence.json": "d7cbc474aa085b4cfc92a77946497fd6021e7ec16f78e7a9e6a072dc568f9e8c",
+    "analysis.json": "da4d5075148fd658f44e57566341c1d9317490a7a034cc6256302e658851855b",
+    "view.json": "cf17b01507cb7bfd3eda0541850ec1babf3bccedc372f43133dad363f0fde7c4"
+  },
+  "sizes_bytes": {
+    "evidence.json": 37190768,
+    "analysis.json": 11885,
+    "view.json": 53690
+  },
+  "view_kind": "javascript-facts",
+  "note": "evidence.json is full REA Evidence. Never commit it or paste it into chat. Commit only manifest.json + view.json.",
+  "analysis_evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
+  "view_evidence_id": "ev_42bf5934b458473c40015379aa8d2a205b6279831be0e879fce1828b5954783c",
+  "parent_evidence_id": "ev_798b6cc4828fd37aaf760760fdf714dd317daacd24a4f4ec27d87801b69f8a7d",
+  "redaction": "scratch absolute artifact path replaced with \"app\" at commit time; committed view digest differs from scratch original"
+}
