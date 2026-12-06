@@ -4587,6 +4587,20 @@ neither `docs/10` §1 nor the Closed table names item trimming.
 
 ---
 
+### CA. In a v13 `display/message` payload, what does a missing `AUTO_BASAL_DELIVERY` marker mean?
+
+**What is known (labelled and cited).** The patient client declares an 11-token marker enum including `AUTO_BASAL_DELIVERY`, but its `getMarkersBasedOnType` handles only nine tokens; `AUTO_BASAL_DELIVERY` and `AUTO_MODE_STATUS` fall to `default`, which contributes a value of `0` (SOURCE-OBSERVED, [findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md] §5.2). The client derives a marker timestamp from `index` as `anchor − (287 − index) × 300000 ms`, a five-minute bucket, and reads `type`, `value` and `deliverySuspended` per marker (SOURCE-OBSERVED, same log §5). The recovered `markers[]` schema includes `bolusAmount`, `maxAutoBasalRate`, `activationType` and `autoModeOn` (SOURCE-OBSERVED, [findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md] `Marker`). The repository contains no committed live capture with marker gaps or a repeated fetch; docs/10's `markers[]` row covers field names, not the semantics of absence (OBSERVED by census).
+
+**What is missing, and why it matters.** The owner supplied a hypothesis from a live 780G capture: a marker stream much sparser than its SGV series, with marker minutes off the SGV minute grid. That observation is outside this repository and is **not admitted as evidence**; its values are not copied here. Whether an absent marker means zero delivery, unlogged delivery, data omitted by this payload but supplied elsewhere, or something else is unestablished. Treating absence as zero would manufacture an untruthful "complete" basal line, which is worse than no line.
+
+**Blocker:** no authenticated account access in a read-only pass. Settling it needs a repeated authenticated capture with gap/back-fill accounting, or a committed aggregate of marker gaps plus a second fetch — not a token exchange by this repo.
+
+**Closes when:** either a committed artefact separates the four readings above, **or** the log states plainly that the semantics are **undetermined from repository evidence** and names the exact evidence that would settle them. **A negative counts** — "undetermined, and here is what would determine it" closes the area. No interpolation and no zero-from-absence.
+
+**Assumptions (INFERRED):** that the client's 300000 ms bucket applies to the v13 `display/message` marker stream (observed on periodic connect-data); that `default → 0` describes a *present* unhandled marker, not an absent one — kept distinct; and that the owner's out-of-repo observation is accurate enough to motivate the question, which this pass does not verify.
+
+---
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
