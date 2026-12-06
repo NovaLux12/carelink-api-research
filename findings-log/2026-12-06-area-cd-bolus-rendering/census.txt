@@ -1,0 +1,83 @@
+OK    findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md 6bdc2b295f6c
+OK    findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md 34c3a22e8dc8
+OK    findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md 6f59e4bfc334
+OK    findings-log/2026-11-28-v13-envelope/FINDINGS.md 01c8bfed357e
+
+TOKEN bolusAmount: 10 line(s) in 5 file(s)
+  docs/10-open-questions.md:47: | Does a missing `AUTO_BASAL_DELIVERY` marker mean zero basal? | ⚠ **UNDETERMINED FROM REPOSITORY EVIDENCE (2026-12-06, area CA, 0 of a 0 cap).** Keep two absences apart: a **prese
+  docs/11-suggested-research-areas.md:4575: **What is missing, and why it matters.** Whether a marker absent at capture *t* appears in a later capture of the same slot — and, if it does, what delivery it represents. Without 
+  docs/11-suggested-research-areas.md:4662: | CB — does a repeated authenticated capture show markers back-filled into an earlier gap? | 2026-12-06 | **⚠ WITHDRAWN 2026-12-06 by CC — the two added slots were beyond the captu
+  docs/11-suggested-research-areas.md:4663: | CC — does marker back-fill converge, and can a bucket disappear? | 2026-12-06 | **Closed NEGATIVE — and it withdraws CB.** A third capture 57 min after the first, using three red
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:8: `bolusAmount` is definitely delivered basal.
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:115: | `bolusAmount` | **2 lines / 2 files** — one is this area's own `docs/11` text, one the `Marker` schema | `census.txt:60-62` |
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:174: | Data omitted from this payload but supplied elsewhere | **Not established.** The schema records `bolusAmount`, `maxAutoBasalRate`, `activationType` and `autoModeOn` (`…APP-EMULAT
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:206: - No interpolation, no zero-from-absence, no claim that `bolusAmount` is
+  findings-log/2026-12-06-area-cb-marker-backfill/FINDINGS.md:45: **Does not close:** the second half of the area's question. Nothing here shows an amount for a back-filled marker, so it cannot distinguish "delivery happened and was later logged"
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:402: `autoModeOn`, `bolusAmount`, `MarkerData data`.
+
+TOKEN AUTO_BASAL_DELIVERY: 20 line(s) in 7 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative is **retracted**: the patient cl
+  docs/10-open-questions.md:47: | Does a missing `AUTO_BASAL_DELIVERY` marker mean zero basal? | ⚠ **UNDETERMINED FROM REPOSITORY EVIDENCE (2026-12-06, area CA, 0 of a 0 cap).** Keep two absences apart: a **prese
+  docs/11-suggested-research-areas.md:4573: **What is known, labelled and cited.** Area CA closed **UNDETERMINED FROM REPOSITORY EVIDENCE** at 0 requests: a **present** marker with an unhandled type falls to `default → 0` in
+  docs/11-suggested-research-areas.md:4591: same-account `display/message` captures 9.5 min apart went 148 → 150 `AUTO_BASAL_DELIVERY`
+  docs/11-suggested-research-areas.md:4661: | CA — what does a missing `AUTO_BASAL_DELIVERY` marker mean: zero delivery, unlogged delivery, omitted data, or something else? | 2026-12-06 | **Closed UNDETERMINED FROM REPOSITOR
+  docs/11-suggested-research-areas.md:4662: | CB — does a repeated authenticated capture show markers back-filled into an earlier gap? | 2026-12-06 | **⚠ WITHDRAWN 2026-12-06 by CC — the two added slots were beyond the captu
+  findings-log/2026-10-13-area-k-patient-chunks/FINDINGS.md:352: > enum (`d.CALIBRATION="CALIBRATION"`, `d.AUTO_BASAL_DELIVERY…`). Bytes 66109, 67348,
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:250: CALIBRATION, AUTO_BASAL_DELIVERY, AUTO_MODE_STATUS, TIME_CHANGE,
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:254: `getMarkersBasedOnType` (byte 80,427) switches on **9** of the 11. `AUTO_BASAL_DELIVERY`
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:1: # Area CA — what does a missing `AUTO_BASAL_DELIVERY` marker mean? (2026-12-06)
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:58: `CALIBRATION, AUTO_BASAL_DELIVERY, AUTO_MODE_STATUS, TIME_CHANGE, BG_READING, BG, INSULIN, MEAL, LOW_GLUCOSE_SUSPENDED, EXERCISE, OTHER`
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:61: (`:254`). `AUTO_BASAL_DELIVERY` and `AUTO_MODE_STATUS` occur exactly twice
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:110: | Lines carrying literal `AUTO_BASAL_DELIVERY` | **8 lines / 5 files** | `census.txt:5-13` |
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:123: **The `AUTO_BASAL_DELIVERY` token appears in zero committed artefacts that
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:143: `AUTO_BASAL_DELIVERY` observation or a gap/back-fill count.
+  findings-log/2026-12-06-area-cb-marker-backfill/FINDINGS.md:15: `aggregate.json` in this directory holds the entire committed evidence. It records, for each capture: an ISO capture instant; total marker count; per-type marker counts; and for `A
+  findings-log/2026-12-06-area-cb-marker-backfill/FINDINGS.md:17: Counting rule, stated before the result: a slot is present in a capture if its `AUTO_BASAL_DELIVERY` minute bucket appears in that capture's set. The before/after comparison is a s
+  findings-log/2026-12-06-area-cb-marker-backfill/FINDINGS.md:23: | `AUTO_BASAL_DELIVERY` | 148 | 150 |
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:397: `AUTO_BASAL_DELIVERY`, `AUTO_MODE_STATUS`}; plus `index`, `value`, `kind`,
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:407: **`AUTO_BASAL_DELIVERY` + `autoModeOn` + `MarkerDataValues` map almost exactly
+
+TOKEN dataValues: 1 line(s) in 1 file(s)
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:403: `MarkerData.dataValues` carries `maxAutoBasalRate`, `insulinType`,
+
+TOKEN getMarkersBasedOnType: 6 line(s) in 2 file(s)
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:240: `index > 287` is dropped in the **BLE branch** of `getMarkersBasedOnType`, **except**
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:254: `getMarkersBasedOnType` (byte 80,427) switches on **9** of the 11. `AUTO_BASAL_DELIVERY`
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:262: `getMarkersBasedOnType` has two branches selected by `connectType`:
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:766: | `getMarkersBasedOnType` 80,427 · clamp `W=C.value>…` 81,343 | 80,428 / 81,344 |
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:35: | `findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md` | `markers[]` wire read, iterator, 11-token enum, `getMarkersBasedOnType`, index arithmetic | yes (`6f59e4bf
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:60: `getMarkersBasedOnType` at byte 80,427 switches on **nine** of them
+
+TOKEN unfilteredEventMarkers: 18 line(s) in 5 file(s)
+  docs/10-open-questions.md:46: | The `markers[]` per-entry payload schema | **Partly answered client-side (2026-10-14).** The earlier "no `markers` wire property exists" negative is **retracted**: the patient cl
+  docs/10-open-questions.md:47: | Does a missing `AUTO_BASAL_DELIVERY` marker mean zero basal? | ⚠ **UNDETERMINED FROM REPOSITORY EVIDENCE (2026-12-06, area CA, 0 of a 0 cap).** Keep two absences apart: a **prese
+  docs/11-suggested-research-areas.md:4573: **What is known, labelled and cited.** Area CA closed **UNDETERMINED FROM REPOSITORY EVIDENCE** at 0 requests: a **present** marker with an unhandled type falls to `default → 0` in
+  docs/11-suggested-research-areas.md:4661: | CA — what does a missing `AUTO_BASAL_DELIVERY` marker mean: zero delivery, unlogged delivery, omitted data, or something else? | 2026-12-06 | **Closed UNDETERMINED FROM REPOSITOR
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:23: object and maps it to `unfilteredEventMarkers`, from which it reads four fields
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:207: | 1 | `n.unfilteredEventMarkers=i.markers` | **wire property read** |
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:213: `k-6746-c6795ff7e9ff468d-js.b` (the left-hand `n.unfilteredEventMarkers` begins at
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:215: response field onto the client's view model. `unfilteredEventMarkers` occurs **7**
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:221: n.unfilteredEventMarkers = i.markers;
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:223: for (const ue in i.unfilteredEventMarkers) {
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:224: const ie = i.unfilteredEventMarkers[ue],
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:646: | 2 | `markers` is at byte 77,987, not 77,962 | fixed in two steps — §11b records the second: `77,984` was the `=`, the `i.markers` expression is at **77,985**, and the left-hand `
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:690: | `n.unfilteredEventMarkers` (LHS) | 77,962 | **77,960** |
+  findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/FINDINGS.md:765: | `n.unfilteredEventMarkers` 77,959 · `i.markers` 77,984 | 77,960 / 77,985 |
+  findings-log/2026-10-14-pool-s-independence-audit/FINDINGS.md:546: | **S4**, `:974` — the patient corpus | `findings-log/2026-10-14-area-s4-lazy-chunk-control-flow/` (its own dated log, append-only per §3, untouched), **and** `docs/10:46`, which c
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:72: `n.unfilteredEventMarkers = i.markers` and then walks the entries that exist:
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:73: `for (const ue in i.unfilteredEventMarkers) { const ie = i.unfilteredEventMarkers[ue], … }`
+  findings-log/2026-12-06-area-ca-marker-gap-semantics/FINDINGS.md:113: | Lines carrying `unfilteredEventMarkers` | **12 / 3 files** | `census.txt:15-27` |
+
+TOKEN iconIdentifier: 1 line(s) in 1 file(s)
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:118: `iconIdentifier` references — which costs roughly **18% payload growth** to carry
+
+TOKEN deliveredFastAmount: 5 line(s) in 3 file(s)
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:112: `programmedFastAmount`, `deliveredFastAmount`, `programmedExtendedAmount`,
+  findings-log/medtronic-carelink-2026-07-21/03-data-model-and-gaps.md:38: - Observed: nightscout-connect `lib/sources/minimedcarelink/index.js` has a working `markers_to_treatment()` mapping. Observed CareLink `markers` shape: entries with `type ∈ {'MEAL
+  findings-log/medtronic-carelink-2026-07-21/03-data-model-and-gaps.md:41: - INSULIN not paired -> { eventType:'Correction Bolus', insulin: deliveredFastAmount }
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:401: `deliveredFastAmount`, `effectiveDuration`, `completed`, `bolusType`,
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:404: `insulinUnits`, `programmedFastAmount`, `deliveredFastAmount`, `activationType`,
+
+TOKEN deliveredExtendedAmount: 2 line(s) in 2 file(s)
+  findings-log/2026-11-28-v13-envelope/FINDINGS.md:113: `deliveredExtendedAmount`, `programmedDuration`, `effectiveDuration`,
+  findings-log/probe-2026-10-08/APP-EMULATION-RESEARCH.md:400: `deliveredExtendedAmount`, `programmedFastAmount`, `programmedDuration`,
