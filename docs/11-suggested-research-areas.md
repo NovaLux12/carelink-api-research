@@ -4743,7 +4743,7 @@ both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and t
 `type`, `value`, `deliverySuspended` (OBSERVED on the local body, not a live
 response; the dated v13-envelope log carries the live structure as SOURCE-OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
 model is recorded in an **uncommitted live `POST display/message` capture** whose
-body is not in this repo (OBSERVED-of-response through the dated log; one source).
+which is not in this repo (OBSERVED, live response recorded through the dated log; one source).
 No client-side producer of that structure is reachable from the two bodies. REA is
 explicitly **PARTIAL**: `application.status=partial, truncated=false`,
 `semantic.status=partial, truncated=true`, **`16259 semantic_unknowns`**, 1 of 2
@@ -4777,7 +4777,8 @@ that belongs to CE/other lanes.
 **Non-duplicate:** CE asks whether `bolusAmount` is named in any *committed* body;
 CD settled the schema path and the committed-read negative; this area asks which
 *surface* carries the v13 `data` values, and is supported by a different dated log.
-**Labelled:** all code facts are SOURCE-OBSERVED through that log; REA coverage is
+**Labelled:** all code facts are OBSERVED on the two local bodies; the wire structure is
+OBSERVED through the dated log; REA coverage is
 quoted verbatim; all runtime readings INFERRED.
 
 
