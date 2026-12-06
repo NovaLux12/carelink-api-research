@@ -12,7 +12,7 @@ if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
 fi
 
 ART="$1"; OUT="$2"; VIEW_KIND="${3:-summary}"
-case "$VIEW_KIND" in summary|javascript-facts|modules) ;; *) echo "unsupported view: $VIEW_KIND" >&2; exit 2 ;; esac
+case "$VIEW_KIND" in summary|javascript-facts|page-modules) ;; *) echo "unsupported view: summary|javascript-facts|page-modules" >&2; exit 2 ;; esac
 [ -e "$ART" ] || { echo "artifact missing: $ART" >&2; exit 2; }
 mkdir -p "$OUT"
 [ -e "$OUT/analysis.json" ] && { echo "refusing to overwrite $OUT/analysis.json" >&2; exit 2; }
@@ -40,8 +40,8 @@ view={'source':{'kind':'evidence-file','path':os.path.abspath(os.path.join(out,'
       'view':{'kind':kind}}
 if kind=='javascript-facts':
     view['view'].update(property_keys=[],offset=0,limit=32)
-elif kind=='modules':
-    view['view'].update(collection='modules',offset=0,limit=32)
+elif kind=='page-modules':
+    view['view']={'kind':'page','collection':'modules','offset':0,'limit':32}
 json.dump(view,open(os.path.join(out,'view-request.json'),'w'),indent=2)
 PY
 
