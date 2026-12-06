@@ -1,0 +1,103 @@
+PHASE 1: 6 head digests + 6 body digests asserted; 0 mismatches; no content read yet.
+GET 0, OPTIONS 0, POST 0 — 0 of a 0 cap. Inter-request delay: >=2 s rule not applicable (0 requests, 0 s apart).
+
+PHASE 2 — bodies and order classes (asserted body digest → field order):
+  BA-com   c9481609f74aa447… arg2,arg0  searchCarePartners.arg2 | searchCarePartners.arg0
+  BA-eu    0a6863f954e81eca… arg0,arg2  searchCarePartners.arg0 | searchCarePartners.arg2
+  BF-com   0a6863f954e81eca… arg0,arg2  searchCarePartners.arg0 | searchCarePartners.arg2
+  BF-eu-1  0a6863f954e81eca… arg0,arg2  searchCarePartners.arg0 | searchCarePartners.arg2
+  BF-eu-2  c9481609f74aa447… arg2,arg0  searchCarePartners.arg2 | searchCarePartners.arg0
+  BF-eu-3  c9481609f74aa447… arg2,arg0  searchCarePartners.arg2 | searchCarePartners.arg0
+  Positive controls: 0a6863f954e81eca… → arg0,arg2 (3 cells); c9481609f74aa447… → arg2,arg0 (3 cells)
+
+PHASE 3 — header census (six asserted heads):
+  BA-com   HTTP/2 400 — 16 header lines
+  BA-eu    HTTP/2 400 — 16 header lines
+  BF-com   HTTP/2 400 — 16 header lines
+  BF-eu-1  HTTP/2 400 — 16 header lines
+  BF-eu-2  HTTP/2 400 — 16 header lines
+  BF-eu-3  HTTP/2 400 — 16 header lines
+
+  15 distinct header names (16 header lines per head); 5 vary across the six heads: date, via, x-amz-cf-pop, x-amz-cf-id, content-security-policy.
+  content-type                   1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      application/json  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  content-length                 1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      237  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  date                           6 distinct value(s), 6 per-head value-tuple(s) [VARIES]
+      BA-com   Sat, 05 Dec 2026 22:27:03 GMT
+      BA-eu    Sat, 05 Dec 2026 22:27:25 GMT
+      BF-com   Sun, 06 Dec 2026 00:20:09 GMT
+      BF-eu-1  Sun, 06 Dec 2026 00:20:12 GMT
+      BF-eu-2  Sun, 06 Dec 2026 00:20:14 GMT
+      BF-eu-3  Sun, 06 Dec 2026 00:20:17 GMT
+  access-control-allow-headers   1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      X-System-ID, Content-Type, authorization  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  server                         1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.5  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  cache-control                  2 distinct value(s), 1 per-head value-tuple(s) [constant]
+      no-cache  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+      no-cache, must-revalidate  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  x-cache                        1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      Error from cloudfront  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  via                            6 distinct value(s), 6 per-head value-tuple(s) [VARIES]
+      BA-com   1.1 fa71410d69fd679c04a6efb1d964d0ba.cloudfront.net (CloudFront)
+      BA-eu    1.1 67c3b0023254d44aa5accc0b428673f2.cloudfront.net (CloudFront)
+      BF-com   1.1 20ceb3a898e15e6aebf59e5741cdd43c.cloudfront.net (CloudFront)
+      BF-eu-1  1.1 e87cc4d29c1d8030afdf5225cac7744c.cloudfront.net (CloudFront)
+      BF-eu-2  1.1 ca6711c53f03ea5ccb101e52b80426b6.cloudfront.net (CloudFront)
+      BF-eu-3  1.1 eb4f383e5b1aa3316ec0fb8f9a821f72.cloudfront.net (CloudFront)
+  x-amz-cf-pop                   2 distinct value(s), 2 per-head value-tuple(s) [VARIES]
+      LHR3-P4  ← BA-eu, BF-eu-1, BF-eu-2, BF-eu-3
+      LHR86-P3  ← BA-com, BF-com
+  alt-svc                        1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      h3=":443"; ma=86400  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  x-amz-cf-id                    6 distinct value(s), 6 per-head value-tuple(s) [VARIES]
+      BA-com   oet4b6mwGkL-iY87ajQX1-TPpPcuTpT_nzaRHHe4eSt8GUZxvDXkvw==
+      BA-eu    3J_KOzpx-g6c36nbH6g0l2rzZgrumggBvhzEo9uDvgvnYpX8_oFiAA==
+      BF-com   tbpfMcJb4FBcTQxmutrtHUUqKK6RsZvLVRbdyVa6eNShAW5KQFskBA==
+      BF-eu-1  YDnYY0Yxk0HUbrshV-9CHv4TcG3MkwxkD21qpa70FPVx5M2dgCtvTw==
+      BF-eu-2  PvJpUCFm28RmUOiDHBlOGW1vbBVIroJVuUgOnO4L8Zbuo6dHY1zPLg==
+      BF-eu-3  Mdvx0keJW_kma49Pz_Cn5dsbczUGfzS1rphNi8k5yHs3HEjgoR0CBg==
+  x-frame-options                1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      SAMEORIGIN  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  content-security-policy        2 distinct value(s), 2 per-head value-tuple(s) [VARIES]
+      default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 's…  ← BA-com, BF-com
+      default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 's…  ← BA-eu, BF-eu-1, BF-eu-2, BF-eu-3
+  x-content-type-options         1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      nosniff  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+  strict-transport-security      1 distinct value(s), 1 per-head value-tuple(s) [constant]
+      max-age=31536000; includeSubDomains  ← BA-com, BA-eu, BF-com, BF-eu-1, BF-eu-2, BF-eu-3
+
+  Full per-cell values for the two two-valued varying names:
+      x-amz-cf-pop BA-com   LHR86-P3
+      x-amz-cf-pop BA-eu    LHR3-P4
+      x-amz-cf-pop BF-com   LHR86-P3
+      x-amz-cf-pop BF-eu-1  LHR3-P4
+      x-amz-cf-pop BF-eu-2  LHR3-P4
+      x-amz-cf-pop BF-eu-3  LHR3-P4
+      content-security-policy BA-com   default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.com https://commoncore.medtronic.com;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.com CSP variant]
+      content-security-policy BA-eu    default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://api-eu.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.eu https://commoncore.medtronic.eu;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.eu CSP variant]
+      content-security-policy BF-com   default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.com https://commoncore.medtronic.com;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.com CSP variant]
+      content-security-policy BF-eu-1  default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://api-eu.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.eu https://commoncore.medtronic.eu;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.eu CSP variant]
+      content-security-policy BF-eu-2  default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://api-eu.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.eu https://commoncore.medtronic.eu;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.eu CSP variant]
+      content-security-policy BF-eu-3  default-src 'self';script-src 'self' 'unsafe-inline' https:;style-src 'self' 'unsafe-inline' https:;img-src 'self' data: https:;font-src 'self' https:;connect-src 'self' https://api-js.mixpanel.com https://api-eu.mixpanel.com https://*.amazonaws.com wss://ws-mt1.pusher.com *.pusher.com cdn.jsdelivr.net google.com gstatic.com fonts.googleapis.com fonts.gstatic.com https://clcloud.medtronic.eu https://commoncore.medtronic.eu;frame-src 'self' www.google.com www.gstatic.com data: 'unsafe-inline' mdtcldss-upload:;frame-ancestors 'self';object-src 'none';base-uri 'self';upgrade-insecure-requests [.eu CSP variant]
+
+PHASE 4 — separating / non-separating by partition equality:
+  content-type                   1 block(s) → non-separating
+  content-length                 1 block(s) → non-separating
+  date                           6 block(s) → non-separating
+  access-control-allow-headers   1 block(s) → non-separating
+  server                         1 block(s) → non-separating
+  cache-control                  1 block(s) → non-separating
+  x-cache                        1 block(s) → non-separating
+  via                            6 block(s) → non-separating
+  x-amz-cf-pop                   2 block(s) → non-separating
+  alt-svc                        1 block(s) → non-separating
+  x-amz-cf-id                    6 block(s) → non-separating
+  x-frame-options                1 block(s) → non-separating
+  content-security-policy        2 block(s) → non-separating
+  x-content-type-options         1 block(s) → non-separating
+  strict-transport-security      1 block(s) → non-separating
+  Negative control: zz-bu-absent-3141 → 0 heads carry it, 0 values (absence, not lookup failure).
+
+RESULT: 0 separating header name(s) in the six committed subject heads: none.
