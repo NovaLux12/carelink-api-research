@@ -22,7 +22,7 @@ of this pass's cap.
 
 `verify.py` computes sha256 and byte count first and exits 4 on mismatch; it then
 re-derives every byte offset and exact quoted string used below. Recorded output
-from this pass: **20 of 20 anchors and 6 of 6 token counts OK, exit 0**.
+from this pass: **26 of 26 anchors and 6 of 6 token counts OK, exit 0**.
 
 | Body (uncommitted, `.loop/av-assets/`) | sha256 (full) | bytes |
 |---|---|---:|

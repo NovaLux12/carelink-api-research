@@ -4823,15 +4823,20 @@ quoted verbatim; all runtime readings INFERRED.
 at byte 2208886, with **no** header argument; the `x-api-key` /
 `x-patient-id` pair and the broker host are built only in the separate
 `getBrokerServiceRequest` CC branch (bytes 2211364–2211555). The Cosmos DTO at
-byte 587756 carries `clientTime:z()().format()` (a no-argument format that this
-bundle overrides to `""` for non-UTC, byte 2402674), `startDate`/`endDate` as
-`YYYY-MM-DD` strings (byte 2397428), a `dailyDetailReportDays` string array, a
-**numeric** `patientId`, `reportFileFormat`, twelve boolean `reportShow*` flags
-and `aggregatedCsvEnabled` (OBSERVED-of-local-artifact, all 20 byte anchors and
-6 token counts re-derived at 0 requests by `verify.py`, exit 0). Angular's
-`HttpClient` serialises the object with `JSON.stringify`; the one visible
-interceptor (byte 2182679) only sets `Content-Type: application/json;
-charset=utf-8` (SOURCE-OBSERVED). An owner-authorised attempt log records
+byte 587756 carries `clientTime:z()().format()` (a no-argument Dayjs format:
+the bundled UTC-plugin override at byte 2402607 falls back to `""`, and the
+core formatter at byte 1108798 then emits `YYYY-MM-DDTHH:mm:ssZ`), `startDate`/`endDate` as
+`YYYY-MM-DD` strings (byte 2397428), a
+`dailyDetailReportDays` string array, a `patientId` that is unwrapped here but
+stringified in the sibling CC DTO (INFERRED: numeric on that contrast, not
+proved by the bundle), `reportFileFormat`, twelve boolean `reportShow*` flags
+and `aggregatedCsvEnabled` whose type is not fixed at the call site (INFERRED
+boolean from its flag-like name and use). The byte claims were re-derived at 0
+requests by `verify.py`, exit 0. Angular's
+`HttpClient` serialises the object with `JSON.stringify`; three interceptors are
+registered in this bundle, one of which (byte 2182679) sets
+`Content-Type: application/json; charset=utf-8` on the direct route and none of
+which transforms the body (SOURCE-OBSERVED). An owner-authorised attempt log records
 corrected field names still returning `400 "Malformed JSON in request body"` on
 eight POSTs after field-level errors on two; **no body or response capture from
 those attempts is committed**, so the cause is not separable here (reported by
@@ -4851,7 +4856,7 @@ standing read-only approval does not extend to report generation, and this pass
 sends nothing. **0 requests of a 0 cap.**
 
 **Closes when:** one authorised POST of the exact recovered DTO as a single
-`JSON.stringify` object body (numeric `patientId`, `clientTime:""`,
+`JSON.stringify` object body (unwrapped `patientId`, `clientTime:"YYYY-MM-DDTHH:mm:ssZ"`,
 `YYYY-MM-DD` dates, all boolean flags) to the direct route returns `200` or a
 validation error naming a specific body member — a `400 "Malformed JSON"`
 under those controls **counts as a negative for body shape** and moves the
@@ -4860,8 +4865,10 @@ no token, identifier or report value.
 
 **Assumptions (INFERRED):** that the pinned bundle is the caller the earlier
 attempt emulated; that Angular's default `JSON.stringify` serialiser applies on
-this route; that `clientTime:""` is what the real client sends and is parseable
-by the binder. No runtime claim, no amount and no patient value is asserted.
+this route; that the UTC plugin is active on the `z` used by the report builder
+(it is extended at byte 647744) so the no-argument `clientTime` format resolves
+to `YYYY-MM-DDTHH:mm:ssZ`; that `patientId` is numeric and `aggregatedCsvEnabled`
+boolean. No runtime claim, no amount and no patient value is asserted.
 
 **Non-duplicate:** area O owns the unauthenticated method oracle; this area asks
 an authenticated body-acceptance question. Supported by a different dated log

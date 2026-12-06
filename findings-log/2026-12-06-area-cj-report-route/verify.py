@@ -36,8 +36,14 @@ ANCHORS = (
     ("broker request builder", 2211364, b"getBrokerServiceRequest(M,x,$){"),
     ("x-api-key literal", 2211461, b'"x-api-key":W.security_headers?W.security_headers[B.X_API_KEY]:null'),
     ("x-patient-id literal", 2211555, b'"x-patient-id":encodeURIComponent(M)'),
-    ("moment default format", 2402674, b'"YYYY-MM-DDTHH:mm:ss[Z]"'),
-    ("JSON content-type interceptor", 2182679, b'm.headers.set("Content-Type","application/json; charset=utf-8")'),
+    ("core formatter default", 1108798, b'z.format=function(Y){var M=this'),
+    ("UTC-plugin format override", 2402607, b'var f=g.format;g.format=function(S)'),
+    ("UTC-plugin fallback", 2402642, b'{return f.call(this,S||(this.$u?'),
+    ("UTC plugin extension", 647744, b'z.extend(x());'),
+    ("JSON content-type interceptor method start", 2182619, b'm.url.includes("crm.clper.me")?m.clone({}):m.clone({headers:m.headers.set("Content-Type","application/json; charset=utf-8")})'),
+    ("interceptor 1 registration", 2204385, b'{provide:vt.a7,useClass:jd,multi:!0}'),
+    ("interceptor 2 registration", 2204422, b'{provide:vt.a7,useClass:wm,multi:!0}'),
+    ("interceptor 3 registration", 2204459, b'{provide:vt.a7,useClass:t_,multi:!0}'),
     ("CC show-flag keys", 575117, b"reportFileFormat:Nt"),
 )
 
