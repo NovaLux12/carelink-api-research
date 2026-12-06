@@ -29,7 +29,7 @@ Keep that evidence class distinct from OBSERVED live-capture claims.
 ./scripts/rea-analyze.sh /absolute/path/to/app-dir /absolute/output-dir [view-kind]
 ```
 
-`view-kind` is `summary` (default), `javascript-facts` or `modules`.
+`view-kind` is `summary` (default), `javascript-facts` or `page-modules` (a `page` view over the `modules` collection). `modules` alone is not a valid view kind.
 
 The script writes:
 
@@ -84,7 +84,7 @@ A finding that relies on REA records, in its dated directory:
 3. **Version** — `rea_version`, `node_version`, `npm_version` from the manifest.
 4. **Digests** — `evidence_id`, `subject_sha256`, and the evidence/analysis/view
    SHA-256 values.
-5. **View** — which projection was read (`summary`, `javascript-facts`, `modules`,
+5. **View** — which projection was read (`summary`, `javascript-facts`, `page-modules`,
    offset/limit) and where the cited line came from.
 6. **Limitations/coverage** — REA's own `coverage`, limitations and unknowns,
    copied from the view, plus the repo's OBSERVED / SOURCE-OBSERVED / INFERRED
