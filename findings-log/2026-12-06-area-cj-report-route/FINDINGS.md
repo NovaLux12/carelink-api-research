@@ -2,7 +2,7 @@
 
 **Claim:** #304 · **Date:** 2026-12-06 · **Requests: 0 of a 0 cap** · **Revisions:** 0
 
-**Evidence class: OBSERVED-of-local-artifact for every byte-window quoted below.**
+**Evidence class: OBSERVED for the named local artefact (not a live response and not a committed artefact); INFERRED for any reading beyond those bytes.**
 The bundle is an uncommitted local body, not a live response and not a committed
 artefact. Client-code facts are SOURCE-OBSERVED; every statement about what a
 server would accept or why the earlier live POSTs failed is **INFERRED**. This
@@ -22,7 +22,7 @@ of this pass's cap.
 
 `verify.py` computes sha256 and byte count first and exits 4 on mismatch; it then
 re-derives every byte offset and exact quoted string used below. Recorded output
-from this pass: **verify.py exits 0 with 33 OK lines** (25 anchor + 6 count checks plus digest/size assertions); re-measured at correction time.
+from this pass: **verify.py exits 0 with 33 OK lines** (26 anchor + 6 count checks + 1 digest/size line); re-measured at correction time.
 
 | Body (uncommitted, `.loop/av-assets/`) | sha256 (full) | bytes |
 |---|---|---:|
