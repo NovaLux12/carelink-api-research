@@ -1,0 +1,6 @@
+2026-12-06T00:20:14.221Z run mode=all fabricated-tail git-grep hits=0
+2026-12-06T00:20:14.234Z seq 1 queued 2026-12-06T00:20:14.232Z GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/3.6 [CONTROL-positive: AO §2 recorded key present 3/3 and the literal Auth0SSOConfiguration at v13/android/3.6 on this host]
+2026-12-06T00:20:16.930Z seq 2 queued 2026-12-06T00:20:16.927Z GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/zz-bn3-absent-3141 [CONTROL-absent: fabricated tail, 200 echo trap, no key (AA/AO/BE class)]
+2026-12-06T00:20:19.655Z control gate passed — spending subject cell
+2026-12-06T00:20:19.668Z seq 3 queued 2026-12-06T00:20:19.666Z GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.6 [SUBJECT: v11/android/3.6 — the cell BE's ledger-overwrite defect lost]
+2026-12-06T00:20:22.417Z done: 3 of a 3 cap

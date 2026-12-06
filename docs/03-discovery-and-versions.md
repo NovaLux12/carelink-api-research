@@ -1113,3 +1113,63 @@ cited and no claim here depends on it.
 and never hash a lookup that can silently return `null` — both are written up in
 [`09-methodology-and-oracles.md`](09-methodology-and-oracles.md) [source:
 CLAIM-AUDIT-2026-10-09.md; CROSS-REGION-CONFIG-FINDINGS.md].
+
+## 13. 2026-12-06 (area BN) — the `UseSSOConfiguration` literal at base `v11`
+
+Area BN closes the one state area BE could not record: its body projection was
+destroyed before the `.eu` `v11/android/3.6` cell's values were written down
+([source: findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md §1a, §4]). One
+bounded re-read of that cell on `clcloud.minimed.eu` answers it.
+
+**The literal does not change with the base.** All **3** `CP[]` entries of the
+`v11` document carry `UseSSOConfiguration: "Auth0SSOConfiguration"` — the same
+literal the `v13` control bought in the same run carries, and the same value
+area AO recorded at `v13` (OBSERVED,
+[source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §2, §3, §4]).
+This is a **negative** on "a non-`v13` document uses a different lookup name",
+and a negative closes the area. It is bounded to one host, one tail and one
+observation; nothing here establishes the value at another tail, host or time.
+
+**The `v11` document is nevertheless a different document from the `v13` one.**
+At the same tail `android/3.6` on the same host: 20 345 B against 20 256 B, raw
+sha256 prefixes `94b739dda478…` against `f84886265667…`, tail-erased
+`a8acd4223ab8…` against `7850cce693d1…`, and all three `v11` entries advertise
+one `https://clcloud-trials.minimed.com/connect/carepartner/v13` base where the
+three `v13` entries advertise three region-specific bases. Region set
+(`US`/`EU`/`CLINICAL`), top-level key set and `supportedCountries` count
+(**109**) are the same on both — those are stated negatives, not omissions. The
+99-country `v11` document area BE saw was on `.com` with advertised base `…/v2`
+and neither key; this pass did not re-request it, so the 109/99 split is a
+recorded difference from a re-read of BE's ledger, **not** a base effect
+(OBSERVED for the two cells of this pass,
+[source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §3, §4]).
+
+**Status was not used as an oracle.** Both controls and the subject answered
+`200`; the certainly-absent `v13/android/zz-bn3-absent-3141` control answered
+`200` with **0 of 2** entries carrying either key, while the positive `v13`
+control carried both keys and the recorded literal on all 3. Every verdict is
+read from per-entry `has()` membership, the literal value and the tail-erased
+digest — not the status line (Oracle A in
+[`09-methodology-and-oracles.md`](09-methodology-and-oracles.md) §2). The
+committed digests reproduce AO/BE and 3-host-matrix prefix values by re-read;
+that is **one source**, and no strength word is attached to the agreement.
+
+**Accounting and disclosed defect.** **3 of a 3 cap** — 2 controls + 1 subject,
+GET only, `sleep 2.5` inside the per-host flock, 0 retries, 0 failures, raw
+bodies transient and never committed. The projection stored scratch file
+*paths* in `t_sent`/`t_done` instead of stamp contents and cleanup deleted the
+stamps, so the harness send/finish instants are unrecoverable and not guessed;
+a zero-request repair labelled `t_sent` null and used kernel mtimes for
+`t_header_mtime` and `t_done`. Three timestamps remain per row (`t_queued`,
+`t_header_mtime`, `t_done`), with spacing floors **2.695 s / 2.703 s / 2.714 s**
+over the two same-host gaps and **0 of 2** under 2.5 s on any clock
+([source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §1, §6]).
+
+**Still not established:** client behaviour — whether the bridge resolves the
+name or follows the advertised `-trials` base needs a `carelink-bridge` run,
+which no `GET` observes. No pinned value moved, no pin was added (3 requests per
+gate would guard a literal no suite asserts), and every cell is an
+unauthenticated `GET` of an already-published path shape, so this is not a
+disclosure. Successor **BV** asks whether the 109/99 split tracks host or base,
+offline over committed ledgers at 0 requests
+([source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §5]).
