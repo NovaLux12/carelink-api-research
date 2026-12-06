@@ -215,3 +215,23 @@ declared delay.
   [findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md](../2026-12-05-be-sso-base-axis/FINDINGS.md)
   §1a, §3, §4 (the lost `v11` projection, the class digests and the `.com` 99-country cell);
   `docs/09-methodology-and-oracles.md` §2 (Oracle A) and §4 (the kernel-mtime clock).
+
+## Correction (2026-12-06) — the defective projection was never committed
+
+The fresh-context verifier confirmed the central literal claim, but found that
+one sentence in §6 was false:
+
+> The original projection statement is kept visible in `probe.sh`'s git history
+> and is described here.
+
+The defect itself is disclosed honestly in §6 and repaired in `correct.py`;
+only the provenance clause was wrong. Verified:
+`git log --all --oneline -- findings-log/2026-12-06-area-bn-v11-literal/probe.sh`
+returns exactly one commit (`95250aa`), `git cat-file -e
+47b0554:findings-log/2026-12-06-area-bn-v11-literal/probe.sh` exits 128, and the
+reflog holds no earlier version. **The original projection statement was never
+committed; it is described here only, and there is no git history preserving
+it.** Corrected value: the defect is described from the as-run artefact and its
+repair guards, not from a non-existent earlier commit. No measurement, digest,
+spacing figure or verdict changed; no request was sent.
+
