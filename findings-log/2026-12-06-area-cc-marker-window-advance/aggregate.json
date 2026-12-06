@@ -1,0 +1,75 @@
+{
+  "area": "CC \u2014 marker window advance, third capture",
+  "capture_rule": "read-only fetch via carelink-bridge CareLinkClient.fetch(); minute buckets only; no values, identifiers or tokens",
+  "captures": [
+    {
+      "capturedAt": "2026-12-06T09:07:40.937Z",
+      "markerCount": 170,
+      "autoBasalCount": 148,
+      "windowStart": "2026-12-05T09:29",
+      "windowEnd": "2026-12-06T08:59"
+    },
+    {
+      "capturedAt": "2026-12-06T09:17:09.855Z",
+      "markerCount": 172,
+      "autoBasalCount": 150,
+      "windowStart": "2026-12-05T09:29",
+      "windowEnd": "2026-12-06T09:09"
+    },
+    {
+      "capturedAt": "2026-12-06T10:05:03.359Z",
+      "markerCount": 173,
+      "autoBasalCount": 153,
+      "windowStart": "2026-12-05T09:59",
+      "windowEnd": "2026-12-06T09:54"
+    }
+  ],
+  "comparisons": {
+    "1_to_2": {
+      "added": [
+        "2026-12-06T09:04",
+        "2026-12-06T09:09"
+      ],
+      "removed": [],
+      "added_within_c1_window": []
+    },
+    "2_to_3": {
+      "added": [
+        "2026-12-06T09:19",
+        "2026-12-06T09:24",
+        "2026-12-06T09:29",
+        "2026-12-06T09:34",
+        "2026-12-06T09:44",
+        "2026-12-06T09:49",
+        "2026-12-06T09:54"
+      ],
+      "removed": [
+        "2026-12-05T09:29",
+        "2026-12-05T09:34",
+        "2026-12-05T09:39",
+        "2026-12-05T09:54"
+      ],
+      "added_within_c2_window": []
+    },
+    "1_to_3": {
+      "added": [
+        "2026-12-06T09:04",
+        "2026-12-06T09:09",
+        "2026-12-06T09:19",
+        "2026-12-06T09:24",
+        "2026-12-06T09:29",
+        "2026-12-06T09:34",
+        "2026-12-06T09:44",
+        "2026-12-06T09:49",
+        "2026-12-06T09:54"
+      ],
+      "removed": [
+        "2026-12-05T09:29",
+        "2026-12-05T09:34",
+        "2026-12-05T09:39",
+        "2026-12-05T09:54"
+      ]
+    }
+  },
+  "verdict": "OBSERVED: no marker was added into a window an earlier capture already covered; the set advances at the leading edge and loses slots at the trailing ~24h edge. CB back-fill verdict withdrawn."
+}
