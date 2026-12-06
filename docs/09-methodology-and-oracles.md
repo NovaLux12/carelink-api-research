@@ -381,3 +381,41 @@ per-host `flock -w 120`; kernel body-mtime spacing floor **2.799 s** with
 owes its single sub-declared gap to a row with an impossible negative duration
 — the known corrupt-`t0` class, no cause asserted. No `POST` was sent, so
 `Allow` is not read as a method register here.
+
+## Addendum (2026-12-06, area BS): `Allow` is per-route on `/hcp/patients/`, and a cap that cannot price its own matrix is a design defect
+
+Empty-body `OPTIONS` to four area-AQ POST-only literals — `addPatient`,
+`linkPatient`, `updatePatient`, `unlinkPatient` — answered **`200` + `Allow:
+POST, OPTIONS`, 13 B, one digest** on `carelink.medtronic.com` and
+`carelink.medtronic.eu`, identical to AZ's positive `getPatient` control on
+each host, while the fabricated `zz-bs-absent-3141` child answered a real
+**`404`, 0 B, no `Content-Type`, no `Allow`** (OBSERVED,
+[source: findings-log/2026-12-06-area-bs-allow-portability/FINDINGS.md]
+§"Raw cells"). So BA's `HEAD, GET, OPTIONS` on two *GET-capable* leaves and this
+`POST, OPTIONS` on four *POST-only* leaves are **two per-route values on one
+subtree**; neither is a subtree constant, and a client cannot infer one leaf's
+`Allow` from another's. **Not established for the third clinic host** — see the
+defect below — and `Allow` is not read as a method register: no `POST` was sent.
+
+**The transferable defect, stated because it cost the third host.** The claim
+priced the matrix as `3 × (2 + 4) = 12`, which is **18**, and the pass followed
+the literal itemisation (four subject cells per host) instead of its cap, so
+the **12-request cap was consumed after two hosts** and
+`carelink-support.medtronic.com` received no request. The repository's own
+area text priced the same pass as **12 = 2 controls + 2 named literals per
+host**. Rule for the next pass: **reconcile the itemisation against the cap
+before the first request; where a claim's arithmetic contradicts its cap, the
+cap and the repository's area text govern, not the claim's parenthesised sum.**
+The pass closed by limit, carried the third host as successor **BW**, issued no
+extra requests and revised no cap — a design defect in the harness, not a
+vendor result (OBSERVED about this pass; the reading that support would match
+is INFERRED and is not claimed).
+
+Spacing, two clocks: kernel body-mtime floors **2.892 s** (`.com`, 5 gaps) and
+**2.814 s** (`.eu`, 5 gaps), **0 of 10** same-host gaps under 2.5 s; the
+`t_sent` series reads **2.062 s** on `.eu` because seq 11 carries an impossible
+**−0.681 s** duration — the corrupt-`t0` class already described above, no
+cause asserted, and the kernel clock is the authority. **12 of a 12 cap**,
+`sleep 2.7` inside each per-host `flock -w 120`, controls first on both hosts
+reached [source: findings-log/2026-12-06-area-bs-allow-portability/FINDINGS.md
+§"Spacing — two clocks, reported separately"].
