@@ -4760,7 +4760,7 @@ this asks about reproducibility across days.
 > under `AGENTS.md` §2.1, pre-fixed window bounds and tolerance, and publication of any
 > negative. Wording stays "identified and behaviourally validated"; **absolute delivery is
 > NOT confirmed**, and no closed row or count change is made. **0 of a 0 cap**; methods none;
-> delay vacuous; no amounts, identifiers, tokens or glucose values committed.
+> delay vacuous; no identifiers, tokens or glucose values are committed — the single reservoir amount pair above is explicitly disclosed.
 > [source: findings-log/2026-12-06-area-ck-validation-standard/FINDINGS.md]
 
 
