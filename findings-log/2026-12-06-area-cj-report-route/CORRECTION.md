@@ -8,11 +8,12 @@ delay vacuous).
 1. **`clientTime` was wrong.** The original said the no-argument `.format()`
    resolves to `""` for local time. Re-derivation of the two bundled overrides:
    the UTC plugin overrides `g.format` at byte **2402607** as
-   `g.format=function(S){return f.call(this,S||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":""))}`,
-   where `f` is the saved core formatter at byte **2402607−95**, whose no-argument
-   default is `YYYY-MM-DDTHH:mm:ssZ` (byte **1108798**). So `S||...` yields `""`
-   and the core formatter turns that back into **`YYYY-MM-DDTHH:mm:ssZ`**, not
-   `""`. The plugin is active on the `z` used by the report builder (extension
+   `var f=g.format;g.format=function(S){return f.call(this,S||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":""))}`,
+   where `f` is that module's own saved formatter, assigned by `var f=g.format`
+   at the same byte 2402607. Its no-argument default is `YYYY-MM-DDTHH:mm:ssZ`,
+   which the core Dayjs formatter defines at byte **1108798**. So `S||...` yields
+   `""` and the core formatter turns that back into **`YYYY-MM-DDTHH:mm:ssZ`**,
+   not `""`. The plugin is active on the `z` used by the report builder (extension
    at byte **647744**). The corrected candidate body below uses this value.
    **INFERRED** that this is what runs in a live client: the bundle is static.
 2. **"One visible interceptor" was wrong.** There are **three** registrations
