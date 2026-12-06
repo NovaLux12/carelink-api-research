@@ -4010,15 +4010,17 @@ verdict.
 ### BU. Does the per-response `400` field-order flip correlate with any response header or CloudFront edge identity in the committed captures?
 
 **What is known (OBSERVED).** Area BF re-issued `GET /hcp/patients/care-partner/search` with
-`X-System-ID: ProWeb` six times and found **both** BA orders inside one run: `.com` and `.eu`
-re-issue 1 carried `0a6863f954e81eca…` (`searchCarePartners.arg0` then `.arg2`), while `.eu`
-re-issues 2 and 3 carried `c9481609f74aa447…` (`.arg2` then `.arg0`), 2.731 s apart
-[source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §3]. The six committed
-subject response heads (BA's two plus BF's four) differ by `date`, `via` and `x-amz-cf-id`
-only — `x-amz-cf-pop: LHR3-P4`, status, `content-type`, `content-length`, `server`,
-`cache-control` and the CSP are identical across the two order classes
-[source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §3]. No separating header was
-established.
+`X-System-ID: ProWeb` **four** times (rows 3-6 of a 6-request cap; rows 1-2 were controls) and
+found **both** BA orders inside one run: `.com` and `.eu` re-issue 1 carried
+`0a6863f954e81eca…` (`searchCarePartners.arg0` then `.arg2`), while `.eu` re-issues 2 and 3
+carried `c9481609f74aa447…` (`.arg2` then `.arg0`), 2.731 s apart
+[source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §1]. A 0-request census of the
+six committed subject response heads (BA's two plus BF's four) varies on **five** headers —
+`date`, `via`, `x-amz-cf-id`, `content-security-policy` (two host variants) and `x-amz-cf-pop`
+(`LHR86-P3` and `LHR3-P4`) — and both edge/CSP values occur inside the same order class
+[source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §3, dated Correction]. **No
+separating header was established**, and that negative is bounded by these six captures, not
+universal (corrected after verification).
 
 **What is missing, and why it matters.** The flip is not predictable from the bytes alone; a
 client that pins the raw digest or reads the first `validationErrors` entry cannot compensate

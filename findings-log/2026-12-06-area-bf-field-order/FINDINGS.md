@@ -115,3 +115,36 @@ Gap count checked against the ledger rather than carried: 3 rows per host → `s
 | No header separates the two order classes in six committed heads | OBSERVED (negative, n = 6) | `findings-log/2026-12-06-area-bf-field-order/headers/eu-cps-with-{1,2}.h`; BA `headers/{eu,com}-cps-with.b` + their `.h` |
 | Non-deterministic serialisation is the mechanism | INFERRED | digests and field orders above; no handler read |
 | Spacing floors, two clocks, 0 sub-floor gaps | OBSERVED | `results.jsonl` (`t_sent`, `t_done`, `body_mtime_ns`); `verify.txt` |
+
+## Correction (2026-12-06) — header census and re-issue count
+
+A fresh-context `carelink-verifier` re-derived the central per-response finding
+and CONFIRMED it, but contradicted two supporting statements. The original
+wording stays visible above; both are corrected here.
+
+1. **Header census (§3 and the evidence table).** The claim that the six
+   committed subject heads differ by `date`, `via` and `x-amz-cf-id` **only**,
+   and that `x-amz-cf-pop: LHR3-P4` and the CSP are identical across the two
+   order classes, is false. Parsing all six committed heads directly gives
+   **five** varying header names: `date` (6 values), `via` (6),
+   `x-amz-cf-id` (6), `content-security-policy` (2, a `.com` and a `.eu`
+   variant) and `x-amz-cf-pop` (**2**: `LHR86-P3`, `LHR3-P4`). Both `x-amz-cf-pop`
+   values and both CSP variants occur **inside the same order class**
+   (`0a6863f9` holds BF-com `LHR86-P3` + `.com` CSP and BF-eu1 `LHR3-P4` +
+   `.eu` CSP; `c9481609` holds BA-com `LHR86-P3` + `.com` CSP and BF-eu2/eu3
+   `LHR3-P4` + `.eu` CSP), so the conclusion **"No separating header is
+   established" survives** — but the OBSERVED premise does not. The cited
+   BA sources above were `.b` body files for a header claim; the six `.h`
+   response heads are the authority: BF `headers/eu-cps-with-{1,2,3}.h`,
+   `headers/com-cps-with.h`, BA `headers/{eu,com}-cps-with.h`, plus BF's two
+   control heads. The header census in BU is downgraded to a negative bounded
+   by these six captures, not a universal negative.
+2. **Re-issue count in successor BU.** "Re-issued … six times" counts all six
+   requests in the ledger; only **four** were `care-partner/search`
+   re-issues (`results.jsonl:3-6`). Rows 1-2 are the header-gate and
+   absent-child controls. The correct figure is **four re-issues**, matching
+   `FINDINGS.md` §1 and the BF closed row.
+
+No digest, field order, status, spacing figure or the central per-response
+verdict changed. No request was sent to make these corrections.
+
