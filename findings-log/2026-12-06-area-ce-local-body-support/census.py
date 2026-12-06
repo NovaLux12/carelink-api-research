@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Fail-closed byte census for CE support (2026-12-06).
 
+Usage: census.py <directory-containing-the-two-bodies>
+
 Asserts the sha256 and byte count of both LOCAL (uncommitted) client bodies
 before reading any content, then counts literal byte tokens and reports the
-first byte offset of each. Exits 4 on any digest/size mismatch. No network,
-no vendor request, no token, no raw capture written.
+first byte offsets of each. Exits 4 on any digest/size mismatch; exits 2 on
+bad usage. No network, no vendor request, no token, no raw capture written.
+The artifact directory is an argument so this script carries no local path.
 """
 import hashlib
 import os
 import sys
 
-BASE = "/home/jack/.hermes/profiles/islet/cache/scratch/ce-support-rea/app"
 PINNED = {
     "patient-main.js": (
         "0fb4fbd483b5f5d21320ffc595e1befad999eac170d1e7d484fd1c9b09c8ebaa",
@@ -34,9 +36,13 @@ TOKENS = (
 
 
 def main():
+    if len(sys.argv) != 2:
+        print("usage: census.py <artifact-dir>", file=sys.stderr)
+        return 2
+    base = sys.argv[1]
     blobs = {}
     for name, (want_sha, want_size) in PINNED.items():
-        path = os.path.join(BASE, name)
+        path = os.path.join(base, name)
         raw = open(path, "rb").read()
         got_sha = hashlib.sha256(raw).hexdigest()
         if got_sha != want_sha or len(raw) != want_size:

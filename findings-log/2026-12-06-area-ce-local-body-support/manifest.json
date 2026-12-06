@@ -11,7 +11,7 @@
   "digests": {
     "evidence.json": "8e7fc3679834ade3478fac112c118c67e08cbd08dc698899befa211c3634eb64",
     "analysis.json": "f093329636c74d84b83044b8820822cbba535968cd3b474b0e09233b92bf6f3d",
-    "view.json": "dcda04fb7d60af7ac72f5b6408c652e69376942acd2ebfbcc4df15cb613eb131"
+    "view.json": "9843a769beabac374d49b0ee17d1f20d710b1127fd4612a398148078ee6d5c2c"
   },
   "sizes_bytes": {
     "evidence.json": 37190765,
@@ -19,5 +19,5 @@
     "view.json": 11736
   },
   "view_kind": "summary",
-  "note": "evidence.json is full REA Evidence. Never commit it or paste it into chat. Commit only manifest.json + view.json."
+  "note": "view.json is a redacted copy (local paths replaced after the pass); its digest is of the redacted file. evidence.json is full REA Evidence. Never commit it or paste it into chat. Commit only manifest.json + view.json."
 }

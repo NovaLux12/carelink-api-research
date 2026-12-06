@@ -78,16 +78,20 @@ about any other client build.
 ## 4. REA pass, coverage and limitations (quoted exactly)
 
 `scripts/rea-analyze.sh` was run from a scratch directory **outside the repo**
-(the sibling of the session scratch cache, under a `…/scratch/ce-support-rea/pass`
-path that is deliberately not spelled out in this committed log), with
-`REA_SPEC=rea-agents@7.0.0`, `view-kind=summary`, on an `app/` dir holding
-copies of the two bodies. Only `manifest.json` and `view.json` are committed;
-`evidence.json` is retained locally and never committed.
+at a scratch directory outside the repo (path withheld from the committed
+log), with `REA_SPEC=rea-agents@7.0.0`, `view-kind=summary`, on an `app/` dir
+holding copies of the two bodies. Only `manifest.json` and `view.json` are
+committed; `evidence.json` is retained locally and never committed. Both
+committed projection files are redacted copies: every machine-specific local
+path in `view.json` was replaced with `<redacted-local-path>` after the pass,
+so its recorded sha256 below is of the redacted copy, not of the raw REA
+output. `census.py` takes the artefact directory as an argument and carries
+no local path.
 
 - `rea_version`: `7.0.0`; `node_version`: `v24.22.3`; `npm_version`: `12.0.2`.
 - `evidence_id`: `ev_51616a7d149900e4d1022407670fe13ad7f35a79bfbe62414c6181700a5a78d7`.
 - `subject_sha256`: `58528ee52ec028e1523563f17d8edce676d57c7678f06f52dbf4164cfa3293dc`.
-- `view.json` sha256: `dcda04fb7d60af7ac72f5b6408c652e69376942acd2ebfbcc4df15cb613eb131`.
+- `view.json` sha256 (redacted copy): `9843a769beabac374d49b0ee17d1f20d710b1127fd4612a398148078ee6d5c2c`.
 - Statistics: `findings: 178`, `parsed_javascript_files: 2`, `parse_failures: 0`,
   `text_bytes_read: 3518849`.
 - REA's view coverage: `{"status":"complete-within-view","examined":94,"total":94,"next_offset":null,"exhausted":true}`.
