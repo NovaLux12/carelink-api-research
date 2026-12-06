@@ -1,0 +1,15 @@
+rows: 4, body-mtime stamps: 4
+impossible negative durations (t_done < t_sent): none
+
+clock A (t_sent)
+  same-host gaps: 2  (expected sum(host rows - 1) = 2)
+  floor: 2.693 s   median: 2.813 s   max: 2.933 s
+  under 2.5 s: none
+  under 2.0 s: none
+
+clock B (kernel body mtime)
+  same-host gaps: 2  (expected sum(host rows - 1) = 2)
+  floor: 2.678 s   median: 2.774 s   max: 2.870 s
+  under 2.5 s: none
+  under 2.0 s: none
+  distinct body mtimes: 4 of 4 -> LIVE
