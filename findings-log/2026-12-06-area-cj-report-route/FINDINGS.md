@@ -1,4 +1,4 @@
-# CJ — report-route recovery: what the local client body settles, and what it does not
+# CL — report-route recovery: what the local client body settles, and what it does not
 
 **Claim:** #304 · **Date:** 2026-12-06 · **Requests: 0 of a 0 cap** · **Revisions:** 0
 
@@ -22,7 +22,7 @@ of this pass's cap.
 
 `verify.py` computes sha256 and byte count first and exits 4 on mismatch; it then
 re-derives every byte offset and exact quoted string used below. Recorded output
-from this pass: **26 of 26 anchors and 6 of 6 token counts OK, exit 0**.
+from this pass: **verify.py exits 0 with 33 OK lines** (25 anchor + 6 count checks plus digest/size assertions); re-measured at correction time.
 
 | Body (uncommitted, `.loop/av-assets/`) | sha256 (full) | bytes |
 |---|---|---:|
@@ -97,10 +97,10 @@ Field types and formats, re-derived:
 | `clientTime` | `z()().format()` | **string**, local Moment/Dayjs default format — see §4 |
 | `startDate`, `endDate` | `this.getCalendarDate(periodStart/End)` | **string**, `z()(x).format(ee.o.main)`; `main:"YYYY-MM-DD"` at byte **2397428**; getter at **559887** |
 | `dailyDetailReportDays` | `this.dailyReportsString` or `[]` | **array of `YYYY-MM-DD` strings**; getter maps each date through the same `ee.o.main` at byte **586930** |
-| `patientId` | `this.user.id` | **number** in this DTO (compare `buildReportParams` at byte **584116**, which wraps it as `String(this.user.id)`); `patientId` is also a body member, not a header, on this branch |
+| `patientId` | `this.user.id` | **INFERRED number** (the call site passes `this.user.id` unwrapped; type comes from its declaration, not fixed at this call site — compare `buildReportParams` at byte **584116**, which wraps it as `String(this.user.id)`); `patientId` is also a body member, not a header, on this branch |
 | `reportFileFormat` | `Nt` | **string enum** selected from the report catalogue; the same variable is used as the Mixpanel `reportFileFormat` label at byte **585171** |
 | `reportShow*` | `!1` / `!!Ye[yn]` | **booleans** |
-| `aggregatedCsvEnabled` | `Ht` | **boolean** |
+| `aggregatedCsvEnabled` | `Ht` | **INFERRED boolean** (type not fixed at the call site) |
 
 The separate CC DTO at `buildReportParams` (byte **584116**) is **not** this
 shape: it uses `patientId:String(this.user.id)`, `reportingPeriod:{from,to}`,
@@ -117,7 +117,7 @@ It sets a header; it does not transform the body. Angular's `HttpClient.post`
 with a plain object performs `JSON.stringify` itself.
 
 `clientTime` uses Moment/Dayjs's **no-argument** `.format()`. The bundled
-override at byte **2402674** is
+override at byte **2402607** is
 `g.format=function(S){return f.call(this,S||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":""))}`.
 For the non-UTC `z()()` call this returns the **empty string `""`**, not an ISO
 timestamp — a live-client detail that an ISO-derived substitute does not

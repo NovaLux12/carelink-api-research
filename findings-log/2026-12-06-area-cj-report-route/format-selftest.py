@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed self-test for the CJ correction (2026-12-06).
+"""Fail-closed self-test for the CL correction (2026-12-06).
 
 Reproduces the two format overrides from the pinned bundle's own bytes and
 asserts the corrected clientTime output. No network, no token, no raw capture.

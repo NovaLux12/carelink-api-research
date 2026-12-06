@@ -4815,7 +4815,7 @@ CD settled the schema path and the committed-read negative; this area asks which
 OBSERVED through the dated log; REA coverage is
 quoted verbatim; all runtime readings INFERRED.
 
-### CJ. Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard?
+### CL. Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard?
 
 **What is known, labelled and cited.** On the digest-asserted local
 `patient-main.js` (`0fb4fbd4…`, 3,417,255 B), the direct route is

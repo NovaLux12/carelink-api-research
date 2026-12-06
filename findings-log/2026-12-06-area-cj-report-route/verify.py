@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed offline verification for area CJ (2026-12-06).
+"""Fail-closed offline verification for area CL (2026-12-06).
 
 Usage: verify.py <directory-containing-the-local-patient-bundle>
 
