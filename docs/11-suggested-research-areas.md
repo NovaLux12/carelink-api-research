@@ -4740,8 +4740,8 @@ amount tokens (`bolusAmount`, `dataValues`, `maxAutoBasalRate`, `insulinUnits`,
 `programmedFastAmount`, `deliveredFastAmount`) and `iconIdentifier` have **0 hits in
 both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and the
 7 `unfilteredEventMarkers` hits resolve to two consumers that read only `index`,
-`type`, `value`, `deliverySuspended` (OBSERVED-of-local-artifact; SOURCE-OBSERVED
-for the code facts). The v13 `data` + `views` / 104 `iconIdentifier` presentation
+`type`, `value`, `deliverySuspended` (OBSERVED on the local body, not a live
+response; the dated v13-envelope log carries the live structure as SOURCE-OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
 model is recorded in an **uncommitted live `POST display/message` capture** whose
 body is not in this repo (OBSERVED-of-response through the dated log; one source).
 No client-side producer of that structure is reachable from the two bodies. REA is

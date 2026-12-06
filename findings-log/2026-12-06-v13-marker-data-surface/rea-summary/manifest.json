@@ -6,18 +6,21 @@
   "dist_tags": [
     "7.0.0"
   ],
-  "evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
   "subject_sha256": "58528ee52ec028e1523563f17d8edce676d57c7678f06f52dbf4164cfa3293dc",
   "digests": {
     "evidence.json": "d7cbc474aa085b4cfc92a77946497fd6021e7ec16f78e7a9e6a072dc568f9e8c",
     "analysis.json": "63a88994e9f75bd1d80ca17ee1feab766261a746a46e007f0da9f3aead71f4bf",
-    "view.json": "9a4414a832d89bdd7115d08cf0d661921b95a6af583919716e602e12e0ed032c"
+    "view.json": "c5371225402fe64133df51da61e85a02e3fc1e86c3f9ede0c1cb72e4582e2817"
   },
   "sizes_bytes": {
     "evidence.json": 37190768,
     "analysis.json": 11884,
-    "view.json": 11740
+    "view.json": 11484
   },
   "view_kind": "summary",
-  "note": "evidence.json is full REA Evidence. Never commit it or paste it into chat. Commit only manifest.json + view.json."
+  "note": "evidence.json is full REA Evidence. Never commit it or paste it into chat. Commit only manifest.json + view.json.",
+  "analysis_evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
+  "view_evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
+  "parent_evidence_id": "ev_798b6cc4828fd37aaf760760fdf714dd317daacd24a4f4ec27d87801b69f8a7d",
+  "redaction": "scratch absolute artifact path replaced with \"app\" at commit time; committed view digest differs from scratch original"
 }
