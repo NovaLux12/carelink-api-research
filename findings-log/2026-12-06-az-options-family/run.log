@@ -1,0 +1,15 @@
+2026-12-06T00:19:21.406Z BEGIN host=carelink.medtronic.com
+2026-12-06T00:19:24.571Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=az3-com-c1-getpatient-options
+2026-12-06T00:19:27.474Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/zz-az3-absent-3141 status=404 exit=0 tag=az3-com-c2-absent-options
+2026-12-06T00:19:30.521Z seq=3 OPTIONS https://carelink.medtronic.com/hcp/patients status=404 exit=0 tag=az3-com-s1-bare-options
+2026-12-06T00:19:30.523Z END host=carelink.medtronic.com
+2026-12-06T00:19:30.526Z BEGIN host=carelink.medtronic.eu
+2026-12-06T00:19:33.369Z seq=4 OPTIONS https://carelink.medtronic.eu/hcp/patients/getPatient status=200 exit=0 tag=az3-eu-c1-getpatient-options
+2026-12-06T00:19:36.197Z seq=5 OPTIONS https://carelink.medtronic.eu/hcp/patients/zz-az3-absent-3141 status=404 exit=0 tag=az3-eu-c2-absent-options
+2026-12-06T00:19:38.994Z seq=6 OPTIONS https://carelink.medtronic.eu/hcp/patients status=404 exit=0 tag=az3-eu-s1-bare-options
+2026-12-06T00:19:38.996Z END host=carelink.medtronic.eu
+2026-12-06T00:19:38.999Z BEGIN host=carelink-support.medtronic.com
+2026-12-06T00:19:42.122Z seq=7 OPTIONS https://carelink-support.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=az3-support-c1-getpatient-options
+2026-12-06T00:19:45.151Z seq=8 OPTIONS https://carelink-support.medtronic.com/hcp/patients/zz-az3-absent-3141 status=404 exit=0 tag=az3-support-c2-absent-options
+2026-12-06T00:19:48.179Z seq=9 OPTIONS https://carelink-support.medtronic.com/hcp/patients status=404 exit=0 tag=az3-support-s1-bare-options
+2026-12-06T00:19:48.182Z END host=carelink-support.medtronic.com
