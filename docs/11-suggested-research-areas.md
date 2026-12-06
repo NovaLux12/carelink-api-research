@@ -4741,6 +4741,30 @@ total on the *same* window; CA/CC ask about gap meaning and window movement;
 this asks about reproducibility across days.
 
 
+> **Support note (2026-12-06, claim #305) — CK REMAINS OPEN; no standard agreed.** Six live
+> checks on one account — presence on every marker, exact `0.025 U` grid, distinct type and
+> all-hour presence, a rate bounded by `maxAutoBasalRate`, stability across three fetches,
+> and glucose-coupled delivery shape — are **OBSERVED live (one source)** and make
+> "behaviourally validated auto-basal" supportable, but **do not establish absolute delivered
+> units**: every check is internal to one payload, so a systematic scale, an offset, or a
+> programmed-not-delivered series would pass all six. The payload holds no delivered-total
+> field; the internal basal+insulin sum and the reservoir `300 → 263.8` coherence check are
+> not independent witnesses. Ranked candidates, with feasibility, cost and a pre-registered
+> judgement criterion each: (1) CareLink Daily Report CSV for the same window — highest
+> value, **blocked**: ten authenticated `generateReport` POSTs already returned `400`, and
+> **no further attempt is proposed without explicit owner authorisation**; (2) reservoir
+> delta over a bounded, closed window with all other consumption accounted for — cheap but
+> only a witness if the window is closed; (3) device logbook / therapy history — plausible
+> but unmapped, needs a pump-origin provenance statement; (4) other corpus surfaces
+> (`reportStatus`, `snapshotTimelinesRange`, INSULIN fields) — alternative views of the same
+> numbers, not a second source. Promotion would require an independent producer and artefact
+> under `AGENTS.md` §2.1, pre-fixed window bounds and tolerance, and publication of any
+> negative. Wording stays "identified and behaviourally validated"; **absolute delivery is
+> NOT confirmed**, and no closed row or count change is made. **0 of a 0 cap**; methods none;
+> delay vacuous; no amounts, identifiers, tokens or glucose values committed.
+> [source: findings-log/2026-12-06-area-ck-validation-standard/FINDINGS.md]
+
+
 ### CH. Which client surface actually carries the v13 `AUTO_BASAL_DELIVERY` marker `data` values?
 
 **What is known, labelled and cited.** Two digest-asserted local client bodies —
