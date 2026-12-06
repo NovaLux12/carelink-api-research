@@ -1,0 +1,63 @@
+build	phase	case	item_index	raw_item	code_used	item_trimmed	lookup_branch	resolved_name	P_result	code_dropped
+a-hp-main	BI-control	bi:SKU-78960-01	0	SKU-78960-01	SKU-78960-01	n/a	SENSOR[whole]	Instinct™ Sensor	Instinct™ Sensor	0
+a-hp-main	BI-control	bi:SKU-78954-01	0	SKU-78954-01	SKU-78954-01	n/a	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	BI-control	bi:SKU-7895	0	SKU-7895	SKU-7895	n/a	none	NULL	NULL	1
+a-hp-main	BI-control	bi:MMT-5100	0	MMT-5100	MMT-5100	n/a	SENSOR[whole]	Synergy Sensor	Synergy Sensor	0
+a-hp-main	BI-control	bi:MMT-5100JC1	0	MMT-5100JC1	MMT-5100JC1	n/a	SENSOR[slice(0,8)]->MMT-5100	Synergy Sensor	Synergy Sensor	0
+a-hp-main	BI-control	bi:SKU-78963-01	0	SKU-78963-01	SKU-78963-01	n/a	none	NULL	NULL	1
+a-hp-main	BI-control	bi:SKU-7896	0	SKU-7896	SKU-7896	n/a	none	NULL	NULL	1
+a-hp-main	shipped-no-item-trim	clean-comma	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	clean-comma	1	SKU-78960-01	SKU-78960-01	False	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	clean-comma	SUMMARY	SKU-78954-01,SKU-78960-01	n/a	False	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	clean-comma	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	clean-comma	1	SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	clean-comma	SUMMARY	SKU-78954-01,SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	comma-space	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	shipped-no-item-trim	comma-space	1	 SKU-78960-01	 SKU-78960-01	False	none	NULL	Instinct™ Go	1
+a-hp-main	shipped-no-item-trim	comma-space	SUMMARY	SKU-78954-01, SKU-78960-01	n/a	False	P	Instinct™ Go	Instinct™ Go	1
+a-hp-main	counterfactual-item-trim	comma-space	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	comma-space	1	 SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	comma-space	SUMMARY	SKU-78954-01, SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	trailing-space	0	SKU-78954-01 	SKU-78954-01 	False	none	NULL	Instinct™ Sensor	1
+a-hp-main	shipped-no-item-trim	trailing-space	1	SKU-78960-01	SKU-78960-01	False	SENSOR[whole]	Instinct™ Sensor	Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	trailing-space	SUMMARY	SKU-78954-01 ,SKU-78960-01	n/a	False	P	Instinct™ Sensor	Instinct™ Sensor	1
+a-hp-main	counterfactual-item-trim	trailing-space	0	SKU-78954-01 	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	trailing-space	1	SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	counterfactual-item-trim	trailing-space	SUMMARY	SKU-78954-01 ,SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-hp-main	shipped-no-item-trim	claim-pair	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	shipped-no-item-trim	claim-pair	1	SKU-78956-01	SKU-78956-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	shipped-no-item-trim	claim-pair	SUMMARY	SKU-78954-01,SKU-78956-01	n/a	False	P	Instinct™ Go	Instinct™ Go	0
+a-hp-main	counterfactual-item-trim	claim-pair	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	counterfactual-item-trim	claim-pair	1	SKU-78956-01	SKU-78956-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-hp-main	counterfactual-item-trim	claim-pair	SUMMARY	SKU-78954-01,SKU-78956-01	n/a	True	P	Instinct™ Go	Instinct™ Go	0
+a-sup-main	BI-control	bi:SKU-78960-01	0	SKU-78960-01	SKU-78960-01	n/a	SENSOR[whole]	Instinct™ Sensor	Instinct™ Sensor	0
+a-sup-main	BI-control	bi:SKU-78954-01	0	SKU-78954-01	SKU-78954-01	n/a	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	BI-control	bi:SKU-7895	0	SKU-7895	SKU-7895	n/a	none	NULL	NULL	1
+a-sup-main	BI-control	bi:MMT-5100	0	MMT-5100	MMT-5100	n/a	SENSOR[whole]	Synergy Sensor	Synergy Sensor	0
+a-sup-main	BI-control	bi:MMT-5100JC1	0	MMT-5100JC1	MMT-5100JC1	n/a	SENSOR[slice(0,8)]->MMT-5100	Synergy Sensor	Synergy Sensor	0
+a-sup-main	BI-control	bi:SKU-78963-01	0	SKU-78963-01	SKU-78963-01	n/a	none	NULL	NULL	1
+a-sup-main	BI-control	bi:SKU-7896	0	SKU-7896	SKU-7896	n/a	none	NULL	NULL	1
+a-sup-main	shipped-no-item-trim	clean-comma	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	clean-comma	1	SKU-78960-01	SKU-78960-01	False	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	clean-comma	SUMMARY	SKU-78954-01,SKU-78960-01	n/a	False	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	clean-comma	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	clean-comma	1	SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	clean-comma	SUMMARY	SKU-78954-01,SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	comma-space	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	shipped-no-item-trim	comma-space	1	 SKU-78960-01	 SKU-78960-01	False	none	NULL	Instinct™ Go	1
+a-sup-main	shipped-no-item-trim	comma-space	SUMMARY	SKU-78954-01, SKU-78960-01	n/a	False	P	Instinct™ Go	Instinct™ Go	1
+a-sup-main	counterfactual-item-trim	comma-space	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	comma-space	1	 SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	comma-space	SUMMARY	SKU-78954-01, SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	trailing-space	0	SKU-78954-01 	SKU-78954-01 	False	none	NULL	Instinct™ Sensor	1
+a-sup-main	shipped-no-item-trim	trailing-space	1	SKU-78960-01	SKU-78960-01	False	SENSOR[whole]	Instinct™ Sensor	Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	trailing-space	SUMMARY	SKU-78954-01 ,SKU-78960-01	n/a	False	P	Instinct™ Sensor	Instinct™ Sensor	1
+a-sup-main	counterfactual-item-trim	trailing-space	0	SKU-78954-01 	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	trailing-space	1	SKU-78960-01	SKU-78960-01	True	SENSOR[whole]	Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	counterfactual-item-trim	trailing-space	SUMMARY	SKU-78954-01 ,SKU-78960-01	n/a	True	P	Instinct™ Go, Instinct™ Sensor	Instinct™ Go, Instinct™ Sensor	0
+a-sup-main	shipped-no-item-trim	claim-pair	0	SKU-78954-01	SKU-78954-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	shipped-no-item-trim	claim-pair	1	SKU-78956-01	SKU-78956-01	False	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	shipped-no-item-trim	claim-pair	SUMMARY	SKU-78954-01,SKU-78956-01	n/a	False	P	Instinct™ Go	Instinct™ Go	0
+a-sup-main	counterfactual-item-trim	claim-pair	0	SKU-78954-01	SKU-78954-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	counterfactual-item-trim	claim-pair	1	SKU-78956-01	SKU-78956-01	True	SENSOR[whole]	Instinct™ Go	Instinct™ Go	0
+a-sup-main	counterfactual-item-trim	claim-pair	SUMMARY	SKU-78954-01,SKU-78956-01	n/a	True	P	Instinct™ Go	Instinct™ Go	0
