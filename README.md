@@ -474,7 +474,7 @@ Full list: [`AGENTS.md`](AGENTS.md) §7.
 
 | | |
 |---|---|
-| **[`docs/`](docs/)** | 12 canonical pages. Synthesised, dated, every claim cites the log it came from. |
+| **[`docs/`](docs/)** | 13 canonical pages. Synthesised, dated, every claim cites the log it came from. |
 | **[`findings-log/`](findings-log/)** | Append-only research logs, verbatim. Kept because conclusions were retracted and re-derived — that history is the evidence. |
 | **[`regression/hurl/`](regression/hurl/)** | 217 pinned assertions across 5 suites. **Exit 0 = the vendor surface hasn't drifted past the pinned values.** |
 | **[`CONTRIBUTING-research.md`](CONTRIBUTING-research.md)** | How to contribute — the gate, the standard, the traps, the loop prompts. |
