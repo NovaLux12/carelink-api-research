@@ -4815,6 +4815,58 @@ CD settled the schema path and the committed-read negative; this area asks which
 OBSERVED through the dated log; REA coverage is
 quoted verbatim; all runtime readings INFERRED.
 
+### CJ. Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard?
+
+**What is known, labelled and cited.** On the digest-asserted local
+`patient-main.js` (`0fb4fbd4…`, 3,417,255 B), the direct route is
+`generateCosmosReports(M){return this.http.post("/patient/reports/generateReport",M)}`
+at byte 2208886, with **no** header argument; the `x-api-key` /
+`x-patient-id` pair and the broker host are built only in the separate
+`getBrokerServiceRequest` CC branch (bytes 2211364–2211555). The Cosmos DTO at
+byte 587756 carries `clientTime:z()().format()` (a no-argument format that this
+bundle overrides to `""` for non-UTC, byte 2402674), `startDate`/`endDate` as
+`YYYY-MM-DD` strings (byte 2397428), a `dailyDetailReportDays` string array, a
+**numeric** `patientId`, `reportFileFormat`, twelve boolean `reportShow*` flags
+and `aggregatedCsvEnabled` (OBSERVED-of-local-artifact, all 20 byte anchors and
+6 token counts re-derived at 0 requests by `verify.py`, exit 0). Angular's
+`HttpClient` serialises the object with `JSON.stringify`; the one visible
+interceptor (byte 2182679) only sets `Content-Type: application/json;
+charset=utf-8` (SOURCE-OBSERVED). An owner-authorised attempt log records
+corrected field names still returning `400 "Malformed JSON in request body"` on
+eight POSTs after field-level errors on two; **no body or response capture from
+those attempts is committed**, so the cause is not separable here (reported by
+the owner at `report-crosscheck-attempt.md`, one source, out-of-repo). Area O
+measured the route as `405` + `Allow: POST, OPTIONS` on three hosts and sent
+**no POST** [source: findings-log/2026-10-12-area-o-reports-namespace/FINDINGS.md].
+The broker's `403` is the gateway's no-route error, not endpoint proof
+[source: findings-log/2026-10-13-commoncore-trials/FINDINGS.md §2b].
+
+**What is missing, and why it matters.** A body that is valid JSON and matches
+the recovered DTO still has no recorded acceptance; without that, the formal
+total-to-total cross-check that motivated the POST stays open. No committed
+artefact identifies which member, if any, the Java binder rejects.
+
+**Blocker:** a new, specific authorisation for one authenticated POST. The
+standing read-only approval does not extend to report generation, and this pass
+sends nothing. **0 requests of a 0 cap.**
+
+**Closes when:** one authorised POST of the exact recovered DTO as a single
+`JSON.stringify` object body (numeric `patientId`, `clientTime:""`,
+`YYYY-MM-DD` dates, all boolean flags) to the direct route returns `200` or a
+validation error naming a specific body member — a `400 "Malformed JSON"`
+under those controls **counts as a negative for body shape** and moves the
+question to a route-level guard. A fresh response head must be committed with
+no token, identifier or report value.
+
+**Assumptions (INFERRED):** that the pinned bundle is the caller the earlier
+attempt emulated; that Angular's default `JSON.stringify` serialiser applies on
+this route; that `clientTime:""` is what the real client sends and is parseable
+by the binder. No runtime claim, no amount and no patient value is asserted.
+
+**Non-duplicate:** area O owns the unauthenticated method oracle; this area asks
+an authenticated body-acceptance question. Supported by a different dated log
+[source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md].
+
 
 ## Closed areas
 
