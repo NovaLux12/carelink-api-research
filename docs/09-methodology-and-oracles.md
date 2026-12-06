@@ -362,3 +362,22 @@ sweep), `aws-gw-probe.py` / `gw-probe-results.jsonl` (cap + delay + scrub),
 CONFIG-DEEP §cap; COMMONCRAWL §10; HURL-05]. Re-derive the oracle controls
 before trusting any future 404 or 403 from these hosts [source: HCP-SCHEMA
 §10].
+
+## Addendum (2026-12-06, area AZ): the bare-collection `OPTIONS` negative is family-wide
+
+Empty-body `OPTIONS /hcp/patients` answered **`404`, 0 B, no `Content-Type`,
+no `Allow`** on `carelink.medtronic.com`, `carelink.medtronic.eu` and
+`carelink-support.medtronic.com`, each preceded on that host by a positive
+sibling `OPTIONS /hcp/patients/getPatient` → **`200` + `Allow: POST, OPTIONS`,
+13 B, one digest** and by a certainly-absent child → `404` (OBSERVED,
+[source: findings-log/2026-12-06-az-options-family/FINDINGS.md] §"Raw cells",
+§"Controls as gates"). Together with area AT's `carelinkhp` cell, the bare
+collection is unrouted on all four clinic hosts: Oracle A's "`GET 404` ⇒
+absent" reading needs no scope note for a path that is also a prefix, because
+the positive branch a `POST`-only handler would have produced did not occur.
+The pass used **9 of a 9 cap**, controls first per host, `sleep 2.7` inside
+per-host `flock -w 120`; kernel body-mtime spacing floor **2.799 s** with
+**0 of 6** same-host gaps under 2.5 s, while the `t_sent` floor **2.092 s**
+owes its single sub-declared gap to a row with an impossible negative duration
+— the known corrupt-`t0` class, no cause asserted. No `POST` was sent, so
+`Allow` is not read as a method register here.
