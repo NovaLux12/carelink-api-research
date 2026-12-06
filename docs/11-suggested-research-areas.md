@@ -4741,9 +4741,10 @@ amount tokens (`bolusAmount`, `dataValues`, `maxAutoBasalRate`, `insulinUnits`,
 both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and the
 7 `unfilteredEventMarkers` hits resolve to two consumers that read only `index`,
 `type`, `value`, `deliverySuspended` (OBSERVED on the local body, not a live
-response; the dated v13-envelope log carries the live structure as OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
+response; the dated v13-envelope log carries the live structure as SOURCE-OBSERVED, a corroboration descriptor for client-source material rather than a §2 class). The v13 `data` + `views` / 104 `iconIdentifier` presentation
 model is recorded in an **uncommitted live `POST display/message` capture** whose
-body is not in this repo (OBSERVED, live response recorded through the dated log; one source).
+body is not in this repo (SOURCE-OBSERVED through the dated log, a corroboration
+descriptor rather than a §2 class; one source).
 No client-side producer of that structure is reachable from the two bodies. REA is
 explicitly **PARTIAL**: `application.status=partial, truncated=false`,
 `semantic.status=partial, truncated=true`, **`16259 semantic_unknowns`**, 1 of 2
@@ -4778,7 +4779,7 @@ that belongs to CE/other lanes.
 CD settled the schema path and the committed-read negative; this area asks which
 *surface* carries the v13 `data` values, and is supported by a different dated log.
 **Labelled:** all code facts are OBSERVED on the two local bodies; the wire structure is
-OBSERVED through the dated log; REA coverage is
+SOURCE-OBSERVED through the dated log (a corroboration descriptor, not a §2 class); REA coverage is
 quoted verbatim; all runtime readings INFERRED.
 
 
