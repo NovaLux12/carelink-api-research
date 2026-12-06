@@ -1,0 +1,25 @@
+{
+  "rea_spec": "rea-agents@7.0.0",
+  "rea_version": "7.0.0",
+  "node_version": "v24.22.3",
+  "npm_version": "12.0.2",
+  "dist_tags": [
+    "7.0.0"
+  ],
+  "evidence_id": "ev_f4637fc7768fa9e5be9ed5fa35f0230760a58c18d51bafb1b984e61c8ce46368",
+  "subject_sha256": "58528ee52ec028e1523563f17d8edce676d57c7678f06f52dbf4164cfa3293dc",
+  "digests": {
+    "view.json": "1a182cf9a09a76be72b8cb02b8f0b7510b15e23c42f72a3310c6f9fd032568be"
+  },
+  "sizes_bytes": {
+    "view.json": 13262
+  },
+  "view_kind": "page-modules",
+  "view_request": {
+    "kind": "page",
+    "collection": "modules",
+    "offset": 0,
+    "limit": 32
+  },
+  "note": "Provenance derived from the summary pass manifest; evidence.json stays local. Commit only manifest.json + view.json."
+}

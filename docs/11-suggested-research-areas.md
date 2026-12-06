@@ -4730,6 +4730,57 @@ SOURCE-OBSERVED through dated logs; all runtime readings INFERRED.
 > [source: findings-log/2026-12-06-area-ce-local-body-support/FINDINGS.md]
 
 
+### CH. Which client surface actually carries the v13 `AUTO_BASAL_DELIVERY` marker `data` values?
+
+**What is known, labelled and cited.** Two digest-asserted local client bodies —
+`patient-main.js` (`0fb4fbd4…`, 3,417,255 B) and `6746.c6795ff7e9ff468d.js`
+(`eee8093c…`, 101,594 B) — were swept offline with a literal census and three REA
+views (`summary`, `javascript-facts`, `page-modules`, `rea-agents@7.0.0`). All six
+amount tokens (`bolusAmount`, `dataValues`, `maxAutoBasalRate`, `insulinUnits`,
+`programmedFastAmount`, `deliveredFastAmount`) and `iconIdentifier` have **0 hits in
+both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and the
+7 `unfilteredEventMarkers` hits resolve to two consumers that read only `index`,
+`type`, `value`, `deliverySuspended` (OBSERVED-of-local-artifact; SOURCE-OBSERVED
+for the code facts). The v13 `data` + `views` / 104 `iconIdentifier` presentation
+model is recorded in an **uncommitted live `POST display/message` capture** whose
+body is not in this repo (OBSERVED-of-response through the dated log; one source).
+No client-side producer of that structure is reachable from the two bodies. REA is
+explicitly **PARTIAL**: `application.status=partial, truncated=false`,
+`semantic.status=partial, truncated=true`, **`16259 semantic_unknowns`**, 1 of 2
+sources unexamined semantically, with
+`"patient-main.js: Resource constraint … more than 524288 alias states for one source"`
+[source: findings-log/2026-12-06-v13-marker-data-surface/FINDINGS.md].
+
+**What is missing, and why it matters.** The `data` values exist on the wire but
+their client-side producer and renderer are unidentified. A negative from a
+partial semantic graph is not absence outside coverage, so the question cannot be
+closed from these two bodies: the surface may live in a lazy chunk, a different
+build, or only in the server's rendering model (INFERRED — no observation
+separates these).
+
+**Blocker:** an uncommittable raw client body that actually carries the v13
+`data` structure; repo rules forbid committing captures, and no such body is
+among the two available artefacts. No token; **0 requests of a 0 cap**.
+
+**Closes when:** a digest-asserted census over that body names a producer or
+consumer of the v13 `data` structure with byte offsets and a positive control,
+or a reproducible REA pass with complete semantic coverage does the same.
+**A negative counts** only if the body's semantic coverage is complete — here it
+is not, so this pass leaves the area open.
+
+**Assumptions (INFERRED):** that a producer must be a shipped client surface
+rather than server-generated display data; that the two local bodies represent a
+build that actually serves v13; that byte-level absence extends to dynamically
+computed property access. No runtime claim, and no delivered-basal semantics —
+that belongs to CE/other lanes.
+
+**Non-duplicate:** CE asks whether `bolusAmount` is named in any *committed* body;
+CD settled the schema path and the committed-read negative; this area asks which
+*surface* carries the v13 `data` values, and is supported by a different dated log.
+**Labelled:** all code facts are SOURCE-OBSERVED through that log; REA coverage is
+quoted verbatim; all runtime readings INFERRED.
+
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
