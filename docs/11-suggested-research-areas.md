@@ -4741,15 +4741,14 @@ total on the *same* window; CA/CC ask about gap meaning and window movement;
 this asks about reproducibility across days.
 
 
-> **Support note (2026-12-06, claim #305) — CK REMAINS OPEN; no standard agreed.** Six live
+> **Support note (2026-12-06, claim #305) — support note only, no CK area minted; no standard agreed.** Six live
 > checks on one account — presence on every marker, exact `0.025 U` grid, distinct type and
 > all-hour presence, a rate bounded by `maxAutoBasalRate`, stability across three fetches,
 > and glucose-coupled delivery shape — are **OBSERVED live (one source)** and make
 > "behaviourally validated auto-basal" supportable, but **do not establish absolute delivered
 > units**: every check is internal to one payload, so a systematic scale, an offset, or a
 > programmed-not-delivered series would pass all six. The payload holds no delivered-total
-> field; the internal basal+insulin sum and the reservoir `300 → 263.8` coherence check are
-> not independent witnesses. Ranked candidates, with feasibility, cost and a pre-registered
+> field; the internal basal+insulin sum is scratch-only, and the reservoir `300 → 263.8` pair (committed here as an illustrative amount) is a coherence check, not an independent witness. Ranked candidates, with feasibility, cost and a pre-registered
 > judgement criterion each: (1) CareLink Daily Report CSV for the same window — highest
 > value, **blocked**: ten authenticated `generateReport` POSTs already returned `400`, and
 > **no further attempt is proposed without explicit owner authorisation**; (2) reservoir
