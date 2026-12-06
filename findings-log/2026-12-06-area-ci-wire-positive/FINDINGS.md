@@ -69,19 +69,29 @@ two-POST exception and was **not** attempted. **No Nightscout write is
 authorised by this finding**, and gaps remain **not reported**, never `0` and
 never interpolated (CA/CC, area CG).
 
-## 3. Why CE's close condition is now met
+## 3. CE's stated close condition is unmet; its underlying question is answered by a different evidence class
 
-CE's close condition asked for a census over every committed client body, and
-the support note left it open because raw captures may not be committed and the
-two available bodies are not committed. The missing artefact was never a client
-body — it was **the wire itself**. CE's underlying question ("does anything name
-`bolusAmount` in a read/render context, or is it schema-only?") can now be
-answered from a stronger, independent evidence class: the authenticated payload
-names the field and populates it in every marker, while the committed and local
-client bodies do not name it at all. CE therefore closes with a **wire-positive
-and a retained client-body negative**, not by pretending a committed client body
-was found. No area-count figure is restated here; docs/11 and `config.yml` carry
-the authoritative counts.
+CE's stated close condition asked for a digest-asserted census over **every
+committed client body** with a `file:line` classification of every `bolusAmount`
+line and positive/fabricated-token controls. **That condition is not met** — the
+condition's own premise (committable client bodies) cannot be satisfied under
+AGENTS.md §7, and this pass does not claim a census it did not run.
+
+What changed is that CE's underlying question — "does anything name
+`bolusAmount` in a read/render context, or is it schema-only?" — can now be
+answered from a **different, stronger evidence class**. The client-body half
+stays **negative**: no committed or local body names the field, with the
+controls recorded in area CD and the #298 support note. The wire half is
+**positive**: the authenticated payload names and populates the field in every
+`AUTO_BASAL_DELIVERY` marker. CE therefore closes on **wire presence plus the
+retained client-body negative**, explicitly *not* by asserting its original
+census condition was satisfied and *not* by settling delivered-basal semantics
+— that remains INFERRED and is carried by successor CI (and by CG's G2, which
+now points at CI). This reframing is a judgement about which evidence answers
+the question, not a claim about what the original condition demanded.
+
+No area-count figure is restated here; docs/11 and `config.yml` carry the
+authoritative counts.
 
 [source: findings-log/2026-12-06-area-cd-bolus-rendering/FINDINGS.md]
 [source: findings-log/2026-12-06-area-ce-local-body-support/FINDINGS.md]
