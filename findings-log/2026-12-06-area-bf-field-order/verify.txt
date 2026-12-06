@@ -1,0 +1,10 @@
+accounting: 6 of 6 cap, GET only, 2 hosts, 2 live controls first on .com
+BA 0-request re-read: .eu arg0/arg2, .com arg2/arg0; two entries, four full field names
+seq 3 carelink.medtronic.com   com-cps-with   0a6863f954e81eca .eu order (arg0 then arg2)
+seq 4 carelink.medtronic.eu    eu-cps-with-1  0a6863f954e81eca .eu order (arg0 then arg2)
+seq 5 carelink.medtronic.eu    eu-cps-with-2  c9481609f74aa447 .com order (arg2 then arg0)
+seq 6 carelink.medtronic.eu    eu-cps-with-3  c9481609f74aa447 .com order (arg2 then arg0)
+verdict: both orders occur on .eu inside one run, and .com carries the .eu order — not deployment-stable
+carelink.medtronic.com: t_sent gaps [2.961, 2.931], floor 2.931 s, under 2.5 s 0, negative durations 0; mtime gaps [2.799, 3.054], floor 2.799 s, under 2.5 s 0
+carelink.medtronic.eu: t_sent gaps [2.731, 2.749], floor 2.731 s, under 2.5 s 0, negative durations 0; mtime gaps [2.748, 2.733], floor 2.733 s, under 2.5 s 0
+OK

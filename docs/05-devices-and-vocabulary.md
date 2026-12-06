@@ -942,3 +942,30 @@ waiting for since 2026-10-08.
    trailing-whitespace padding and the hyphenated/unhyphenated alias split.
 4. Do not map `deviceModel` → hardware from the clinic bundle's table alone; it is missing
    MMT-8600/8601, and the patient config map is missing MMT-8200/8201/8400/8401.
+
+## 2026-12-06 — area BF: the `care-partner/search` `400` field order is per-response, not per-deployment
+
+Area BA recorded a byte-order split in the `400` body of `GET /hcp/patients/care-partner/search`
+with `X-System-ID: ProWeb`: `carelink.medtronic.eu` carried digest `0a6863f954e81eca…` and
+`carelink.medtronic.com` carried `c9481609f74aa447…`. A six-request re-issue (claim #272, 6 of a 6
+cap, `GET` only, `sleep 2.6` inside the per-host `flock`) shows that **the host-to-order mapping is
+not stable**: `.com` answered `0a6863f954e81eca…`, and the three `.eu` re-issues answered
+`0a6863f954e81eca…`, `c9481609f74aa447…`, `c9481609f74aa447…` in that order — both orders occur
+on one host inside one run, 2.731 s apart (OBSERVED,
+[source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §3]). All four bodies are `400`,
+237 B, `application/json`; only the order of the two `validationErrors` entries moves.
+
+The counting rule, fixed by a 0-request re-read of BA's committed bodies: **two entries**, both
+`"message": "must not be null"`, both `"params": null`; the two field names are
+`searchCarePartners.arg0` and `searchCarePartners.arg2`, each with the full `searchCarePartners.`
+prefix (OBSERVED, [source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §"0-request
+re-read first"]). A client that pins the raw body digest or reads the first entry sees a value
+that changes between consecutive requests to the same host, not merely between deployments.
+
+**INFERRED, and labelled:** non-deterministic serialisation is a candidate mechanism; no handler
+or configuration was read, a flip between two deployed instances inside 2.731 s is not excluded
+by four cells, and no response header separates the two classes in the six committed subject
+heads. The interval from BA's `.eu` cell to this pass's first `.eu` re-issue was **1 h 52 m 46 s**,
+not the ≥24 h the original area text asked for, so this is a short-interval result; no live
+control was sent to `.eu` in this pass (BA's committed control cells were re-read at 0 requests
+instead). [source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §5]

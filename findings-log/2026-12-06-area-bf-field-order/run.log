@@ -1,0 +1,10 @@
+2026-12-06T00:20:00.697Z --- .com: controls first ---
+2026-12-06T00:20:03.659Z seq 1 GET carelink.medtronic.com /hcp/configuration/public/pow.crm.settings hdr=Y status=200
+2026-12-06T00:20:06.459Z seq 2 GET carelink.medtronic.com /hcp/patients/zz-bf3-absent-3141 hdr=N status=404
+2026-12-06T00:20:06.587Z CONTROL OK on .com: pow=200/370e3bba0d28 absent=404/0 B/no Content-Type
+2026-12-06T00:20:06.589Z --- .com: subject cell ---
+2026-12-06T00:20:09.512Z seq 3 GET carelink.medtronic.com /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-06T00:20:09.515Z --- .eu: three subject re-issues (controls re-read at 0 requests from BA seq 9/10) ---
+2026-12-06T00:20:12.246Z seq 4 GET carelink.medtronic.eu /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-06T00:20:14.994Z seq 5 GET carelink.medtronic.eu /hcp/patients/care-partner/search hdr=Y status=400
+2026-12-06T00:20:17.728Z seq 6 GET carelink.medtronic.eu /hcp/patients/care-partner/search hdr=Y status=400
