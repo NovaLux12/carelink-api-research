@@ -180,10 +180,11 @@ check "inpen countries moved in lockstep" '.["personal.inpen.supported.countries
 # of the two lists (which silently failed and was a wrong claim about the data).
 check "eu reporting list excludes US (invariant)" '.["personal.common.core.reporting.enabled.countries"] | index("US") != null' 'false'
 
-# --- Global, not regional: the device vocabulary is identical everywhere -----
-# Verified across carelink.minimed.eu / .com / carelink-trials.minimed.com.
-# If this ever differs by region, the CC880 mapping in #95 stops being a single
-# authoritative answer and the test has to be re-derived.
+# --- Device vocabulary: EU and .com identical globally; trials is its own map --
+# CORRECTED 2026-12-10: carelink-trials.minimed.com drifted to a distinct
+# family map (fd3a41ffb7b8 vs 8ce419a22fd3) while EU and .com stayed identical.
+# See findings-log/2026-12-10-trials-config-drift/. CC880 is present on all
+# three hosts, so the #95 mapping remains a single authoritative answer.
 # NOTE: $BODY is a FILE PATH, so jq takes it as an argument, never on stdin.
 EUH=$(jq -S -c '.["personal.device.family.to.model.mapping"]' "$BODY" | sha256sum | cut -c1-12)
 if [ -z "$EUH" ] || [ "$EUH" = "e3b0c44298fc" ]; then
@@ -195,10 +196,16 @@ else
     curl -s --compressed --max-time 30 -A "$UA" "https://$host/patient/v2/configuration/public" -o "$other"
     OTH=$(jq -S -c '.["personal.device.family.to.model.mapping"]' "$other" 2>/dev/null | sha256sum | cut -c1-12)
     rm -f "$other"
-    if [ "$EUH" = "$OTH" ]; then
-      PASS=$((PASS + 1)); printf '  ok   family map identical on %s (%s)\n' "$host" "$EUH"
+    # Trials is pinned to its own drifted map, not silently allowed to differ.
+    if [ "$host" = "carelink-trials.minimed.com" ]; then
+      EXPECT="fd3a41ffb7b8"
     else
-      FAIL=$((FAIL + 1)); printf '  FAIL family map differs on %s (eu=%s %s=%s)\n' "$host" "$EUH" "$host" "$OTH"
+      EXPECT="$EUH"
+    fi
+    if [ "$OTH" = "$EXPECT" ]; then
+      PASS=$((PASS + 1)); printf '  ok   family map pinned on %s (%s)\n' "$host" "$OTH"
+    else
+      FAIL=$((FAIL + 1)); printf '  FAIL family map drifted on %s (expected %s got %s)\n' "$host" "$EXPECT" "$OTH"
     fi
     sleep 2
   done
@@ -414,7 +421,7 @@ curl -s --compressed --max-time 30 -A "$UA" \
   "https://carelink-trials.minimed.com/patient/configuration/system/logbook.supported.entry.types" \
   -o "$BODY_E_PKEY_TRIALS"
 BODY="$BODY_E_TRIALS"
-check "-trials bulk config has the same 69 top-level keys" 'keys | length' '69'
+check "-trials bulk config has the same 75 top-level keys" 'keys | length' '75'
 BODY="$BODY_E_PKEY_TRIALS"
 check "-trials per-key form answers 200 with a one-member envelope" 'keys | sort | join(",")' 'value'
 check "-trials per-key logbook entry types unwrap to 12"    '.value | fromjson | length' '12'
