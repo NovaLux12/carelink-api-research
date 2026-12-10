@@ -83,13 +83,13 @@ if [ "$SUITE_ONLY" -eq 0 ]; then
 
   case "$MODE" in
     all)
-      SUBJECT=$(git ls-files '*.md' '*.yml' '*.yaml' '*.sh' '*.hurl' 2>/dev/null | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
+      SUBJECT=$(git ls-files '*.md' '*.yml' '*.yaml' '*.sh' '*.hurl' '*.json' 2>/dev/null | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
       ;;
     staged)
-      SUBJECT=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null | grep -E '\.(md|yml|yaml|sh|hurl)$' | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
+      SUBJECT=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null | grep -E '\.(md|yml|yaml|sh|hurl|json)$' | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
       ;;
     *)
-      SUBJECT=$(git diff --name-only --diff-filter=ACM "$BASE" 2>/dev/null | grep -E '\.(md|yml|yaml|sh|hurl)$' | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
+      SUBJECT=$(git diff --name-only --diff-filter=ACM "$BASE" 2>/dev/null | grep -E '\.(md|yml|yaml|sh|hurl|json)$' | grep -vxF "$SELF" | grep -vxF "$SELF_PATTERNS" || true)
       ;;
   esac
 
