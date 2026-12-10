@@ -18,6 +18,8 @@ to be followed by a person or an agent, working from a link.
   → *Submit a finding*.
 - **Tracing a client bundle?** [`rea-static-analysis.md`](rea-static-analysis.md) —
   offline REA analysis, evidence retention and the findings-log contract.
+  [`rea-node-ids-and-api-tools.md`](rea-node-ids-and-api-tools.md) — the verified
+  node-ID seeding workflow and the API-mapping tool survey.
 - **Found a bridge bug rather than a vendor fact?** That belongs in the client, not
   here — [NovaLux12/carelink-bridge](https://github.com/NovaLux12/carelink-bridge) →
   [bug form](https://github.com/NovaLux12/carelink-bridge/issues/new?template=bug.yml).
