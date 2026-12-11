@@ -232,9 +232,11 @@ keys are regional. It contains:
 | **↳ who calls the two AWS API Gateways** | **Negative, 2026-10-14 (area F, #123), and it is a structural negative rather than an absence.** `patient-timeline` has **no matching GET route on any of its three deployments** (11 of 11 cells `403` + one 42-byte body, certainly-absent control byte-identical); `dialog-lite` 500s on every invocation behind a stage-wide catch-all, so **enumeration there is empty by construction** and its `500` cannot discriminate a path. Neither gateway has ever emitted an `Access-Control-*` header (0 of 15 re-measured), so **neither is browser-callable**. And **no client artefact in the two portal builds names either service** — `patient-timeline`, `dialog-lite`, `execute-api` and all five gateway ids are **0 in both**, because **neither build reads the patient config document at all** (`personal.` is 4 hits per build, none of the eight a key of the 69-name document). The patient build is the only one of the three that names the timeline, and there every hit is an Angular component selector. ⚠ **The three readings of the `403`s are still undecided** — that needs an authentication attempt, which `AGENTS.md` §8/§11 exclude [findings-log/2026-10-14-pool-f-timeline-caller/FINDINGS.md] |
 | **`system.gc.gz.transition.flags`** | **The vendor's own migration switchboard, in no prior note until 2026-10-12.** `displayMessage.useCumulusUrls` is **`true` on all three deployments**, beside a three-way plane dispatch table `personalDisplayMessageUrl` / **`csrDisplayMessageUrl`** / `carepartnerDisplayMessageUrl`. Five sibling booleans — `pullGMInfoFromCumulus`, `pullSMSHistoryFromCumulus`, `sendDiagnosticLogsToCumulus`, `sendPeriodicToCumulus`, `sendSMSFromCumulus` — are **all `true`**, so five capabilities are already on the Cumulus plane [findings-log/2026-10-12-published-pointers/FINDINGS.md §2c] |
 
-Hash-verified **global, not regional**: the family map, the Flex naming, the
-logbook entry types and the control codes are byte-identical across all three
-deployments.
+Hash-verified **global, not regional** on `carelink.minimed.eu` and `carelink.minimed.com`: the
+family map, the Flex naming, the logbook entry types and the control codes are
+byte-identical on those two. The `-trials` deployment is **not** included: on
+2026-12-10 it carried a distinct family map and 75 top-level keys [source:
+findings-log/2026-12-10-trials-config-drift/FINDINGS.md].
 
 **`?countryCode=` on the public config is accepted but ignored** — it is echoed
 back as a 70th `countryCode` key while `default.country` stays `GB` regardless. The
