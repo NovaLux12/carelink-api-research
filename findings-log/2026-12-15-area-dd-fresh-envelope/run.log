@@ -1,0 +1,15 @@
+2026-12-15T09:13:06.676Z seq=1 GET https://carelink.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=dd-com-01
+2026-12-15T09:13:09.719Z seq=2 GET https://carelink.medtronic.com/hcp/patients/zz-dd-absent-3141 status=404 exit=0 tag=dd-com-02
+2026-12-15T09:13:12.721Z seq=3 GET https://carelink.medtronic.com/hcp/patients/otc-linking/allowed status=412 exit=0 tag=dd-com-03
+2026-12-15T09:13:15.576Z seq=4 GET https://carelink.medtronic.com/hcp/patients/addPatient status=405 exit=0 tag=dd-com-04
+2026-12-15T09:13:19.138Z seq=5 GET https://carelink.medtronic.com/main.fb5f8cb7eb60c4d5.js status=200 exit=0 tag=dd-com-05
+2026-12-15T09:13:21.932Z seq=6 GET https://carelink.medtronic.eu/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=dd-eu-01
+2026-12-15T09:13:24.722Z seq=7 GET https://carelink.medtronic.eu/hcp/patients/zz-dd-absent-3141 status=404 exit=0 tag=dd-eu-02
+2026-12-15T09:13:27.510Z seq=8 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/allowed status=412 exit=0 tag=dd-eu-03
+2026-12-15T09:13:30.304Z seq=9 GET https://carelink.medtronic.eu/hcp/patients/addPatient status=405 exit=0 tag=dd-eu-04
+2026-12-15T09:13:33.366Z seq=10 GET https://carelink.medtronic.eu/main.fb5f8cb7eb60c4d5.js status=200 exit=0 tag=dd-eu-05
+2026-12-15T09:13:36.481Z seq=11 GET https://carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=dd-support-01
+2026-12-15T09:13:39.494Z seq=12 GET https://carelink-support.medtronic.com/hcp/patients/zz-dd-absent-3141 status=404 exit=0 tag=dd-support-02
+2026-12-15T09:13:42.384Z seq=13 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/allowed status=412 exit=0 tag=dd-support-03
+2026-12-15T09:13:45.388Z seq=14 GET https://carelink-support.medtronic.com/hcp/patients/addPatient status=405 exit=0 tag=dd-support-04
+2026-12-15T09:13:48.397Z seq=15 GET https://carelink-support.medtronic.com/main.fb5f8cb7eb60c4d5.js status=200 exit=0 tag=dd-support-05

@@ -1,0 +1,8 @@
+2026-12-15T09:12:43.410Z seq=1 GET https://carelink.medtronic.eu/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=db-eu-01
+2026-12-15T09:12:46.205Z seq=2 GET https://carelink.medtronic.eu/hcp/configuration/public/cua.crm.settings/ status=200 exit=0 tag=db-eu-02
+2026-12-15T09:12:49.357Z seq=3 GET https://carelink.medtronic.eu/hcp/configuration/public/logbook.supported.entry.types status=200 exit=0 tag=db-eu-03
+2026-12-15T09:12:51.795Z seq=4 GET https://carelink.medtronic.eu/hcp/configuration/public/logbook.supported.entry.types/ status=200 exit=0 tag=db-eu-04
+2026-12-15T09:12:54.813Z seq=5 GET https://carelink-support.medtronic.com/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=db-support-01
+2026-12-15T09:12:57.867Z seq=6 GET https://carelink-support.medtronic.com/hcp/configuration/public/cua.crm.settings/ status=200 exit=0 tag=db-support-02
+2026-12-15T09:13:00.745Z seq=7 GET https://carelink-support.medtronic.com/hcp/configuration/public/logbook.supported.entry.types status=200 exit=0 tag=db-support-03
+2026-12-15T09:13:03.619Z seq=8 GET https://carelink-support.medtronic.com/hcp/configuration/public/logbook.supported.entry.types/ status=200 exit=0 tag=db-support-04
