@@ -66,12 +66,15 @@ without fractional seconds — with one field changed: `reportFileFormat: "PDF"`
 ### 3.1 Readiness: 200 is not the oracle; the body is
 
 - **At ≈ 4.1 s the file route answers 200 + JSON.** Phase A request 6 returned
-  **200 / 28 B / `application/json`**, body verbatim `{"status" : "NOT_READY"}` with
-  JSON spacing (28 B), no `content-disposition`. The three phase-A poll bodies were 22 B each
-  (consistent with compact `{"status":"NOT_READY"}`; token INFERRED from length
-  and the fetch body). No PDF was obtained in phase A. The 4.1 s follows from the
-  lane ledger: start 13:58:24.717Z to ranAt 13:58:29.081Z = 4.364 s, less 0.360 s
-  of request durations and two 2 s poll sleeps. The phase-A fetch was therefore
+  **200 / 28 B / `application/json`**, a three-line JSON body whose only field is
+  `status: NOT_READY` (28 B; not quoted byte-for-byte here), no `content-disposition`.
+  The three phase-A poll bodies were 22 B each (consistent with compact
+  `{"status":"NOT_READY"}`; token INFERRED from length and the fetch body). No PDF
+  was obtained in phase A. The 4.1 s follows from the lane ledger: start
+  13:58:24.717Z to ranAt 13:58:29.081Z = 4.364 s; subtracting only the two
+  requests before the fetch (0.074 s users/me + 0.162 s generate) and leaving the
+  two 2 s poll sleeps inside the interval gives **4.128 s ≈ 4.1 s** (residual
+  0.004 s is the three other near-zero gaps). The phase-A fetch was therefore
   **≈ 4.1 s after generate**; the ledger records no exact wall-clock instant for it.
 - **At 60.2 s the same route answers 200 + a real PDF.** Phase B request 9
   returned **200 / 1,208,193 B / `application/pdf` / `content-disposition:
