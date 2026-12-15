@@ -47,10 +47,11 @@ discarded unread and only the trailing role token (`Pump`, `Sensor`) was kept.
 
 ## 2. OBSERVED
 
-1. **The all-sections body is refused.** — OBSERVED. Three request bodies with
-   all twelve `reportShow*` flags `true` (one of them also carrying the thirteenth)
-   each returned **403 with a 0-byte body**, `content-type` absent and
-   `x-cache: Error from cloudfront`. No message field, no JSON.
+1. **The all-sections body is refused.** — OBSERVED. Two requests sent the
+   thirteen-flag body (requests 2 and 3) and one sent the twelve-flag body with
+   all twelve `reportShow*` flags `true` (request 5); each returned **403 with a
+   0-byte body**, `content-type` absent and `x-cache: Error from cloudfront`. No
+   message field, no JSON.
 2. **The reduced body is accepted and produces a report.** — OBSERVED. The
    control body of request 6 returned 200 with a 47-byte JSON object whose only
    key is `uuid`.
@@ -62,7 +63,8 @@ discarded unread and only the trailing role token (`Pump`, `Sensor`) was kept.
 4. **The accepted report is ready within two polls.** — OBSERVED. `reportStatus`
    returned 200 twice (22 B, then 18 B) and the CSV downloaded immediately after.
 5. **The CSV is byte-identical to the default-flag CSV.** — OBSERVED. 61 012
-   bytes, 660 lines, SHA-256 `1084a7b5…87f`, **equal** to the digest of the
+   bytes, 659 newline-terminated lines (660 records counting the empty record
+   after the final CRLF), SHA-256 `1084a7b5…87f`, **equal** to the digest of the
    default-flags CSV already held for the same two-day range. Not merely the same
    section structure: the same bytes.
 6. **Three sections, unchanged.** — OBSERVED. Separator lines at CSV lines 6, 83
@@ -146,10 +148,11 @@ in a way that bounds the answer; that is all.
 ## 5. Corrections and honesty notes
 
 - **Request 3 duplicated request 2.** The retry was meant to drop the thirteenth
-  flag; the code re-sent the same object. So there are three observations of a
-  refused all-true body, one of a refused twelve-flag all-true body, and one
-  accepted control — not five distinct experimental points. It is counted as two
-  requests in the ledger because two requests were sent.
+  flag; the code re-sent the same object. The four `generateReport` calls in the
+  ledger are therefore **two refusals of the thirteen-flag body (requests 2 and
+  3), one refusal of the twelve-flag body (request 5), and one accepted control
+  (request 6)** — four calls, not five distinct experimental points. Requests 2
+  and 3 are counted as two requests because two were sent.
 - Request 5 was therefore the actual test of the twelve-flag set, and it also
   returned 403; the thirteenth flag is not necessary for the refusal.
 - No request was re-sent after the CSV matched byte-for-byte; the remaining one

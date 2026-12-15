@@ -170,7 +170,7 @@ shown at that earlier boundary.
 
 | Quantity | 00:00→21:37:47 | 00:00→21:18:43 |
 |---|---:|---:|
-| Expected 5-minute slots | **259.5567** (259 complete starts 00:00→21:35, plus a 47 s stub) | **255.7433** |
+| Expected 5-minute slots | **259.5567** (259 complete starts 00:00→21:35, plus a 167 s stub) | **255.7433** |
 | Markers in window | **138** | **137** |
 | Sum of `bolusAmount` | **22.0 U** | **21.9 U** |
 | Slots holding a marker | 138 (**53.17 %**) | 137 (**53.57 %**) |
@@ -179,11 +179,12 @@ shown at that earlier boundary.
 | Implied whole-window mean rate (`33.682/21.63 h` / `33.682/21.31 h`) | **1.557 U/h** | **1.580 U/h** |
 | Present-cycle mean rate (`22.0/(138/12)` / `21.9/(137/12)`) | **1.913 U/h** | **1.918 U/h** |
 
-Missing slots are not scattered evenly: **35 runs**, of which 15 are single
-slots, 6 are two, 4 are three, 2 are four, 2 are five, and 6 runs are ≥ 6 slots
-(7, 8, 9, 10, 15, 15). **64 of the 121.6 missing slots (53 %) sit inside runs of
-six or more** — so a missing slot is frequently part of a multi-hour hole, not
-isolated jitter.
+Missing slots are not scattered evenly: over the **260 integer slot starts**
+(the last is the 21:35 start, inside the 167 s stub) 122 have no marker, in
+**36 runs**, of which **16** are single slots, 6 are two, 4 are three, 2 are
+four, 2 are five, and 6 runs are ≥ 6 slots (7, 8, 9, 10, 15, 15). **64 of the
+122 missing slot starts (52.5 %) sit inside runs of six or more** — so a missing
+slot is frequently part of a multi-hour hole, not isolated jitter.
 
 ### 3.7 Autocorrections, recomputed per UTC day
 
@@ -261,7 +262,7 @@ bracket the target either way (1.41 % and 0.54 % high).
 
 **The earlier cutoff fits model b more closely.** At the report's own last
 sensor reading (21:18:43Z), model b (1.2 U/h fill on the 118.7433 missing slots,
-no suspend exclusion) equals **33.7740 U**, a residual of **+0.0917 U (+0.27 %)**
+no suspend exclusion) equals **33.7743 U**, a residual of **+0.0923 U (+0.27 %)**
 against 33.682 U; model c with the 880 s exclusion is 33.4807 U (−0.201 U). At
 the 21:37:47Z snapshot end the same two models are +0.4737 U and +0.1803 U. Both
 windows put the fill near 1.2 U/h; the report's own last reading does so more
@@ -301,8 +302,9 @@ feed's own mg/dL; no conversion was applied.
    the report total). A zero-fill reading of the marker stream cannot be the
    report's total.
 2. **The report total is not basal + autocorrections in this window.** Basal
-   (22.0) + autocorrections (17.225) = **39.225 U**, which is **5.543 U (14.1 %)**
-   above 33.682. Any composition that adds the full autocorrection total is ruled
+   (22.0) + autocorrections (17.225) = **39.225 U**, which is **5.543 U**
+   above 33.682 (16.5 % of 33.682; 14.1 % of 39.225). Any composition that adds
+   the full autocorrection total is ruled
    out, the more so because basal alone with a profile-rate fill already reaches
    34.156 U.
 3. **The report total is not a uniform profile-basal total.** 1.2 U/h over all
@@ -355,9 +357,10 @@ feed's own mg/dL; no conversion was applied.
 
 **ER — what does the loop deliver in the ~47 % of 5-minute slots with no
 `AUTO_BASAL_DELIVERY` marker?** What is comparable: this pass fixes the
-arithmetic (implied 1.15 U/h on marker-less slots at the snapshot end; 1.22 U/h
-at the report's last sensor reading, where a 1.2 U/h fill lands within 0.09 U;
-33.682 U total; 138/259.56 slots covered) and rules out zero-fill,
+arithmetic (implied 1.15 U/h on marker-less slots at the snapshot end; 1.19 U/h
+at the report's last sensor reading on the same no-exclusion basis, or 1.22 U/h
+with the 880 s suspend exclusion, where a 1.2 U/h fill lands within 0.1 U of the
+total; 33.682 U total; 138/259.56 slots covered) and rules out zero-fill,
 present-slot-mean fill, ceiling fill and basal+autocorrection composition, but
 cannot observe the missing slots. What is missing: a delivery record that does
 not depend on markers — a pump logbook or reservoir delta over a bounded

@@ -4399,8 +4399,11 @@ chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values?** Blocker: the
 
 **Closed NEGATIVE (whole population).** 212 of a 215 cap: 1 control + 211
 `GET` bodies from the single host `carelink.minimed.eu`, 2.05 s sequential
-spacing (minimum measured gap 2.096 s), total 2,874,939 B, 211 distinct
-digests, 211/211 `application/javascript`. Token census over all 211 bodies:
+spacing (minimum measured gap 2.096 s); the 211 sweep bodies total 2,874,939 B
+(all 212 responses incl. the 21,157 B control: 2,896,096 B), 211 distinct
+digests across the 212 rows because the control is itself population member 48
+and was re-fetched in the sweep at seq 49, 211/211 `application/javascript`.
+Token census over all 211 bodies:
 `bolusAmount` **0**, `maxAutoBasalRate` **0**, `dataValues` **0**,
 `iconIdentifier` **0**; `AUTO_BASAL_DELIVERY` **2** in one body (`6746…`) at
 offsets 65511, 65532 both inside one enum declaration; the two marker `switch`
@@ -4563,8 +4566,8 @@ slots. Report `Aggregated Auto Insulin Data` delivered: **Dec 13 40.303 U**
 the markers are 138 markers / 22.0 U (53.17 % of 259.5567 slots); over the
 report's last sensor reading 21:18:43Z they are 137 / 21.9 U (53.57 % of
 255.7433 slots). **Zero-fill is ruled out** (−11.682 U against 33.682);
-**1.2 U/h profile fill** gives 34.1557 U at 21:37:47 (+0.4737) and **33.7740 U
-at 21:18:43 (+0.0917, +0.27 %)**; present-slot-mean fill (41.379 U), ceiling
+**1.2 U/h profile fill** gives 34.1557 U at 21:37:47 (+0.4737) and **33.7743 U
+at 21:18:43 (+0.0923, +0.27 %)**; present-slot-mean fill (41.379 U), ceiling
 fill (46.311 U) and step-hold (35.531 U) all overshoot; **basal +
 autocorrections is 39.225 U** after correcting CI's 17.825 U — that included a
 preceding-day 23:55:45Z marker (0.600 U), so the Dec-14-only window sum is
@@ -4585,7 +4588,7 @@ solved for, or the question is retired.
 **What is known, labelled and cited.** Over 00:00→21:37:47Z on 2026-12-14 the
 138 markers sum 22.0 U (53.17 % of slots covered); the report total 33.682 U
 is consistent with a fill near 1.2 U/h on the 118.7–121.6 missing slots
-(33.774 U at 21:18:43 to within 0.09 U), while zero-fill and a 2.4 U/h fill do
+(33.7743 U at 21:18:43, within 0.1 U), while zero-fill and a 2.4 U/h fill do
 not
 [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md].
 
@@ -5293,8 +5296,8 @@ being superseded — never silently. Letters are not reused.
 | EA — Across a captured PLGM suspend and resume, what sequence of `plgmLgsState` values appears? | 2026-12-15 | **Closed UNDETERMINED.** 0 of a 0 cap (shared DV payload): 24 B `{"deviceFamily":"BLE_X"}` has 0 therapyAlgorithmState/plgmLgsState/pumpBannerState/medicalDeviceSuspended. Successor **EO**. | [source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md] |
 | EK — On a BLE_X account, does the POST `connect/data` payload carry a max-basal/pump-setting field that pairs with `maxAutoBasalRate`? | 2026-12-15 | **Closed NEGATIVE on the pairing.** 3 of a 5 cap: live v13 `display/message` payload (64 keys) has `maxAutoBasalRate 2.4489`, `maxBolusAmount 20`, `basal null`, `limits` = glucose thresholds, no setting/TDD/profile key; `AUTO_BASAL_DELIVERY.dataValues` `{bolusAmount, maxAutoBasalRate}` 159/159; `therapyAlgorithmState` five values incl. `plgmLgsState FEATURE_OFF`; `connect/data` is GET (204 empty). Successor **EU**. | [source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md] |
 | EQ — Do expanded CSV report flags (DataTable, InsulinAssessment, SettingsHistory) expose auto-basal detail? | 2026-12-15 | **Closed NEGATIVE (CSV flag axis).** 9 of a 10 cap: all-flags bodies 403/0 B; control 200 gives 61,012 B CSV byte-identical to default (3 sections: Pump 74, Aggregated Auto Insulin Data 2, Sensor 569); AUTO_BASAL/TDD/Total Daily/Max Basal/Total Basal 0; only 2 CLOSED_LOOP_AUTO_INSULIN daily rows. Successor **ET**. | [source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md] |
-| EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); zero-fill ruled out; 1.2 U/h fill 34.1557 at 21:37:47 and 33.7740 at 21:18:43 (+0.092 U, 0.27 %); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Successor **ER**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
-| EL — Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values? | 2026-12-15 | **Closed NEGATIVE (whole population).** 212 of a 215 cap: 211 GET bodies (2,874,939 B; 211 distinct digests); `bolusAmount`/`maxAutoBasalRate`/`dataValues`/`iconIdentifier` all 0; `AUTO_BASAL_DELIVERY` 2 in `6746…` only (enum declaration, offsets 65511/65532), no renderer case; `deliverySuspended` reader is for LOW_GLUCOSE_SUSPENDED only. Successor **EV**. | [source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md] |
+| EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); zero-fill ruled out; 1.2 U/h fill 34.1557 at 21:37:47 and 33.7743 at 21:18:43 (+0.0923 U, 0.27 %); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Successor **ER**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
+| EL — Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values? | 2026-12-15 | **Closed NEGATIVE (whole population).** 212 of a 215 cap: 211 GET sweep bodies (2,874,939 B; all 212 responses incl. 21,157 B control 2,896,096 B; 211 distinct digests because the control is also member 48 and was re-fetched at seq 49); `bolusAmount`/`maxAutoBasalRate`/`dataValues`/`iconIdentifier` all 0; `AUTO_BASAL_DELIVERY` 2 in `6746…` only (enum declaration, offsets 65511/65532), no renderer case; `deliverySuspended` reader is for LOW_GLUCOSE_SUSPENDED only. Successor **EV**. | [source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md] |
 
 
 ---

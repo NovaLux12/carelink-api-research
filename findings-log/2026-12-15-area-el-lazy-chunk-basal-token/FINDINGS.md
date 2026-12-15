@@ -56,15 +56,19 @@ both shown live on the same run. Four controls were carried:
 4. **Fabricated token.** `ZXQ_FABRICATED_CONTROL_TOKEN` — 0 occurrences. The
    search does not match text that is not there.
 
-Additional sanity: 211/211 sweep bodies hash-match their own ledger rows, **211
-distinct digests** (no body served twice), 0 zero-byte bodies, sizes 78 B –
-828 225 B, total **2 874 939 B**.
+Additional sanity: 211/211 sweep bodies hash-match their own ledger rows; across
+the 212 ledger rows there are **211 distinct digests**, because the control
+(`common.206e355a4a593fbd.js`, seq 1) is itself population member
+`lists/derived.txt:48` and was re-fetched in the sweep at seq 49 — the same URL
+and digest twice, no other duplicate. All 211 sweep bodies are distinct. 0
+zero-byte bodies, sizes 78 B – 828 225 B, sweep total **2 874 939 B** (all 212
+responses including the 21 157 B control: **2 896 096 B**).
 
-*One measurement artefact, recorded rather than smoothed:* the control body's file
-mtime is ~100 s later than that request's own logged timestamp — a clock excursion
-during `seq=1`. Sweep bodies `seq=2..212` are internally consistent, and the
-spacing above is measured over those 210 gaps only, so the excursion cannot
-flatter the throttle claim.
+*One measurement note, recorded rather than smoothed:* `bodies/` holds 211 files
+keyed by name (one per sweep body), so the single file for the control name is
+the seq-49 overwrite with mtime 13:27:02.111Z, ~102 s after seq 1 — not a clock
+excursion. The spacing claim is measured over the 210 sweep-body mtime gaps
+`seq=2..212` only (minimum 2.096 s), which the overwrite does not affect.
 
 ---
 
@@ -127,7 +131,7 @@ auto-basal rate.**
 ## OBSERVED — what `AUTO_BASAL_DELIVERY` actually is in `6746.c6795ff7e9ff468d.js`
 
 Body: 200, **101 594 B**, sha256 `eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9`
-(index 133 of the name-sorted 211). Both occurrences are in one module (id
+(1-based rank 134 in the name-sorted 211; ledger seq 143). Both occurrences are in one module (id
 `56358`) and both are the *same* declaration — the reverse-mapped TypeScript enum
 the client uses as its marker vocabulary:
 
@@ -208,8 +212,8 @@ The marker-rendering vocabulary is confined to this one body: `LOW_GLUCOSE_SUSPE
 
 - The client's marker-type vocabulary **declares** `AUTO_BASAL_DELIVERY` — and
   `AUTO_MODE_STATUS` — while the renderer handles neither. That is the finding
-  area CE/DW recorded for this chunk (2 hits, enum literal), re-measured here
-  independently of that pass and confirmed at the same offsets.
+  area CE/DW recorded for this chunk (2 hits, enum literal), re-measured in this
+  pass at the same offsets (same single corpus and source; no independent-source claim).
 - `deliverySuspended` is read once, for `LOW_GLUCOSE_SUSPENDED` markers only.
 
 **Not in scope, and not implied:** this says nothing about what the network API

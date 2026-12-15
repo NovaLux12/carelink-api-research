@@ -76,10 +76,11 @@ the "glucose thresholds, not delivery limits" reading is INFERRED from the units
 `LOW_GLUCOSE` marker vocabulary — the fields are named `highLimit`/`lowLimit` with no unit
 suffix on the wire.)
 
-### Corroboration from the retained capture artefact
+### Cross-check from the retained capture artefact (same fetch, one source)
 
-The parent's capture wrote an aggregates file (local, not committed) that independently holds
-the same fetch's values, which lets the schema claims be checked without a new request:
+The parent's capture wrote an aggregates file (local, not committed) that records the same
+fetch's values — same run, same author, one source, not an independent measurement — which lets
+the schema claims be checked without a new request:
 
 - `topLevelKeys: 64`, `markerCount: 203` — matches §2.
 - `basal.ceilings: [2.448899984359741]` — the ceiling at this fetch, one distinct value.
@@ -90,8 +91,9 @@ the same fetch's values, which lets the schema claims be checked without a new r
 
 `maxBolusAmount: 20`, `basal: null` and the `limits` array are from the parent's scan stdout,
 which was not retained as a file; they are recorded here as the parent run reported them and are
-**not** independently corroborated by the artefact above. Stated so a reader can tell which
-three values rest on one record.
+**not** present in the aggregates artefact above — same single parent run throughout, so they
+rest on one record and are not a second source. Stated so a reader can tell which three values
+rest on the scan output alone.
 
 ⚠ Do **not** conflate the top-level `basal: null` with the capture's `basal` object. The latter
 is the aggregator's summary of the 159 `AUTO_BASAL_DELIVERY` amounts (`sumU 25.2`, `max
@@ -123,7 +125,7 @@ The single `LOW_GLUCOSE_SUSPENDED` marker reported `deliverySuspended: false` wi
 `nextBasalMinutesAfter: 27.767` and `nextBasalAmount: 0.1` — a suspended-state marker whose own
 delivery flag is false. No interpretation is offered here; it is a marker-shape observation, and
 `pumpDeliverySuspendState` being `false` on markers whose text says suspended is a known
-false-discriminator [source: docs/11 §BD row; findings-log/2026-11-28-account-gated-closures/FINDINGS.md].
+false-discriminator [source: docs/11-suggested-research-areas.md; findings-log/2026-11-28-account-gated-closures/FINDINGS.md].
 
 ---
 
