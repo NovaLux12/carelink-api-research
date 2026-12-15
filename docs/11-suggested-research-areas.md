@@ -4326,41 +4326,6 @@ CD/CE own the `bolusAmount` question. None specifies a representation or a
 write gate. **0 requests of a 0 cap**; no value, identifier or token committed.
 
 
-### CI. Does the wire-positive `bolusAmount` series agree with an independent delivery total for the same window?
-
-**What is known, labelled and cited.** Area CE closed 2026-12-06 with a
-wire-positive: v13 `AUTO_BASAL_DELIVERY` markers carry `data.dataValues.bolusAmount`
-and `maxAutoBasalRate` as numeric **strings**, on an exact 0.025 U grid, stable
-across three fetches (about 160 markers, ceiling 2.3859 U/h, median rate
-1.8 U/h), glucose-coupled at correlation +0.317 (OBSERVED, one account, one
-~24 h window). All 143 payload paths were walked: **no** delivered-insulin total
-exists in the response; the markers are the only delivery records (OBSERVED
-negative). It is **INFERRED**, not established, that the field equals delivered
-basal in absolute units. [source: findings-log/2026-12-06-area-ci-wire-positive/FINDINGS.md]
-
-**What is missing, and why it matters.** An independent delivery record for the
-same window — a CareLink report/export total — is the last step before the
-absolute units can be trusted for anything beyond a read-only view. Without it,
-the reservoir cross-check stays coarse and no Nightscout write path opens.
-
-**Blocker:** report generation (`generateReport`) is a new authenticated POST
-outside the repo's pinned two-POST exception. A specific new-POST authorisation
-from the owner is required; this area does not assume one.
-
-**Closes when:** a report/export total for the same window, obtained under that
-authorisation, agrees with the observed marker series at its basal line — or is
-reported as disagreeing, with both figures classified. **A negative counts**:
-a disagreement closes the field's delivered-basal reading without generalising
-beyond that window. No amounts, identifiers or glucose values may be committed.
-
-**Assumptions (INFERRED):** that a report generated for the window uses the
-same delivery semantics as the markers; that one account's window is not
-generalised. One source — the owner's own authenticated fetch series; no
-strength word used. **Non-duplicate:** CE settled the wire presence and the
-client-body negative; CG settled representation and write gates; neither
-reconciles the units against an independent total.
-
-
 > **Support note (2026-12-06, claim #305) — support note only, no CK area minted; no standard agreed.** Six live
 > checks on one account — presence on every marker, exact `0.025 U` grid, distinct type and
 > all-hour presence, a rate bounded by `maxAutoBasalRate`, stability across three fetches,
@@ -4434,66 +4399,6 @@ CD settled the schema path and the committed-read negative; this area asks which
 **Labelled:** all code facts are OBSERVED on the two local bodies; the wire structure is
 OBSERVED through the dated log; REA coverage is
 quoted verbatim; all runtime readings INFERRED.
-
-### CL. Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard?
-
-**What is known, labelled and cited.** On the digest-asserted local
-`patient-main.js` (`0fb4fbd4…`, 3,417,255 B), the direct route is
-`generateCosmosReports(M){return this.http.post("/patient/reports/generateReport",M)}`
-at byte 2208886, with **no** header argument; the `x-api-key` /
-`x-patient-id` pair and the broker host are built only in the separate
-`getBrokerServiceRequest` CC branch (bytes 2211364–2211555). The Cosmos DTO at
-byte 587756 carries `clientTime:z()().format()` (a no-argument Dayjs format:
-the bundled UTC-plugin override at byte 2402607 falls back to `""`, and the
-core formatter at byte 1108798 then emits `YYYY-MM-DDTHH:mm:ssZ`), `startDate`/`endDate` as
-`YYYY-MM-DD` strings (byte 2397428), a
-`dailyDetailReportDays` string array, a `patientId` that is unwrapped here but
-stringified in the sibling CC DTO (INFERRED: numeric on that contrast, not
-proved by the bundle), `reportFileFormat`, twelve boolean `reportShow*` flags
-and `aggregatedCsvEnabled` whose type is not fixed at the call site (INFERRED
-boolean from its flag-like name and use). The byte claims were re-derived at 0
-requests by `verify.py`, exit 0. Angular's
-`HttpClient` serialises the object with `JSON.stringify`; three interceptors are
-registered in this bundle, one of which (byte 2182679) sets
-`Content-Type: application/json; charset=utf-8` on the direct route and none of
-which transforms the body (SOURCE-OBSERVED). An owner-authorised attempt log records
-corrected field names still returning `400 "Malformed JSON in request body"` on
-eight POSTs after field-level errors on two; **no body or response capture from
-those attempts is committed**, so the cause is not separable here (reported by
-the owner at `report-crosscheck-attempt.md`, one source, out-of-repo). Area O
-measured the route as `405` + `Allow: POST, OPTIONS` on three hosts and sent
-**no POST** [source: findings-log/2026-10-12-area-o-reports-namespace/FINDINGS.md].
-The broker's `403` is the gateway's no-route error, not endpoint proof
-[source: findings-log/2026-10-13-commoncore-trials/FINDINGS.md §2b].
-
-**What is missing, and why it matters.** A body that is valid JSON and matches
-the recovered DTO still has no recorded acceptance; without that, the formal
-total-to-total cross-check that motivated the POST stays open. No committed
-artefact identifies which member, if any, the Java binder rejects.
-
-**Blocker:** a new, specific authorisation for one authenticated POST. The
-standing read-only approval does not extend to report generation, and this pass
-sends nothing. **0 requests of a 0 cap.**
-
-**Closes when:** one authorised POST of the exact recovered DTO as a single
-`JSON.stringify` object body (unwrapped `patientId`, `clientTime:"YYYY-MM-DDTHH:mm:ssZ"`,
-`YYYY-MM-DD` dates, all boolean flags) to the direct route returns `200` or a
-validation error naming a specific body member — a `400 "Malformed JSON"`
-under those controls **counts as a negative for body shape** and moves the
-question to a route-level guard. A fresh response head must be committed with
-no token, identifier or report value.
-
-**Assumptions (INFERRED):** that the pinned bundle is the caller the earlier
-attempt emulated; that Angular's default `JSON.stringify` serialiser applies on
-this route; that the UTC plugin is active on the `z` used by the report builder
-(it is extended at byte 647744) so the no-argument `clientTime` format resolves
-to `YYYY-MM-DDTHH:mm:ssZ`; that `patientId` is numeric and `aggregatedCsvEnabled`
-boolean. No runtime claim, no amount and no patient value is asserted.
-
-**Non-duplicate:** area O owns the unauthenticated method oracle; this area asks
-an authenticated body-acceptance question. Supported by a different dated log
-[source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md].
-
 
 ### CM. What sets `maxAutoBasalRate`, and does it change between days?
 
@@ -4774,6 +4679,61 @@ route set and the other hosts use the same handler layer. **Non-duplicate:** AZ
 measured `getPatient`; BW measured two further literals on three hosts; neither
 covers the remaining 14.
 
+
+### CW. Which field(s) separate the accepted EU report body from the earlier `400 "Malformed JSON"` body — and is the pinned bundle's literal `clientTime` shape accepted?
+
+**What is known, labelled and cited.** Area CL sent one complete EU browser-shaped
+JSON body to the direct route (`POST /patient/reports/generateReport`) with the
+bridge's own token and got **200**, then a ready status and a CSV
+[source: findings-log/2026-12-15-area-cl-report-route/FINDINGS.md]. The earlier
+eight attempts returned `400 "Malformed JSON in request body"`; no body from
+those attempts is committed
+[source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md].
+
+**What is missing, and why it matters.** The accepted body differed from the
+earlier attempts in several fields at once (all report days in
+`dailyDetailReportDays`, period-B dates, twelve flags, `charset=UTF-8`,
+`clientTime` local offset), so no field is individually shown to be load-bearing;
+and the pinned bundle's literal `clientTime: z()().format()` shape was never
+sent. A client that reproduces the bundle's serializer could still get 400.
+
+**Blocker:** a bounded report-generation budget (each ablation is an
+authenticated `generateReport` POST) and owner authorisation for that body set.
+
+**Closes when:** at least one accepted-body ablation isolates the load-bearing
+member(s), or the bundle-derived body is tried and its result recorded. A
+negative counts. **Assumptions (INFERRED):** that the earlier attempts differed
+only in the fields the accepted body carries. **Non-duplicate:** area O owns the
+unauthenticated method oracle; CL proved acceptance; neither ablated a body.
+
+### CX. What is the composition and cutoff of the `Aggregated Auto Insulin Data` daily total, and what delivery occurs in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker?
+
+**What is known, labelled and cited.** Area CI compared the CareLink Daily
+Report's Auto Insulin total for 2026-12-14 (**33.682 U**, snapshot end
+21:37:47Z) with the marker series over the same window: 138 markers,
+**22.0 U** over 53.2 % of the 259.6 slots; basal + autocorrections 39.825 U.
+Neither mapping agrees; the 11.682 U residual over 121.6 marker-less slots is
+0.0961 U/slot = 1.153 U/h, within 2 % of the report's own 1.2 U/h basal once
+the two suspend intervals are excluded (OBSERVED + INFERRED arithmetic)
+[source: findings-log/2026-12-15-area-ci-report-total/FINDINGS.md].
+
+**What is missing, and why it matters.** A full-day total (the snapshot stayed
+at 21:37:47Z for 50+ min after first read) and a second day; the aggregate's
+label does not name its components; and whether the marker-less slots' delivery
+is the baseline rate or a held rate. This decides whether the report aggregate
+can be used as a delivery witness and what a missing marker means.
+
+**Blocker:** a new report after the snapshot rolls past 2026-12-14 24:00 (or a
+clinic/pump logbook that records delivery without markers).
+
+**Closes when:** a full-day total is compared with the full-day marker totals
+under both candidate compositions and the missing-slot delivery is estimated
+against the pump baseline — or the question is explicitly retired. **Assumptions
+(INFERRED):** that the snapshot end bounds the aggregate and that the report's
+printed basal rate is what marker-less slots carry. **Non-duplicate:** CI asks
+for an independent total for the same window; this asks what that total is made
+of and what the missing slots delivered.
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
@@ -4874,6 +4834,8 @@ being superseded — never silently. Letters are not reused.
 | BT — Does an absent sibling at depth 4 under `hcp/patients/otc-linking/code/` answer `404`, while the recorded `email/send` leaf still answers `405`? | 2026-12-15 | **Closed POSITIVE at depth 4 — absence is `404`, the leaf is `405 + Allow: POST, OPTIONS`, on both hosts.** 4 of a 4 cap, GET only, controls first in each host: `carelink.medtronic.eu` and `carelink-support.medtronic.com` each answered the fabricated sibling `zz-bt-absent-3141` at depth 4 with `404`, 0 B, no `Content-Type`, and the recorded leaf `otc-linking/code/email/send` with `405 + Allow: POST, OPTIONS`, 0 B. Same-run positive leaf against the absent sibling: `Allow` discriminates a registered route at depth 4; AQ's per-route reading is controlled at its own depth. Kernel body-mtime floor 2.813 s / 3.031 s per host; 0 gaps under 2.5 s. One source; no strength word used. Successor minted as **CT**. | [findings-log/2026-12-15-area-bt-depth4-absence/FINDINGS.md] | #324 |
 | BG — Does the `/hcp` trailing-slash pair survive on a **deeper** `/hcp/<subtree>` path? | 2026-12-15 | **Closed NEGATIVE — all four deeper pairs are slash-insensitive (`404` vs `404`), so the root asymmetry is root-only so far.** 12 of a 12 cap, GET only: on `carelink.medtronic.eu` and `carelink-support.medtronic.com`, the controls passed first (`pow.crm.settings` + `X-System-ID: ProWeb` → 200, 96/97 B, digests `a977733a…`/`370e3bba…`; absent child → 404, 0 B), then `/hcp/user` vs `/hcp/user/` and `/hcp/clinics` vs `/hcp/clinics/` all answered `404`, 0 B, no `Content-Type` (4 hosts×pairs = 4 pairs, both hosts). The `/hcp` (200) vs `/hcp/` (404) asymmetry does not reproduce one segment inside these subtrees. Caveat stated: both subtrees are 404 everywhere, so a live deeper page is untested (successor **CU**). Kernel body-mtime floor 2.791 s / 2.854 s; 0 gaps under 2.5 s. One source; no strength word used. Successor minted as **CU**. | [findings-log/2026-12-15-area-bg-deeper-trailing-slash/FINDINGS.md] | #325 |
 | BW — Does `Allow: POST, OPTIONS` reproduce on the third clinic host for AQ's POST-only literals? | 2026-12-15 | **Closed POSITIVE — the value is family-wide for the sampled literals across all three clinic hosts.** 12 of a 12 cap, empty-body `OPTIONS` only: on `carelink.medtronic.com`, `carelink.medtronic.eu` and `carelink-support.medtronic.com`, controls first, every one of 9 positive/subject cells (`getPatient`, `addPatient`, `linkPatient`) answered `200 + Allow: POST, OPTIONS`, 13 B, one digest `16f1efa415bfdd7a…`, and the fabricated absent child answered `404`, 0 B, no `Content-Type` on each host. AZ's single-literal result generalises to two more of AQ's POST-only literals; 14 other literals remain untested (successor **CV**). Kernel body-mtime floor 2.815 s / 2.856 s / 2.866 s; 0 gaps under 2.5 s. One source; no strength word used. Successor minted as **CV**. | [findings-log/2026-12-15-area-bw-options-third-host/FINDINGS.md] | #326 |
+| CI — Does the wire-positive `bolusAmount` series agree with an independent delivery total for the same window? | 2026-12-15 | **Closed NEGATIVE — no agreement under either mapping: the CareLink Daily Report's Aggregated Auto Insulin total (33.682 U for 2026-12-14, snapshot end 21:37:47Z) is 53 % above the marker basal sum (22.0 U, 138 markers, 53.2 % slot coverage) and 15.4 % below marker basal + autocorrections (39.825 U).** Residual 11.682 U over 121.6 marker-less slots = 0.0961 U/slot = 1.153 U/h (1.18 U/h after the two USER_SUSPEND intervals) — within 2 % of the report's own 1.2 U/h basal rate; a held-rate model gives 35.53 U. INFERRED: the marker list is partial and missing slots carry delivery (not zero); the report aggregate cannot witness `bolusAmount` as a complete delivered-units series. Snapshot pinned at 21:37:47Z for 50+ min; full-day comparison carried to successor **CX**. 14 of a 20 cap; one source; no strength word. | [findings-log/2026-12-15-area-ci-report-total/FINDINGS.md] | #313 |
+| CL — Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard? | 2026-12-15 | **Closed POSITIVE on route acceptance — the earlier 400 was a body-format rejection, not a route-level guard.** A complete EU browser-shaped JSON body (all report days, period-B dates, 12 flags, `aggregatedCsvEnabled`, `clientTime` local offset, `Content-Type: application/json; charset=UTF-8`, `patientId` = `/patient/users/me` `id` string) with the bridge's own token returned **200** + report id; `reportStatus` went ready on poll 2; `reportCsv` returned 200 `application/csv` 30,089 B (1-day) / 61,012 B (2-day), three sections incl. Aggregated Auto Insulin Data. Field-level cause of the earlier 400 not isolated; bundle-literal `clientTime` shape untested → successor **CW**. 14 of a 20 cap; one source; no strength word. | [findings-log/2026-12-15-area-cl-report-route/FINDINGS.md] | #314 |
 | BR — How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both? | 2026-12-15 | **Census positive on the split class; negative on the fall-through and on a both-set split.** Re-derived offline from the committed `instinct-model-mapping.tsv` (`sha256 aee3ec63…`, 14 526 B, **124** INSTINCT rows = 4 deployment/country groups × 31): **120 rows over 30 codes** take `features.dataCalendar` and both implementations return `MiniMed Go`; **4 rows, all the single code `MMT-5420`** (US/.com, US/.eu, GB, DE — two distinct documents served four ways), take the chunk's `shortName` branch, where the chunk returns `Instinct™ Sensor` and the eager copy returns `null` (caller keeps the raw `deviceModelAlias`); **0 rows** fall through to the raw code. **120 rows have both fields set and all 120 differ in value** (`MiniMed Go` vs `Instinct Sensor`), but because `dataCalendar` is tested first in both implementations those rows still agree — **0 rows have both set with equal values and 0 both-set rows split the implementations** (the question's "which would also split" parenthetical does not hold). **OBSERVED** (direct re-measure of the committed TSV) / **SOURCE-OBSERVED** branch order (AU §5; BJ §6) / **INFERRED** only the live-segment assumption; **0 of a 0 cap**, no network. Successor minted as **CN**. | [findings-log/2026-12-15-area-br-device-model-branches/FINDINGS.md] | #315 |
 | BX — does the six-capture "no separating header" negative survive a seventh committed `400` capture, and are the five varying headers specific to this response family? | 2026-12-15 | **Closed NEGATIVE at seven captures — the negative is the close, and the five varying names are not `400`-specific.** With BA's seventh subject cell (`sup-cps-with.h` on `carelink-support.medtronic.com`, head sha `75764da5…`, body `c9481609…`, class C) included, the seven-cell order partition is `{BA-eu, BF-com, BF-eu-1}` vs `{BA-com, BA-sup, BF-eu-2, BF-eu-3}`; all nine digests were asserted before any content was parsed. Still **15 distinct header names** across the seven heads, **0 of 15 separating** under the same partition rule (absence counted as a distinct value). The seventh head is a **different host-level vocabulary** — 13 header lines / 12 names, missing `content-security-policy`, `x-content-type-options` and `strict-transport-security`, `access-control-allow-headers: X-System-ID` (not the long value), `x-amz-cf-pop: LHR61-P7` — and all 8 of BA's support heads share it; across all 30 committed BA/BF heads these names are **host-constant** (`.com` / `.eu` / support), so `x-amz-cf-pop` and CSP track host, not order. Eight names vary across the seven cells (the inherited five plus ACAH/XCTO/HSTS through the support absence/shortening). **Controls:** all **five** varying names (`date`, `via`, `x-amz-cf-id`, `content-security-policy`, `x-amz-cf-pop`) are present in both BF non-`400` control heads (`com-c1-pow.h` `200`, `com-c2-absent.h` `404`); the three per-request names vary there too and the other two carry `.com` / `LHR86-P3` values already seen in `400` heads, so **none is specific to the `400` family on `.com`** (both controls are `.com` only). **0 of a 0 cap**, `GET` 0 / `OPTIONS` 0 / `POST` 0, no network, no `results.jsonl` by design, ≥ 2 s spacing rule vacuous at zero requests. **INFERRED:** a header would be association not mechanism; the negative is bounded to these seven captures and an eighth is not excluded; host-vocabulary cause unread. Successor minted as **CO** (support-host header vocabulary across all committed statuses). | [findings-log/2026-12-15-area-bx-header-control/FINDINGS.md] | #316 |
 | BV — does the 109/99 country-count split in the discovery document track the host or the base? | 2026-12-15 | **Closed: NEITHER axis alone — the count tracks the document class, selected jointly by `(host, base, tail)`.** **69** committed count-bearing discovery cell records across **6** pass logs (**55** `results.jsonl` rows + **14** area AA `structure.txt` cells; **54** distinct `(host, base, tail)` triples, 0 re-read disagreements). At `(v11, 3.6)` the split is host-scoped: `.com` **99** (18105 B) vs `.eu` and `-trials` **109** (20345 B). At `(.com, 3.6)` it is base-scoped: `v13` **109** (20256 B) vs `v11` **99** (18105 B). At `.eu` `3.6` both bases are **109**. The legacy 2-entry class itself is host-split: **99** on `.com`/`.eu`, **76** on `-trials`; the current 3-entry class is **109** on all three. Host resolved from each harness's `host`/`url` field (0 mismatches), and every count is verified `len(supportedCountries)` in that pass's committed harness; no prose counts admitted. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no network or token. Successor minted as **CP**. | [findings-log/2026-12-15-area-bv-country-split/FINDINGS.md] | #317 |
