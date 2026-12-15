@@ -4494,31 +4494,41 @@ known preflight bodies, or a third shape — and is it constant?** Blocker: a
 bounded empty-body `OPTIONS` budget (4 hosts = 4; 8 with an in-run absent-child
 control).
 
-### DF. What does `OPTIONS /hcp/patients` (the bare collection, `404` on `GET`) answer on the four hosts — and is it constant?
+### DF (closed 2026-12-15) — the bare `hcp/patients` collection answers 404 to `OPTIONS` on all four hosts
 
-**What is known, labelled and cited.** AQ recorded the bare collection `404`
-(anonymous `GET`, `carelinkhp`)
-[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5].
-CV and DE measured child literals on four hosts: the POST-only family answers
-13 B / `POST, OPTIONS` / `16f1efa4…`, the two gated literals 18 B /
-`HEAD, GET, OPTIONS` / `0f06a4c8…`
-[source: findings-log/2026-12-15-area-cv-options-remaining/FINDINGS.md;
-source: findings-log/2026-12-15-area-de-gated-options/FINDINGS.md].
+**Closed NEGATIVE — no bare-collection handler.** All four hosts answer
+`OPTIONS /hcp/patients` with **404, 0 B, no `Allow`, no `Content-Type`**, the
+same shape as their certainly-absent children and as AZ/AQ's bare-collection
+`GET 404`. So a `404` here means "no handler" for both methods; the child
+literals' 200 preflights, not the collection root, identify a mounted handler.
+4 of a 4 cap, `OPTIONS` only, controls cited from AZ/AQ; one cell per host, so
+the delay rule is vacuous (no same-host gap). One source; no strength word.
+[source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md]
 
-**What is missing, and why it matters.** The bare collection is the one path in
-this subtree with no GET-visible handler; whether `OPTIONS` also 404s (no
-handler) or answers a preflight (handler present, GET absent) separates "no
-route" from "route with an empty method set", which the child-literal results
-cannot decide.
+**Successor minted as DG — Do the three AQ 404 literals
+(`getInviteToPersonalTemplate`, `getInviteToPersonalSubjectPlaceholder`,
+`sendInviteToPersonal`) also answer 404 to `OPTIONS` on all four hosts?**
+Blocker: a bounded `OPTIONS` budget (12–16).
 
-**Blocker:** a bounded empty-body `OPTIONS` budget (4 hosts = 4; 8 with an in-run
-absent-child control).
+### DG. Do the three AQ `404` literals answer `404` to empty-body `OPTIONS` on all four hosts, or does any carry a mounted handler the `GET` 404 hid?
 
-**Closes when:** the bare collection's status / `Allow` / digest is recorded per
-host, or a split is stated per cell. A negative counts. **Assumptions
-(INFERRED):** that a bare collection reaching a handler would advertise one of
-the two known families. **Non-duplicate:** AQ measured anonymous `GET` `404` on
-the bare collection; CV and DE measured child literals only.
+**What is known, labelled and cited.** AQ recorded `GET 404` on the three
+literals on `carelinkhp`
+[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5];
+DF measured the bare collection only
+[source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md].
+
+**What is missing, and why it matters.** A mounted handler can answer `OPTIONS`
+200 while `GET` 404s; if any of these does, the `GET`-404 class is not a
+no-handler class.
+
+**Blocker:** a bounded empty-body `OPTIONS` budget (3 × 4 hosts = 12; 16 with an
+in-run control).
+
+**Closes when:** each cell's status / `Allow` / digest is recorded per host, or a
+split is stated. A negative counts. **Assumptions (INFERRED):** that AQ's
+literal list is the full 404 class. **Non-duplicate:** AQ measured `GET`; DF
+measured the bare collection only.
 
 ### CW. Which field(s) separate the accepted EU report body from the earlier `400 "Malformed JSON"` body — and is the pinned bundle's literal `clientTime` shape accepted?
 
@@ -4638,59 +4648,77 @@ family row; AM identified the INSTINCT document; CN counted the full 194-entry
 branch census; this asks what a live segment renders.
 
 
-### DA. Does `X-System-ID: ProWeb` alone lift the 412 on `otc-linking/allowed` and `care-partner/search` on `carelink.medtronic.eu` and `carelink-support.medtronic.com` — and what status and body does a header-present GET return?
+### DA (closed 2026-12-15) — the 412 is the missing `X-System-ID`, and the gate lifts to 400/401, not a page
 
-**What is known, labelled and cited.** On both hosts, anonymous GET on
-`/hcp/patients/otc-linking/allowed` and `/hcp/patients/care-partner/search`
-answers **412**, 0 B, no `Allow`, while `otc-linking/code/sms/send` and the
-`email/send` control answer `405 + Allow: POST, OPTIONS` (OBSERVED)
-[source: findings-log/2026-12-15-area-ct-nested-leaves/FINDINGS.md]. AQ recorded
-the same 412 for the two literals on `carelinkhp.minimed.eu`
-[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md];
-AS/BA's 200/18 B rows on them were empty-body OPTIONS preflights
-(Allow: HEAD, GET, OPTIONS), not GETs.
+**Closed POSITIVE, at 0 requests — answered by the committed BA pass.** With
+`X-System-ID: ProWeb`, `care-partner/search` answers **400**, 237 B JSON naming
+`searchCarePartners.arg2`/`arg0` both `"must not be null"`; `otc-linking/allowed`
+answers **401**, 48 B, digest `247825a426460798…`; on `.com`, `.eu` and support;
+without the header both are **412**, 0 B. Only the `.eu` 400 differs, by entry
+order. So the two literals are mounted, header-gated routes whose next gates are
+a parameter check and an authorisation check. No request re-sent; BA's 24-of-24
+pass is the evidence
+[source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md].
+One source; no strength word.
 
-**What is missing, and why it matters.** Whether the 412 is simply the missing
-`X-System-ID` header (as on some `/hcp/configuration/public/` keys) or a
-different gate, and what a header-present GET returns. That decides whether the
-two depth-2 literals are reachable routes or inert without another credential.
+**Successor minted as DH — Does the `401` carry a `WWW-Authenticate` challenge,
+and does the `400` validation list change when a parameter is supplied?**
+Blocker: a bounded `GET` budget with the header (4–6).
 
-**Blocker:** a bounded GET budget (4 cells with the header; no POST).
+### DH. Does the `401` on `otc-linking/allowed` advertise a `WWW-Authenticate` challenge, and is the `400` on `care-partner/search` parameter-sensitive?
 
-**Closes when:** the header-present status, bytes and digest are recorded per
-host, or the gate is shown to need more than that header. A negative counts.
-**Assumptions (INFERRED):** that the header gate on these two routes is the
-same `X-System-ID` gate as on the config keys, and that the gate is unchanged.
-**Non-duplicate:** AQ measured the leaf set on `carelinkhp` only; BT controlled
-`email/send` at depth 4 on two hosts; CT scored the three literals anonymously
-on two hosts; this is the header-present GET follow-up.
+**What is known, labelled and cited.** BA recorded the header-present statuses
+and the two `400` entries; the `401` is 48 B `application/json`, digest
+`247825a426460798…`, identical on three hosts
+[source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md].
 
-### DB. With the documented `X-System-ID: ProWeb` header (no token, no cookie), are the header-gated deeper pages (`cua.crm.settings`, `logbook.supported.entry.types`, or any deeper HTML page) slash-insensitive too — and does any deeper existing HTML page show the `/hcp` root asymmetry?
+**What is missing, and why it matters.** Whether the 401 advertises a challenge
+decides whether a client can discover the credential; whether the 400's field
+list changes with an argument decides whether it is a fixed validator or a real
+parameter parse.
 
-**What is known, labelled and cited.** The one anonymously live deeper `/hcp/`
-page pair, `/hcp/configuration/public/pow.crm.settings` versus its slashed form,
-answers 200 with identical bytes and digest on both hosts (96 B `a977733a…` on
-`.eu`; 97 B `370e3bba…` on support), so the `/hcp` root asymmetry does not
-recur there (OBSERVED)
-[source: findings-log/2026-12-15-area-cu-live-slash/FINDINGS.md]. By contrast
-`cua.crm.settings` and `logbook.supported.entry.types` answered 412 anonymously
-on both forms and both hosts; their recorded 200s required `X-System-ID: ProWeb`
-[source: findings-log/2026-10-17-hcp-config-deployments/FINDINGS.md].
+**Blocker:** a bounded `GET` budget with the header (2 literals × 2 hosts = 4;
+6 with a parameter-bearing control).
 
-**What is missing, and why it matters.** No header-present deeper pair was
-scored in this pass, and no deeper live HTML page was tested — so whether a
-slashed deeper page under the gate behaves like `pow.crm.settings` (same 200)
-or like `/hcp/` (404) is unmeasured.
+**Closes when:** the 401's challenge headers and the parameter-bearing status/body
+are recorded, or a split is stated. A negative counts. **Assumptions
+(INFERRED):** that the 401 is an authorisation challenge. **Non-duplicate:** BA
+measured the header-present statuses; DH asks what the 401 advertises and
+whether the 400 is parameter-sensitive.
 
-**Blocker:** a bounded GET budget with the header (no POST).
+### DB (closed 2026-12-15) — header-present deeper pages are slash-insensitive on both hosts
 
-**Closes when:** a header-present live deeper page pair is scored per host and
-compared with the root pair. A negative counts. **Assumptions (INFERRED):** that
-`X-System-ID: ProWeb` unlocks the recorded 200 bodies and that the gate is
-unchanged. **Non-duplicate:** BB measured prefix roots; BG measured two absent
-deeper pairs; CU measured the anonymous live deeper page and the anonymous 412
-pairs; this is the header-present follow-up.
+**Closed POSITIVE.** With `X-System-ID: ProWeb`, `cua.crm.settings` and
+`logbook.supported.entry.types` answer **200** bare and slashed on `.eu` and
+support: `cua` is 104 B on `.eu`, 105 B on support, byte-identical within each
+host across forms; `logbook` is 226 B and the **same digest
+`44eabb0f401db765…` on all four cells**, including across hosts. So CU's
+slash-insensitivity holds under the header, and the `/hcp`-root 200-vs-404
+asymmetry does not recur at depth. 8 of a 8 cap, `GET` only, floors 2.795/2.875 s,
+0 gaps under 2.5 s. One source; no strength word.
+[source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md]
 
+**Successor minted as DI — Do the same two pairs stay slash-insensitive on
+`.com` and `carelinkhp`, and does the logbook digest remain identical on all
+four hosts?** Blocker: a bounded `GET` budget with the header (8).
+
+### DI. Do the two header-present deeper pairs stay slash-insensitive on `carelink.medtronic.com` and `carelinkhp.minimed.eu`?
+
+**What is known, labelled and cited.** DB measured `.eu` and support: both keys
+answer 200 bare and slashed, logbook with one digest across all four cells
+[source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md].
+
+**What is missing, and why it matters.** `.com` and `carelinkhp` are untested
+with the header; a split there would make the slash rule per-host, not
+family-wide.
+
+**Blocker:** a bounded `GET` budget with the header (2 hosts × 2 keys × 2 forms
+= 8).
+
+**Closes when:** each cell's status / bytes / digest is recorded, or a split is
+stated. A negative counts. **Assumptions (INFERRED):** that the header gate is
+the same on the two untested hosts. **Non-duplicate:** CU measured the anonymous
+pair; DB measured two gated keys on two hosts.
 
 ### DC. Where does the clinic's `deviceModelConfig` object come from — and does any unauthenticated clinic response or public build literal carry entries keyed by the four long `PUMP` keys?
 
@@ -4706,19 +4734,50 @@ pairs; this is the header-present follow-up.
 
 **Non-duplicate:** CR closed the clinic lazy-chunk literal sweep (0 hits for the four keys, 0 `deviceModelMapping`, reader `mapDeviceModelName` quoted but table runtime-only) ([source: findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md]); BH enumerated the static table in the two eager builds and did not trace `deviceModelConfig`'s provider; BP swept the patient lazy chunks only; no closed row or open area traces where the clinic's runtime model-name table is populated from.
 
-### DD. Does the committed-head `access-control-allow-headers` host split survive a fresh controlled capture across hosts and statuses — and do the CSP/XCTO/HSTS omissions on the support host and static asset paths have a browser-visible effect?
+### DD (closed 2026-12-15) — a fresh capture reproduces the ACAH/POP split across five cells; the support asset path is HTML
 
-**What is known, labelled and cited.** In the full committed-head census at `765a7d6` (2,403 `.h` files; 2,346 parsed response heads; 58 filtered captures excluded), `access-control-allow-headers` is host-constant across the **129 full-capture heads** of the three BA/BF hosts: `carelink-support.medtronic.com` 46/46 carry `X-System-ID`; `carelink.medtronic.com` 35/35 and `carelink.medtronic.eu` 48/48 carry `X-System-ID, Content-Type, authorization` (0 breakers; statuses `200`/`400`/`401`/`404`/`412`; 23 paths shared across all three hosts follow the host rule). `x-amz-cf-pop` is constant per host in those full heads (`LHR86-P3` / `LHR3-P4` / `LHR61-P7`), and under the BX partition rule only ACAH matches the support-vs-rest host split and only pop matches the three-host split; neither matches any single-status split [source: findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md §3–§5]. `carelinkhp.minimed.eu` has 491 committed heads (488 full) with long ACAH, no CSP/XCTO/HSTS and `LHR5-P7`; `carelink-support.medtronic.eu` has 31 full heads with short ACAH, no CSP/XCTO/HSTS and `LHR95-P2` [source: findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md §4]. The earlier 30-head reading that every `.com`/`.eu` head carries CSP/XCTO/HSTS is broken by 8 full `200` static asset heads on `.com`/`.eu` that omit those three names [source: findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md §4A].
+**Closed POSITIVE on reproduction, with a new cell and an explicit
+enforcement-negative.** 15 of a 15 cap, `GET` only, five cells × three hosts:
+`access-control-allow-headers` is host-constant (**long** on `.com`/`.eu`,
+**short** `X-System-ID` on support) across 200/404/412/405 **and** a static asset
+path; `x-amz-cf-pop` is host-constant (`LHR86-P3` / `LHR3-P4` / `LHR61-P7`) and
+status-independent — including support's first full `405` cell. CSP/XCTO/HSTS
+are present on `.com`/`.eu` for the 200/404/412/405 cells, **absent on the
+`.com`/`.eu` asset**, and absent on every support cell. New cell:
+`/main.fb5f8cb7eb60c4d5.js` serves 3,397,615 B JavaScript on `.com`/`.eu` but
+**5,518 B `text/html`** (the SPA entry `f637c8d0…`) on support, so the asset
+exception is `.com`/`.eu`-only and support's 200 is an HTML fallback. Browser
+effect: **presence only; enforcement unobserved** (explicit negative). Floors
+2.855/2.788/2.892 s on the body-mtime clock (0 gaps under 2.5 s there); the
+`t_sent` clock has two corrupt support rows with negative durations, disclosed
+in the log. One source; no strength word.
+[source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md]
 
-**What is missing, and why it matters.** The committed corpus is opportunistic and unbalanced: the 129 heads span 2026-10-12 to 2026-12-06, support has no full `405` cell, `.com`/`.eu` asset exceptions come from one path family, and 58 `KEEP`-filtered captures cannot test absence of CSP/XCTO/HSTS/`x-amz-cf-pop` at all (`findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md §2, §6`). Whether a fresh, controlled capture on the same paths/statuses reproduces the ACAH/pop split — and whether the missing CSP/XCTO/HSTS on support and assets changes browser-visible behaviour (CSP enforcement/XCTO sniffing/HSTS over HTTPS) — is unmeasured. That decides whether a client may reliably use ACAH/pop as a host fingerprint and whether the missing headers are operationally meaningful rather than only a presence difference.
+**Successor minted as DJ — Is the support asset-path HTML fallback generic, and
+do those responses keep the short ACAH / no-CSP shape while `.com`/`.eu` keep the
+long ACAH / no-CSP asset shape?** Blocker: a bounded `GET` budget (6–8).
 
-**Blocker:** a bounded live request budget — fresh unauthenticated GET/OPTIONS cells on the clinic hosts (bounded list derived from the committed paths; controls first; ≥2 s spacing inside per-host locks); browser-behaviour half needs a client-side/CSP test or a header-enforcement probe, not a token. **0 requests from this repo offline.**
+### DJ. Is the support asset-path HTML fallback generic across `.com`/`.eu` JS asset paths — and does each host keep its ACAH/CSP shape on those 200s?
 
-**Closes when:** a fresh controlled capture records per-host/per-status/per-path `access-control-allow-headers`, `x-amz-cf-pop`, `content-security-policy`, `x-content-type-options` and `strict-transport-security` values with controls, and states whether the ACAH/pop host split and the asset/support omissions reproduce; and either a documented browser/CSP enforcement observation or an explicit "presence only; enforcement unobserved" negative. **A negative counts** — if a fresh capture shows a cell breaking the ACAH host split or the omissions disappearing, the host-fingerprint reading is refuted.
+**What is known, labelled and cited.** DD measured one asset path: `.com`/`.eu`
+serve 3,397,615 B JS `2a7fa8e7…` with long ACAH and no CSP/XCTO/HSTS; support
+serves 5,518 B HTML `f637c8d0…` with short ACAH and the same three omissions
+[source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md].
 
-**Assumptions (INFERRED):** that the committed paths/statuses are still mounted and representative; that a CloudFront POP value is a deployment/edge association rather than a client-location-only value (it could vary by requester outside this corpus); that the `KEEP`-filtered areas' live responses matched the retained raw captures for the non-retained names (unmeasured); and that header presence/absence is association, not mechanism — no edge or application configuration was read.
+**What is missing, and why it matters.** One path cannot distinguish a
+path-prefix fallback from a single missing file; a second and third path decide
+whether support serves HTML for any unknown `/main…js`, which changes how a
+client should cache or probe assets.
 
-**Non-duplicate:** CO is the offline committed-head census (closed on host shape with corrections); BA/BF/BX measured order/field-order/route portability, not the full host-envelope census; no `docs/10` §1 row or Closed row names the live reproduction of the ACAH/pop split or browser-visible CSP/XCTO/HSTS effect. The successor is new because CO only re-read committed files at 0 requests and could not test fresh captures, filtered-area responses, or enforcement.
+**Blocker:** a bounded `GET` budget (2 more asset paths × 3 hosts = 6; 8 with an
+in-run 200-page control).
+
+**Closes when:** each path's status / bytes / digest / ACAH / CSP shape is
+recorded per host, or a split is stated. A negative counts. **Assumptions
+(INFERRED):** that the fallback is a path-prefix rule, not one file.
+**Non-duplicate:** CO's asset exception was committed-head only; DD measured one
+path live.
+
 
 ## Closed areas
 
@@ -4828,6 +4887,10 @@ being superseded — never silently. Letters are not reused.
 | CU — On a `/hcp/` subtree that actually answers a page, does the bare-vs-slashed pair disagree — and is the root-only asymmetry a property of the `/hcp` selector itself? | 2026-12-15 | **Closed NEGATIVE for a deeper live page: `pow.crm.settings` bare and slashed are both 200 with the same bytes and digest on both hosts** (96 B `a977733a…` `.eu`; 97 B `370e3bba…` support; `application/octet-stream`). The `/hcp` root asymmetry (`/hcp` 200 vs `/hcp/` 404) does not recur on the live deeper page; it remains a property of the `/hcp` selector. 12 of a 14 cap, GET only, body-mtime floors 2.79 s / 2.91 s, 0 gaps under 2.5 s. `cua.crm.settings` and `logbook.supported.entry.types` answered **412** anonymously on both forms and both hosts (their recorded 200s needed `X-System-ID: ProWeb`; the probe's bare-200 control label was wrong and is corrected in the log). No header sent → header-present deeper pairs to successor **DB**. One source; no strength word. | [findings-log/2026-12-15-area-cu-live-slash/FINDINGS.md] | #336 |
 | CV — Do the remaining 14 AQ POST-only `hcp/patients/` literals answer `200 + Allow: POST, OPTIONS`, 13 B, the same digest across the three hosts — and does `carelinkhp` carry the same digest? | 2026-12-15 | **Closed POSITIVE — 56 of 56 cells: `200` / 13 B / `POST, OPTIONS` / one digest.** All 14 remaining literals answered on all four hosts with body sha256 `16f1efa415bfdd7a…` and 0 split cells; `carelinkhp` carries the same digest as the other three hosts. Controls cited from BW (same day) and AQ, not re-sent (cap 56). Empty-body `OPTIONS` only; anonymous `POST` untested. One source; no strength word. Successor minted as **DE** (the two header-gated literals). | [source: findings-log/2026-12-15-area-cv-options-remaining/FINDINGS.md] |
 | DE — Do the two header-gated `hcp/patients/` literals answer the same `OPTIONS` preflight on four hosts, or a `412` of their own? | 2026-12-15 | **Closed POSITIVE — a different preflight: `HEAD, GET, OPTIONS`, 18 B, one digest.** 8 of a 8 cap: both `otc-linking/allowed` and `care-partner/search` answered `200` / 18 B / `HEAD, GET, OPTIONS` / sha256 `0f06a4c8d34690d4…` on all four hosts, 0 split cells — while anonymous `GET` to the same paths is `412` (AQ §5). The preflight body is per route family (CV's POST-only family: 13 B / `POST, OPTIONS` / `16f1efa4…`), not host-wide. Controls cited from BW (same day) and AQ, not re-sent. Empty-body `OPTIONS` only; header-present `GET` is DA's lane. One source; no strength word. Successor minted as **DF** (the bare collection). | [source: findings-log/2026-12-15-area-de-gated-options/FINDINGS.md] |
+| DA — Does `X-System-ID: ProWeb` alone lift the 412 on the two gated literals — and what status/body does a header-present GET return? | 2026-12-15 | **Closed POSITIVE at 0 requests — answered by BA.** Header-present: `care-partner/search` **400**, 237 B JSON, two `searchCarePartners` fields `"must not be null"`; `otc-linking/allowed` **401**, 48 B, digest `247825a426460798…`; anonymous: both **412**, 0 B. `.eu` 400 differs only by entry order. Both are mounted, header-gated routes whose next gates are a parameter check and an authorisation check. No request re-sent; BA is the evidence. Successor **DH**. | [source: findings-log/2026-12-15-area-da-header-present/FINDINGS.md] |
+| DB — With `X-System-ID: ProWeb`, are the header-gated deeper pages slash-insensitive too? | 2026-12-15 | **Closed POSITIVE.** 8 of a 8 cap, GET only: `cua.crm.settings` 200 bare+slashed, 104 B `.eu` / 105 B support, byte-identical within each host; `logbook.supported.entry.types` 200, 226 B, one digest `44eabb0f401db765…` across all four cells. Slash-insensitivity holds under the header; the `/hcp` root asymmetry does not recur at depth. Successor **DI**. | [source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md] |
+| DD — Does the committed-head ACAH/POP host split survive a fresh capture, and do the CSP/XCTO/HSTS omissions have a browser-visible effect? | 2026-12-15 | **Closed POSITIVE on reproduction; enforcement unobserved.** 15 of a 15 cap, GET only, 5 cells × 3 hosts: ACAH host-constant (long `.com`/`.eu`, short support) across 200/404/412/405 **and** an asset path; POP host-constant (`LHR86-P3`/`LHR3-P4`/`LHR61-P7`); CSP/XCTO/HSTS present on `.com`/`.eu` non-asset cells, absent on the `.com`/`.eu` asset and on every support cell. New: the asset path serves 3,397,615 B JS on `.com`/`.eu` but **5,518 B HTML** `f637c8d0…` on support. Browser effect: presence only. Successor **DJ**. | [source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md] |
+| DF — What does `OPTIONS /hcp/patients` (the bare collection, 404 on GET) answer on the four hosts? | 2026-12-15 | **Closed NEGATIVE — no bare-collection handler.** 4 of a 4 cap: all four hosts answer **404**, 0 B, no `Allow`, no `Content-Type`, same shape as their absent children and the recorded `GET` 404. A 404 means no handler for both methods; child 200 preflights identify a mounted handler. Successor **DG**. | [source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md] |
 | CY — What is the boundary and rule behind the `.com v11` tail table — does `3.5` only match `v13 3.5`, and do neighbouring tails or the `.eu`/`-trials` `v11` bases share the non-monotone table? | 2026-12-15 | **Closed POSITIVE.** 9 of a 9 cap, GET only: `v11` tail `3.5` is one shared 109-country 20,256 B document `192c47c062d71c15…` on `.com`, `.eu` and `-trials`; `.com` `3.4` is a different 109-country 19,283 B doc, `3.51`/`3.55` are 99-country 18,106 B, `3.6` 18,105 B; `.eu`/`-trials` `3.6` is 109-country 20,345 B `94b739dd…`. Successor **DK**. | [source: findings-log/2026-12-15-area-cy-v11-tails/FINDINGS.md] |
 | CR — does the 225-chunk clinic lazy corpus name the four long `PUMP` keys, and does the clinic build carry a fourth reader the patient corpus lacks? | 2026-12-15 | **Closed NEGATIVE on the four keys across all 225 digest-asserted clinic chunk bodies — but the clinic corpus is not a copy of the patient one.** All 225 bodies matched area K's committed rows by SHA-256 and byte length (225/225, 0 mismatches, 4 374 660 B, 225 distinct digests) before counting. `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`: **0 occurrences, 0 bodies, 0 quoted-string hits** each (case-sensitive and `-i`). **Nearest content is real and clinic-specific:** `MiniMed` **4 hits / 2 bodies** (UI copy `"only available for MiniMed Flex, MiniMed Flex 2 and MiniMed 780G"` in `/186` bytes 51 474/51 488/51 507; display table `{normalized:"minimed go",display:"MiniMed™ Go"}` in `/298` byte 22 393); `780G` **6 hits / 2 bodies** (1 UI literal in `/186` byte 51 515, 5 in the identifier `is780GSelected` in `/2503`); only **3 `MMT-` tokens** — `MMT-XXXX` placeholder (`/259` byte 32 116), `MMT-8602` fallback (`/9448` byte 113 696), and short-form `MMT-1886` inside a static fixture `/7883` byte 13 247 (`dM:"MMT-1886"`), not the long key. **The clinic reader exists but has no shipped table:** `/9448.1ea5c77dff62bced.js` byte 117 578 `mapDeviceModelName(t)` looks `t` up in a runtime `deviceModelConfig` object (`hasOwnProperty(t)`) and returns `features.dataCalendar \|\| shortName \|\| t`; `deviceModelMapping` is **0** in all 225 bodies (patient `/7187` had 1) while `deviceModelConfig` is 30 hits/2 bodies and `mapDeviceModelName` 4 hits/1 body, so for the four keys the answer is **0 readers, 0 literals**. The `7896` class is **absent**: bare 0, anchored 0, unanchored 0, `SKU-` 0. Controls: positive `webpackChunkpow` 450/225 bodies, `device_780` 6, `sg` 70/9 (agrees with BO), `mapDeviceModelName` 4; negative `MMT-1884XCX` 0 and `MMT-9999XZZ` 0; traps `1884` 9 (all module id `21884`), `XCE` 1 (`EXCEPTION`), `Minimed` 44 (41 `isMinimedGo*`, 2 logo alt, 1 `regulationMinimed`). `AUTO_BASAL_DELIVERY` and `lastSG` are 0 in clinic, so they were not usable positives. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no token/network. The remaining half — whether runtime `deviceModelConfig` carries rows for the four keys and renders `MiniMed 780G` — is authenticated and unobserved at 0 requests; successor minted as **DC** asks where `deviceModelConfig` is populated from. | [findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md] | #332 |
 | CO — does the `carelink-support.medtronic.com` response envelope differ from `.com`/`.eu` at the header-vocabulary level across every status, and does any header name identify host rather than status? | 2026-12-15 | **Closed POSITIVE on a host-level `access-control-allow-headers` split across 129 full clinic heads, with two corrections to the 30-head generalisation.** Full census at `765a7d6`: **2,403** tracked `.h` files under `findings-log/` → **2,346** parse as one HTTP response head (2,346 distinct head sha256; 0 status mismatches against sibling `results.jsonl`), **57** are not response heads (37 zero-byte + 20 non-empty `.sent.h`), and **58** of the parsed heads are `KEEP`-whitelist filtered captures that drop CSP/XCTO/HSTS/`x-amz-cf-pop` by harness construction and are excluded from absence claims; the remaining **2,288** are full raw heads. On the **129 full heads** of the three BA/BF hosts (`.com` 35, `.eu` 48, `carelink-support.medtronic.com` 46; statuses `200`/`400`/`401`/`404`/`412`), **`access-control-allow-headers` is host-constant and status/path-independent: support 46/46 `X-System-ID`, `.com` 35/35 and `.eu` 48/48 `X-System-ID, Content-Type, authorization`; 0 breakers.** Under the BX two-block partition rule over 129 cells and 21 header names, **ACAH is the only name matching the support-vs-rest host partition; `x-amz-cf-pop` is the only name matching the three-block host partition (`LHR86-P3` 35 / `LHR3-P4` 48 / `LHR61-P7` 46); neither matches any single-status-vs-rest split.** **Two corrections:** (1) the earlier "every `.com`/`.eu` head carries CSP/XCTO/HSTS" is broken by **8 full heads** (3 `.com`, 5 `.eu`, all `200` static `/main*.js` asset paths, long ACAH + host pop present) — CSP/XCTO/HSTS presence is not a clean host fingerprint; (2) **`carelinkhp.minimed.eu` does have committed heads — 491 (488 full, 3 filtered)** — with a fourth shape (long ACAH, no CSP/XCTO/HSTS, `LHR5-P7`), so "no CSP/XCTO/HSTS" is not support-only; `carelink-support.medtronic.eu` also carries the short support shape (31/31, `LHR95-P2`). 23 paths appear on all three BA/BF hosts and every shared-path cell follows the host rule, so the split is not confounded by the sampled paths/statuses; it remains an association (no mechanism; no live probe). Digest/length check: 2,239 rows record a 64-hex body digest, 2,344 record body bytes; 408 committed bodies present, 404 match, 4 differ only by documented `x-api-key` redaction (`2026-10-17-hcp-config-deployments/REDACTIONS.md`), 1,860 digest rows have no committed body. **0 of a 0 cap**, `GET` 0 / `OPTIONS` 0 / `POST` 0, no network, no `results.jsonl` by design, ≥ 2 s rule vacuous. Successor minted as **DD** (live fresh-capture test of the ACAH/pop host split and browser-visible CSP/XCTO/HSTS behaviour). | [findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md] | #333 |
