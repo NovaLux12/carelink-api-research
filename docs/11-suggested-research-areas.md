@@ -4537,74 +4537,143 @@ catalogue value carry the sections the CSV renderer never emits?** Blocker: a
 bounded report generation in PDF format. Closes when the PDF's section list is
 read, or the format refusal is recorded.
 
-### ET. Does the same report endpoint with a PDF-format catalogue value carry the DataTable / InsulinAssessment / SettingsHistory sections the CSV renderer never emits?
+### ET (closed 2026-12-15) — the PDF report is served after ~60 s; settings and daily totals are in it
 
-**What is known, labelled and cited.** The CSV format with all section flags
-true is refused `403`/0 B, and the accepted control CSV is byte-identical to the
-default three-section file with no auto-basal detail
-[source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md].
+**Closed POSITIVE.** 17 of a 20 cumulative cap (phase A 6 of 8; phase B 3 of 4;
+phase C 8 of 8):
+`generateReport` with `reportFileFormat: "PDF"` and the accepted baseline flags
+returns 200 / 47 B uuid JSON. At ≤ 4 s `reportPdf` returns **200 / 28 B
+`application/json`** `{"status":"NOT_READY"}`; at **60.2 s** the same route
+returns **200 / 1,208,193 B / `application/pdf` / `%PDF-1.4`, 9 pages**. With
+DataTable / InsulinAssessment / SettingsHistory flags `false`, the PDF carries
+Device Settings (Basal 1 active `00:00 1.20 U/Hr`, 24-Hour Total **28.800 U**;
+Maximum Basal Rate 2.40 U/Hr; Max Bolus 20.0 U; Active Insulin Time 2:00; CR
+0:00 7.0 / 12:00 5.0; ISF 0:00 2; target 6.1; SmartGuard On) and Daily Review
+totals (13/12: TDD 76.0 U, Total Basal 35 % / **26.7 U**, Total Bolus 65 % /
+49.3 U = Bolus 27.5 U + Auto Correction 21.8 U; 14/12: TDD `--`, Total Basal
+`--`, Total Bolus 33.0 U = Bolus 21.3 U + Auto Correction 11.7 U). A 200 alone
+is not the file oracle: require `application/pdf` and `%PDF-`. A 19-day
+daily-detail PDF request returned 400/100 B (a 2-day control returned 200);
+the maximum window is between 2 and 6 days. The printed daily split does not
+match physical reservoir drops and is not reconciled with the marker stream;
+carried to EX.
+[source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md]
 
-**What is missing, and why it matters.** A PDF rendering is a different
-generator and could carry DataTable / InsulinAssessment pages the CSV renderer
-omits.
+**Successor minted as EY — with `reportShowInsulinAssessment`,
+`reportShowSettingsHistory` and `reportShowDataTable` true, does the PDF render
+those sections, and does its daily Total Basal / Auto Correction split
+reconcile with the marker stream?** Blocker: one wait-first PDF generation with
+those three flags true.
 
-**Blocker:** a bounded report generation in PDF format.
+### EY. With `reportShowInsulinAssessment`, `reportShowSettingsHistory` and `reportShowDataTable` true, what sections does the PDF render, and do they expose the daily basal/bolus split?
 
-**Closes when:** the PDF's section list is read, or the format refusal is
-recorded. **Assumptions (INFERRED):** the endpoint enumerates a PDF format.
-**Non-duplicate:** EQ tested the CSV flag axis; ET tests the format axis.
+**What is known, labelled and cited.** With those three flags `false`, the PDF
+renders nine pages of Assessment/Weekly/Meal/Adherence/Sensor/Logbook/Device
+Settings/Daily Review, including the programmed `Basal 1` pattern (1.20 U/hr,
+28.800 U/24 h) and a Daily Review `Total Basal` / `Total Bolus` split that does
+not match the marker-stream partition
+[source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md]. Whether the
+three excluded sections exist in PDF format is untested.
 
-### EP (closed 2026-12-15) — marker stream vs the Aggregated Auto Insulin total: full-day and partial arithmetic, a fill near 1.2 U/h, zero-fill ruled out
+**What is missing, and why it matters.** `DataTable` could list per-bolus
+events; `InsulinAssessment` and `SettingsHistory` could expose the basal total
+and the report's `Auto Correction` definition; together they might settle EX.
 
-**Closed with arithmetic.** 0 of a 0 cap (recomputed from the 14–15 Dec
-read-only `display/message` captures and the 13–14 Dec report CSV; one
-Nightscout CGM read). 2026-12-14 full UTC day: **153 markers, 23.8 U**, slots
-153/288 (**53.12 %**), mean 0.992 U/h over 24 h and 1.867 U/h on present
-cycles. 2026-12-15 00:00–12:10:46: **107 markers, 16.75 U**, 73.21 % of 146.15
-slots. Report `Aggregated Auto Insulin Data` delivered: **Dec 13 40.303 U**
-(selected 40.353), **Dec 14 33.682 U** (selected 33.682). Over 00:00→21:37:47Z
-the markers are 138 markers / 22.0 U (53.17 % of 259.5567 slots); over the
-report's last sensor reading 21:18:43Z they are 137 / 21.9 U (53.57 % of
-255.7433 slots). **Zero-fill is ruled out** (−11.682 U against 33.682);
-**1.2 U/h profile fill** gives 34.1557 U at 21:37:47 (+0.4737) and **33.7743 U
-at 21:18:43 (+0.0923, +0.27 %)**; present-slot-mean fill (41.379 U), ceiling
-fill (46.311 U) and step-hold (35.531 U) all overshoot; **basal +
-autocorrections is 39.225 U** after correcting CI's 17.825 U — that included a
-preceding-day 23:55:45Z marker (0.600 U), so the Dec-14-only window sum is
-17.225 U (27 markers) and full day 21.775 U (32 markers). Marker amounts agree
-across captures on 149 and 52 common slots (0 differences). Missing slots do
-not sit in lower CGM (mean preceding SG 126.2 vs 119.6 mg/dL), removing the
-simplest zero-delivery signature.
+**Blocker:** one wait-first PDF generation (3 requests, 60 s wait) with those
+three flags true.
+
+**Closes when:** the sections are read or refused. **Assumptions (INFERRED):**
+the flags are honoured in PDF as they are for the present pages.
+**Non-duplicate:** ET tested the PDF format with baseline flags; EY tests the
+three sections the CSV route refuses.
+
+### EP (closed 2026-12-15; corrected by ER 2026-12-15) — marker stream vs the Aggregated Auto Insulin total: arithmetic stands, the fill reading is retracted
+
+**Closed with arithmetic; conclusions corrected by ER.** 0 of a 0 cap
+(recomputed from the 14–15 Dec read-only `display/message` captures and the
+13–14 Dec report CSV; one Nightscout CGM read). 2026-12-14 full UTC day:
+**153 markers, 23.8 U**, slots 153/288 (**53.12 %**), mean 0.992 U/h over 24 h
+and 1.867 U/h on present cycles. 2026-12-15 00:00–12:10:46: **107 markers,
+16.75 U**, 73.21 % of 146.15 slots. Report `Aggregated Auto Insulin Data`
+delivered: **Dec 13 40.303 U** (selected 40.353), **Dec 14 33.682 U** (selected
+33.682). Over 00:00→21:37:47Z the markers are 138 markers / 22.0 U (53.17 % of
+259.5567 slots); over the report's last sensor reading 21:18:43Z they are 137 /
+21.9 U (53.57 % of 255.7433 slots). **The pass originally read the 22.0→33.682
+gap as ruling out zero-fill and fitted a ~1.2 U/h fill; ER measured delivered
+basal over that exact window at 21.975 U (23.85 U full day) and refuted both
+readings.** **Basal + autocorrections is 39.225 U** after correcting CI's
+17.825 U — that included a preceding-day 23:55:45Z marker (0.600 U), so the
+Dec-14-only window sum is 17.225 U (27 markers) and full day 21.775 U (32
+markers). Marker amounts agree across captures on 149 and 52 common slots
+(0 differences). The 33.682 U row's composition remains open as **EX**.
 [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md]
+[source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md]
 
-**Successor minted as ER — what does the loop deliver in the ~47 % of
-5-minute slots with no `AUTO_BASAL_DELIVERY` marker?** Blocker: a delivery
-record that does not depend on markers (pump logbook or reservoir delta over a
-bounded interval). Closes when the marker-less delivery is measured rather than
-solved for, or the question is retired.
+### ER (closed 2026-12-15) — marker-less 5-minute slots carry no measurable basal; reservoir mass balance validates the marker sum
 
-### ER. What does the loop deliver in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker?
+**Closed POSITIVE (zero-fill).** 0 of a 0 cap; recomputed from local read-only
+Nightscout reservoir and treatment exports. Delivered basal = reservoir drop −
+deduped boluses over each interval. 2026-12-14 full UTC day: 68.7 − 44.850
+(37) = **23.850 U** vs 153 markers **23.800 U** (Δ +0.050 U). Report window
+00:00:39→21:37:46Z: 60.5 − 38.525 (30) = **21.975 U** vs 138 markers
+**22.000 U** (Δ −0.025 U). 2026-12-15→12:05:37Z: 24.8 − 8.175 (9) = **16.625 U**
+vs 105 markers **16.600 U** (Δ +0.025 U). Six 4-hour blocks agree to |Δ| ≤
+0.150 U; displacing both window edges ±60 s / ±300 s keeps worst |Δ| ≤ 0.225 U.
+After subtracting the endpoint marker's own cycle, ≥ 8 min marker-less interval
+residuals are −0.475 U over 14.51 h (capture A) and −0.250 U over 12.33 h
+(capture C), below the one-decimal reservoir resolution: missing slots delivered
+no measurable basal, and the 1.15 U/h fill is refuted (≈ 11.7 U short in the
+report window). One duplicate 0.600 U `AUTOCORRECTION` (20:50:59/20:51:00) was
+removed; the CareLink marker capture holds it once. Limits: reservoir is
+one-decimal (±0.1 U per read); no vendor semantics claim.
+[source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md]
 
-**What is known, labelled and cited.** Over 00:00→21:37:47Z on 2026-12-14 the
-138 markers sum 22.0 U (53.17 % of slots covered); the report total 33.682 U
-is consistent with a fill near 1.2 U/h on the 118.7–121.6 missing slots
-(33.7743 U at 21:18:43, within 0.1 U), while zero-fill and a 2.4 U/h fill do
-not
+### EW (closed 2026-12-15) — daily SmartGuard auto-basal from reservoir mass balance: 21.02 U/day mean, 0.878 U/h effective
+
+**Closed POSITIVE (11 screened days).** 0 of a 0 cap; same local exports. Fills
+are excluded by rule (reservoir rise > 1 U; the rise interval and following
+30 min excluded because 4 of 5 fills report a nominal 300 U then settle 12–43 U
+over 2–10 min), adjacent duplicate treatment rows are collapsed (same amount
+within 120 s, any `eventType`; 5 rows / 18.625 U dropped), and days are screened
+by span ≥ 23.5 h, treatment rows present, and a closure rate of 0.5–1.5 U/h.
+Eleven usable days: mean **21.02 U/day**, median **19.83 U**, SD 2.99, range
+**17.00–25.93 U**, mean effective **0.878 U/h** over 263.37 h. Auto-basal was
+~26 % of the ~80.4 U/day total insulin leaving the reservoir. 15 Dec partial:
+17.33 U / 13.75 h = **1.260 U/h**. Validation against marker capture — one
+source (same pump), a closure check not corroboration: 14 Dec 23.85 vs 23.80 U
+(Δ 0.05); 15 Dec→12:10 16.72 vs 16.75 U (Δ 0.03). Excluded 8 days: 27–30 Nov
+missing/partial treatment feed, 7/10/11 Dec duplicate rows exceeding the
+reservoir fall, 15 Dec partial.
+[source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md]
+
+### EX. What is the composition of the CareLink report's insulin totals — the CSV `Aggregated Auto Insulin Data` row (33.682 U on 14 Dec) and the PDF Daily Review `Total Basal` / `Total Bolus` split (26.7 / 49.3 U on 13 Dec; 33.0 U Total Bolus on 14 Dec) — now that reservoir drops and marker sums show 23.85 U basal + 44.85 U bolus on 14 Dec?
+
+**What is known, labelled and cited.** The CSV row sits in bolus columns (`Bolus
+Type Normal`, empty `Basal Rate (U/h)`, selected = delivered = 33.682 U,
+`Bolus Source CLOSED_LOOP_AUTO_INSULIN`). The PDF Daily Review prints 13 Dec
+TDD 76.0 U = Total Basal 26.7 U + Total Bolus 49.3 U (Bolus 27.5 U + Auto
+Correction 21.8 U), and 14 Dec Total Bolus 33.0 U (Bolus 21.3 U + Auto
+Correction 11.7 U) with TDD/basal `--`. Physical reservoir drops and marker
+sums give 14 Dec basal 23.85 U against markers 23.80 U and bolus 44.85 U, with
+36 of 38 treatment rows matched to distinct reservoir drops
+[source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md]
+[source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md]
+[source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md]
 [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md].
+None of the report splits equals the physical basal/bolus partition; their
+definitions are unknown.
 
-**What is missing, and why it matters.** Whether the missing slots carried
-delivery at about the profile rate, were omitted from the wire, or were a
-different pump state. This is the gap in any basal total taken from markers.
+**What is missing, and why it matters.** The row is the only daily aggregate
+the CSV offers; without its definition it cannot be used as a basal or bolus
+total. It is a report-definition question, not unlogged delivery.
 
-**Blocker:** a delivery record independent of markers (pump logbook or reservoir
-delta over a bounded interval), or a capture with materially higher coverage on
-the same day.
+**Blocker:** a vendor definition, or a report section (PDF / Insulin Assessment
+/ Settings History) that exposes its composition.
 
-**Closes when:** the marker-less delivery is measured rather than solved for, or
-the question is retired. **Assumptions (INFERRED):** the report window ends at
-21:18:43Z or 21:37:47Z and the printed 1.2 U/h is the missing-slot rate.
-**Non-duplicate:** CI measured the disagreement; EP did the candidate arithmetic
-and corrected CI's boundary marker; ER asks what the missing slots deliver.
+**Closes when:** the composition is established or retired. **Assumptions
+(INFERRED):** none about composition. **Non-duplicate:** EP did the arithmetic;
+ER measured delivered basal and refuted the fill; EX asks what the report row
+counts.
 
 ### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
@@ -5296,7 +5365,10 @@ being superseded — never silently. Letters are not reused.
 | EA — Across a captured PLGM suspend and resume, what sequence of `plgmLgsState` values appears? | 2026-12-15 | **Closed UNDETERMINED.** 0 of a 0 cap (shared DV payload): 24 B `{"deviceFamily":"BLE_X"}` has 0 therapyAlgorithmState/plgmLgsState/pumpBannerState/medicalDeviceSuspended. Successor **EO**. | [source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md] |
 | EK — On a BLE_X account, does the POST `connect/data` payload carry a max-basal/pump-setting field that pairs with `maxAutoBasalRate`? | 2026-12-15 | **Closed NEGATIVE on the pairing.** 3 of a 5 cap: live v13 `display/message` payload (64 keys) has `maxAutoBasalRate 2.4489`, `maxBolusAmount 20`, `basal null`, `limits` = glucose thresholds, no setting/TDD/profile key; `AUTO_BASAL_DELIVERY.dataValues` `{bolusAmount, maxAutoBasalRate}` 159/159; `therapyAlgorithmState` five values incl. `plgmLgsState FEATURE_OFF`; `connect/data` is GET (204 empty). Successor **EU**. | [source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md] |
 | EQ — Do expanded CSV report flags (DataTable, InsulinAssessment, SettingsHistory) expose auto-basal detail? | 2026-12-15 | **Closed NEGATIVE (CSV flag axis).** 9 of a 10 cap: all-flags bodies 403/0 B; control 200 gives 61,012 B CSV byte-identical to default (3 sections: Pump 74, Aggregated Auto Insulin Data 2, Sensor 569); AUTO_BASAL/TDD/Total Daily/Max Basal/Total Basal 0; only 2 CLOSED_LOOP_AUTO_INSULIN daily rows. Successor **ET**. | [source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md] |
-| EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); zero-fill ruled out; 1.2 U/h fill 34.1557 at 21:37:47 and 33.7743 at 21:18:43 (+0.0923 U, 0.27 %); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Successor **ER**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
+| ET — Does the same report endpoint with a PDF-format catalogue value carry the DataTable / InsulinAssessment / SettingsHistory sections the CSV renderer never emits? | 2026-12-15 | **Closed POSITIVE on the PDF route.** 17 of a 20 cap: `generateReport` PDF 200/47 B; `reportPdf` at ≤4 s 200/28 B JSON `NOT_READY`; at 60.2 s 200/1,208,193 B `application/pdf` `%PDF-1.4` 9 pages. Settings: programmed Basal 1 1.20 U/Hr / 28.800 U; max basal 2.40 U/Hr; max bolus 20.0 U; CR 7.0/5.0; ISF 2; target 6.1. Daily Review: 13/12 TDD 76.0 U = basal 26.7 U + bolus 49.3 U (27.5 + 21.8); 14/12 basal/TDD `--`, bolus 33.0 U (21.3 + 11.7). 19-day PDF request 400/100 B; 2-day control 200. Successor **EY**; printed daily split not reconciled with physical reservoir drops (open **EX**). | [source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md] |
+| EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic; conclusion corrected by ER.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Original "zero-fill ruled out" and 1.2 U/h fill retracted by **ER**; report row composition open as **EX**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
+| ER — What does the loop deliver in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker? | 2026-12-15 | **Closed POSITIVE (zero-fill).** 0 of a 0 cap: reservoir mass balance 14 Dec 68.7 − 44.850 = 23.850 U vs 153 markers 23.800 U (Δ +0.050); report window 21.975 vs 22.000 U (Δ −0.025); 15 Dec→12:05 16.625 vs 16.600 U (Δ +0.025); six 4-h blocks |Δ| ≤ 0.150 U; endpoint-corrected ≥ 8 min gap residual −0.475 U / 14.51 h; 1.15 U/h fill refuted. | [source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md] |
+| EW — SmartGuard auto-basal delivery per day and effective basal rate from reservoir mass balance? | 2026-12-15 | **Closed POSITIVE (11 screened days).** 0 of a 0 cap: mean **21.02 U/day**, median 19.83, SD 2.99, range 17.00–25.93 U, mean effective 0.878 U/h over 263.37 h; ~26 % of ~80.4 U/day total insulin leaving reservoir; 15 Dec partial 17.33 U / 13.75 h = 1.260 U/h; fills and adjacent duplicate rows excluded by stated rules; 8 excluded days. | [source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md] |
 | EL — Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values? | 2026-12-15 | **Closed NEGATIVE (whole population).** 212 of a 215 cap: 211 GET sweep bodies (2,874,939 B; all 212 responses incl. 21,157 B control 2,896,096 B; 211 distinct digests because the control is also member 48 and was re-fetched at seq 49); `bolusAmount`/`maxAutoBasalRate`/`dataValues`/`iconIdentifier` all 0; `AUTO_BASAL_DELIVERY` 2 in `6746…` only (enum declaration, offsets 65511/65532), no renderer case; `deliverySuspended` reader is for LOW_GLUCOSE_SUSPENDED only. Successor **EV**. | [source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md] |
 
 
