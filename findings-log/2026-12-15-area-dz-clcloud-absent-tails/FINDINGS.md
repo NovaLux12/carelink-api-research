@@ -8,10 +8,11 @@ specific to the **v12 base path**, not a property of absent objects on `clcloud.
 
 **Claim:** #381 · **Requests: 6 of a 6 cap.**
 **Methods used: GET** (six, all anonymous, no token exchange, no POST).
-**Delay:** ≥2.5 s, measured floor — 5 enforced gaps, 14.08 s wall for 6 requests.
-`body_mtime_ns` floor for the run: `1797329987911633444` (every body older than that
-would have been stale; bodies were written to a temp dir and deleted after parsing —
-no raw body is retained in this lane).
+**Delay:** ≥2.5 s, measured — 5 same-host gaps of 2.657–2.743 s (minimum
+**2.657 s**; wall 14.08 s for 6 requests); all ≥ 2.5 s. The latest body mtime
+is `1797329987911633444` (the last row; the earliest is `1797329974364791974`).
+Bodies were written to a temp dir and deleted after parsing — no raw body is
+retained in this lane.
 **Authorisation basis:** owner's standing instruction for autonomous run 2, 2026-12-15 —
 read-only probe of public endpoint.
 
@@ -130,6 +131,5 @@ generalisation: an authenticated `200` whose body begins `<?xml` and carries
 - `results.jsonl` — one record per request: status, bytes, sha256, content-type, body
   kind, XML `Code`, `body_mtime_ns`. No raw body, no header, no request id.
 - `probe.sh` — the six-request harness; deletes each body after parsing.
-- `runmeta.txt` — request count, cap, delay, `body_mtime_ns` floor.
 
 [source: findings-log/2026-11-28-account-gated-closures/CORRECTION-v12-discover.md]

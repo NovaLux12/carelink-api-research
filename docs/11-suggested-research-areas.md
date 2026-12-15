@@ -4771,19 +4771,19 @@ local patient artefacts. Bare `modelNumber` has 0 occurrences in both bundles;
 `shortName` 0 and `deviceModelConfig` 0 in both; eager `mapDeviceModelName`
 (581734) returns `features.dataCalendar || null`, no `shortName` fallback. The
 mapping is server-side: `getDeviceModelMapping(V)` at byte 3374346 does
-`GET patient/configuration/system/modele-mapping/{V}`. So a non-INSTINCT
+`GET patient/configuration/system/model-mapping/{V}`. So a non-INSTINCT
 `shortName`-only code is **not** reachable from `MMT-1885` through the observed
 code (INFERRED for the server-side half).
 [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md]
 
-**Successor minted as EJ — What does the server-side `modele-mapping` route
+**Successor minted as EJ — What does the server-side `model-mapping` route
 return, and does it carry `shortName`-only codes?** Blocker: 1–2 authenticated
-GETs; the route path as recovered is `patient/configuration/system/modele-mapping/{V}`.
+GETs; the route path as recovered is `patient/configuration/system/model-mapping/{V}`.
 
-### EJ. What does the server-side `modele-mapping` route return, and does it carry `shortName`-only codes?
+### EJ. What does the server-side `model-mapping` route return, and does it carry `shortName`-only codes?
 
 **What is known, labelled and cited.** The client defers mapping to
-`GET patient/configuration/system/modele-mapping/{V}` (byte 3374346); its static
+`GET patient/configuration/system/model-mapping/{V}` (byte 3374346); its static
 tables stop at `MMT-1883` [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md].
 
 **What is missing, and why it matters.** The served mapping for `MMT-1885` (and
@@ -5139,7 +5139,7 @@ being superseded — never silently. Letters are not reused.
 | DL — Is the fractional-second rejection `clientTime`-specific or field-wide, and what does empty `clientTime` return? | 2026-12-15 | **Closed NEGATIVE on variants.** 5 of a 6 cap: baseline 200; `clientTime=""` 400/30 B; startDate `.000Z` 400; startDate `Z` 400; startDate is date-only; empty clientTime rejected; shared "Malformed JSON in request body". Successor **EG**. | [source: findings-log/2026-12-15-area-dl-report-validator-scope/FINDINGS.md] |
 | DM — Does an authenticated `GET /hcp/configuration/appContext` carry `deviceModelMapping` rows for the four PUMP keys? | 2026-12-15 | **Closed NEGATIVE (patient token).** 1 of a 1 cap: 401 75 B ea6e5d45… `access.not.allowed`, distinct from anonymous 48 B 247825a4…; mapping rows not observed. Successor **EH**. | [source: findings-log/2026-12-15-area-dm-appcontext-patient-token/FINDINGS.md] |
 | DN — Does `sensorProductModel` ever carry a full model string, and does any client read it? | 2026-12-15 | **Closed NEGATIVE on the reader.** 2 of a 3 cap: two fetches 30.517 s apart identical `SKU-`, sensorModel absent, modelNumber MMT-1885; sensorProductModel 0 hits both bundles; sensorModel 5 hits in patient-main reading deviceDetails.sensorModel (bytes 2135869…). Successor **EI**. | [source: findings-log/2026-12-15-area-dn-sensorproductmodel-reader/FINDINGS.md] |
-| DO — Which client component turns the payload into the `deviceModel` the mapping tables are keyed by? | 2026-12-15 | **Closed CORRECTED.** 0 of a 0 cap: bare `modelNumber` 0; `pumpModelNumber` 5 hits in `6746` (46746…); `MMT-1885` 0 in either artefact (max MMT-1883); `shortName` 0; mapping server-side `GET patient/configuration/system/modele-mapping/{V}` (byte 3374346). Successor **EJ**. | [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md] |
+| DO — Which client component turns the payload into the `deviceModel` the mapping tables are keyed by? | 2026-12-15 | **Closed CORRECTED.** 0 of a 0 cap: bare `modelNumber` 0; `pumpModelNumber` 5 hits in `6746` (46746…); `MMT-1885` 0 in either artefact (max MMT-1883); `shortName` 0; mapping server-side `GET patient/configuration/system/model-mapping/{V}` (byte 3374346). Successor **EJ**. | [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md] |
 | DV — Does `maxAutoBasalRate` track the pump's Max basal rate setting? | 2026-12-15 | **Closed UNDETERMINED (GET negative).** 2 of a 2 cap: `/patient/monitor/data` 200 24 B `{"deviceFamily":"BLE_X"}`; `/patient/connect/data` 204; no basal/limit keys, no maxAutoBasalRate value. Successor **EK**. | [source: findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md] |
 | DW — Which shipped bundle contains a producer/reader of the v13 marker `data` members? | 2026-12-15 | **Closed NEGATIVE (eager bundle).** 2 of a 3 cap: live main.6595daf… still 0fb4fbd4… 3,417,255 B; six amount tokens + iconIdentifier 0; AUTO_BASAL_DELIVERY enum only (offsets 65511, 65532); BolusAmount producer only. Successor **EL**. | [source: findings-log/2026-12-15-area-dw-current-bundle-token-sweep/FINDINGS.md] |
 | DX — Full-day Auto Insulin total after snapshot rollover | 2026-12-15 | **Closed BLOCKED.** 1 of a 1 cap: snapshot end still 2026-12-14T21:37:47Z, 12.72 h stale; no report generated. Successor **EM**. | [source: findings-log/2026-12-15-area-dx-snapshot-still-pinned/FINDINGS.md] |

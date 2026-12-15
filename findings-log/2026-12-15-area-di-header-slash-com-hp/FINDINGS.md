@@ -67,7 +67,7 @@ other host's header shape.
 
 **`logbook.supported.entry.types` is now digest-identical on four hosts** —
 226 B, `44eabb0f401db765…` on `.com`, `.eu`, support and `carelinkhp` — extending
-DB's four-cell/six-host-stable observation by two hosts
+DB's four-cell, two-host observation to eight cells on four hosts
 [source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md §1].
 
 ## 3. `carelinkhp` sends the long ACAH and no CSP — the two are separable

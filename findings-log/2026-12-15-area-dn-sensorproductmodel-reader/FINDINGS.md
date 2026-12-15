@@ -13,7 +13,7 @@
 
 **Requests: 2 of a 3 cap — one deliberately left spare and unused.** Two `CareLinkClient.fetch()` calls (read-only, GET-plane, the bridge's own client), **30.517 s apart**. The spare was not spent: it was not needed to answer either half, and spending it would have bought a third sample of an unchanged value. **Methods used: authenticated read-only patient payload fetch via `CareLinkClient.fetch()`** (the client performs its own `GET`s), plus an **offline** byte scan of two local bundles with **0 requests**. **Delay:** the two fetches are **30.517 s apart**, which satisfies the `≥ 2.5 s` same-host rule with a wide margin; the rule is not merely asserted, the gap is measured and recorded per fetch. **Authorisation basis:** owner's standing instruction for autonomous run 2, 2026-12-15 — his own account, read-only.
 
-Ledger: `results.jsonl`, 2 lines, real newlines. Probe: `dn-probe.ts` in this directory.
+Ledger: `results.jsonl`, 2 lines, real newlines. No probe script is committed; the request is a read-only `CareLinkClient.fetch()` against the patient plane.
 
 ## 1. Half (a) — the two fetches, side by side
 
@@ -98,7 +98,7 @@ const rr=null==Xt?void 0:Xt.deviceDetails,vr=null!=rr&&rr.sensorModel&&"NO_SENSO
 
 ## 6. Request accounting
 
-**2 of a 3 cap, 1 spare unused.** Two authenticated read-only fetches; **0** additional requests for half (b) (local file reads). No `POST`, no write, no Nightscout write, no token exchange, no login replay. **Delay measured:** 30.517 s between the two fetches, far beyond the 2.5 s floor; there is no same-host pair anywhere near the floor. `results.jsonl` holds 2 lines with real newlines; `dn-probe.ts` reproduces both fetches.
+**2 of a 3 cap, 1 spare unused.** Two authenticated read-only fetches; **0** additional requests for half (b) (local file reads). No `POST`, no write, no Nightscout write, no token exchange, no login replay. **Delay measured:** 30.517 s between the two fetches, far beyond the 2.5 s floor; there is no same-host pair anywhere near the floor. `results.jsonl` holds 2 lines with real newlines; the two fetches used the bridge's `CareLinkClient.fetch()` read-only, 30.5 s apart.
 
 ## 7. Proposed successor (no letter)
 

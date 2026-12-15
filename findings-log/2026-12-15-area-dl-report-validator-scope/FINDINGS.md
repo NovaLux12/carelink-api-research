@@ -19,7 +19,7 @@ Base `https://carelink.minimed.eu`, bearer from `logindata.json` (never printed,
 never saved). One `GET /patient/users/me` for identity, then four
 `POST /patient/reports/generateReport` bodies identical to the ablate template's
 `baseline`, each differing in exactly one field. `endDate` stayed `2026-12-14`
-throughout. Script: `probe.ts`. Ledger: `results.jsonl`.
+throughout. The probe was a one-off `npx tsx` run and is not committed; the request shape is in the table below and `results.jsonl` is the ledger.
 
 | seq | mode | change vs baseline | status | cl | x-cache | message |
 |---|---|---|---|---|---|---|

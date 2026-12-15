@@ -57,7 +57,7 @@ transient failure — one observation, no repeat (the cap forbade a retry).
 Conclusion: on a `BLE_X` account the settings-bearing payload sits behind POST routes.
 A GET cannot reach it. A pump-settings read-back is therefore not possible under this
 run's GET-only rule (§8 of AGENTS.md), and this lane stops at UNDETERMINED rather than
-inferring Mr. Lee's max basal from anything else.
+inferring the account-holder's max basal from anything else.
 
 ## Deviation from the lane's named template (stated, not smoothed over)
 

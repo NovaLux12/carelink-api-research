@@ -2,7 +2,7 @@
 
 **Claim:** #374 · **Date:** 2026-12-15 · **Requests: 1 of a 1 cap.** · **Revisions:** 0
 
-**Verdict.** `GET https://carelink.medtronic.eu/hcp/configuration/appContext` **with a valid patient `Bearer` token** answers **`401`, 75 B, `ea6e5d45…`, `application/json`**, body `{"field":null,"message":"access.not.allowed","params":null}`. That is **not** the anonymous answer to the same path: area DD and area AB recorded `401`, **48 B**, `247825a4…` on this and two sibling hosts with no credential. **The body changed, so the header was transmitted and evaluated** — and the verdict is an authorisation refusal, not an expired session (`access.not.allowed`, not an `expired`/`invalid_token` message) and not the anonymous gate.
+**Verdict.** `GET https://carelink.medtronic.eu/hcp/configuration/appContext` **with a valid patient `Bearer` token** answers **`401`, 75 B, `ea6e5d45…`, `application/json`**, body `{"field":null,"message":"access.not.allowed","params":null}`. That is **not** the anonymous answer to the same path: area AB recorded `401`, **48 B**, `247825a4…` on this and two sibling hosts (rows sent `X-System-ID: ProWeb`; credential-free, not header-free)ntial. **The body changed, so the header was transmitted and evaluated** — and the verdict is an authorisation refusal, not an expired session (`access.not.allowed`, not an `expired`/`invalid_token` message) and not the anonymous gate.
 
 **Consequence for area DC §6: the missing artefact did not open, and its description narrows.** DC left one artefact missing — "a single authenticated `GET hcp/configuration/appContext` response body" — and asked whether the served `deviceModelMapping.PUMP` carries `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`. **It still does not exist here: 0 of 4 keys observed, 0 `deviceModelMapping` observed, 0 family keys observed.** What this pass adds is *why*: on this host the route does not accept the **patient** plane at all. A patient token is not a weaker clinic session; it is refused outright. `carelink.medtronic.eu` is the clinic (`ProWeb`) surface, and the credential the owner holds is a patient one.
 
@@ -34,7 +34,7 @@ The pretty-printing and newlines are the server's; 75 B is the transfer length o
 
 | Request | Credential | Status | Bytes | Body SHA-256 | Message | Source |
 |---|---|---:|---:|---|---|---|
-| anonymous | **none** | 401 | 48 | `247825a4…` | *(not recorded — DC records bytes and digest only)* | DD §5, AB §5 (3 hosts) |
+| anonymous | **none** | 401 | 48 | `247825a4…` | *(body not quoted; digest only)* | AB §5 (3 hosts; rows sent `X-System-ID: ProWeb`, no credential) |
 | authenticated | patient `Bearer` | 401 | **75** | **`ea6e5d45…`** | `access.not.allowed` | this pass, 1 request |
 
 A 48 B and a 75 B response with different digests to the same host and path are two different rejection paths. **OBSERVED:** sending the token changed the answer. **INFERRED (stated, assumptions named):** the route resolves the caller's authority after authenticating the token, finds no clinic role for it, and rejects with `access.not.allowed`; the anonymous path is rejected earlier, before any principal exists. The inference rests on the message text and on DD's 48 B gate being credential-free — it was not proven by inspecting vendor code, because this route's server side is not in any local body.
@@ -60,14 +60,14 @@ The lane asked, on a `200`, to parse `deviceModelMapping` rows for the four keys
 
 | Control | Result | What it rules out |
 |---|---|---|
-| Same path, anonymous, same host (DD/AB, committed rows) | 401 / **48 B** / `247825a4…` | a claim that "the route always answers 75 B" — it does not; the 75 B body is credential-conditioned |
+| Same path, credential-free, same host (AB, committed rows) | 401 / **48 B** / `247825a4…` | a claim that "the route always answers 75 B" — it does not; the 75 B body is credential-conditioned |
 | Same token, same session, patient-plane fetches (DN, this run) | payload fields returned | a claim that the token was dead, malformed, or never sent |
 | `Content-Type` check | `application/json`, body parses as JSON | the `carelinkhp` 5 518 B `text/html` fallback trap (`AGENTS.md` §7) — this is not that host and not that artefact |
 | Token-scrub scan of the whole scratch tree after the run | **no hit** for the token or any JWT-shaped string | a token reaching a file |
 
 ## 5. Limits
 
-1. **One host.** `carelink.medtronic.eu` only, per the lane. `carelink.medtronic.com` and `carelink-support.medtronic.com` were not re-sent; DD showed the anonymous 401 identical on all three, but whether an authenticated 401 differs on those hosts is **unmeasured**.
+1. **One host.** `carelink.medtronic.eu` only, per the lane. `carelink.medtronic.com` and `carelink-support.medtronic.com` were not re-sent; AB showed the credential-free 401 identical on all three, but whether an authenticated 401 differs on those hosts is **unmeasured**.
 2. **One credential, one plane.** A patient token. Nothing here says what a clinic (`ProWeb`) session receives — that is the untested case, and it is the only case that can produce the missing artefact.
 3. **One route.** `hcp/configuration/appContext`. The sibling clinic literals DC enumerated (`productContext`, `user`, `application`, `access/config`) were not touched.
 4. **Redirects were not followed** (`allow_redirects=False`); the 401 is the first-hop answer.
@@ -78,7 +78,7 @@ The lane asked, on a `200`, to parse `deviceModelMapping` rows for the four keys
 | Claim | Class | Source |
 |---|---|---|
 | `GET /hcp/configuration/appContext` on `carelink.medtronic.eu` with a patient `Bearer` token → 401 / 75 B / `ea6e5d45…` / `access.not.allowed` | **OBSERVED** | `results.jsonl` `seq 1`; body quoted in full §1 |
-| The anonymous answer to the same path is 401 / 48 B / `247825a4…` | **OBSERVED** (prior pass, committed rows; not re-sent here) | DD `results.jsonl` `seq` 5-class rows; AB §5 |
+| The anonymous answer to the same path is 401 / 48 B / `247825a4…` | **OBSERVED** (prior pass, committed rows; not re-sent here) | AB §5 (rows sent `X-System-ID: ProWeb`, no credential) |
 | The two 401s are different objects, so the credential was evaluated | **OBSERVED** for the difference; **INFERRED** for the mechanism (§2) | §1, §2 |
 | The token was not reported expired | **OBSERVED** for this response (message text) | §1 |
 | A patient token cannot reach the served `deviceModelMapping` on this host | **OBSERVED** for this route and host; **INFERRED** as a general statement about the patient plane | §1; 1 request |
@@ -88,7 +88,7 @@ The lane asked, on a `200`, to parse `deviceModelMapping` rows for the four keys
 
 ## 7. Request accounting
 
-**1 of a 1 cap.** One `GET`. No `OPTIONS`, no `POST`, no token exchange, no login replay, no DNS probe, no wordlist. **Delay:** single request — the `≥ 2.5 s` same-host rule is **vacuous** (no same-host pair exists). `results.jsonl` holds 1 line with real newlines. The probe is `dm-probe.py` in this directory and re-runs the same single request.
+**1 of a 1 cap.** One `GET`. No `OPTIONS`, no `POST`, no token exchange, no login replay, no DNS probe, no wordlist. **Delay:** single request — the `≥ 2.5 s` same-host rule is **vacuous** (no same-host pair exists). `results.jsonl` holds 1 line with real newlines. No probe script is committed; §1 records the request (host, path, headers, no body) so it can be reconstructed.
 
 ## 8. Proposed successor (no letter)
 
@@ -103,5 +103,4 @@ The dependency is a **credential class**, not a request budget: no number of pat
 
 [source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md]
 [source: findings-log/2026-11-10-area-ab-hcp-direct/results.jsonl]
-[source: findings-log/2026-12-15-area-dd-fresh-envelope/results.jsonl]
 [source: docs/05-devices-and-vocabulary.md]

@@ -25,11 +25,8 @@ With no value present, the lane's branch "if the payload shows a suspend state, 
 it" cannot fire; nor can the fallback "record the current state" be answered from the
 payload, because the payload carries no algorithm state at all — current or suspended.
 
-A separate non-vendor look at the uploader's devicestatus found no loop
-algorithm-state field on any row (no vendor request, no write; one source, not
-corroboration of the CareLink payload). It is recorded only because it removes
-one hypothesis: the absence of `therapyAlgorithmState` is not a CareLink quirk
-alone; nothing in this data path exposes an algorithm-state field.
+A 24-byte body `{"deviceFamily":"BLE_X"}` carries no algorithm-state field of
+its own, so nothing in this data path exposes one on the GET plane.
 
 ## Consequence
 

@@ -13,7 +13,7 @@
 > bought the **first single-pass sweep of all three hosts at `v13`** — no prior pass had all
 > three together, so the cross-host identity previously rested on splicing two passes.
 > `v13 3.4` was **also already measured** (area AH, 2026-11-10, `.com` and `-trials`,
-> 19,283 B) and `v13 3.6` was measured six times over by five areas — this pass therefore
+> 19,283 B) and `v13 3.6` was already recorded in 13 ledger rows across five areas (three host cells) — this pass therefore
 > spends its spare request on `v13 3.6` at `.com` (§0) to put the base comparison in one pass
 > rather than across areas.
 
@@ -50,9 +50,7 @@ ledger is skipped).
 
 **Bodies:** written to a transient `.bodies-tmp/` inside this area, hashed and parsed, then
 purged via `./probe.sh --purge`. **No raw body is committed** and none remains on disk; only
-status, byte count, digest and structural counts are kept. `headers/` holds the response line
-plus `content-type`, `content-length`, `date`, `x-cache`, `x-amzn-errortype`, `vary` — no
-request id, no cookie, no token.
+status, byte count, digest and structural counts are kept. `headers/` holds the response line plus the headers the response carried — `content-type`, `date`, `vary`, `x-cache` — no request id, no cookie, no token.
 
 ## 1. The cells measured in this pass
 
@@ -81,7 +79,7 @@ agree.
 | **3.4** | `v11` | 19,283 · `7469d22a…` (CY) | 19,283 · `7469d22a…` (**DK 4**) | 19,283 · `7469d22a…` (**DK 5**) |
 | **3.5** | `v13` | 20,256 · `192c47c0…` (AA, AO, **DK 1**) | 20,256 · `192c47c0…` (AO, **DK 2**) | 20,256 · `192c47c0…` (AA, **DK 3**) |
 | **3.5** | `v11` | 20,256 · `192c47c0…` (CP, CY) | 20,256 · `192c47c0…` (CY) | 20,256 · `192c47c0…` (CY) |
-| **3.6** | `v13` | 20,256 · `f8488626…` (**DK 6**, X, AO, AA, AH) | 20,256 · `f8488626…` (X) | 20,256 · `f8488626…` (X, AA, AH) |
+| **3.6** | `v13` | 20,256 · `f8488626…` (**DK 6**, X, AO, AA, AH) | 20,256 · `f8488626…` (X, BN, BE) | 20,256 · `f8488626…` (X, AA, AH) |
 | **3.6** | `v11` | **18,105** · `2103b7e8…` (CY) | **20,345** · `94b739dd…` (CY, X) | **20,345** · `94b739dd…` (CY) |
 
 ## 3. Result
