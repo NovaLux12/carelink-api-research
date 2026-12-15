@@ -16,8 +16,9 @@ request is re-sent; the controls are on the record — AZ's bare collection
 [source: findings-log/2026-12-06-az-options-family/FINDINGS.md;
 source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5].
 **Methods used: `OPTIONS` only** — no `GET`, no `POST`, no token, no cookie, no
-wordlist. **Delay:** the `≥ 2.5 s` same-host floor is met by `sleep 2.7` inside
-each per-host `flock`; `results.jsonl` holds 4 rows.
+wordlist. **Delay:** one cell per host, so no same-host inter-request gap exists;
+the `≥ 2.5 s` rule is vacuous for this pass (`sleep 2.7` is applied but no two
+cells share a host). `results.jsonl` holds 4 rows.
 
 ## 1. The cells
 

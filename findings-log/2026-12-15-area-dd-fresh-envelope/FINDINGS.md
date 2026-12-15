@@ -15,8 +15,11 @@ re-sent beyond that absent child; CO's committed heads are the offline baseline
 this pass tests [source: findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md].
 **Methods used: `GET` only** — no `OPTIONS`, no `POST`, no token, no cookie, no
 patient id. **Delay:** the `≥ 2.5 s` same-host floor is met by `sleep 2.7`
-inside each per-host `flock`; kernel body-mtime floors **3.03 s** (`.com`),
-**2.81 s** (`.eu`), **2.95 s** (support); 0 gaps under 2.5 s. `results.jsonl`
+inside each per-host `flock`; kernel body-mtime floors **2.855 s** (`.com`),
+**2.788 s** (`.eu`), **2.892 s** (support), 0 gaps under 2.5 s on that clock.
+The `t_sent` clock on support shows two sub-2.5 s gaps (2.408 s, 2.126 s) on
+rows whose `t_done` precedes `t_sent` (−0.336 s, −0.610 s; the known corrupt-`t0`
+class, no cause asserted); the rule is checked on the body-mtime clock. `results.jsonl`
 holds 15 rows.
 
 ## 1. The cells — status / bytes / ACAH / POP / CSP·XCTO·HSTS

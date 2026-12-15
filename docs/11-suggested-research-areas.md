@@ -4501,8 +4501,8 @@ control).
 same shape as their certainly-absent children and as AZ/AQ's bare-collection
 `GET 404`. So a `404` here means "no handler" for both methods; the child
 literals' 200 preflights, not the collection root, identify a mounted handler.
-4 of a 4 cap, `OPTIONS` only, controls cited from AZ/AQ, 0 gaps under 2.5 s. One
-source; no strength word.
+4 of a 4 cap, `OPTIONS` only, controls cited from AZ/AQ; one cell per host, so
+the delay rule is vacuous (no same-host gap). One source; no strength word.
 [source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md]
 
 **Successor minted as DG — Do the three AQ 404 literals
@@ -4680,7 +4680,7 @@ support: `cua` is 104 B on `.eu`, 105 B on support, byte-identical within each
 host across forms; `logbook` is 226 B and the **same digest
 `44eabb0f401db765…` on all four cells**, including across hosts. So CU's
 slash-insensitivity holds under the header, and the `/hcp`-root 200-vs-404
-asymmetry does not recur at depth. 8 of a 8 cap, `GET` only, floors 2.81/2.95 s,
+asymmetry does not recur at depth. 8 of a 8 cap, `GET` only, floors 2.795/2.875 s,
 0 gaps under 2.5 s. One source; no strength word.
 [source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md]
 
@@ -4734,7 +4734,9 @@ are present on `.com`/`.eu` for the 200/404/412/405 cells, **absent on the
 **5,518 B `text/html`** (the SPA entry `f637c8d0…`) on support, so the asset
 exception is `.com`/`.eu`-only and support's 200 is an HTML fallback. Browser
 effect: **presence only; enforcement unobserved** (explicit negative). Floors
-3.03/2.81/2.95 s, 0 gaps under 2.5 s. One source; no strength word.
+2.855/2.788/2.892 s on the body-mtime clock (0 gaps under 2.5 s there); the
+`t_sent` clock has two corrupt support rows with negative durations, disclosed
+in the log. One source; no strength word.
 [source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md]
 
 **Successor minted as DJ — Is the support asset-path HTML fallback generic, and
