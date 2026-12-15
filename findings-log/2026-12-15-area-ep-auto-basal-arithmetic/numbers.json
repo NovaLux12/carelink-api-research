@@ -1,0 +1,430 @@
+{
+  "captures": {
+    "d14_2353": {
+      "capturedAt": "2026-12-14T23:53:20.445Z",
+      "n_basal": 153,
+      "sum_basal": 23.8,
+      "first": "2026-12-14T00:00:52+00:00",
+      "last": "2026-12-14T23:40:52+00:00",
+      "ceiling": [
+        2.4635000228881836
+      ]
+    },
+    "d15_0020": {
+      "capturedAt": "2026-12-15T00:20:47.244Z",
+      "n_basal": 152,
+      "sum_basal": 23.65,
+      "first": "2026-12-14T00:40:44+00:00",
+      "last": "2026-12-15T00:15:49+00:00",
+      "ceiling": [
+        2.448899984359741
+      ]
+    },
+    "d15_1320": {
+      "capturedAt": "2026-12-15T13:20:01.254Z",
+      "n_basal": 159,
+      "sum_basal": 25.2,
+      "first": "2026-12-14T13:45:47+00:00",
+      "last": "2026-12-15T12:10:46+00:00",
+      "ceiling": [
+        2.448899984359741
+      ]
+    }
+  },
+  "dec14_full_day": {
+    "label": "Dec14 full day",
+    "n": 153,
+    "sumU": 23.8,
+    "first": "2026-12-14T00:00:52+00:00",
+    "last": "2026-12-14T23:40:52+00:00",
+    "spanH": 23.6667,
+    "expectedSlots": 288.0,
+    "presentSlots": 153,
+    "coveragePct": 53.12,
+    "missingSlots": 135.0,
+    "avgUhr_window": 0.9917,
+    "avgUhr_24h": 0.9917,
+    "avgUhr_presentCycles": 1.8667,
+    "distinct": 9,
+    "amounts": {
+      "0.025": 11,
+      "0.05": 8,
+      "0.075": 7,
+      "0.1": 16,
+      "0.125": 12,
+      "0.15": 11,
+      "0.175": 7,
+      "0.2": 64,
+      "0.225": 17
+    },
+    "minA": 0.02500000037252903,
+    "maxA": 0.22499999403953552,
+    "medianA": 0.20000000298023224,
+    "gaps": {
+      "(5.2,10.2]": 18,
+      "4.8-5.2": 110,
+      "(10.2,20.2]": 14,
+      ">60.2": 2,
+      "(20.2,60.2]": 8
+    },
+    "g2": 152,
+    "maxGap": 81.267
+  },
+  "dec15_partial": {
+    "label": "Dec15 00:00-12:10:46",
+    "n": 107,
+    "sumU": 16.75,
+    "first": "2026-12-15T00:05:51+00:00",
+    "last": "2026-12-15T12:10:46+00:00",
+    "spanH": 12.0819,
+    "expectedSlots": 146.1533,
+    "presentSlots": 107,
+    "coveragePct": 73.21,
+    "missingSlots": 39.1533,
+    "avgUhr_window": 1.3753,
+    "avgUhr_24h": 0.6979,
+    "avgUhr_presentCycles": 1.8785,
+    "distinct": 9,
+    "amounts": {
+      "0.025": 6,
+      "0.05": 6,
+      "0.075": 10,
+      "0.1": 8,
+      "0.125": 8,
+      "0.15": 4,
+      "0.175": 4,
+      "0.2": 51,
+      "0.225": 10
+    },
+    "minA": 0.02500000037252903,
+    "maxA": 0.22499999403953552,
+    "medianA": 0.20000000298023224,
+    "gaps": {
+      "4.8-5.2": 91,
+      "(20.2,60.2]": 3,
+      "(10.2,20.2]": 5,
+      "(5.2,10.2]": 7
+    },
+    "g2": 106,
+    "maxGap": 44.967
+  },
+  "buckets4_dec14": [
+    {
+      "window": "2026-12-14T00:00Z\u201304:00Z",
+      "n": 20,
+      "sumU": 2.3,
+      "hours": 4.0,
+      "uhr": 0.575,
+      "present": 20,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-14T04:00Z\u201308:00Z",
+      "n": 42,
+      "sumU": 7.225,
+      "hours": 4.0,
+      "uhr": 1.8063,
+      "present": 42,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-14T08:00Z\u201312:00Z",
+      "n": 35,
+      "sumU": 5.475,
+      "hours": 4.0,
+      "uhr": 1.3688,
+      "present": 35,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-14T12:00Z\u201316:00Z",
+      "n": 17,
+      "sumU": 2.8,
+      "hours": 4.0,
+      "uhr": 0.7,
+      "present": 17,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-14T16:00Z\u201320:00Z",
+      "n": 14,
+      "sumU": 2.45,
+      "hours": 4.0,
+      "uhr": 0.6125,
+      "present": 14,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-14T20:00Z\u201300:00Z",
+      "n": 25,
+      "sumU": 3.55,
+      "hours": 4.0,
+      "uhr": 0.8875,
+      "present": 25,
+      "expectedSlots": 48.0
+    }
+  ],
+  "buckets4_dec15": [
+    {
+      "window": "2026-12-15T00:00Z\u201304:00Z",
+      "n": 25,
+      "sumU": 4.025,
+      "hours": 4.0,
+      "uhr": 1.0063,
+      "present": 25,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-15T04:00Z\u201308:00Z",
+      "n": 42,
+      "sumU": 6.475,
+      "hours": 4.0,
+      "uhr": 1.6188,
+      "present": 42,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-15T08:00Z\u201312:00Z",
+      "n": 37,
+      "sumU": 6.05,
+      "hours": 4.0,
+      "uhr": 1.5125,
+      "present": 37,
+      "expectedSlots": 48.0
+    },
+    {
+      "window": "2026-12-15T12:00Z\u201312:10Z",
+      "n": 3,
+      "sumU": 0.2,
+      "hours": 0.1794,
+      "uhr": 1.1146,
+      "present": 3,
+      "expectedSlots": 2.15
+    }
+  ],
+  "cross_capture": {
+    "2353_vs_0020": {
+      "common_slots": 149,
+      "amount_diffs": 0,
+      "shift_s_all": -2.0
+    },
+    "2353_vs_1320_dec14_1345_2340": {
+      "common_slots": 52,
+      "amount_diffs": 0,
+      "shift_s_all": -1.0,
+      "old_first": "2026-12-14T13:45:48+00:00",
+      "old_last": "2026-12-14T23:40:52+00:00",
+      "new_first": "2026-12-14T13:45:47+00:00",
+      "new_last": "2026-12-14T23:40:51+00:00",
+      "old_only": 0,
+      "new_only": 0
+    }
+  },
+  "report_window": {
+    "window": [
+      "2026-12-14T00:00:00Z",
+      "2026-12-14T21:37:47Z"
+    ],
+    "expected_slots": 259.5567,
+    "markers": 138,
+    "present_slots": 138,
+    "missing_slots": 121.5567,
+    "coverage_pct": 53.17,
+    "marker_sum": 22.0,
+    "mean_amount_present": 0.15942,
+    "report_total": 33.682,
+    "candidates": {
+      "a_zero_fill": {
+        "total": 22.0,
+        "residual": -11.682
+      },
+      "b_missing_0p1U": {
+        "total": 34.1557,
+        "residual": 0.4737
+      },
+      "c_missing_0p1U_excl_880s": {
+        "total": 33.8623,
+        "residual": 0.1803
+      },
+      "c_int259_excl_880s": {
+        "total": 33.8067,
+        "residual": 0.1247
+      },
+      "d_missing_at_mean_present": {
+        "total": 41.3786,
+        "residual": 7.6966
+      },
+      "e_implied_missing_rate": {
+        "u_per_slot": 0.096103,
+        "u_per_h": 1.1532
+      },
+      "step_hold_until_next_marker": {
+        "total": 35.5308,
+        "residual": 1.8488
+      },
+      "uniform_1p2_whole_window": {
+        "total": 25.9557,
+        "residual": -7.7263
+      },
+      "missing_at_ceiling_0p2": {
+        "total": 46.3113,
+        "residual": 12.6293
+      }
+    },
+    "implied_whole_window_rate_u_h": 1.5572,
+    "present_cycle_rate_u_h": 1.913,
+    "missing_runs": {
+      "runs": 36,
+      "max_run": 15,
+      "hist": {
+        "1": 16,
+        "2": 6,
+        "3": 4,
+        "4": 2,
+        "5": 2,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "15": 2
+      },
+      "slots_in_runs_ge6": 64,
+      "integer_starts": 260,
+      "missing_starts": 122
+    },
+    "suspend_intervals_s": [
+      603,
+      277
+    ],
+    "suspend_total_s": 880,
+    "suspend_slots": 2.9333,
+    "cumulative_basal_plus_ac": {
+      "at_2025_45": 33.375,
+      "at_2030_44": 34.1,
+      "at_2137_47": 39.225
+    },
+    "alt_cutoff_211843": {
+      "slots": 255.7433,
+      "markers": 137,
+      "sum": 21.9,
+      "missing_slots": 118.7433,
+      "profile_fill_1_per_2_uh_total": 33.77433,
+      "residual_vs_report": 0.09233,
+      "residual_pct": 0.274,
+      "implied_missing_rate_no_exclusion_uh": 1.1907,
+      "implied_missing_rate_with_880s_exclusion_uh": 1.2208
+    }
+  },
+  "autocorrections": {
+    "dec14_2353_capture": {
+      "n": 32,
+      "sum": 21.775,
+      "first": "2026-12-14T00:05:44+00:00",
+      "last": "2026-12-14T23:45:45+00:00"
+    },
+    "dec14_0020_capture": {
+      "n": 33,
+      "sum": 22.575,
+      "first": "2026-12-14T07:45:43+00:00",
+      "last": "2026-12-14T23:55:41+00:00"
+    },
+    "dec14_union_2_captures": {
+      "n": 34,
+      "sum": 23.55
+    },
+    "dec14_in_report_window": {
+      "n": 27,
+      "sum": 17.225
+    },
+    "dec14_in_report_window_0020_capture": {
+      "n": 26,
+      "sum": 16.25
+    },
+    "prior_ci_claim_in_window": {
+      "n": 28,
+      "sum": 17.825,
+      "note": "includes the 2026-12-13T23:55:45Z marker (0.600 U), a preceding-day row in the rolling capture; the next marker after the 21:37:47Z cut is 21:40:45Z, 0.800 U"
+    },
+    "dec15_partial_1320_capture": {
+      "n": 8,
+      "sum": 5.175,
+      "first": "2026-12-15T00:00:43+00:00",
+      "last": "2026-12-15T11:55:42+00:00"
+    },
+    "dec15_partial_0020_capture": {
+      "n": 1,
+      "sum": 0.65
+    },
+    "dec13_late_marker_in_2353_capture": {
+      "n": 1,
+      "sum": 0.6
+    }
+  },
+  "compositions_in_report_window": {
+    "basal_only": 22.0,
+    "basal_plus_ac": 39.225,
+    "report_minus_basal": 11.682,
+    "report_minus_basal_pct": 53.1,
+    "report_minus_basal_plus_ac": -5.543,
+    "report_minus_basal_plus_ac_pct": -14.1
+  },
+  "cgm": {
+    "source": "Nightscout v1 entries/sgv (read-only, owner feed)",
+    "n": 276,
+    "median": 115.0,
+    "min": 53,
+    "max": 223,
+    "pre30_present": {
+      "n": 138,
+      "mean": 119.6,
+      "median": 109.8,
+      "p10": 95.3,
+      "p90": 163.8
+    },
+    "pre30_missing": {
+      "n": 121,
+      "mean": 126.2,
+      "median": 118.5,
+      "p10": 83.5,
+      "p90": 185.0
+    },
+    "at_slot_present": {
+      "n": 137,
+      "mean": 123.6,
+      "median": 114.0
+    },
+    "at_slot_missing": {
+      "n": 118,
+      "mean": 119.8,
+      "median": 110.0
+    }
+  },
+  "report_csv": {
+    "section_b": [
+      {
+        "date": "2026/12/14",
+        "selected": 33.682,
+        "delivered": 33.682
+      },
+      {
+        "date": "2026/12/13",
+        "selected": 40.353,
+        "delivered": 40.303
+      }
+    ],
+    "section_a": {
+      "rows": 74,
+      "dec13": 39,
+      "dec14": 35,
+      "dec14_user_suspend": 2,
+      "dec14_normal_pumping": 2
+    },
+    "section_c": {
+      "rows": 569,
+      "dec13": 309,
+      "dec14": 260,
+      "dec14_with_sg": 256,
+      "dec14_last_time": "21:18:43"
+    }
+  }
+}
