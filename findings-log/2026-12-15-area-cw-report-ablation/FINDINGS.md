@@ -41,8 +41,8 @@ seconds to `clientTime` (`…T09:22:12.000+00:00`) reproduces the exact earlier
 failure: **400, 30 B, `Malformed JSON in request body`**, `Error from cloudfront`.
 A UTC `Z` suffix (`…T09:22:12Z`) is accepted, so the offset is not required; a
 **second-precision** date-time is. The pinned bundle's `z()().format()` is
-**overridden** in the build — in the clinic eager body (`main.fb5f8cb7eb60c4d5.js`, 3 397 615 B, `2a7fa8e7…`, byte 2 652 259 region); the patient bundle's copy (byte 2 402 607) is quoted in area CJ §4
-[source: findings-log/2026-12-15-area-cj-second-day/FINDINGS.md]:
+**overridden** in the build — in the clinic eager body (`main.fb5f8cb7eb60c4d5.js`, 3 397 615 B, `2a7fa8e7…`, byte 2 652 259 region); the patient bundle's copy (byte 2 402 607) is quoted in area CJ's report-route log at :120–121
+[source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md]:
 `m.format=function(C){return S.call(this,C||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":""))}`.
 For a UTC instance it emits the literal `Z` — CW's accepted `ct_z` cell; for a
 non-UTC instance it emits the **empty string**, not sent here and carried to DL.
