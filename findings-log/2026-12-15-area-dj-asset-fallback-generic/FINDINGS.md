@@ -135,3 +135,7 @@ content-type is recorded per host. A negative counts. **Assumptions (INFERRED):*
 that the fallback is a root-level catch-all rather than a `main.*` rule.
 **Non-duplicate:** DD measured one asset path; DJ measured two more and found the
 fallback on `.com`/`.eu` too.
+
+## Correction (2026-12-15)
+
+`results.jsonl` was rewritten in place to replace each row's `x-amz-cf-id` value with `(redacted-edge-request-id)` so the ledger matches the other prose runs' redaction; status, byte count, sha256, content type and timing values are unchanged.

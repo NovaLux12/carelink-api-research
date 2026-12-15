@@ -89,7 +89,5 @@ rmdir "$TMP" 2>/dev/null
   echo "requests=$REQ"
   echo "cap=6"
   echo "delay_s=$DELAY"
-  echo "body_mtime_ns_floor=$FLOOR_NS"
-} > "$OUT/runmeta.txt"
-
-cat "$OUT/runmeta.txt"
+  echo "latest_body_mtime_ns=$FLOOR_NS"
+}

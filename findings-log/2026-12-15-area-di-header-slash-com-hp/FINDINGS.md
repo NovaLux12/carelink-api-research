@@ -116,3 +116,7 @@ count and digest are recorded, or a key is stated to be universal. A negative
 counts. **Assumptions (INFERRED):** that a paired key's body is a per-family
 document, not a per-host artefact. **Non-duplicate:** CU measured the anonymous
 pair; DB measured two hosts; DI adds the other two hosts and the cross-cut.
+
+## Correction (2026-12-15)
+
+`results.jsonl` was rewritten in place to replace each row's `x-amz-cf-id` value with `(redacted-edge-request-id)` so the ledger matches the other prose runs' redaction; status, byte count, sha256, content type and timing values are unchanged.

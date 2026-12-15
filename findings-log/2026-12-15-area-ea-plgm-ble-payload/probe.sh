@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Area EA probe — 0 vendor requests. Scans a saved DV payload JSON file given as $1.
 # No payload file is committed here. Re-run the DV probe to fetch one (2 GETs):
-#   ../2026-12-15-area-dv-pump-settings-get-negative/probe.sh
+# (see findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md)
 # or pass any saved 24-byte {"deviceFamily":"BLE_X"} body.
 set -euo pipefail
 PAYLOAD="${1:-}"
 if [ -z "$PAYLOAD" ] || [ ! -f "$PAYLOAD" ]; then
-  echo "usage: $0 <dv-payload.json> — no evidence file committed; re-run ../2026-12-15-area-dv-pump-settings-get-negative/probe.sh to fetch one" >&2
+  echo "usage: $0 <dv-payload.json> — no evidence file committed; fetch one by re-running the two GETs described in findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md" >&2
   exit 2
 fi
 python3 - "$PAYLOAD" <<'PY'
