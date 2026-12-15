@@ -174,7 +174,7 @@ Equivalently `= AUTO_BASAL marker sum + n_corrections × quantum`.
 |---|---:|---:|---:|---:|---|
 | 14 Dec full day | 23.850 | 34 | 0.205 | **30.820** | markers 23.800 + 6.970 = 30.770 (Δ 0.050) |
 | 14 Dec 00:00 → 21:37 (report window) | 21.975 | 27 | 0.205 | **27.510** | markers 22.000 + 5.535 = 27.535 (Δ 0.025) |
-| 15 Dec → 12:05:37 | 16.625 | 8 | 0.205 | **18.265** | markers 16.750 + 1.640 = 18.390 (Δ 0.125) |
+| 15 Dec → 12:05:37 | 16.625 | 8 | 0.205 | **18.265** | markers 16.600 + 1.640 = 18.240 (Δ 0.025) |
 | **13 Dec full day** | 18.525 | 39 | **0.211** | **26.754** | **DataTable printed basal 26.772 (Δ 0.018)** |
 
 The 13 Dec row is the decisive one: the revised figure is not compared against another model of the
@@ -224,7 +224,7 @@ real scatter. The per-block direction is not systematic, so nothing is being fit
 
 | Statistic | EW as published | **Revised** |
 |---|---:|---:|
-| Mean | 21.02 U/day | **28.52 U/day** (28.515 at a flat 0.205) |
+| Mean | 21.02 U/day | **28.54 U/day** (28.536 series mean; 28.515 at a flat 0.205) |
 | Median | 19.83 | **29.70** |
 | SD | 2.99 | **3.16** |
 | Range | 17.00 – 25.93 | **23.36 – 33.07** |
@@ -243,7 +243,7 @@ table. Its size is bounded by the two measured values: at a flat **0.205** the m
 flat **0.211**, 28.734; the two days that are measured use their own values. If the true quantum on
 an unmeasured day sat anywhere in 0.19–0.22 — a range five times wider than the two measured values
 differ by, and wide enough to cover a rate change from 2.28 to 2.64 U/h — the mean moves over
-**27.97 – 29.06 U/day**. The *direction and rough size* are certain: EW's figures are lower bounds,
+**27.97 – 29.06 U/day** when all eleven days take a flat quantum in 0.19–0.22; fixing only the nine unmeasured days at one value gives the narrower **28.09 – 28.98 U/day**. The *direction and rough size* are certain: EW's figures are lower bounds,
 and every one of the eleven days moves up by **5.3–11.1 U**. Nothing in this revision depends on
 the 33.682 U report row.
 
@@ -270,7 +270,7 @@ between the two marker types that ER got wrong.
 for all delivered basal *minus* the corrections' quanta. Measured against the mass balance the
 `AUTO_BASAL_DELIVERY` sum is short by 30.820 − 23.800 = **7.02 U on 14 Dec (22.8 %)**, of which
 6.97 U is the quantum total and the rest is reservoir rounding; the same shortfall is 5.535 U in the
-report window (22.000 of 27.535) and 1.640 U on 15 Dec (16.750 of 18.390). The missing basal is
+report window (22.000 of 27.535) and 1.640 U on 15 Dec (16.600 of 18.240). The missing basal is
 inside the `INSULIN` markers, not absent.
 
 **Does not survive as evidence — the identity itself (ER §3.1, §3.3, §3.5).** `drop − treatment
@@ -326,24 +326,21 @@ per-correction quantum is removed.** ET's warning ("must not be quietly substitu
 right, and the substitution now goes the other way: EW's series is the one that must move.
 
 The consequence for the headline figure audited here: **the 11-day mean auto-basal is
-28.52 U/day, not 21.02 U/day** (band 27.97–29.06), the median 29.70, the range 23.36–33.07, the
+28.54 U/day, not 21.02 U/day** (28.536 series mean; band 27.97–29.06 at a flat per-day quantum 0.19–0.22), the median 29.70, the range 23.36–33.07, the
 mean effective rate 1.19 U/h, and the auto-basal share of reservoir output 35.5 % — which is the
 percentage the pump itself prints for the one day it can print it.
 
-Dated correction wording for ER and EW is drafted in `corrections-proposed.md` beside this file.
-Both are **appends**, not edits (AGENTS.md §3): ER's retraction history and EW's method table stay
-on the page.
+The ER, EW and EP corrections were applied as append-only `## Correction` sections in this PR
+(AGENTS.md §3); their retraction history stays on the page.
 
 **What this hands forward** is no longer a delivery question but two document questions: what the
 `Aggregated Auto Insulin Data` row is (33.682 U, still unexplained), and why the Data Table
 itemises boluses and not basal cycles.
 
-**Reproduce.** `recon.py` in this directory reads the four inputs of §2 and writes `numbers.json`
-(daily sums, per-day/type difference distribution, window mass balances, revised daily table,
-summary statistics, gap re-run, block table). Per-event detail goes to
-`events-scratch-only.json` — a personal insulin series, scratch only, never committed (§7). No
-network access; no vendor request.
+**Reproduce.** `numbers.json` carries the aggregate daily sums, per-day/type difference
+distributions, window mass balances, revised daily table, summary statistics, gap re-run and block
+table. The per-event scratch script and `events-scratch-only.json` (a personal insulin series) were
+kept in scratch and are not committed (§7); re-running therefore needs the owner's scratch inputs
+and no network request.
 
-```
-python3 recon.py
-```
+The per-event scratch script was not committed; no command in this directory re-creates it.

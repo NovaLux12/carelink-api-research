@@ -4,7 +4,7 @@
 
 **Verdict.** The three flags do not behave as one axis, and two of the three answers are not the ones the question expected.
 
-- **`reportShowDataTable: true` renders.** Generate `200` / 47 B; the 60 s fetch returns **200 / 1,346,480 B / `application/pdf`**, **34 pages**. The nine pages the ET baseline already had are present and unchanged; **25 `Data Table` pages (pages 9–33)** are inserted between `Device Settings (2 of 2)` and `Daily Review`, and `Daily Review` moves to page 34. The section is per-event: 550 glucose rows, 72 bolus-delivery lines, 66 `Auto Correction Bolus set for delivery` annotations and six `SmartGuard Glucose Correction and Food Bolus set for delivery` blocks over the two days. It closes with a **`Daily Totals` block printed to three decimals**: `Total Insulin Delivered: 76.025 Units`, `Total Bolus Insulin Delivered: 49.253 Units, 65% of Total`, `Total Basal Insulin Delivered: 26.772 Units, 35% of Total`, `Total Auto Bolus (count, insulin): 39, 21.75 Units`, `Total Auto Basal Delivery Count: 126`, `Total Time in Safe Basal: 43 Minutes`.
+- **`reportShowDataTable: true` renders.** Generate `200` / 47 B; the 60 s fetch returns **200 / 1,346,480 B / `application/pdf`**, **34 pages**. The nine pages the ET baseline already had are present and unchanged; **25 `Data Table` pages (pages 9–33)** are inserted between `Device Settings (2 of 2)` and `Daily Review`, and `Daily Review` moves to page 34. The section is per-event: **559** glucose rows (303 on 13 Dec, 256 on 14 Dec), 72 bolus-delivery lines, 66 `Auto Correction Bolus set for delivery` annotations and six `SmartGuard Glucose Correction and Food Bolus set for delivery` blocks over the two days. It closes with a **`Daily Totals` block printed to three decimals**: `Total Insulin Delivered: 76.025 Units`, `Total Bolus Insulin Delivered: 49.253 Units, 65% of Total`, `Total Basal Insulin Delivered: 26.772 Units, 35% of Total`, `Total Auto Bolus (count, insulin): 39, 21.75 Units`, `Total Auto Basal Delivery Count: 126`, `Total Time in Safe Basal: 43 Minutes`.
 - **`reportShowInsulinAssessment: true` renders nothing new.** Generate `200` / 47 B; the fetch returns **200 / 1,208,204 B / `application/pdf`**, **9 pages**, and its extracted text is **identical to the ET baseline's apart from the generation clock**. There is no `Insulin Assessment` page. The flag was accepted and had no observable effect on this body.
 - **`reportShowSettingsHistory: true` is refused.** Alone: **`403` / 0 B**. With all three flags true: **`403` / 0 B**. The all-three cell cannot be attributed to `SettingsHistory` alone — a `DataTable`+`InsulinAssessment` pair was not sent, so "the combination is refused" and "`SettingsHistory` is refused" are not separated here.
 - **Does the PDF expose the daily basal/bolus split?** It prints a *more precise* split than `Daily Review`, plus an auto-bolus **count** and an auto-basal **delivery count** — but **no per-cycle basal rows**, so the Data Table does not expose the basal event stream EX's question turns on. What it does settle is the internal composition of the printed `Auto Correction`: that number is the sum of the report's **own 39 per-event annotations** (21.746 U → printed 21.75 U), not a subset of a larger set of events.
@@ -84,15 +84,15 @@ Counts, with the unit and scope stated (all parsed from the Data Table section o
 
 | Item | 13 Dec | 14 Dec | Counting basis |
 |---|---:|---:|---|
-| Glucose rows | **294** | **256** | lines matching a `MM-DD-YYYY HH:MM:SS` stamp followed by one decimal, inside the Data Table section |
+| Glucose rows | **303** | **256** | all lines with a `MM-DD-YYYY HH:MM:SS` stamp followed by one decimal in the Data Table section, including the 9 on 13 Dec that share their line with a backfill/alert annotation |
 | Bolus delivery lines (`N: x U`) | **42** | **30** | lines of the form `N: <decimal> U` |
 | `Auto Correction Bolus set for delivery` annotations | **39** | **27** | exact phrase count |
 | `SmartGuard Glucose Correction and Food Bolus set for delivery` blocks | **3** | **3** | exact phrase count |
 | `Unabsorbed Insulin at start of delivery` lines | **42** | **30** | exact phrase count |
-| `SmartGuard Bolus Estimate` blocks | **6** | **6** | exact phrase count |
+| `SmartGuard Bolus Estimate` blocks | **3** | **3** | blocks (6 phrase hits: header + value line per block) |
 | `Suspend ON` / `Suspend OFF` | 3 / 3 | 2 / 2 | exact phrase count |
 
-Over both days: 66 auto-correction annotations, 17 `Alert Before Low (805)`, 8 `Alert On Low (802)`, 4 `Urgent Low Sensor Glucose (827)` (each of those three counts includes its own `User Cleared` lines), 2 `Lost Sensor Signal (780)`, 2 `Temp Target` lines, 8 `Sensor Glucose Data Flags: Backfill flag`, 2 `Sensor Data Exception`, 1 `Bolus Cancelled`, 3 `Time change`, 1 `Pump rewind`, 1 `Skipped meal`. **No `Square`, `Dual` or temp-basal row appears anywhere in the section** (0 hits each), so the section's per-bolus typing is normal-bolus only on this account.
+Over both days: 66 auto-correction annotations, 17 `Alert Before Low (805)`, 8 `Alert On Low (802)`, 4 `Urgent Low Sensor Glucose (827)` (each of those three counts includes its own `User Cleared` lines), 2 `Lost Sensor Signal (780)`, 2 `Temp Target` lines, 8 `Sensor Glucose Data Flags: Backfill flag`, 2 `Sensor Data Exception`, 1 `Bolus Cancelled`. `Time change`, `Pump rewind` and `Skipped meal` have **0 event rows** in the Data Table; their phrase hits lie in legends/headers on pages 2, 4, 6 and 34. **No `Square`, `Dual` or temp-basal row appears anywhere in the section** (0 hits each), so the section's per-bolus typing is normal-bolus only on this account.
 
 **The per-bolus detail the question hoped for is present in this form:** each meal bolus is preceded by a `SmartGuard Bolus Estimate` block printing `SG`, `Carbs` in grams, `Carb Ratio`, `Glucose Correction Bolus Estimate`, `Food Bolus Estimate` and `SmartGuard Bolus Estimate`, and each auto correction is preceded by a `set for delivery` line and an `Unabsorbed Insulin at start of delivery` line. Per-event quantities are printed to 3 decimals.
 
@@ -140,7 +140,7 @@ The day's own header row prints the same headline figure to three decimals: `76.
 
 Both are arithmetic on printed values, not comparisons against any pump export.
 
-**The printed bolus total is the sum of the printed per-event amounts.** On 13 Dec the 39 auto-correction annotations sum to **21.746 U** (printed total **21.75 U**) and the 3 `SmartGuard` meal-bolus blocks sum to **27.500 U** (printed **27.5 U**), totalling **49.246 U** against the printed `Total Bolus Insulin Delivered: 49.253 Units` — a **0.007 U** difference. The 42 `N:` delivery lines are exactly 39 + 3. On 14 Dec the same sums are 27 annotations → **11.690 U**, 3 meal boluses → **21.300 U**, total **32.990 U**, against `Daily Review`'s `Total Bolus 65% / 33.0U`. So the report's `Auto Correction` figure is the sum of **its own event rows**; a reader who finds the report's column smaller than a pump-side correction total is looking at per-event amounts that differ from delivered amounts, not at missing events. Which amounts are restated, and why, is not resolvable from this artefact.
+**The printed bolus total is the sum of the printed per-event amounts.** On 13 Dec the 39 auto-correction annotations sum to **21.746 U** (printed total **21.75 U**) and the 3 `SmartGuard` meal-bolus blocks sum to **27.500 U** (printed **27.5 U**), totalling **49.246 U** against the printed `Total Bolus Insulin Delivered: 49.253 Units` — a **0.007 U** difference. The 42 `N:` delivery lines are exactly 39 + 3. On 14 Dec the same sums are 27 annotations → **11.690 U**, 3 meal boluses → **21.300 U**, total **32.990 U**, against `Daily Review`'s `Total Bolus -- | 33.0U`. So the report's `Auto Correction` figure is the sum of **its own event rows**; a reader who finds the report's column smaller than a pump-side correction total is looking at per-event amounts that differ from delivered amounts, not at missing events. Which amounts are restated, and why, is not resolvable from this artefact.
 
 **The 3-decimal and 1-decimal pages agree except on one field.** `76.025 → 76.0` and `49.253 → 49.3` are plain 1-dp roundings; `26.772 → 26.7` is **not** (26.772 rounds to 26.8), but `76.0 − 49.3 = 26.7` exactly. The basal figure on `Daily Review` is therefore consistent with being computed from its two already-rounded operands rather than rounded from `26.772` — **INFERRED** from that arithmetic.
 
@@ -153,7 +153,7 @@ Two smaller printed inconsistencies, recorded and not resolved: `Total Carbs: 13
 | Pages | 9 | **34** | 9 |
 | Bytes | 1,208,193 | **1,346,480** | 1,208,204 |
 | sha256 | `2fedb63c…bad4dccb1` | `921d50e0…b9e453b4000b` | `3bd561e4…fb125b9c68b1903` |
-| Per-event detail | none | **550 glucose rows, 72 bolus lines, 66 auto-correction annotations** | none |
+| Per-event detail | none | **559 glucose rows, 72 bolus lines, 66 auto-correction annotations** | none |
 | Daily total precision | 1 dp (`76.0 / 49.3 / 26.7`) | **3 dp (`76.025 / 49.253 / 26.772`)** | 1 dp |
 | Counts of events | none | **auto bolus 39; auto basal deliveries 126; safe-basal 43 min** | none |
 | Day header | — | `76.025 U Total Insulin` / `-- U Total Insulin` | — |
@@ -186,7 +186,7 @@ Row 9 repeated the `InsulinAssessment` fetch 60.06 s after row 8 and returned th
 
 ## 7. Lane defects and citation status
 
-- **Not saved:** both 403 response bodies (0 B each, so nothing was recoverable), and the generate request bodies — the flag spelling in this draft comes from the lane's script, not from a stored request.
+- **Not saved:** both 403 response bodies (0 B each, so nothing was recoverable), and the generate request bodies — the flag spelling in this draft comes from the lane's script, not from a stored request. The merged ledger row 2 label was normalised from the phase-1 script label `expanded-flags` to `DataTable+InsulinAssessment+SettingsHistory all true`; no body was stored, so that cell rests on the lane script.
 - **One spacing exception:** a 2.20 s gap between rows 1 and 2, below the lane's 2.5 s target and above `AGENTS.md` §8's ≥ 2 s floor.
 - **Host not recorded:** the source rows carry no host field, so this finding does not assert one; the routes are the `/patient/reports` family ET documents on the account host.
 - **Citations:** every `[source: findings-log/…]` path above exists at this commit (ET, EQ). The EX closure is at [source: findings-log/2026-12-15-area-ex-report-totals/FINDINGS.md]; the §3.5 arithmetic here is performed only on this artefact and is independent of that closure.

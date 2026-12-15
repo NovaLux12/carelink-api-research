@@ -1,4 +1,4 @@
-# Area EX (revision 2) — the report's bolus figures are **delivered** bolus; a per-correction offset of 0.211 / 0.205 U is the insulin the pump's aggregate puts on the **basal** side (2026-12-15)
+# Area EX (revision 2) — the report's bolus figures are **delivered** bolus; a per-correction offset of 0.211 / 0.205 U is unresolved in origin and classified in the report's basal column (2026-12-15)
 
 **Claim:** #393 · **Date:** 2026-12-15 · **Requests to a CareLink host in this lane: 0 of a 0 cap**
 · **Revisions:** 2 · **Supersedes revision 1 of this area; bounds the composition left open by CI, EP, ER and ET.**
@@ -25,12 +25,13 @@ the amount in the Nightscout/treatment stream exceeds the amount the pump record
 **constant that does not vary event to event** — 0.211 U on 13 Dec (39 of 39) and 0.205 U on 14 Dec
 (27 of 27). The same insulin, counted on the other side of the basal/bolus line — the two streams'
 *totals* agree (76.032 vs 76.025, §3.4) while their split differs by exactly that offset. `0.211` and
-`0.205` are **not** basal-pulse sizes and **not** a rounding of the pump's 0.025 U command grid; what
-produces the day-to-day difference of 0.006 U is **not identified** (§6).
+`0.205` do not match any reconstructible `AUTO_BASAL` pulse and are not a rounding of the pump's
+0.025 U command grid; whether they are a co-delivered ceiling-rate pulse or a wire/report offset is
+**not identified** (§6).
 
 **Evidence class.** **OBSERVED** for every figure below: each is read out of, or recomputed from, an
-artefact that already existed on disk before this lane started, and each is reproduced by
-`ex3_analysis.py` → `ex3c_markers.py` → `ex3_build.py` into `numbers.json`. **INFERRED** in exactly
+artefact that already existed on disk before this lane started, and the aggregates are recorded in
+`numbers.json` (the scratch scripts are not committed). **INFERRED** in exactly
 three places, marked where they appear: (i) that the report window for both days ends at ≈`21:37Z`
 rather than at midnight, (ii) that the 0.007 U gap between the printed `Total Bolus` and the summed
 delivery rows is per-row display rounding, and (iii) the 13 Dec value of the *basal-record* term,
@@ -313,7 +314,7 @@ eliminated only where it fails at least one:
 
 | Candidate | Result |
 |---|---|
-| An extra basal pulse drawn from the observed `AUTO_BASAL` record distribution | **Not supported by that distribution; not excluded as a separate ceiling-rate pulse.** The reconstructible auto-basal records are quantised to 0.025 U and take nine distinct values (0.025 … 0.225, mean 0.159 U on `W14r`); neither 0.211 nor 0.205 is an observed `AUTO_BASAL` amount, and a pulse drawn from that distribution would vary across events. But the pump's daily Total Basal exceeds the `AUTO_BASAL` sum by exactly n×X on both days (22.000 + 5.535 = 27.535 vs 27.510; 18.557 + 8.229 = 26.786 vs 26.772), so a co-delivered basal quantum remains the leading INFERRED reading [source: findings-log/2026-12-15-area-recon-datatable-accounting/FINDINGS.md]; no per-cycle basal rows exist to prove it. |
+| An extra basal pulse drawn from the observed `AUTO_BASAL` record distribution | **Not supported by that distribution; not excluded as a separate ceiling-rate pulse.** The reconstructible auto-basal records are quantised to 0.025 U and take nine distinct values (0.025 … 0.225, mean 0.159 U on `W14r`); neither 0.211 nor 0.205 is an observed `AUTO_BASAL` amount, and a pulse drawn from that distribution would vary across events. But the pump's daily Total Basal exceeds the `AUTO_BASAL` sum by n×X within the reservoir/printing resolution on both days (22.000 + 5.535 = 27.535 vs 27.510; 18.557 + 8.229 = 26.786 vs 26.772), so a co-delivered basal quantum remains the leading INFERRED reading [source: findings-log/2026-12-15-area-recon-datatable-accounting/FINDINGS.md]; no per-cycle basal rows exist to prove it. |
 | The mean auto-basal delivery size | **Eliminated.** 26.772 / 126 = **0.2125 U** on 13 Dec, ≠ 0.211; 22.000 / 138 = 0.1594 U on `W14r`, ≠ 0.205. |
 | A display rounding of the delivered amount | **Eliminated.** The pump's delivered amounts carry residue `0.014` / `0.020` mod 0.025 — a real per-day shift, not a rounding of a grid-aligned command; a rounding would vary per event. |
 | A per-event rounding of the command to the 0.025 grid | **Eliminated.** The commands are already on that grid exactly (39/39, 27/27), and the subtraction is not a multiple of 0.025. |
@@ -389,15 +390,11 @@ arithmetic, or a quantity that changes daily and is not exported — is not excl
 
 | File | What it is |
 |---|---|
-| `FINDINGS.md` | this draft |
-| `ex3_analysis.py` | `DataTable`/Daily Review parse, per-day decomposition, reservoir windows, treatment sums, treatment↔pump pairing, CSV parse, candidate formulas; writes `numbers2.json`; no network call |
-| `ex3c_markers.py` | marker streams, auto-basal sums, the basal-pulse test, the row decomposition; writes `numbers3.json`; no network call |
-| `ex3_build.py` | merges the two into the published `numbers.json`, dropping per-event amounts, glucose and carb totals |
+| `FINDINGS.md` | this finding |
 | `numbers.json` | every number quoted above, keyed by window and by edge convention, with the negatives in full |
-| `run3.log` | `ex3_analysis.py` console output, unchanged |
-| `ex_analyse2.py`, `run.log` | **superseded**: revision 1's computation. Its `measured basal` is `drop − treatment bolus`, which §4.2 shows is the basal-record stream. Revision 1's `numbers.json` was overwritten by this one; reproduce it with `python3 ex_analyse2.py`. Kept because the retraction history is evidence. |
 
-Re-run with `python3 ex3_analysis.py && python3 ex3c_markers.py && python3 ex3_build.py` from this
-directory: each reads its inputs by absolute path from the owner's export directory and contacts
-nothing. The scratch inputs are **not** for commit: the PDF text extractions contain a pump serial and
-the patient name in a page header.
+The parsing/building scripts (`ex3_analysis.py`, `ex3c_markers.py`, `ex3_build.py` and revision 1's
+`ex_analyse2.py`) ran in the owner's scratch directory and are **not committed**; nor is revision 1's
+superseded numbers file. `numbers.json` carries the aggregate results only. Re-running therefore
+needs the owner's scratch inputs; no network request is involved. The PDF text extractions contain a
+pump serial and the patient name in a page header and are not committed.

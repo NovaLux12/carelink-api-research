@@ -282,7 +282,7 @@ this page is therefore **low by n_corrections × quantum**:
 |---|---:|---:|---:|---:|---|
 | A — 14 Dec UTC day | 23.850 | 34 | 0.205 | **30.820** | markers 23.800 + 6.970 = 30.770 |
 | B — the report's window | 21.975 | 27 | 0.205 | **27.510** | markers 22.000 + 5.535 = 27.535 |
-| C — 15 Dec partial | 16.625 | 8 | 0.205 | **18.265** | markers 16.750 + 1.640 = 18.390 |
+| C — 15 Dec partial | 16.625 | 8 | 0.205 | **18.265** | markers 16.600 + 1.640 = 18.240 |
 
 The 13 Dec row this page left unreconciled ("still no marker capture covering 13 Dec") is now
 reconciled by the report itself: `Total Basal` **26.772 U**, against 18.525 + 39 × 0.211 =
@@ -295,7 +295,7 @@ reconciled by the report itself: `Total Basal` **26.772 U**, against 18.525 + 39
 
 The `AUTO_BASAL_DELIVERY` sum is short of delivered basal by exactly the corrections' quanta:
 30.820 − 23.800 = **7.02 U on 14 Dec (22.8 %)**, of which 6.97 U is the quantum total; 5.535 U in
-the report window (22.000 of 27.535); 1.640 U on 15 Dec (16.750 of 18.390). The missing basal is
+the report window (22.000 of 27.535); 1.640 U on 15 Dec (16.600 of 18.240). The missing basal is
 real, recorded, and inside the `INSULIN` markers — which is why §3.5 found treatments and
 `deliveredFastAmount` equal to 0.001 U: both are inflated by the same amount.
 

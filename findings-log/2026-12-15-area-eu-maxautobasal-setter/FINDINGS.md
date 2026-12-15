@@ -80,7 +80,7 @@ From the 14/12/2026 settings page and the 13–14/12 Daily Review
 | Daily TDD 14/12 | `--` (Total Basal `--`, Total Bolus 33.0 U) |
 
 Delivered auto-basal, measured from the reservoir and independent of the marker
-stream: 23.85 U on 14/12; 11-day mean **21.023 U/day**, range 17.00–25.925
+stream: **30.820 U on 14/12**; corrected 11-day mean **28.536 U/day**, range **23.36–33.07 U** (the pre-RECON 21.023 U/day is superseded by the ER/EW correction in this PR)
 [source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md]
 [source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md]. The printed
 `Total Basal` and the measured delivered basal are **different quantities** and
@@ -128,8 +128,8 @@ ceiling to each candidate:
 | Programmed 24-h total | 28.800 | 0.0828 / 0.0850 / 0.0855 | 3.25 % |
 | Max bolus | 20.0 | 0.1193 / 0.1224 / 0.1232 | 3.25 % |
 | Daily TDD 13/12 | 76.0 | 0.0314 / 0.0322 / 0.0324 | 3.25 % |
-| Delivered basal 14/12 | 23.85 | 0.1000 / 0.1027 / 0.1033 | 3.25 % |
-| 11-day mean basal/day | 21.023 | 0.1135 / 0.1165 / 0.1172 | 3.25 % |
+| Delivered basal 14/12 | 30.82 | 0.0774 / 0.0795 / 0.0799 | 3.25 % |
+| 11-day mean basal/day | 28.536 | 0.0836 / 0.0858 / 0.0863 | 3.25 % |
 
 **Read this table for one thing only.** The spread is identical for every row
 because it is 2.4635 ÷ 2.3859; the table therefore cannot rank these candidates
@@ -145,14 +145,15 @@ Two tests with actual content, both on daily aggregates:
   implies a 06/12 total of **66.54 U** against a measured **86.6 U** — **−23.2 %**.
   Taking α from 06/12 instead implies **89.42 U** on 14/12 against **68.7 U** —
   **+30.2 %**. The ceiling's 3.25 % band is far smaller than either error.
-- **A fixed multiple of daily delivered basal is not refuted, and has no power.**
-  2.3859 × 24 ÷ 22.525 = **2.5421** and 2.4635 × 24 ÷ 23.85 = **2.4790** —
-  a 2.5 % difference on n = 2 days whose basal totals differ by only 5.88 %
-  (22.525 vs 23.85). Two points spanning 2 % cannot separate a real relationship
-  from the ceiling's own noise.
+- **A fixed multiple of daily delivered basal fits to 0.50 % on the corrected series.**
+  With the RECON-corrected days, 2.3859 × 24 ÷ **29.700** = **1.9280** and
+  2.4635 × 24 ÷ **30.820** = **1.9184** — a **0.50 %** difference, inside the
+  ceiling's own 3.25 % band, on two days whose basal totals differ by 3.77 %
+  (29.700 vs 30.820). That is consistency, not proof: n = 2 cannot separate a
+  genuine multiple from the ceiling's own noise.
 - **Read as a daily quantity, the ceiling matches no printed total.** Ceiling × 24
   = **57.26 / 58.77 / 59.12 U/day**. The printed TDD is 76.0 U (13/12), the
-  printed Total Basal 26.7 U, Total Bolus 49.3 U, delivered basal 23.85 U
+  printed Total Basal 26.7 U, Total Bolus 49.3 U, delivered basal 30.82 U
   (14/12), and 11-day mean total insulin ≈ 80.4 U/day. None is near 59 U, so the
   field is not a per-day total of any of them restated hourly.
 
@@ -204,7 +205,7 @@ Europe/London, which is UTC in December, so 00:00Z *is* local midnight.
 | The field is the largest delivered rate in the window | **Excluded** | 2.70 U/h observed above every reading, §6 |
 | The field is per-fetch jitter | **Excluded** | 41 s pair identical; 12 h 59 m pair identical |
 | The field is re-computed on every fetch | **Excluded** | 13 h with no drift after the one change |
-| A multiple of daily delivered basal | **Not excluded, not supported** | §6: no power at n = 2 |
+| A multiple of daily delivered basal | **Consistent to 0.50%, not proof** | §6: corrected 29.700 vs 30.820 U/day; n = 2 |
 | Nightly recalculation | **Consistent, unproven** | §7: one crossing, no control |
 | A cloud-side or settings quantity not printed anywhere | **Open** | nothing offline to compare |
 | That the pump has no such setting | **Not claimed** | outside what any local artefact shows |
@@ -230,8 +231,9 @@ field is therefore not that setting, not a fixed conversion of it, and not a
 fixed conversion of any other printed setting or daily total. Its 3.25 % band,
 four decimals, and off-grid values point at a computed number (INFERRED); which
 computation is not derivable from anything on disk, and the data available can
-neither support nor exclude a daily-basal multiple, a nightly recalculation, or
-cloud-side state no served document prints.
+a daily-basal multiple is consistent to 0.50% on the two corrected days but
+n = 2 cannot promote it to proof; nightly recalculation and cloud-side state no
+served document prints remain open.
 
 **What would close it is a *second dated settings snapshot*, not another ceiling
 read** — the previous successor's "pair the ceiling with the pump's max basal"

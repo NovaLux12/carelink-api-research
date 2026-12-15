@@ -390,7 +390,7 @@ so §4.3's figures were lower bounds.
 
 | | §4.1 as published | Revised |
 |---|---:|---:|
-| Mean | 21.02 U/day | **28.52 U/day** |
+| Mean | 21.02 U/day | **28.54 U/day** (28.536 series mean) |
 | Median | 19.83 | **29.70** |
 | SD | 2.99 | **3.16** |
 | Range | 17.00 – 25.93 | **23.36 – 33.07** |

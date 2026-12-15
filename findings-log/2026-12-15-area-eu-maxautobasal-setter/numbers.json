@@ -45,8 +45,8 @@
     "total_basal_13Dec_U": 26.7,
     "total_bolus_13Dec_U": 49.3,
     "bolus_14Dec_U": 33.0,
-    "delivered_basal_14Dec_U": 23.85,
-    "mean_basal_11d_U_per_day": 21.023,
+    "delivered_basal_14Dec_U": 30.82,
+    "mean_basal_11d_U_per_day": 28.536,
     "mean_total_11d_U_per_day": 80.41,
     "reservoir_drop_06Dec_U": 86.6,
     "reservoir_drop_14Dec_U": 68.7
@@ -158,27 +158,27 @@
     },
     {
       "quantity": "delivered_basal_14Dec_U",
-      "value": 23.85,
+      "value": 30.82,
       "ratios_ceiling_over_q": [
-        0.100038,
-        0.102679,
-        0.103291
+        0.077414,
+        0.079458,
+        0.079932
       ],
-      "ratio_min": 0.100038,
-      "ratio_max": 0.103291,
+      "ratio_min": 0.077414,
+      "ratio_max": 0.079932,
       "ratio_spread_pct": 3.25,
       "fixed_multiple_within_0.1pct": false
     },
     {
       "quantity": "mean_basal_11d_U_per_day",
-      "value": 21.023,
+      "value": 28.536,
       "ratios_ceiling_over_q": [
-        0.11349,
-        0.116487,
-        0.117181
+        0.08361,
+        0.085818,
+        0.08633
       ],
-      "ratio_min": 0.11349,
-      "ratio_max": 0.117181,
+      "ratio_min": 0.08361,
+      "ratio_max": 0.08633,
       "ratio_spread_pct": 3.25,
       "fixed_multiple_within_0.1pct": false
     },

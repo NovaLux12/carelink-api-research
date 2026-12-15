@@ -498,7 +498,7 @@ mathematically zero; the measured residual is below the quantisation floor.
 
 **Correction (2026-12-15, area RECON).** The margins in this section are re-based: delivered
 basal in the report window is **27.510 U**, not 21.975 U, because the treatment feed's bolus term
-carries one co-delivered basal quantum per auto-correction (0.205 U on 14 Dec). So the 1.15 U/h
+carries one quantum per auto-correction (0.205 U on 14 Dec; the co-delivered-basal reading is INFERRED). So the 1.15 U/h
 fill is short by **≈ 6.2 U**, not 11.7 U; model b is 6.65 U high; and model g (flat 1.2 U/h,
 25.956 U) is now **1.55 U below** the measured basal rather than 4.0 U above it — still outside
 the ±0.23 U bound, so the ranking holds, but by a margin that must be quoted as it now is.
