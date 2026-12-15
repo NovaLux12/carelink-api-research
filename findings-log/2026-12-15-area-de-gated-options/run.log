@@ -1,0 +1,16 @@
+2026-12-15T06:54:52.166Z BEGIN host=carelink.medtronic.com
+2026-12-15T06:54:55.355Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/otc-linking/allowed status=200 exit=0 tag=de-com-s01-otc-linking-allowed
+2026-12-15T06:54:58.379Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/care-partner/search status=200 exit=0 tag=de-com-s02-care-partner-search
+2026-12-15T06:54:58.381Z END host=carelink.medtronic.com
+2026-12-15T06:54:58.384Z BEGIN host=carelink.medtronic.eu
+2026-12-15T06:55:01.240Z seq=3 OPTIONS https://carelink.medtronic.eu/hcp/patients/otc-linking/allowed status=200 exit=0 tag=de-eu-s01-otc-linking-allowed
+2026-12-15T06:55:04.494Z seq=4 OPTIONS https://carelink.medtronic.eu/hcp/patients/care-partner/search status=200 exit=0 tag=de-eu-s02-care-partner-search
+2026-12-15T06:55:04.521Z END host=carelink.medtronic.eu
+2026-12-15T06:55:04.549Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T06:55:07.124Z seq=5 OPTIONS https://carelink-support.medtronic.com/hcp/patients/otc-linking/allowed status=200 exit=0 tag=de-support-s01-otc-linking-allowed
+2026-12-15T06:55:10.742Z seq=6 OPTIONS https://carelink-support.medtronic.com/hcp/patients/care-partner/search status=200 exit=0 tag=de-support-s02-care-partner-search
+2026-12-15T06:55:10.768Z END host=carelink-support.medtronic.com
+2026-12-15T06:55:10.794Z BEGIN host=carelinkhp.minimed.eu
+2026-12-15T06:55:12.969Z seq=7 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/otc-linking/allowed status=200 exit=0 tag=de-hp-s01-otc-linking-allowed
+2026-12-15T06:55:15.812Z seq=8 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/care-partner/search status=200 exit=0 tag=de-hp-s02-care-partner-search
+2026-12-15T06:55:15.815Z END host=carelinkhp.minimed.eu
