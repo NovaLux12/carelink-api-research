@@ -4634,7 +4634,7 @@ identical in 149/149 while the field changed from `2.4635 U/h` (23:53:20Z) to
 `2.4489 U/h` (00:20:47Z) on 2026-12-15 — a 27-minute separation
 [source: findings-log/2026-12-15-area-cj-second-day/FINDINGS.md §Correction].
 Values read on earlier windows were `2.3859 U/h` (2026-12-06) and `2.4635 U/h`
-(2026-12-14 23:52). The field is therefore neither a per-slot historical property
+(2026-12-14 23:53:20Z). The field is therefore neither a per-slot historical property
 nor a per-window constant, and it does **not** bound the per-slot amount on a ×12
 basis: 17/153 markers at 2.70 U/h exceed 2.4489–2.4635 U/h.
 

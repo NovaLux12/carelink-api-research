@@ -123,7 +123,7 @@ retired. **Assumptions (INFERRED):** the value is the pump's own auto-basal limi
 and not a display cap. **Non-duplicate:** CJ asks whether the grid, ceiling and
 coupling reproduce on a second day — this asks what the ceiling is a function of.
 
-## Correction (2026-12-15, after merge of PR #321): `maxAutoBasalRate` is fetch-time metadata, not a per-marker historical value
+## Correction (2026-12-15) — after merge of PR #321: `maxAutoBasalRate` is fetch-time metadata, not a per-marker historical value
 
 A third capture at **2026-12-15T00:20:47Z** (window 2026-12-14T00:40:44Z →
 2026-12-15T00:15:49Z) supplies the missing control. Over **149 common 5-minute
@@ -149,7 +149,7 @@ What this corrects:
    fetch** only. The correct statement is: constant across all markers in a
    fetch, and mutable between fetches for the same historical slots.
 2. The §2 title "the ceiling did not reproduce" remains true of the **values read
-   at each capture** (2.3859 on 2026-12-06, 2.4635 at 2026-12-14 23:52, 2.4489 at
+   at each capture** (2.3859 on 2026-12-06, 2.4635 at 2026-12-14 23:53:20Z, 2.4489 at
    2026-12-15 00:20), but the interpretation changes: this is not a day-to-day
    property of the therapy. A read-only view must store `maxAutoBasalRate` as a
    **fetch-time observation** and never as a per-marker historical fact.
