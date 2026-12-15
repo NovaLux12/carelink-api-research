@@ -1,0 +1,11 @@
+2026-12-15T09:20:20.278Z BEGIN
+2026-12-15T09:20:23.720Z seq=1 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.4 status=200 exit=0 tag=cy-com-01
+2026-12-15T09:20:26.911Z seq=2 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.5 status=200 exit=0 tag=cy-com-02
+2026-12-15T09:20:35.446Z seq=3 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.51 status=200 exit=0 tag=cy-com-03
+2026-12-15T09:20:38.727Z seq=4 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.55 status=200 exit=0 tag=cy-com-04
+2026-12-15T09:20:41.905Z seq=5 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.6 status=200 exit=0 tag=cy-com-05
+2026-12-15T09:20:44.798Z seq=6 GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.5 status=200 exit=0 tag=cy-eu-06
+2026-12-15T09:20:47.717Z seq=7 GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.6 status=200 exit=0 tag=cy-eu-07
+2026-12-15T09:20:56.632Z seq=8 GET https://clcloud-trials.minimed.com/connect/carepartner/v11/discover/android/3.5 status=200 exit=0 tag=cy-trials-08
+2026-12-15T09:20:59.827Z seq=9 GET https://clcloud-trials.minimed.com/connect/carepartner/v11/discover/android/3.6 status=200 exit=0 tag=cy-trials-09
+2026-12-15T09:20:59.829Z END
