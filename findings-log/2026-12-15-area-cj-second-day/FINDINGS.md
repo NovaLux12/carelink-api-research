@@ -172,17 +172,18 @@ verdict (grid reproduced, coupling positive in sign, ceiling value not stable).
 1. **The §1 "Gaps" cell names the capture script's buckets, not exact gaps.** The
    script counts `exact_5` as `|d − 5 min| ≤ 0.2 min` and the next bins as
    `(5.2, 10.2]`, `(10.2, 20.2]`, `(20.2, 60.2]` minutes. Re-derived from the same
-   committed capture (152 raw gaps between 153 markers): **38 are exactly 5.000 min
+   local capture the parent reports (the raw file is not committed; 152 raw gaps
+   between 153 markers): **38 are exactly 5.000 min
    (±1 ms)**, **110 lie in 4.9–5.1 min**, **10 in (5.1, 10]**, **21 in (10, 20]**,
    **9 in (20, 60]**, **2 above 60** (max 81.267 min). So "110 exact-5-min" should
    read "110 within the script's 4.8–5.2 min bucket, 38 of them exactly 5.000".
    The absence-not-zero rule and the ~54 % slot coverage are unchanged.
-2. **The §1 "Series" cell and the §5 accounting sentence can be read as
-   contradicting each other.** The intended meaning is: no per-marker series
+2. **The "only the two endpoints" wording in §0 and in the first correction's
+   closing paragraph is ambiguous.** It should read: no per-marker series
    (timestamp, amount, identifier, glucose) is committed; the only per-marker
-   times disclosed are the two acceptance-window endpoints named in §1, which are
-   needed to date the window. Reading "only the two endpoints" as excluding those
-   two is wrong.
+   times disclosed are the two acceptance-window endpoints named in §1, because
+   the window needs dating. It does not mean those two are excluded from the
+   disclosure, nor that a fuller per-marker series exists in the repository.
 3. **The 9.6 % exceedance of the ×12 grid bound is consistent with grid
    quantisation, not proof of delivery above the bound.** `maxAutoBasalRate` of
    2.4635 U/h is 0.20529 U per 5-minute slot; rounded up to the pump's 0.025 U
@@ -194,7 +195,8 @@ verdict (grid reproduced, coupling positive in sign, ceiling value not stable).
    What remains open for CM is what sets the field and whether it bounds anything
    at all.
 
-Evidence class: SOURCE-OBSERVED for the raw-gap recount (computed from the
-committed scratch capture `basal-capture-2026-12-14T23-53-20-446Z-events.json`);
-INFERRED for the quantisation reading. One source throughout: the owner's own
-authenticated fetch series.
+Evidence class: **OBSERVED** for the raw-gap recount — computed from the same
+local capture series the parent finding summarises. That capture file is not
+committed, so this recount is **not independently re-derivable from the
+repository** (the §3 limit already says so). **INFERRED** for the quantisation
+reading. One source throughout: the owner's own authenticated fetch series.
