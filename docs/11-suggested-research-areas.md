@@ -4395,20 +4395,45 @@ controls: `deviceModel` 27, `ngModel` 39, `insulin` 58,
 chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values?** Blocker: the
 211 chunk-body corpus (offline sweep; no live request needed if held).
 
-### EL. Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values?
+### EL (closed 2026-12-15) — the 211 patient lazy chunks declare `AUTO_BASAL_DELIVERY` but none reads `bolusAmount` or renders it
 
-**What is known, labelled and cited.** Two bundles and one chunk swept; the
-eager bundle has 0 amount tokens, the chunk has the enum only
-[source: findings-log/2026-12-15-area-dw-current-bundle-token-sweep/FINDINGS.md].
+**Closed NEGATIVE (whole population).** 212 of a 215 cap: 1 control + 211
+`GET` bodies from the single host `carelink.minimed.eu`, 2.05 s sequential
+spacing (minimum measured gap 2.096 s), total 2,874,939 B, 211 distinct
+digests, 211/211 `application/javascript`. Token census over all 211 bodies:
+`bolusAmount` **0**, `maxAutoBasalRate` **0**, `dataValues` **0**,
+`iconIdentifier` **0**; `AUTO_BASAL_DELIVERY` **2** in one body (`6746…`) at
+offsets 65511, 65532 both inside one enum declaration; the two marker `switch`
+statements omit it. `unfilteredEventMarkers` 7 and `deliverySuspended` 1 (a
+read for `LOW_GLUCOSE_SUSPENDED` only) in the same body. Every `*Amount` /
+`*basalRate` identifier across the population is enumerated and none is
+`bolusAmount` or a max-auto-basal rate. Controls: pinned chunk `de1f782d…`
+identical, 211/211 JavaScript, matcher-positive tokens found, fabricated token
+0.
+[source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md]
 
-**What is missing, and why it matters.** If no chunk renders the values, the v13
-surface is server-rendered or from another client; a hit would name the producer.
+**Successor minted as EV — does today's live runtime emit any lazy chunk absent
+from AU's 211-name list, and does any new body read `bolusAmount` or
+`AUTO_BASAL_DELIVERY`?** Blocker: one runtime GET plus an offline diff and token
+scan. Closes when the emitted list is re-derived and any delta chunk censused.
 
-**Blocker:** the 211 chunk-body corpus.
+### EV. Does today's live runtime emit any lazy chunk absent from AU's 211-name list, and does any new body read `bolusAmount` or `AUTO_BASAL_DELIVERY`?
 
-**Closes when:** a chunk shows a hit with offsets, or the sweep records none.
-**Assumptions (INFERRED):** the corpus is the same build as the eager bundle.
-**Non-duplicate:** DW swept the eager bundle + one chunk; EL is the full chunk set.
+**What is known, labelled and cited.** The 211 committed chunk names from
+2026-11-11 contain no `bolusAmount` and no `dataValues`; the only
+`AUTO_BASAL_DELIVERY` hits are an enum declaration in `6746…`
+[source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md].
+
+**What is missing, and why it matters.** EL did not re-derive `f.u` from a
+current runtime; a chunk emitted or renamed after 2026-11-11 was not in this
+census and could carry a reader.
+
+**Blocker:** one runtime GET plus an offline diff and token scan.
+
+**Closes when:** the emitted list is re-derived and any delta chunk is censused,
+or the lists agree. **Assumptions (INFERRED):** a new chunk would carry a
+`bolusAmount` reader if any does. **Non-duplicate:** EL censused the committed
+211 bodies; EV checks whether the population moved since.
 
 ### CM (closed 2026-12-15) — `maxAutoBasalRate` varies within 27 minutes, not just by day; what sets it is undetermined
 
@@ -4443,20 +4468,140 @@ settings-bearing payload sits behind POST routes (`fetchBleDeviceData` / `post`)
 payload carry a max-basal/pump-setting field that pairs with
 `maxAutoBasalRate`?** Blocker: an explicit POST capture authorisation.
 
-### EK. On a BLE_X account, does the POST `connect/data` payload carry a max-basal/pump-setting field that pairs with `maxAutoBasalRate`?
+### EK (closed 2026-12-15) — the live `display/message` payload carries no pump-setting field to pair with `maxAutoBasalRate`
 
-**What is known, labelled and cited.** The GET surface returns a 24-byte
-`{"deviceFamily":"BLE_X"}` stub or 204; settings are behind POST routes
-[source: findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md].
+**Closed NEGATIVE on the pairing question (POSITIVE on the schema).** 3 of a
+5 cap (one capture plus two field scans through the bridge client; all
+`POST display/message` v13). The body (64 top-level keys, 203 markers) has
+`maxAutoBasalRate = 2.4489 U/h`, `maxBolusAmount = 20`, `basal: null`, and a
+two-entry `limits` array that is glucose thresholds (`lowLimit 68`, `highLimit
+0`) — not delivery limits. A recursive walk for `basal|tdd|total|limit|max|setting|profile|algorithm|autoMode`
+finds no max-basal setting, no TDD, no profile and no pump-settings key;
+`AUTO_BASAL_DELIVERY.dataValues` is exactly `{bolusAmount, maxAutoBasalRate}` on
+159/159 markers. `therapyAlgorithmState` is present with
+`autoModeShieldState=AUTO_BASAL`, `autoModeReadinessState=NO_ACTION_REQUIRED`,
+`plgmLgsState=FEATURE_OFF`, `waitToCalibrateDuration=0`, `safeBasalDuration=0`.
+`connect/data` is a **GET** in the client and answered `204` empty (DV); the
+POST payload route is `display/message`. `maxAutoBasalRate` read 2.4489 at
+00:20:47Z and again at 13:20:01Z (2.4635 at 23:53:20Z). No setting value exists
+on this surface to pair with the field.
+[source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md]
 
-**What is missing, and why it matters.** Comparing the setting with
-`maxAutoBasalRate` in one window decides whether the field echoes a setting.
+**Successor minted as EU — what pump or cloud quantity sets
+`maxAutoBasalRate`, given the live payload carries no setting field?** Blocker:
+one paired read of the pump's learned-TDD / auto-basal readout across a ceiling
+change. Closes when the quantity and the field are read in the same window.
 
-**Blocker:** an explicit POST capture authorisation.
+### EU. What pump or cloud quantity sets `maxAutoBasalRate`, given the `display/message` payload carries no setting field?
 
-**Closes when:** a setting value and the field are compared in the same window;
-a negative counts. **Assumptions (INFERRED):** the POST payload carries the
-settings. **Non-duplicate:** DV exhausted the GET surface; EK is the POST surface.
+**What is known, labelled and cited.** The live `display/message` payload has
+`maxAutoBasalRate` 2.4489 U/h, `maxBolusAmount` 20, `basal: null`, no setting,
+TDD or profile keys; the field moved 2.4635 → 2.4489 U/h within 27 minutes and
+held 13 h
+[source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md].
+Medtronic documents the manual Max basal rate setting as manual-mode-only (do
+not pair with that screen).
+
+**What is missing, and why it matters.** A pump or cloud quantity that moves
+with the ceiling would explain both the intraday change and the 2.4–2.5 U/h
+range.
+
+**Blocker:** one paired read of the pump's learned-TDD / auto-basal readout
+across a ceiling change, or a settings route that carries it.
+
+**Closes when:** a value and `maxAutoBasalRate` are observed changing together,
+or the bounded attempts record none. **Assumptions (INFERRED):** the ceiling is
+derived rather than fixed. **Non-duplicate:** EK exhausted the display/message
+payload fields; EU asks what outside the payload drives it.
+
+### EQ (closed 2026-12-15) — expanded CSV report flags add nothing: all-sections body refused 403, accepted CSV byte-identical, three sections only
+
+**Closed NEGATIVE on the CSV flag axis.** 9 of a 10 cap: three all-flags bodies
+(twelve `reportShow*` true, one with a thirteenth flag) each returned `403`,
+0 B, `x-cache: Error from cloudfront`; the control with `reportShowDataTable`,
+`reportShowInsulinAssessment`, `reportShowSettingsHistory` false returned `200`
+and a 61,012 B CSV **byte-identical** to the default-flag CSV (sha256
+`1084a7b5…87f`), with the same three sections: Pump 74 rows, Aggregated Auto
+Insulin Data 2 rows, Sensor 569 rows. Keyword census: `AUTO_BASAL` 0, `TDD` 0,
+`Total Daily` 0, `Max Basal` 0, `Total Basal` 0, `Daily Total` 0; the two
+`CLOSED_LOOP_AUTO_INSULIN` rows are the only auto-insulin totals, one number
+per day (selected/delivered). No per-cycle auto-basal values, hourly split or
+settings maximum appears.
+[source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md]
+
+**Successor minted as ET — does the same report endpoint with a PDF-format
+catalogue value carry the sections the CSV renderer never emits?** Blocker: a
+bounded report generation in PDF format. Closes when the PDF's section list is
+read, or the format refusal is recorded.
+
+### ET. Does the same report endpoint with a PDF-format catalogue value carry the DataTable / InsulinAssessment / SettingsHistory sections the CSV renderer never emits?
+
+**What is known, labelled and cited.** The CSV format with all section flags
+true is refused `403`/0 B, and the accepted control CSV is byte-identical to the
+default three-section file with no auto-basal detail
+[source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md].
+
+**What is missing, and why it matters.** A PDF rendering is a different
+generator and could carry DataTable / InsulinAssessment pages the CSV renderer
+omits.
+
+**Blocker:** a bounded report generation in PDF format.
+
+**Closes when:** the PDF's section list is read, or the format refusal is
+recorded. **Assumptions (INFERRED):** the endpoint enumerates a PDF format.
+**Non-duplicate:** EQ tested the CSV flag axis; ET tests the format axis.
+
+### EP (closed 2026-12-15) — marker stream vs the Aggregated Auto Insulin total: full-day and partial arithmetic, a fill near 1.2 U/h, zero-fill ruled out
+
+**Closed with arithmetic.** 0 of a 0 cap (recomputed from the 14–15 Dec
+read-only `display/message` captures and the 13–14 Dec report CSV; one
+Nightscout CGM read). 2026-12-14 full UTC day: **153 markers, 23.8 U**, slots
+153/288 (**53.12 %**), mean 0.992 U/h over 24 h and 1.867 U/h on present
+cycles. 2026-12-15 00:00–12:10:46: **107 markers, 16.75 U**, 73.21 % of 146.15
+slots. Report `Aggregated Auto Insulin Data` delivered: **Dec 13 40.303 U**
+(selected 40.353), **Dec 14 33.682 U** (selected 33.682). Over 00:00→21:37:47Z
+the markers are 138 markers / 22.0 U (53.17 % of 259.5567 slots); over the
+report's last sensor reading 21:18:43Z they are 137 / 21.9 U (53.57 % of
+255.7433 slots). **Zero-fill is ruled out** (−11.682 U against 33.682);
+**1.2 U/h profile fill** gives 34.1557 U at 21:37:47 (+0.4737) and **33.7740 U
+at 21:18:43 (+0.0917, +0.27 %)**; present-slot-mean fill (41.379 U), ceiling
+fill (46.311 U) and step-hold (35.531 U) all overshoot; **basal +
+autocorrections is 39.225 U** after correcting CI's 17.825 U — that included a
+preceding-day 23:55:45Z marker (0.600 U), so the Dec-14-only window sum is
+17.225 U (27 markers) and full day 21.775 U (32 markers). Marker amounts agree
+across captures on 149 and 52 common slots (0 differences). Missing slots do
+not sit in lower CGM (mean preceding SG 126.2 vs 119.6 mg/dL), removing the
+simplest zero-delivery signature.
+[source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md]
+
+**Successor minted as ER — what does the loop deliver in the ~47 % of
+5-minute slots with no `AUTO_BASAL_DELIVERY` marker?** Blocker: a delivery
+record that does not depend on markers (pump logbook or reservoir delta over a
+bounded interval). Closes when the marker-less delivery is measured rather than
+solved for, or the question is retired.
+
+### ER. What does the loop deliver in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker?
+
+**What is known, labelled and cited.** Over 00:00→21:37:47Z on 2026-12-14 the
+138 markers sum 22.0 U (53.17 % of slots covered); the report total 33.682 U
+is consistent with a fill near 1.2 U/h on the 118.7–121.6 missing slots
+(33.774 U at 21:18:43 to within 0.09 U), while zero-fill and a 2.4 U/h fill do
+not
+[source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md].
+
+**What is missing, and why it matters.** Whether the missing slots carried
+delivery at about the profile rate, were omitted from the wire, or were a
+different pump state. This is the gap in any basal total taken from markers.
+
+**Blocker:** a delivery record independent of markers (pump logbook or reservoir
+delta over a bounded interval), or a capture with materially higher coverage on
+the same day.
+
+**Closes when:** the marker-less delivery is measured rather than solved for, or
+the question is retired. **Assumptions (INFERRED):** the report window ends at
+21:18:43Z or 21:37:47Z and the printed 1.2 U/h is the missing-slot rate.
+**Non-duplicate:** CI measured the disagreement; EP did the candidate arithmetic
+and corrected CI's boundary marker; ER asks what the missing slots deliver.
 
 ### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
@@ -5146,6 +5291,10 @@ being superseded — never silently. Letters are not reused.
 | DY — Does any vendor-published descriptor name the `/hcp/` exclusion or an absence handler? | 2026-12-15 | **Closed NEGATIVE (bounded search), retired.** 0 of a 0 cap: 5 searches + 1 page read; none names an exclusion/handler; recall poor; no successor. | [source: findings-log/2026-12-15-area-dy-published-descriptor/FINDINGS.md] |
 | DZ — Do other absent `clcloud` objects return 200 with an S3 error body? | 2026-12-15 | **Closed NEGATIVE.** 6 of a 6 cap: anonymous v13 tails 3.4/3.10/2.0/99.9 all 200 real discover JSON; sentinel 99.9 returns 18,106 B → tail not an object key; v12 3.6 anonymous 401/36 B. Successor **EN**. | [source: findings-log/2026-12-15-area-dz-clcloud-absent-tails/FINDINGS.md] |
 | EA — Across a captured PLGM suspend and resume, what sequence of `plgmLgsState` values appears? | 2026-12-15 | **Closed UNDETERMINED.** 0 of a 0 cap (shared DV payload): 24 B `{"deviceFamily":"BLE_X"}` has 0 therapyAlgorithmState/plgmLgsState/pumpBannerState/medicalDeviceSuspended. Successor **EO**. | [source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md] |
+| EK — On a BLE_X account, does the POST `connect/data` payload carry a max-basal/pump-setting field that pairs with `maxAutoBasalRate`? | 2026-12-15 | **Closed NEGATIVE on the pairing.** 3 of a 5 cap: live v13 `display/message` payload (64 keys) has `maxAutoBasalRate 2.4489`, `maxBolusAmount 20`, `basal null`, `limits` = glucose thresholds, no setting/TDD/profile key; `AUTO_BASAL_DELIVERY.dataValues` `{bolusAmount, maxAutoBasalRate}` 159/159; `therapyAlgorithmState` five values incl. `plgmLgsState FEATURE_OFF`; `connect/data` is GET (204 empty). Successor **EU**. | [source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md] |
+| EQ — Do expanded CSV report flags (DataTable, InsulinAssessment, SettingsHistory) expose auto-basal detail? | 2026-12-15 | **Closed NEGATIVE (CSV flag axis).** 9 of a 10 cap: all-flags bodies 403/0 B; control 200 gives 61,012 B CSV byte-identical to default (3 sections: Pump 74, Aggregated Auto Insulin Data 2, Sensor 569); AUTO_BASAL/TDD/Total Daily/Max Basal/Total Basal 0; only 2 CLOSED_LOOP_AUTO_INSULIN daily rows. Successor **ET**. | [source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md] |
+| EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); zero-fill ruled out; 1.2 U/h fill 34.1557 at 21:37:47 and 33.7740 at 21:18:43 (+0.092 U, 0.27 %); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Successor **ER**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
+| EL — Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values? | 2026-12-15 | **Closed NEGATIVE (whole population).** 212 of a 215 cap: 211 GET bodies (2,874,939 B; 211 distinct digests); `bolusAmount`/`maxAutoBasalRate`/`dataValues`/`iconIdentifier` all 0; `AUTO_BASAL_DELIVERY` 2 in `6746…` only (enum declaration, offsets 65511/65532), no renderer case; `deliverySuspended` reader is for LOW_GLUCOSE_SUSPENDED only. Successor **EV**. | [source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md] |
 
 
 ---
