@@ -397,9 +397,12 @@ Recomputed from the local exports:
 | 2026-12-14 00:00:39 → 21:37:46 (the report window) | 60.5 | 38.525 (30) | **21.975** | 138 → 22.000 | **−0.025** |
 | 2026-12-15 → 12:05:37 | 24.8 | 8.175 (9) | **16.625** | 105 → 16.600 | **+0.025** |
 
-The agreement survives every window placement tried (both edges displaced ±60 s
-and ±300 s: worst |Δ| 0.225 U, 0.225 U, 0.200 U) and every 4-hour block of
-14 Dec (six blocks, |Δ| ≤ 0.150 U, total −0.050 U). After subtracting the
+The agreement survives every window placement tried (start edge displaced by
+−300 / −60 / 0 / +60 / +300 s and end edge by −300 / 0 / +300 s, 15
+combinations with the marker sum held fixed: worst |Δ| 0.225 U, 0.225 U,
+0.200 U; with both edges and markers displaced, 0.05 / 0.125 / 0.125 U) and
+every 4-hour block of 14 Dec (six blocks, |Δ| ≤ 0.150 U, total −0.050 U).
+After subtracting the
 endpoint marker's own cycle from each ≥ 8 min marker-less interval, the residual
 is −0.475 U over 14.51 h (capture A) and −0.250 U over 12.33 h (capture C) —
 below the one-decimal reservoir resolution, so no nonzero missing-slot rate is
@@ -435,6 +438,7 @@ answers a question about delivery:
 | c / c′ — 0.1 U/slot less the 880 s suspend | 33.8623 / 33.8067 | **Refuted as delivery**, same reason. The 880 s suspend derivation (§4, from report Section A) remains correct as a fact about the pump-event rows; its application to auto-mode delivery is now moot. |
 | d — present-slot mean | 41.3786 | **Refuted as delivery** (+19.4 U against the measured 21.975 U). |
 | f — step-hold to next marker | 35.5308 | **Refuted as delivery.** |
+| g — 1.2 U/h over every slot | 25.9557 | **Refuted as delivery**: 4.0 U above the measured 21.975 U. |
 | h — 2.4 U/h ceiling | 46.3113 | **Refuted as delivery.** |
 | e — solve the implied rate | 33.6820 | Retained **only** as arithmetic: the row implies 1.1532 U/h on marker-less slots, and the loop did not deliver it. As a delivery model it is refuted. |
 

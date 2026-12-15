@@ -57,8 +57,10 @@ Steps, each with its assumption stated:
 1. **Drop intervals (OBSERVED).** Consecutive non-null reservoir samples are
    paired; the difference is the insulin that left the pump in that interval.
    Null samples are skipped, not treated as zero — the chain is bridged across
-   them, which is what conserves mass. Median sample gap is 162 s; 14 gaps
-   exceed 600 s, the largest 900 s.
+   them, which is what conserves mass. Raw consecutive rows: median gap 162 s,
+   14 gaps exceed 600 s, largest 900 s. The bridged non-null chain used for the
+   differences has 15 gaps > 600 s, largest 1,376 s (2026-12-10, two nulls
+   inside).
 2. **Refills (OBSERVED for the rise, INFERRED for the rule).** A rise of more
    than 1.0 U is a fill. Five occur, each a rise to a nominal full reading
    (§4.2). The interval carrying the rise and the following **30 min** are
@@ -71,7 +73,8 @@ Steps, each with its assumption stated:
    within **120 s** is collapsed to one, *regardless of `eventType`*. Five rows
    are dropped this way (18.625 U), of which the material one is
    2026-12-05T18:22:42Z `Meal Bolus` 16.0 U and 18:22:43Z `Correction Bolus`
-   16.0 U — one second apart, one 15.2 U reservoir drop nearby. A same-amount
+   16.0 U — one second apart, one 15.2 U reservoir drop ~11 min after the rows
+   (18:33:47Z). A same-amount
    rule that also required a matching `eventType` leaves both rows in and drives
    that day's basal from 19.83 U to 3.82 U, which is why the rule is
    eventType-blind.
@@ -113,26 +116,18 @@ subtraction: on 2026-12-14, without collapsing the 20:50:59Z / 20:51:00Z 0.6 U
 pair the method returns 23.25 U — 0.55 U *below* the markers — and with it,
 23.85 U. The 0.1 U reservoir quantum bounds how closely this can ever agree.
 
-**Drop-level check (same source, not corroboration).** Matching each insulin
-treatment row to a distinct reservoir drop of ≥ 0.4 U in a bounded interval:
-2026-12-13 has 42 rows matched to 42 drops (drop sum 57.50 U vs rows 57.475 U);
-2026-12-14 has 36 of 38 rows matched to 36 drops (drop sum 45.10 U vs rows
-45.45 U; the unmatched rows are the known 0.600 U duplicate and a 0.475 U row),
-with no unused ≥ 0.4 U drop left on 14 Dec. That supports the treatment sums
-used in the subtraction, and it means the PDF Daily Review's lower
-`Total Bolus` split (49.3 U on 13 Dec; 33.0 U on 14 Dec) is a report-definition
-discrepancy, not evidence that those treatment rows were phantom.
-
 ## 4. What the reservoir itself shows
 
 ### 4.1 Series shape (OBSERVED)
 
 Values run 14.7–300.0 U on a 0.1 U grid; 890 of 8 058 samples sit exactly on an
-integer. Step sizes: 0.0 U ×4 501 (56 % of intervals — no delivery in that
-sample gap), −0.1 U ×2 008, −0.2 U ×810, then a long tail whose extreme, −43.0 U,
-is a **fill settle rather than a bolus** (§4.2); the largest bolus-shaped single
-interval is −20.0 U. Only 9 rises occur in 8 047 intervals: five are fills and four are
-+0.1 U, i.e. reading noise, not insulin.
+integer. Adjacent-pair histogram (8,047 raw pairs; the bridged chain has 8,057
+intervals with 4,503 / 2,010 / 811 at 0.0 / −0.1 / −0.2): 0.0 U ×4 501 (56 % of
+pairs — no delivery in that sample gap), −0.1 U ×2 008, −0.2 U ×810, then a
+long tail whose extreme, −43.0 U, is a **fill settle rather than a bolus**
+(§4.2); the largest bolus-shaped single interval is −20.0 U. Only 9 rises occur
+in those 8,047 pairs: five are fills and four are +0.1 U, reading noise, not
+insulin.
 
 ### 4.2 Fills write a nominal level, not a measured one (OBSERVED)
 
@@ -150,6 +145,9 @@ therefore **not** a measurement of what is in the reservoir, and a naive
 mass-balance that counts every fall as delivery over-counts a fill day by
 12–43 U. Any fill before the export's first sample is invisible here: the series opens at
 256 U on 2026-11-27T20:44Z, mid-day, so that fill is outside the window.
+The `Settled within` column is the first post-rise reading that reaches the settled
+level and is held (a plateau rule), not a minimum over 30 min; a min-over-30-min
+reading is longer (22.3 and 27.5 min for the 12-03 and 12-09 fills).
 
 ### 4.3 Screened days — auto-basal delivery (OBSERVED per day, INFERRED as basal)
 
@@ -239,7 +237,8 @@ Amounts lie on a 0.025 U grid (0.025–0.225 U), largest count at 0.2 U (64 of
 | 11 | 9 | 1.025 | 1.367 | 23 | 4 | 0.475 | 1.425 |
 
 Eight-hour blocks: 00–08 **9.525 U**, 08–16 **8.275 U**, 16–24 **6.000 U**.
-The 04:00–08:00 band delivers most (7.225 U) and 12:00–16:00 least (2.800 U) —
+The 04:00–08:00 band delivers most (7.225 U); the least 4-hour band is
+00:00–04:00 (2.300 U), then 16:00–20:00 (2.450 U) and 12:00–16:00 (2.800 U) —
 consistent with the 4-hour buckets already recorded for this capture
 [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md].
 Two hours hold **no marker at all** (01:00, 18:00). Whether that is a suspension,
@@ -264,37 +263,41 @@ partial day runs **43 % higher**.
 
 ## 7. Reconciliation with the preliminary pass
 
-Eight of the eleven screened days reproduce to ≤ 0.02 U:
+Seven of the eleven screened days reproduce to ≤ 0.01 U (rounding), plus the
+partial 15 Dec day:
 
 | Day | Preliminary | This pass | Δ |
 |---|---:|---:|---:|
-| 12-01 | 23.02 | 23.03 | +0.01 |
-| 12-02 | 25.92 | 25.93 | +0.01 |
+| 12-01 | 23.02 | 23.025 | +0.005 |
+| 12-02 | 25.92 | 25.925 | +0.005 |
 | 12-03 | 18.70 | 18.70 | 0.00 |
-| 12-04 | 18.37 | 18.38 | +0.01 |
-| 12-05 | 19.83 | 19.83 | 0.00 |
+| 12-04 | 18.37 | 18.375 | +0.005 |
+| 12-05 | 19.83 | 19.825 | −0.005 |
 | 12-08 | 19.10 | 19.10 | 0.00 |
 | 12-14 | 23.85 | 23.85 | 0.00 |
-| 12-15 (partial) | 17.325 U / 1.26 U/h | 17.325 / 1.260 | 0.00 |
-| 12-06 | 22.73 | 22.53 | **−0.21** |
+| 12-06 | 22.73 | 22.525 | **−0.205** |
 | 12-12 | 16.52 | 17.00 | **+0.48** |
+| 12-13 | 18.62 | 18.525 | **−0.095** |
 | 12-09 | 28.93 | 24.40 | **−4.53** |
+| 12-15 (partial, excluded) | 17.325 U / 1.26 U/h | 17.325 / 1.260 | 0.00 |
 
-Two of the three differences are boundary arithmetic: 2026-12-06 and 2026-12-12
-each contain null reservoir samples, and a method that pairs only *adjacent
-non-null* samples (this pass) and one that differences a day's first and last
-sample differ by exactly the delivery hidden across each null. The 2026-12-09
-difference is **not** explained by that, and I could not reproduce 28.93 by any
-attribution or refill variant I tried: the day has no nulls, its intervals
-reconcile exactly to its own endpoints (Σ = −145.0 U = first − last with the
-258.8 U fill removed), and each of the four post-fill correction rows
-(10:59:30Z 0.975, 11:04:31Z 1.70, 11:09:30Z 0.975, 11:14:30Z 0.775) is matched
-one-for-one by a reservoir drop of the same size (1.0, 1.7, 1.0, 0.7 U). On the
-inputs I was given, **24.40 U is the number 2026-12-09 supports** and 28.93 is
-the figure that needs re-deriving. Because 2026-12-09 is the maximum, that single
-day accounts for essentially all of the 0.40 U gap between the preliminary mean
-(21.42) and this pass's (21.02), and it moves the range maximum from 28.93 to
-25.93.
+The 12-12 and 12-13 differences are null-bridging differences: 12-12 has four
+null reservoir samples and 12-13 one, and pairing non-null samples (this pass)
+versus differencing a day's first and last sample hides the delivery across each
+null. The 12-06 difference is **not** a null — 12-06 has none: its two +0.1 U
+noise rises (07:30:13Z, 15:34:08Z) are included by the net rule (86.6 U drop →
+22.525 U basal) and excluded by the falls-only preliminary (86.8 U → 22.725 U).
+The 2026-12-09 difference is **not** explained by nulls or noise, and I could
+not reproduce 28.93 by any attribution or refill variant I tried: the day has no
+nulls, its intervals reconcile exactly to its own endpoints (Σ = −145.0 U =
+first − last with the 258.8 U fill removed), and each of the four post-fill
+correction rows (10:59:30Z 0.975, 11:04:31Z 1.70, 11:09:30Z 0.975, 11:14:30Z
+0.775) is matched one-for-one by a reservoir drop of the same size (1.0, 1.7,
+1.0, 0.7 U). On the inputs I was given, **24.40 U is the number 2026-12-09
+supports** and 28.93 is the figure that needs re-deriving. Because 12-09 is the
+maximum, that single day accounts for essentially all of the 0.40 U gap between
+the preliminary mean (21.42) and this pass's (21.02), and it moves the range
+maximum from 28.93 to 25.93.
 
 The preliminary exclusions also fall out of the data here, by a different route:
 Nov-27–30 missing treatment rows (Nov-28 and -29 have literally none),

@@ -27,9 +27,9 @@ protocol phase A recommended.
 Cumulative lane: **17 of a 20 cap** — phase A 6 of 8 (cap 8), phase B 3 of 4
 (cap 4), phase C 8 of 8 (cap 8); 3 requests deliberately unspent. ≥ 2 s
 between phase-A polls; phase B made no poll and waited 60 s before its single
-file fetch; phase C's four narrowing generates (requests 12–15) were 28–32 ms
+file fetch; phase C's four narrowing generates (requests 12–15) were 28–31 ms
 apart, so they are one weak signal rather than four independent tests, while the
-19-day request (request 10) was its first generate and is unconfounded. Every
+19-day request (request 11) was its first generate and is unconfounded. Every
 request is in `results.jsonl` with method, path without query values, status,
 bytes, duration and content type; no token, uuid, patient id or serial is
 logged.
@@ -65,19 +65,22 @@ without fractional seconds — with one field changed: `reportFileFormat: "PDF"`
 
 ### 3.1 Readiness: 200 is not the oracle; the body is
 
-- **At ≤ 4 s the file route answers 200 + JSON.** Phase A request 6 returned
-  **200 / 28 B / `application/json`**, body verbatim `{\n  "status" : "NOT_READY"\n}`,
-  no `content-disposition`. The three phase-A poll bodies were 22 B each
+- **At ≈ 4.1 s the file route answers 200 + JSON.** Phase A request 6 returned
+  **200 / 28 B / `application/json`**, body verbatim `{"status" : "NOT_READY"}` with
+  JSON spacing (28 B), no `content-disposition`. The three phase-A poll bodies were 22 B each
   (consistent with compact `{"status":"NOT_READY"}`; token INFERRED from length
-  and the fetch body). No PDF was obtained in phase A.
+  and the fetch body). No PDF was obtained in phase A. The 4.1 s follows from the
+  lane ledger: start 13:58:24.717Z to ranAt 13:58:29.081Z = 4.364 s, less 0.360 s
+  of request durations and two 2 s poll sleeps. The phase-A fetch was therefore
+  **≈ 4.1 s after generate**; the ledger records no exact wall-clock instant for it.
 - **At 60.2 s the same route answers 200 + a real PDF.** Phase B request 9
   returned **200 / 1,208,193 B / `application/pdf` / `content-disposition:
   inline` / `%PDF-1.4` magic**, `file(1)`: PDF 1.4, **9 pages**; sha256
   `2fedb63c130f6a8f059cfebbbcdc8a23a1845450dd71f4e7b992d93bad4dccb1`;
   measured `afterGenerateMs` **60,181**. The readiness window therefore lies in
-  **(4 s, 60 s]**; the lower bound was not probed.
+  **(≈ 4.1 s, 60.2 s]**; the lower bound was not probed.
 - **A 200 response with `application/json` is retryable, not an error and not
-  success.** The discriminator is status 200 **and** `content-type:
+  success (INFERRED client rule from the two observations).** The discriminator is status 200 **and** `content-type:
   application/pdf` **and** first five bytes `%PDF-`.
 
 ### 3.2 What the 9-page PDF contains (baseline flags)
@@ -115,14 +118,15 @@ here**; it is carried to EX and must not be quietly substituted into EW.
 ### 3.3 Range probe (phase C)
 
 A 19-day PDF daily-detail request (27 Nov–15 Dec) returned **400 / 100 B**, so
-no PDF existed for that window. Four narrower attempts (8, 7, 6 and 7 days)
-also returned 400 / 100 B, but those four were issued 28–32 ms apart — below the
+no report was created for that window. Four narrower attempts (8, 7, 6 and 7 days)
+also returned 400 / 100 B, but those four were issued 28–31 ms apart — below the
 ≥ 2 s floor — so they are one weak signal rather than four independent tests;
 the 19-day request was phase C's first generate and stands unconfounded. A
 2-day control identical to phase B except for period-B dates returned **200 /
-53 B** (uuid key), ruling out period B as the rejection cause. The maximum
-accepted window lies somewhere in **(2, 6] days** and was not probed. The 400
-response bodies from phase C's first five generates were not saved, so the
+53 B** (uuid key), ruling out period B as the rejection cause. With 2 days
+accepted and 19 days refused, and the 6–8-day attempts spacing-confounded, the
+accepted window lies somewhere in **[2, 19) days**; the 6–8 range is untested
+under compliant spacing. The 400 response bodies from phase C's first five generates were not saved, so the
 server's own message is unknown; that is a recorded lane defect, not a result.
 
 ## 4. INFERRED (assumptions stated)

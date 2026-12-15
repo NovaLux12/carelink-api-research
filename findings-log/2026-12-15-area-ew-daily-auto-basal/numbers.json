@@ -343,7 +343,7 @@
     }
   },
   "reconciliation_vs_preliminary_pass": {
-    "note": "preliminary-pass values supplied with the task, checked here; eight of eleven reproduce to <= 0.02 U",
+    "note": "preliminary-pass values supplied with the task, checked here; seven of eleven screened days reproduce to <= 0.01 U (rounding), plus the partial Dec15 day",
     "values": {
       "2026-12-01": [
         23.02,
@@ -394,6 +394,11 @@
         28.93,
         24.4,
         -4.53
+      ],
+      "2026-12-13": [
+        18.62,
+        18.525,
+        -0.095
       ]
     },
     "format": "day: [preliminary, this_pass, delta]",
@@ -816,26 +821,5 @@
     "overlap_dec14_1318_2345_units_B": 8.45,
     "overlap_markers_matched_by_amount": 52,
     "overlap_timestamp_offset_s": 1
-  },
-  "drop_level_checks": {
-    "method": "each insulin treatment row matched to a distinct reservoir drop >=0.4 U within a bounded interval; same source as reservoir, closure check not corroboration",
-    "2026-12-13": {
-      "drops_ge_0.4U": 42,
-      "drop_sum_U": 57.5,
-      "treatment_rows": 42,
-      "treatment_sum_U": 57.475,
-      "unmatched_rows": 0,
-      "unmatched_sum_U": 0.0,
-      "unused_drops": 0
-    },
-    "2026-12-14": {
-      "drops_ge_0.4U": 36,
-      "drop_sum_U": 45.1,
-      "treatment_rows": 38,
-      "treatment_sum_U": 45.45,
-      "unmatched_rows": 2,
-      "unmatched_sum_U": 1.075,
-      "unused_drops": 0
-    }
   }
 }

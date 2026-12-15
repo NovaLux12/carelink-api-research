@@ -3,12 +3,12 @@
 **Claim:** #389 (ER), successor to area EP · **Date:** 2026-12-15 · **Requests to a CareLink host in this lane: 0 of a 0 cap** · **Revisions:** 1
 
 **Evidence class.** **OBSERVED** for every reservoir value, drop, bolus sum, marker count and
-marker sum below: each is recomputed from local read-only exports by
-`verify_mass_balance.py`, and the exports are named in §2. **INFERRED** for exactly two
-things, marked where they appear: (i) that Nightscout's `pump.reservoir` carries the
-pump's own reservoir reading rather than a value derived from the marker stream, and
-(ii) what a missing marker *means* mechanically. No PUBLISHED vendor claim is made, and
-no vendor semantics are asserted anywhere.
+marker sum below: each is recomputed from the local read-only exports named in §2.
+**INFERRED** for exactly three things, marked where they appear: (i) that Nightscout's
+`pump.reservoir` carries the pump's own reservoir reading rather than a value derived from
+the marker stream, (ii) what a missing marker *means* mechanically, and (iii) that a
+marker at `t` reports the cycle ending at `t` (the alignment used only in §3.4). No
+PUBLISHED vendor claim is made, and no vendor semantics are asserted anywhere.
 
 **Source discipline.** The inputs are the owner's own read-only exports, held outside this
 repository. Only aggregates are reproduced (counts, sums, per-window differences); no
@@ -81,7 +81,7 @@ amounts are exact on the 0.025 U grid. Marker amounts are the exact `float` valu
 | Window | Boundaries (reading instants, UTC) | Reservoir | Drop | Bolus (deduped) | **Basal = drop − bolus** | Markers | Marker sum | Δ |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | A — 2026-12-14 UTC day | 12-13T23:57:52.400 → 12-14T23:59:46.371 | 125.2 → 56.5 | 68.7 | 44.850 (37) | **23.850** | 153 | 23.800 | **+0.050** |
-| B — the report's own window | 12-14T00:00:39.645 → 21:37:46.905 | 125.1 → 64.6 | 60.5 | 38.525 (30) | **21.975** | 138 | 22.000 | **−0.025** |
+| B — the report's own window | 12-14T00:00:39.545 → 21:37:46.905 | 125.1 → 64.6 | 60.5 | 38.525 (30) | **21.975** | 138 | 22.000 | **−0.025** |
 | C — 2026-12-15 partial | 12-14T23:59:46.371 → 12-15T12:05:37.146 | 56.5 → 31.7 | 24.8 | 8.175 (9) | **16.625** | 105 | 16.600 | **+0.025** |
 
 Window A and window C share the 23:59:46.371 reading, so the two days concatenate without
@@ -95,8 +95,9 @@ EP's target of 33.682 U is **11.707 U above what the pump put into the patient a
 
 ### 3.2 Edge sensitivity — the agreement is not an artefact of where the window is cut
 
-Re-running each window with both edges displaced by −300 s, −60 s, 0, +60 s and +300 s
-(15 combinations each) keeps every difference small:
+Re-running each window with the start edge displaced by −300 s, −60 s, 0, +60 s and
++300 s and the end edge by −300 s, 0 and +300 s (15 combinations each, marker sum
+held fixed at the observed value) keeps every difference small:
 
 | Window | Marker sum | Δ min | Δ max | worst &#124;Δ&#124; |
 |---|---:|---:|---:|---:|
@@ -105,7 +106,9 @@ Re-running each window with both edges displaced by −300 s, −60 s, 0, +60 s 
 | C | 16.600 | −0.075 | +0.200 | **0.200** |
 
 So the statement is not "23.85 vs 23.80" — it is **"basal agrees with the marker sum to
-≤ 0.23 U on every window placement tried"**, i.e. ≤ 1 %.
+≤ 0.23 U on every window placement tried"**, i.e. ≤ 1.2 % (0.225/22.0 = 1.02 %;
+0.2/16.6 = 1.20 %). Recomputing with both markers and edges displaced gives a
+worst |Δ| of 0.05/0.125/0.125 U for windows A/B/C, tighter than the table above.
 
 ### 3.3 Four-hour blocks, 2026-12-14
 
@@ -118,7 +121,7 @@ edges.
 | 03:55:38 → 08:00:42 | 7.9 | 0.450 | 7.450 | 43 | 7.300 | +0.150 |
 | 08:00:42 → 12:00:36 | 8.5 | 3.150 | 5.350 | 35 | 5.475 | −0.125 |
 | 12:00:36 → 16:00:36 | 19.7 | 16.925 | 2.775 | 17 | 2.800 | −0.025 |
-| 16:00:36 → 20:00:36 | 13.0 | 10.575 | 2.425 | 14 | 2.450 | −0.025 |
+| 16:00:36 → 20:00:37 | 13.0 | 10.575 | 2.425 | 14 | 2.450 | −0.025 |
 | 20:00:37 → 23:59:46 | 16.4 | 12.775 | 3.625 | 25 | 3.550 | +0.075 |
 | **Total** | **68.6** | **44.850** | **23.750** | **153** | **23.800** | **−0.050** |
 
@@ -175,13 +178,13 @@ which the 00:20 capture holds and A cannot.
    two-read one-decimal mass balance can carry. EP's models b (34.156 U), c (33.862 U),
    c′ (33.807 U) and e (33.682 U by construction) are arithmetically valid and **measurably
    wrong as descriptions of delivery**.
-2. **"Absent ≠ 0 U" as a statement about delivery.** EP §6.1 read the 22.0 → 33.682 gap as
+2. **"Absent ≠ 0 U" as a statement about delivery.** EP §6, item 1 read the 22.0 → 33.682 gap as
    proof that the missing slots carried insulin. The reservoir shows the missing slots
    carry no measurable delivery — after subtracting the endpoint marker's own cycle the
    ≥ 8 min gap residual is −0.475 U over 14.51 h (capture A) and −0.250 U over 12.33 h
    (capture C) — and that the marker sum *is* the delivered basal. What is absent is
-   delivery, not a marker for it. (EP's arithmetic — 22.0 ≠ 33.682 — stands; its inference
-   from that arithmetic does not.)
+   measurable delivery, bounded by the reservoir resolution; no marker is needed for it.
+   (EP's arithmetic — 22.0 ≠ 33.682 — stands; its inference from that arithmetic does not.)
 3. **The present-slot mean (EP model d, 41.379 U), the 2.4 U/h ceiling (model h, 46.311 U) and
    the step-hold (model f, 35.531 U).** All three now fail against a measured 21.975 U of basal
    in the same window (23.850 U for the whole day), not just against the report total.
@@ -205,7 +208,8 @@ which the 00:20 capture holds and A cannot.
   columns (`Bolus Type` `Normal`, empty `Basal Rate (U/h)`, `Bolus Volume Selected` =
   `Bolus Volume Delivered` = 33.682, `Bolus Source` `CLOSED_LOOP_AUTO_INSULIN`), which is
   consistent with a bolus-domain aggregate but does not say which boluses. Basal alone is
-  21.975, basal + all autocorrections is 39.225, total insulin is 60.500; the row is none of
+  21.975 U; marker basal 22.0 U + autocorrections 17.225 U = 39.225 U (21.975 + 17.225 =
+  39.200 U with the reservoir basal); total insulin is 60.500 U; the row is none of
   them. The cutoff inherited from `snapshotTimelinesRange` (21:37:47Z) remains an assumption.
 - **Whether `pump.reservoir` is the pump's own reading.** **INFERRED, not observed.** It
   behaves like an independent device reading (one-decimal quantum; exactly 300.0 and 266.0 at
@@ -239,12 +243,12 @@ effectively complete for auto-basal.**
 question, which this repo cannot answer from a CSV row and should not guess at.
 
 **Correction owed to EP.** Because EP §4/§6/§7 rest on the reading this pass refutes, a
-dated `## Correction` section is drafted separately for appending to
-`findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md`
-(local draft: `EP-correction.md`, same directory as this file). It retracts the fill models
-and the zero-fill exclusion while preserving EP's arithmetic, its §3.4 stability result and
-its §3.8 autocorrection correction, which this pass re-derived unchanged (17.225 U / 27
-markers in the report window; 21.775 U / 32 for the full day).
+dated `## Correction` section has been appended to
+`findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md`. It retracts the fill
+models and the zero-fill exclusion while preserving EP's arithmetic, its §3.4 stability
+result and its §3.8 autocorrection correction, which this pass re-derived unchanged
+(17.225 U / 27 markers in the report window; 21.775 U / 32 for the full day).
 
-**Reproduction.** `verify_mass_balance.py` in this directory recomputes every number above
-from the five local inputs and writes `numbers.json`. It makes no network request.
+**Reproduction.** The §2 inputs and the identity in §3.1 are sufficient to recompute every
+window total, block and edge-envelope figure above; `numbers.json` carries the derived
+values. No network request is involved.
