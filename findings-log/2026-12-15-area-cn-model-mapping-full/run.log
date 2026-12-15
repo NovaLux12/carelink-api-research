@@ -1,0 +1,4 @@
+2026-12-15T00:49:05.568Z BEGIN host=carelink.minimed.eu
+2026-12-15T00:49:08.365Z seq=1 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/US status=200 exit=0 tag=cn-us
+2026-12-15T00:49:11.159Z seq=2 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/GB status=200 exit=0 tag=cn-gb
+2026-12-15T00:49:11.161Z END host=carelink.minimed.eu

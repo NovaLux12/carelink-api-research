@@ -1,0 +1,6 @@
+2026-12-15T00:48:42.918Z BEGIN host=clcloud.minimed.com
+2026-12-15T00:48:46.366Z seq=1 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.9 status=200 exit=0 tag=cp-c1-v11-3.9
+2026-12-15T00:48:55.300Z seq=2 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.5 status=200 exit=0 tag=cp-s1-v11-3.5
+2026-12-15T00:48:58.536Z seq=3 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.7 status=200 exit=0 tag=cp-s2-v11-3.7
+2026-12-15T00:49:01.801Z seq=4 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.8 status=200 exit=0 tag=cp-s3-v11-3.8
+2026-12-15T00:49:01.804Z END host=clcloud.minimed.com
