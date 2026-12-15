@@ -3961,13 +3961,17 @@ bounded attempt records the token still cannot be obtained. **Assumptions
 ### BL (closed 2026-12-15) — no PLGM suspend/resume capture; the fourth `plgmLgsState` member is UNDETERMINED
 
 **Closed UNDETERMINED.** 0 requests; offline review.
-`therapyAlgorithmState` has exactly 5 keys; `plgmLgsState` observed in
-`MONITORING`, `REFRACTORY_PERIOD`, `SUSPEND_FIRED_PLGM` (3 members, 5 payloads
-over ~24 h on manual mode); `pumpBannerState` carried `SUSPENDED_BEFORE_LOW` and
-the low-SG / 2-hour-maximum notification messageIds. Vocabulary has 7 tokens,
-only 3 observed; `SUSPEND_FIRED_LGS` and the remainder unobserved. Without a
-captured suspend/resume sequence the fourth member and the fired-vs-fired
-distinction cannot be established.
+DP recovered the two `therapyAlgorithmState` vocabularies from a client chunk
+(`autoModeShieldState` 3 tokens; `plgmLgsState` 5 tokens: `FEATURE_OFF`,
+`REFRACTORY_PERIOD`, `MONITORING`, `SUSPEND_FIRED_PLGM`, `SUSPEND_FIRED_LGS`).
+Alarm semantics, analysing **8** `display/message` payloads over **24.2 h**,
+records one with `pumpBannerState: [SUSPENDED_BEFORE_LOW]` and `plgmLgsState:
+SUSPEND_FIRED_PLGM`, and its §4 maps messageIds 803/808 to the low-SG and
+2-hour-maximum suspend names. docs/11's closed BD row claims 4 observed members
+with a fourth pending, but its cited log (account-gated-closures) has **0**
+`plgm`/`therap` hits; the count is unsettled and `SUSPEND_FIRED_LGS` is
+unobserved. Without a captured suspend/resume sequence the fourth member and
+the fired-vs-fired distinction cannot be established.
 [source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md]
 
 **Successor minted as EA — Across a captured PLGM suspend and resume on
@@ -4552,7 +4556,8 @@ CW isolated `clientTime`; DL asks whether the rule is field-wide.
 **Closed BLOCKED.** 1 of a 2 cap: one read-only
 `GET /patient/reports/snapshotTimelinesRange` on 2026-12-15 returned
 `{"start":"2016-01-01T00:00:00.000Z","end":"2026-12-14T21:37:47.000Z"}` —
-identical to the 00:45Z read, 12+ h pinned (ledger `results.jsonl`). A full-day
+identical to the reads CI records at 23:53Z and 00:43:40Z, 10+ h pinned (ledger
+`results.jsonl`). A full-day
 report row cannot be generated; CI's partial-window comparison (report 33.682 U
 vs 22.0 U marker sum over 53.2 % of 259.6 slots; 11.682 U residual = 1.153 U/h)
 stands and is not extended.
@@ -4566,7 +4571,7 @@ Blocker: snapshot rollover (one GET to check, then one `generateReport` POST).
 ### DX. Once `snapshotTimelinesRange` end advances past a full local day, does the Auto Insulin daily total equal basal + auto-corrections over that day, and what fills the marker-less slots?
 
 **What is known, labelled and cited.** The end has been pinned at
-2026-12-14T21:37:47.000Z since at least 23:52Z on 2026-12-14; the partial-window
+2026-12-14T21:37:47.000Z since at least 23:53Z on 2026-12-14; the partial-window
 report total is 33.682 U against a 22.0 U marker sum
 [source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md].
 
@@ -4941,10 +4946,10 @@ being superseded — never silently. Letters are not reused.
 | CZ — Does any live patient `deviceModel` hit the non-INSTINCT `shortName`-only class? | 2026-12-15 | **Closed NEGATIVE.** 1 of a 1 cap: authenticated payload has no `deviceModel` key; only `modelNumber = MMT-1885` (8-char, not a mapping code), `medicalDeviceFamily = NGP`, `sensorProductModel = SKU-`. No live hit of the shortName-only class; question retired on this payload. Successor **DO**. | [source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md] |
 | CM — What sets `maxAutoBasalRate`, and does it change between days? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. Constant within a fetch, re-stamped at fetch time: 149/149 common slots identical amounts while field moved 2.4635 → 2.4489 U/h over 27 min on 2026-12-15; earlier 2.3859 (Dec 6). "Between days" contradicted; what sets it undetermined. Successor **DV**. | [source: findings-log/2026-12-15-area-cm-maxautobasal-source/FINDINGS.md] |
 | CH — Which client surface carries the v13 `AUTO_BASAL_DELIVERY` marker `data` values? | 2026-12-15 | **Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline. Two digest-asserted bundles: 0 hits for six amount tokens and `iconIdentifier`; `AUTO_BASAL_DELIVERY` twice as enum; 7 `unfilteredEventMarkers` hits → 2 consumers reading 4 fields; REA partial (16,259 unknowns). Successor **DW**. | [source: findings-log/2026-12-15-area-ch-v13-producer/FINDINGS.md] |
-| CX — Composition and cutoff of the `Aggregated Auto Insulin Data` daily total; delivery in marker-less slots | 2026-12-15 | **Closed BLOCKED.** 1 of a 2 cap: `snapshotTimelinesRange` end still 2026-12-14T21:37:47.000Z after 12+ h; full-day row not generable; CI partial-window result (33.682 vs 22.0 U) stands. Successor **DX**. | [source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md] |
+| CX — Composition and cutoff of the `Aggregated Auto Insulin Data` daily total; delivery in marker-less slots | 2026-12-15 | **Closed BLOCKED.** 1 of a 2 cap: `snapshotTimelinesRange` end still 2026-12-14T21:37:47.000Z after 10+ h; full-day row not generable; CI partial-window result (33.682 vs 22.0 U) stands. Successor **DX**. | [source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md] |
 | AW — What excludes the 5518 B fallback from `/hcp/…`? | 2026-12-15 | **Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline. Boundary (`/hcp/` literal, anchored, normalised) established; three mechanisms indistinguishable externally; no config artefact. Successor **DY**. | [source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md] |
 | BK — Does `clcloud.*` answer 200 with an error body for other absent objects? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. One known case (282 B S3 NoSuchKey at v12/discover/android/3.6); no `clcloud.*` token for other keys. Successor **DZ**. | [source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md] |
-| BL — Does `plgmLgsState`'s fourth member exist? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. 3 members observed in 5 static payloads; 7-token vocabulary; no suspend/resume capture. Successor **EA**. | [source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md] |
+| BL — Does `plgmLgsState`'s fourth member exist? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. one observed member (SUSPEND_FIRED_PLGM) in alarm-semantics (8 payloads, 24.2 h); BD row claims 4 but its cite has 0 plgm hits; no suspend/resume capture. Successor **EA**. | [source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md] |
 
 
 ---
