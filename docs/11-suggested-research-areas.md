@@ -4539,6 +4539,7 @@ dates still 200; adding `.000` fractional seconds to `clientTime` gives **400,
 suffix still 200. So the load-bearing member is the `clientTime` format, not the
 period-B dates; second-precision date-time is required and fractional seconds
 are rejected, offset optional. The pinned bundle's overridden `z()().format()`
+(patient-bundle copy, CJ §4 byte 2 402 607; clinic eager copy byte 2 652 259)
 emits the literal `Z` for a UTC instance (CW's accepted `ct_z` cell) and the
 empty string for a non-UTC instance (untested; carried to DL). Run interactively under
 the owner's standing live-calls instruction on his own account with the bridge
