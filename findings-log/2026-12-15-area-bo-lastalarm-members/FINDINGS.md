@@ -99,12 +99,12 @@ read.
 | field | witness | byte | body sha256, asserted |
 |---|---|---:|---|
 | `messageId` | `k-6280…js.b`: `postMessage({messageId:r,type:e.type,data:e.data},i)` (duckdb-wasm Worker) | 182,782 | `62c95579fc9c982816f5102f3bc4854eab9f5227ae804ba7e32c62ad94d40681` |
-| `sg` | `k-6746…js.b`: `c=i.lastSG; … getBGValue(c.sg,i.bgUnits)` | 75,276 | `eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9` |
+| `sg` | `k-6746…js.b`: `n.lastSG;if(n.lastValue=this.getBGValue(c.sg,i.bgUnits)` | 75,276 | `eee8093c0cc1829a7ca4ae4a34dbc23c7494d8b6576b21945398c6cd0f9c7bc9` |
 | `sg` | `k-6746…js.b`: `(!h("lastSG")||!i.lastSG.hasOwnProperty("sg")||isNaN(i.lastSG.sg))` | 83,328 | `eee8093c…` |
 | `sg` | `k-4062…js.b`: `t={name:"en-sg",weekdays:…}` (locale) | 212 | `2a385b633c291e51eafcc96873721a82e08241c06c1c92127e67cdd5dcccc529` |
 | `version` | `k-1738…js.b`: `id="div-windows-version-"` (browser-support UI) | 353 | `da3b57bbb2be7d725b0861ee3c8e5b44708aed495c151d7757c8bbc0267863c9` |
 | `version` | `k-6280…js.b`: `{name:"@duckdb/duckdb-wasm",version:"1.32.0",…}` | 198,411 | `62c95579…` |
-| `version` | clinic `298.5d9a9220016d5fa4.js.b`: `saveAiFilterToLocalStorage`: `{version:1,data:t}` (localStorage state, not an alarm schema) | 36,977 | `abeb4d1e42ecbfd1430ff7721918ba3495ebcd76af66ce86efe1d08c0e5514c1` |
+| `version` | clinic `298.5d9a9220016d5fa4.js.b`: `saveAiFilterToLocalStorage`: `{version:1,data:t}` (sessionStorage state written by `saveAiFilterToLocalStorage`, not an alarm schema) | 36,977 | `abeb4d1e42ecbfd1430ff7721918ba3495ebcd76af66ce86efe1d08c0e5514c1` |
 | `version` | clinic `4283.91f03738096dce37.js.b`: `et.version="11.4.8"` (Highcharts) | 507 | `fc301e646dd248d6e0bf121d9c18f6c01f5e7117c20f9784e34287bc134352e8` |
 | `version` | portal A / B byte 139,608: `this.versionComparePrecision=4` (browser-version comparison) | 139,608 | `2a7fa8e7…` / `a054555a…` |
 
@@ -131,7 +131,7 @@ read.
   browser-support UI labels (`system-card__version`), duckdb-wasm `version()`
   accessors and its `1.32.0` package string, Highcharts `11.4.8`, core-js `3.41.0`,
   dompurify `3.4.1`, libphonenumber `version:4`, SVG `version="1.1"`, dictionary
-  entries in `8141`, clinic `{version:1,data:t}` localStorage state, and the portal
+  entries in `8141`, clinic `{version:1,data:t}` sessionStorage state, and the portal
   browser-version comparator. None is attached to `lastAlarm`.
 
 ## 4. Controls
@@ -167,7 +167,7 @@ corpus reads any of the nine unread members as an alarm property.**
 - **No vendor definition of `version` or `pnpId` exists in any named corpus**:
   `pnpId` is 0 in all 438 bodies; `version` is 0 in `6746`; neither appears with
   `lastAlarm`. Both remain **uninterpreted**, as BM left them. A `version:1` literal
-  does exist offline in clinic chunk `298` (`{version:1,data:t}` localStorage state),
+  does exist offline in clinic chunk `298` (`{version:1,data:t}` sessionStorage state),
   but it is not an alarm schema and does not define `lastAlarm.version`.
 - **BM's two-body negative is extended to the named corpora, not corrected.** Its
   five READ fields and nine NOT READ fields stand; no claim in

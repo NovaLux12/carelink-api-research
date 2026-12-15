@@ -13,7 +13,7 @@
 - `MMT-1886XCE` — **0** occurrences, 0 bodies, 0 quoted-string hits.
 - `MMT-1886XCF` — **0** occurrences, 0 bodies, 0 quoted-string hits.
 
-So there is **no fourth reader** in the patient lazy-chunk corpus: the chunks add no display label beyond what area BH already enumerated in the two eager builds. Within shipped client code the only label reached **without an authenticated configuration value** is the section label `"Pump"` from `checkDeviceModel` (OBSERVED, area BH §4–§6); the product name `MiniMed™ 780G` is produced by `dZ`→`Mk` only if `configState.deviceModelMapping` supplies the rows (INFERRED, area BH §5 — not observed at 0 requests). This pass does not change that split; it closes the one place a display name could have lived without a token.
+So there is **no fourth reader** in the patient lazy-chunk corpus: the chunks add no display label beyond what area BH already enumerated in the two eager builds. Within shipped client code the only label reached **without an authenticated configuration value** is the section label `"Pump"` from `checkDeviceModel` (SOURCE-OBSERVED, area BH §4–§6); the product name `MiniMed™ 780G` is produced by `dZ`→`Mk` only if `configState.deviceModelMapping` supplies the rows (INFERRED, area BH §5 — not observed at 0 requests). This pass does not change that split; it closes the one place a display name could have lived without a token.
 
 **A negative counts:** "no lazy chunk names these keys" is the complete answer the area's close condition allows. **Not claimed:** that no runtime map or authenticated configuration supplies a name (unobserved at 0 requests); that no chunk builds an `MMT-…` string by concatenation (a literal census cannot exclude computed strings); or anything about the 225 clinic chunks, which are present locally but were not swept here (§8).
 
@@ -43,7 +43,7 @@ Literal search was `bytes.find` over each asserted body, case-sensitive, every o
 | `MMT-1886XCE` | **0** | 0 | 0 | none |
 | `MMT-1886XCF` | **0** | 0 | 0 | none |
 
-**Nearest content, recorded so a reader can see the class boundary.** A generic `MMT-[A-Z0-9]+` scan returns **17 distinct short-form pump codes in 3 bodies** (28 occurrences in `/6746.c6795ff7e9ff468d.js`, one `MMT-8602` in `/7187.87daa49216a1a9ef.js`, one `MMT-7333` in `/9601.8e160cf4543bee68.js`). None is a long `PUMP` key. In `/6746` at byte **47 558** the codes sit in two UI-branch arrays — `["MMT-1818A","MMT-1818B","MMT-1809","MMT-1810","MMT-1801","MMT-1800","MMT-1805"]` and `["MMT-1880","MMT-1881","MMT-1882","MMT-1883"]` — `array.includes(f)` branches for pump imagery, not a name table. The four keys' numeric stems `MMT-1884`, `MMT-1885`, `MMT-1886` are **0** each; the product-name literals `MiniMed` and `780G` are **0** each across all 211 bodies. (OBSERVED.)
+**Nearest content, recorded so a reader can see the class boundary.** A generic `MMT-[A-Z0-9]+` scan returns **17 distinct short-form pump codes in 3 bodies** (28 occurrences in `/6746.c6795ff7e9ff468d.js`, one `MMT-8602` in `/7187.87daa49216a1a9ef.js`, one `MMT-7333` in `/9601.8e160cf4543bee68.js`). None is a long `PUMP` key. In `/6746` at byte **47 558** the codes sit in two UI-branch arrays — `["MMT-1818A","MMT-1818B","MMT-1809","MMT-1810","MMT-1801","MMT-1800","MMT-1805"]` and `["MMT-1880","MMT-1881","MMT-1882","MMT-1883"]` — `array.includes(f)` branches for pump imagery, not a name table. The four keys' numeric stems `MMT-1884`, `MMT-1885`, `MMT-1886` are **0** each; the product-name literals `MiniMed` and `780G` are **0** each across all 211 bodies. (SOURCE-OBSERVED.)
 
 **Substring near-misses (traps, all checked):** bare `1884` occurs **5** times in 5 bodies and every one is the webpack module id `21884` (`a(21884)`), not a pump code; `XCE` occurs **1** time and it is inside `EXCEPTION` in `/6178`; `Minimed` (mixed case) occurs **6** times and every one is logo alt text (`"Minimed Logo"`) or an asset/identifier (`asset_logo_minimed`, `regulationMinimed`), not a product table.
 
@@ -77,15 +77,15 @@ The known-present literal and the fabricated key differ on the same reader, so t
 
 | Claim | Class | Source |
 |---|---|---|
-| All 211 patient chunk bodies available locally with matching byte length and SHA-256 | **OBSERVED** | this pass, against `census-all.jsonl`; area AU `FINDINGS.md` §4 |
-| 0 occurrences of each of the four keys in 211 bodies | **OBSERVED** | this pass, byte-offset census |
-| 0 `MiniMed` / 0 `780G` literals in 211 bodies | **OBSERVED** | this pass |
-| 17 short-form `MMT-` codes in 3 bodies; `MMT-1880…1883` in one UI array, not a name table | **OBSERVED** | this pass, `/6746` byte 47 558 |
-| `7896` class = zxcvbn dictionary words; 0 SKU-like | **OBSERVED** (re-derivation, one source) | this pass; area AU §4; the `zxcvbn` class is `docs/09` §5 / area AV §3 |
-| 225 clinic bodies present locally and digest-matching area K's ledger | **OBSERVED** | this pass, against area K `results.jsonl`; not swept |
+| All 211 patient chunk bodies available locally with matching byte length and SHA-256 | **SOURCE-OBSERVED** | this pass, against `census-all.jsonl`; area AU `FINDINGS.md` §4 |
+| 0 occurrences of each of the four keys in 211 bodies | **SOURCE-OBSERVED** | this pass, byte-offset census |
+| 0 `MiniMed` / 0 `780G` literals in 211 bodies | **SOURCE-OBSERVED** | this pass |
+| 17 short-form `MMT-` codes in 3 bodies; `MMT-1880…1883` in one UI array, not a name table | **SOURCE-OBSERVED** | this pass, `/6746` byte 47 558 |
+| `7896` class = zxcvbn dictionary words; 0 SKU-like | **SOURCE-OBSERVED** (re-derivation, one source) | this pass; area AU §4; the `zxcvbn` class is `docs/09` §5 / area AV §3 |
+| 225 clinic bodies present locally and digest-matching area K's ledger | **SOURCE-OBSERVED** | this pass, against area K `results.jsonl`; not swept |
 | The 211 bodies are the complete patient lazy set for this question | **INFERRED** | area AU's assumption, carried unchanged |
-| No chunk reads or renders a product name for the four keys | **OBSERVED** for literals in these 211 bodies; **INFERRED** that no computed string or runtime config supplies one | this pass; area BH §5–§6 |
-| `"Pump"` is the only label from shipped client code without authenticated config | **OBSERVED** in the eager builds (area BH §4) and consistent with this corpus's zero; **INFERRED** for any runtime render | area BH; this pass |
+| No chunk reads or renders a product name for the four keys | **SOURCE-OBSERVED** for literals in these 211 bodies; **INFERRED** that no computed string or runtime config supplies one | this pass; area BH §5–§6 |
+| `"Pump"` is the only label from shipped client code without authenticated config | **SOURCE-OBSERVED** in the eager builds (area BH §4) and consistent with this corpus's zero; **INFERRED** for any runtime render | area BH; this pass |
 
 ## 6. Verdict per key
 
