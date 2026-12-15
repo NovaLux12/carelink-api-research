@@ -4477,8 +4477,9 @@ plus 4 controls if in-run controls are wanted = 12).
 **What is known, labelled and cited.** AQ recorded anonymous `GET → 412` (0 B) on
 `otc-linking/allowed` and `care-partner/search` on `carelinkhp.minimed.eu`
 [source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5].
-CV measured the 17 POST-only literals: all 56 cells answered `200` / 13 B /
-`POST, OPTIONS` / one digest on four hosts
+CV measured 14 of the 17 POST-only literals (56 of 56 cells, all `200` /
+13 B / `POST, OPTIONS` / one digest on four hosts); BW measured the other three
+on three hosts
 [source: findings-log/2026-12-15-area-cv-options-remaining/FINDINGS.md].
 
 **What is missing, and why it matters.** The two gated literals have never been
