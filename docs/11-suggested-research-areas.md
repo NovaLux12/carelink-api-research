@@ -1159,737 +1159,6 @@ envelope — the 2026-10-08 record is a transcription in prose, not a measured
 array. **That assumption is the first thing to test**, and a `content-length` header settles
 it without reading the body.
 
-### BR. How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both?
-
-**What is known (SOURCE-OBSERVED, static).** Area BJ tied chunk `7187`'s second `mapDeviceModelName`
-to the eager `reports` route (byte 2 161 615) and confirmed the two implementations differ at
-exactly one fallback link: the chunk returns `features.dataCalendar || shortName || t`, the eager
-copy returns `features.dataCalendar || null` and its caller keeps `an.deviceModelAlias`
-[source: findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md §4–6]. Area AM's
-committed `instinct-model-mapping.tsv` holds 124 deployment/country rows from the live
-`model-mapping/{US,GB,DE}` documents; `shortName` is populated on 124 and `dataCalendar` on 120.
-The 4 rows with `shortName` set and `dataCalendar` absent are all `MMT-5420` (`Instinct™ Sensor`)
-[source: findings-log/2026-11-11-area-am-instinct-name-hunt/instinct-model-mapping.tsv]. So a label
-difference is possible on committed data, but whether it is exhaustive — or whether any row has
-**both** fields with different values, which would also split the two implementations — was not
-measured.
-
-**What is missing.** A row-level census: per deployment/country/code, which of the three branches
-the chunk takes and which the eager copy takes, including the `both`-set-and-different case. That
-settles whether `MMT-5420` is the only code on which the two paths disagree and gives the exact
-labels each would render, instead of extrapolating from one code.
-
-**Blocker:** **none — 0 requests.** The TSV is committed and the branch order is quoted in BJ's
-log; what stops the answer is that AM's extract wrote columns (`shortName`, `dataCalendar`) without
-classifying them into the two functions' branch order.
-
-**Closes when:** an offline re-read publishes the counts (rows taking `dataCalendar`, rows taking
-`shortName`, rows falling through to raw code, rows with both set) and the list of codes in each,
-with the label each implementation returns. **A negative counts** — "no row has both set and
-different" or "`MMT-5420` is the only shortName row" is a complete answer.
-
-**Assumptions (INFERRED):** that a report segment's `deviceModel` is drawn from this same mapping
-document, and that `features.dataCalendar` is the field the eager caller reads — BJ observed no
-live segment and did not exercise either function at runtime.
-
-
----
-
-#### Addendum (2026-10-13, from `pool-f-config-host`): successor evidence for the published pointer and `messages/en`
-
-**Derived from 6 GETs across the three patient deployments, unauthenticated, cap 6/6,
-`results.jsonl` in `findings-log/2026-10-13-pool-f-config-host/`.**
-
-- **Successor 1 (pointer naming).** `personal.patient.timeline.config` is still a
-  two-member object (`featureEnabled`, `host`) with the same member set on all three
-  deployments; `featureEnabled` boolean `true` everywhere. The `host` member remains
-  an `https` string of **79 / 76 / 76** characters with **three distinct digests**
-  (`f81e6648…` / `24ee5564…` / `988acbd7…`), **unchanged** since the
-  2026-10-13 area-F pass. In-process shape classification shows it is an AWS
-  API Gateway host (`.execute-api.`, 10-character gateway id, ending
-  `/prod/patient-timeline`) whose region segment is `eu-central-1` on `.eu` and
-  `us-east-1` on `.com` and `-trials`. The measured 3-character length delta
-  (`79 − 76`) is exactly the difference between `eu-central-1` (13) and
-  `us-east-1` (10), leaving no unexplained characters. So the pointer is
-  **consistent with naming the gateway this repo probed**; the id segment was
-  not compared (it is infrastructure, not published), so this is strong
-  consistency rather than proof. **Raw `host` value not published.**
-
-  **Correction (2026-10-14, from lane S1, issue #90).** The id segment *was*
-  compared on all three deployments by hashing it while the bulk document was in
-  hand, without publishing it: `bfda4356…` (`.eu`) / `30a035af…` (`.com`) /
-  `f11b68e5…` (`.trials`). Each equals the SHA-256 of the 10-character
-  gateway id published for the same deployment's `patient-timeline` gateway in
-  [`findings-log/2026-10-12-published-pointers/enumeration-scrubbed.txt`](../findings-log/2026-10-12-published-pointers/enumeration-scrubbed.txt)
-  lines 121 / 187 / 245, so the 2026-10-13 “strong consistency rather than
-  proof” sentence is superseded: the pointer carries the *same gateway id* as
-  the probed gateway, not merely the same shape. It still names a
-  *per-deployment* gateway, not one shared id. See
-  [`findings-log/2026-10-14-s1-config-host-pointer/FINDINGS.md`](../findings-log/2026-10-14-s1-config-host-pointer/FINDINGS.md)
-  §Deliverable 1. Nothing here makes F's caller/reachability sub-question any
-  less open.
-- **Successor 2 (`messages/en`).** All three deployments answer `200`,
-  `application/json`, 22 bytes, digest `04868b50…` (byte-identical). Envelope
-  member list is `["messages"]`; the array length is **0** on all three. The
-  16-vs-22-byte difference against the 2026-10-08 record is a formatting
-  difference on the same empty array.
-- Neither successor closes area F: the caller / reachability question for
-  `patient-timeline` is untouched; a third-party client's ability to reach it is
-  not settled by either of the above.
-- F remains **open**; area count unchanged.
-
-
-#### Addendum (2026-10-13, from `area-f-dedicated-routes`): independent controls-first re-derivation of the dedicated routes on `.com` and `-trials`
-
-Area F's dedicated-route half (Deliverable 3 of the 2026-10-13 pass) stands, but the
-controls behind it had not been re-issued from a clean baseline after the dispatch: both
-controls turn out to reproduce byte-for-byte. This pass re-issues them, controls first per
-host, on the two remaining patient hosts.
-
-**Derived from 10 GETs (2 controls + 3 routes × 2 hosts), cap 14, `results.jsonl` in
-`findings-log/2026-10-13-area-f-dedicated-routes/`.**
-
-- **Controls.** `/patient/configuration/version` and `/patient/configuration/` (root) both
-  404 with 0 bytes and no `content-type` on both hosts — the same shape the earlier pass
-  recorded.
-- **Routes.** All three answer `200 application/json` with the earlier digests:
-  `defaultCountry` 20 B (`a8c04033…`), `recaptcha/key` 58 B (differs by host,
-  `2018cee4…` com vs `a3e59c56…` trials), `messages/en` 22 B (`04868b50…`), with the
-  byte-identical split preserved across `.com` and `-trials` for the first and third.
-- **No `content-type` change, no new 404 shape, and no contradiction of the earlier
-  record.** Area F's substantive conclusion (a third read path lives on every deployment)
-  stands unamended. ⚠ **CORRECTED 2026-10-14 (area S independence audit): the word *corroborated*
-  is withdrawn** — `AGENTS.md` §2.1 requires ≥2 independent sources and Area F and this pass
-  are both this repository, so the count is **1**
-  [findings-log/2026-10-14-pool-s-independence-audit/FINDINGS.md §3 row 29].
-- `EU` is not re-probed; its record stays cited from the earlier pass.
-
-Area F remains open: neither the caller nor the reachability question for
-`patient-timeline` moves, and this pass claims no closure. Successors 1 and 2 above stand.
-Area count unchanged.
-
-#### Closing addendum (2026-10-14, pool worker F, issue #123): the caller question closes NEGATIVE, and the cause half stays blocked
-
-**Derived from** 17 GETs across 7 hosts, **17 of a 40 cap**, GET only, ≥2.5 s same-host,
-**controls first on every host**, `results.jsonl` in
-`findings-log/2026-10-14-pool-f-timeline-caller/` ([FINDINGS.md](../findings-log/2026-10-14-pool-f-timeline-caller/FINDINGS.md)).
-Every addendum above is preserved above, unedited.
-
-**1. The letter's naming half: closed NEGATIVE, and structurally so.** Both **portal**
-builds were re-fetched on their content-hashed asset names and both reproduce their
-pinned anchors in full (`2a7fa8e7af519c2b…` 3 397 615 B; `a054555a0f22176e…`
-3 410 666 B), so the corpus is the corpus. In **both** bodies these are **0**:
-`patient-timeline`, `dialog-lite`, `app-patient-timeline`, `patientTimeline`, both
-`personal.patient.timeline.*` spellings, `execute-api`, `prodous`, `/patient/`,
-`clcloud`, `carelink.minimed` — and **each of the five 10-character gateway ids**
-(`OBSERVED`). The reason is larger than the absence, and it settles the "look for a
-server-side proxy in the portal bundle" half of the letter: **`personal.` is 4 hits
-per build, and not one of the eight is a key of the 69-name patient document** (the
-four literals are the same in each build; the byte offsets differ), while `hcp/patients` is 42 and
-`hcp/configuration/public/` 15 — **neither build reads the patient configuration
-document at all**, so the pointer is unreachable from that code and no proxy can exist
-there to follow it. Counting **per build**, as `grep-out.txt` does: the `m2m` hit the
-letter proposed is **1 in each build** (2 across both) and it falls in the **middle** of
-`cum2me`, inside a leaked-password list; `baseUrl` is **2 in each build** (4 across both) and
-every one is inside an embedded Pusher SDK, not a CareLink base (`OBSERVED`).
-
-**2. The false-hit class, quantified — this is the pass's most reusable number.**
-`timeline` scores **196** (66 + 126 + 4, 74 signatures) against `patient-timeline`'s
-**0**, and all 196 are GSAP animation internals, Pusher SDK internals, Medtronic's own
-snapshot-timelines **report** service (`hcp/reports/getSnapshotTimelinesRange`,
-`TIMELINE_RANGE`), two leaked-password words, or one analytics label. Counting rule for
-the census is in the log §6.5; a right-context pattern returns **189** and that figure
-is a defect of the pattern, not a count.
-
-**3. The letter's reachability half: closed NEGATIVE for GET, unauthenticated.**
-The **`BLOCK 7` cells that had never run** ([`AWS-GATEWAYS.md`](../../findings-log/probe-2026-10-08/recon/AWS-GATEWAYS.md):240-242) ran: `v1/events` on
-all three deployments, `logbook` on one, plus the `v1` prefix root. **All 11 of 11
-`patient-timeline` cells** answer `403 MissingAuthenticationTokenException`, 42 B, one
-digest `f249b63cb2fcb66b47e86f906c98f8fd912e82dd035b4e53d7e72fc1960cfd16` — which
-reproduces this repo's published `f249b63cb2fc` **in full**, byte-identically, with the
-certainly-absent control indistinguishable from every plausible path. Under Oracle A
-that is **no matching GET route** on any of the three deployments. **Zero 404s in 17
-requests** on both families, which observes the "404 is not in this vocabulary" clause
-on this family directly instead of by analogy from `clcloud.*`. `dialog-lite` 500s on
-all 4 cells with **one** body digest (`660f19c0…`, 36 B, **new** — the 2026-10-10 pass
-recorded the size and no digest), and because the certainly-absent control is
-byte-identical to the published root on both regions, **the 500 cannot discriminate the
-path** — it is the catch-all's signature, exactly as recorded. Zero of 15 gateway
-responses carry any `Access-Control-*`, and the header set is still the same six keys,
-so this letter's "neither is browser-callable" premise is re-observed, not re-derived.
-
-**4. What does NOT close, stated before the verdict rather than after.** **Which of the
-three readings explains the `403`s — no routes deployed / routes for other verbs only /
-the live stage is not `prod` — is unchanged and still blocked**, because separating them
-needs an authentication attempt, which `AGENTS.md` §8 and §11 exclude. Four more cells
-went into that dead end and did not move it; `docs/10` §1 carries the row and this
-addendum does not supersede it. Also unchanged: *why* `dialog-lite` raises, and whether
-the raw `…timeline.config.host` value is publishable — **a disclosure judgement for a
-maintainer holding the value, not pre-committed here.** `docs/10` §1 gains a row for the
-client question that survives this closure.
-
-**5. One scope limit that travels with the negative.** Three builds exist and **only the
-patient build has ever named the timeline at all** — and there every hit is an Angular
-component selector, with `.featureEnabled` read for rendering and the gateway-host
-sibling read by nothing (area V, 2026-10-13; `carelink.minimed.eu` is outside #123's
-host set, so that record is **cited, not reproduced**). The negative's honest scope is
-*no web caller in any of the three builds this repo has read* (**INFERRED**), which is a
-claim about the corpus and not about every client the vendor ships.
-
-**6. What was pinned, and what deliberately was not.** One `check` site in
-`regression/hurl/05-public-config.check.sh`: the **EU** bulk document's
-`keys | length` = 69, at **zero extra vendor requests** because that body is already
-fetched at the top of the suite. `.com` and `-trials` already carried it; EU was the
-missing third. **No `regression/hurl/` pin for the gateway cells** — the
-`execute-api.*` hosts are in no suite, and adding them would widen the weekly drift
-sweep's ~80-request vendor budget from a research pass (area M's log records the same
-decision and the same reasoning). It pins the **count, not the set**.
-
-**Measured spacing floor 2.239 s** on the millisecond `t_sent` series (**1** of 10 gaps
-under the declared 2.5 s, **0** under the `>=2 s` floor) with **one negative duration**
-— seq 9's `t_done` is 552 ms before its `t_sent`, the known corrupt-`t0` class of
-`docs/09` §4, **no cause asserted**. The kernel body-mtime oracle puts the floor at
-**2.866 s with 0 gaps under 2.5 s**, so no gap was actually short; that oracle is **not
-re-derivable from a clean clone** (git does not preserve mtimes, bodies are transient),
-and the load-bearing figure is the `t_sent` series, which reproduces from
-`results.jsonl` alone.
-
-#### Successor to area F — 1: the portal **lazy-chunk** corpus, the one place a caller could still be hiding
-
-**Derived from what this session actually saw.** The two eager main bundles are now
-swept clean — every service-identifying literal, including all five gateway ids, is **0**
-in both, and neither build even contains the `app-patient-timeline` component selector the
-patient build carries 5 times. So a caller inside a portal build, if one exists, is **not
-in the eager main**. The place that leaves is the **lazy-chunk corpus of those two
-builds**, which has never been swept for these tokens: area K's 211 chunks are the
-**patient** corpus, and the 224 portal chunks are a different set
-([area K addendum](#k-the-chunk-corpus-for-real-this-time)).
-
-**Blocker:** **224 chunk requests**, which exceeds any single area's cap in this repo,
-and the chunk corpus is not committed — so it is a **multi-pass, hash-ordered** job, not
-a session. It also needs no new candidate list: the literal set already exists, gated,
-in [`grep.sh`](../findings-log/2026-10-14-pool-f-timeline-caller/grep.sh).
-
-**Closes when:** every chunk of **both** portal builds is hashed and swept with that
-token list, both anchor gates and both named method gates applied per build, and the
-result recorded **per build** — not as a pooled total, because the pooled form is what
-let area E's per-deployment split and area W's deployment-specific 404 content-types go
-unrecorded twice. **A negative (0 hits across all 224) counts** and is the likely answer.
-
-**Assumptions (INFERRED):** that a timeline caller, if present in a portal build, lives
-in a **lazy chunk** rather than in the eager main. That is **not** a general claim about
-where callers live — it is forced by the fact that the eager main is now swept clean, so
-this is the only place left in this corpus. **INFERRED, assumption stated:** that the two
-portal builds share one chunk corpus rather than two; area A and area G recorded the
-builds' eager assets and their `runtime.*`/`polyfills.*` names differ, so the chunk list
-must be read from **each** build's own entry document rather than merged.
-
-##### Result (2026-10-15, pool lane A, issue #131) — **the clinic build is closed; the support build is 16 cells and named**
-
-**A negative, on the corpus, per build — never pooled.**
-
-| build | cells swept | verdict |
-|---|---:|---|
-| **clinic `pow`** | **225 of 225** — complete | **0** on every service-identifying token: `patient-timeline`, `dialog-lite`, `app-patient-timeline`, `patientTimeline`, both `personal.patient.timeline.*` spellings, `prodous`, `/patient/`, `hcp/configuration/public/`, `execute-api`, `clcloud`, `carelink.minimed`, `baseUrl`, `m2m`, and all five gateway ids. **Area F's scoped negative is now unqualified for this build's lazy corpus.** |
-| **support `cua`** | **16 of 225** — open | the same **0** on all of them, over 4 build-distinctive cells + 12 bridge cells |
-
-Four tokens score and **all four are code, not pointers**: `Timeline` (104 clinic +
-4 support) and `timeline` (44) are Angular state properties, service method names and
-CSS classes (`allTimelinePeriod`, `getSnapshotTimelinesRange`, `[1,"timeline-chart"]`);
-`personal.` (23 + 14) is i18n translation keys (`patient.invite.to.personal.message`) —
-which is why `personal.patient.timeline.config` is **0** while the prefix scores;
-`hcp/patients` (1 + 1) is one real call, `POST hcp/patients/checkPhoneNumber`, at the
-**identical byte offset in both builds**. ⚠ **Every count on this line is
-re-derivable from the committed ledger; every *byte offset* and quoted string is
-not** — the response bodies were transient and are gone, so those reads are OBSERVED
-as made and unverifiable now. The counts are what a later reader can check; the
-offsets are what the pass read. [caveat applies to this paragraph's offsets and
-quoted fragments; §1b carries the rule] Case-sensitivity control: in the busiest
-chunk `Timeline`=84 / `timeline`=44 / `TIMELINE`=**0**. `m2m` — the token area F included
-*expecting* a false hit — is **0** across all 240 chunk bodies. Both anchor gates pass
-(`2a7fa8e7…` 3 397 615 B; `a054555a…` 3 410 666 B) and both method gates fire
-(`hcp/configuration/public/`=15, `hcp/patients`=42 on each main bundle). 0 of 240 sweep
-cells returned the 5 518 B SPA shell. **252 of a 260 cap, GET only**, measured in the log.
-[source: findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §3, §5, §8b]
-
-**The block's own INFERRED assumption is now answered — and the answer is "not
-quite".** The two builds **do not** share one corpus and **are not two unrelated
-ones**: they expose **the same 225 chunk ids**, **221** of them carrying an identical
-content hash, the **4** that differ differing by **exactly five bytes** — the webpack
-module id `37254` on clinic and `21981` on support, same five bytes in all four. The
-4 pairs' token censuses are identical, so those 4 cells carry no content difference
-between the builds. **12 of 12** sampled shared-hash cells fetched from the two
-different hosts came back **byte-identical** — OBSERVED for those 12, and the
-generalisation to the other 209 is **INFERRED** on one sample.
-⚠ **What a reader can check, per claim:** the "exactly five bytes" rests on a body
-comparison this repository does not retain (bodies are transient, `AGENTS.md` §7), so
-**its exhaustiveness is not re-derivable from a clean clone**; what *is* re-derivable is
-that each pair has equal `body_bytes` and different `body_sha256`, and that
-`prefix + 5 + suffix` equals the body length exactly in all four. The log names every
-such claim individually and ships a zero-request script for the checkable half
-(§1b).
-[source: findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §7, §8b]
-
-**⚠ The limit that travels with this negative, and it is measured, not asserted.**
-**A zero on a path-literal token list is a statement about literals, not about
-reachability.** Clinic chunk `9481.6977c1a7bd7461f8.js` scores **0 on all 24 tokens**
-— a count a later reader **can** re-derive from the ledger — and still calls the
-config namespace twice: `getLogBookConfig(){return this.http.get($.C40)`
-at byte 6 756 and `$.C40` at 6 798, with `hcp/configuration/public/` **absent** from
-that body. ⚠ **Those two offsets and the quoted source are OBSERVED as read and are
-not re-derivable from a clean clone** — the bodies are gone (§1b). The *scores* are
-verifiable; the *offsets* are the pass's own reading of bytes this repository does
-not retain. The point the offsets were read for does not depend on their exact
-positions: what matters is that a chunk scoring 0 on every token makes a live call
-into a namespace it does not spell.
-The route literals live in the eager main bundle; the lazy chunk reaches
-them through an imported constant. So `hcp/configuration/public/` = 0 in the lazy
-corpus reads as *"the lazy corpus adds no new route literals"*, **not** as *"the lazy
-corpus does not read the configuration namespace"* — and the same bound applies with
-more force to every service-identifying token reading 0. The `carelink.medtronic.*`
-and `carelink-support.medtronic.com` deployments were **not** probed: they serve the
-same builds, but that is a claim about the bundles, and nothing here tested their
-**chunk** URLs.
-[source: findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §5d, §8]
-
-**A discrepancy between this block and the claim, recorded rather than papered over.**
-The block and issue #131 both name `carelinkhp.minimed.com` as the support host. **That
-host is NXDOMAIN** — area A closed with "there is no `.com` `carelinkhp` variant: all
-five `carelinkhp*.minimed.{eu,com}` names outside the baseline are NXDOMAIN" — and the
-support build's own host is the one the pinned suite already reads. The pass used
-`carelink-support.medtronic.eu` and named the swap in its log.
-[source: findings-log/2026-10-12-area-a-clinic-portal-region/FINDINGS.md; `regression/hurl/05-public-config.check.sh:329–330`]
-
-**⚠ And the denominator this repo already published for this corpus is 224 — it is
-225 minus one.** `docs/10`'s config-pointer row and this page's own text (found by
-`git show ab28f58:docs/11-suggested-research-areas.md | grep -nF '224 lazy chunks are mined for endpoints and field names'`,
-**1 hit**, anchored to the `ab28f58` object (line 1254) so the answer cannot drift as this
-page is edited) both say "224 chunks".
-
-Run *in-tree*, the same search matches more than the target — **and the in-tree count is
-deliberately not published as a number.** This paragraph itself quotes the pattern (in the
-command above and in the table below), so the in-tree count is a function of the text
-describing it and changes with every edit here; publishing one would be false after the
-next commit, which is the very defect this passage documents. The merge-base form above is
-fixed at 1; run the in-tree grep yourself if you need the current figure.
-
-| site | what it is | how to resolve it | merge-base |
-|---|---|---|---|
-| this page, first command slot | self-quote #1 | `grep -nF '224 lazy chunks are mined for endpoints and field names' docs/11-suggested-research-areas.md` | — (not present at ab28f58) |
-| this page, second command slot | self-quote #2 | same grep | — (not present at ab28f58) |
-| the pre-existing 224 sentence | target prose (section K) | `git show ab28f58:docs/11-… \| grep -nF '224 lazy chunks are mined…'` | 1254 |
-
-**The pattern is the
-longer one on purpose, but lengthening does not make the in-tree count stable:** this page
-quotes the pattern in its own command slots and its own table, so the in-tree count tracks
-this text. The fix that works, and the one the table below records, is the merge-base
-qualification `git show ab28f58:…`, whose result set cannot see this pass's own text. The 2026-10-08 record those came from is explicit:
-the
-runtime holds a **225-entry** map, it built filenames as `<id>.<hash>.js` — the **id**
-form — and *"**224 fetched. One entry returned the SPA fallback**"*. The entry it lost
-is the one whose id form is not the name `f.u` emits: id **2076**, which `f.u` maps to
-`common` (this ledger, OBSERVED on **both** builds — `2076.<hash>.js` → 200 `text/html`
-5518 B, `common.<hash>.js` → 200 `application/javascript`). This pass requested the
-**emitted** names and got **225 of 225** with **0** fallbacks. **Use 225.** Which entry
-the 2026-10-08 run lost is **INFERRED** — that record says "one entry" and does not name
-it — and `docs/10` is not this pass's lane to correct, so it is carried as successor §1c.
-[source: findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §8a]
-
-#### Successor to area F — 1a: the support build's **209 unswept** chunks — the one place the negative can still be wrong
-
-**Derived from the pass above, not from a topic.** The clinic corpus is closed; the
-support corpus was swept to **16 of its 225 cells** because 225 + 225 exceeds any cap
-in this repo. The remainder is not "the rest of the corpus" in the abstract — it is a
-specific, enumerated set: every support-host cell for the **221 shared-hash ids** except
-the **12** already drawn at stride 18, i.e. **209 cells**, all on one host.
-
-**Blocker:** **209 requests** on `carelink-support.medtronic.eu` at 2.5 s (≈ 9 min), and
-nothing else. **Zero requests to plan it and zero to resume it:** `chunk-map.tsv` is
-committed, `probe.sh` reads the ledger's highest `seq` and continues at 253, and
-`plan-cells.py` regenerates the cell list. **The two anchor gates do not need re-sending**
-— they were sent on this build in the same ledger and passed.
-
-**Closes when:** the remaining **209** support cells are fetched, discriminated on
-content-type, and swept with the same 24 tokens — and the bridge sample grows from
-**12 of 221** to **221 of 221**, which converts §6a's **INFERRED** content-identity
-step into an **OBSERVED** one. **Either outcome counts:** if the 209 are byte-identical
-to their clinic counterparts the support negative closes by arithmetic *and* by fetch;
-if any one of them is not, this repo has a content-difference-without-contenthash case
-and the support negative needs re-stating. **A negative counts.**
-
-**Assumptions (INFERRED):** that the support host serves its 225 chunk URLs at all.
-Nothing in this repository has ever fetched one — this pass fetched **16** and all 16
-answered `application/javascript`. The other 209 rest on the support runtime naming
-them, and a name in a document is not a served file (`AGENTS.md` §6 item 2). That is
-the whole reason the remainder is a successor and not a footnote.
-
-**Duplicate test, run and recorded** (`CONTRIBUTING-research.md:195-200`, "grep both
-first"). Commands and hit counts, at head:
-
-| where | command | hits | verdict |
-|---|---|---:|---|
-| `docs/10` §1 | `grep -ciE '209 cells\|209 chunk\|unswept' docs/10-open-questions.md` | **0** | not there |
-| `docs/10` §1, wider | `grep -ciE 'portal .*chunk' docs/10-open-questions.md` | 4 | all incidental — lines 61 (false-hit word list), 63 (config-pointer row), 83 (CHUNK-CORPUS citation), 92 (chunk identifier in a deployment row) |
-| Closed table | `awk '/^## Closed areas/,0' docs/11-suggested-research-areas.md \| grep -ciE -e '\b209\b' -e unswept` | **0** | not closed |
-| this page | `grep -n '\b209\b' docs/11-suggested-research-areas.md` | **0 at `origin/main`** — every hit lands inside this pass's inserted block, none in the pre-existing text (1 in the Result paragraph above, the rest in successor 1a). The **head count is not published**: it moves with every edit above the block; run the grep yourself. It is **inherently unstable** — delete the block (or the finding) and the count returns to its pre-pass 0 — so it is recorded as a property ("every hit is inside this pass's own text"), not as a fixed number | not a duplicate of itself |
-
-**Non-duplicate, recorded.** ⚠ One related hit **is** a real staleness and is **not**
-this successor: `docs/10`'s config-pointer row still reads *"The one thing a web sweep
-could still add is the portal lazy-chunk corpus (**224 chunks**, never swept for these
-tokens)"*. **224 is the wrong denominator** — it is 225 minus the one entry lost to
-the `f.u` id-vs-name form, and the pass that swept 224 said so and left the fallback
-unexplained ([findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §8a]). That row
-now points at a corpus this pass swept, so it needs restating; **`docs/10` is not this
-pass's lane to edit** and the correction is named in §1c below.
-
-#### Successor to area F — 1b: the `$.C40` mechanism — **how many of this repo's "0 hits" sentences are negatives over literals?**
-
-**Derived from the demonstration in §5d, which is the transferable part.** One chunk in
-the corpus just closed scores 0 on every token and makes two live calls to the
-configuration namespace through an **imported webpack constant** whose literal lives in
-a different file. That is a *mechanism*, not an anecdote, and it applies to any negative
-in this repository that was produced by grepping for path literals: area F's two
-portal bundles, area P's `system.logbook.entry.validation.config` literal (which area K
-later found **has** a consumer, in lazy chunk 9481 — "no adjacent field definition" was
-true and the conclusion drawn from it was not), area V's `NGP`/`guardian` dictionary
-noise, this pass's own `hcp/configuration/public/` = 0.
-
-**Blocker:** **zero requests**, and the first half needs none at all. The eager main
-bundles already name their route literals (15 `hcp/configuration/public/` occurrences
-per bundle); what is missing is the **reverse index** from each lazy chunk back to the
-constants it reads. Countable offline from a corpus that has to be fetched once anyway,
-and the 225 chunk bodies are re-fetchable from the committed `chunk-map.tsv`.
-
-**Closes when:** every "0 hits in N chunks/bundles" sentence in `docs/` is either (a)
-carries a `Content-Type` and anchor gate, **and** (b) says whether the corpus it swept
-carries route **literals** or route **call sites** — and the ones that conflate the two
-are corrected with the original wording preserved. **A negative (every sentence already
-distinguishes them) counts.** The second half — do the `docs/` claims distinguish them —
-is a counting-rule check over committed text, no requests.
-
-**Assumptions (INFERRED):** that a lazy chunk reaches a service either by carrying a
-literal, by reading an imported constant, or by assembling the URL at run time from
-config — and that the third of those is rare. **The third is not tested and is not
-claimed**; it is named because it is the residual that no corpus sweep of any size can
-reach, and a reader deserves to know it is still there after 225 chunks read clean.
-
-**The second half is now concrete, and it is a rule about what a corpus pass must
-commit.** Verification of the pass above showed the failure this section is about: its
-per-hit **byte offsets** and quoted minified source — and the exhaustiveness of its
-"exactly five bytes" — are **not re-derivable from a clean clone**, because the bodies
-were transient (`AGENTS.md` §7) and were written to a `mktemp -d` that no longer exists.
-The *counts* are re-derivable and a stranger can check them; **the reads behind the
-counts cannot be checked at all.** That is a gap between what a pass asserts and what a
-later reader can verify, and it is cheap to close on the next sweep:
-
-> **A corpus pass commits a per-cell evidence index at capture time** — the offset list
-> plus a ~160-byte excerpt for every non-zero hit, and a fixed-width window around each
-> distinct-pair divergence. Roughly 30 KB for this corpus, no vendor secret, and it makes
-> the literal-vs-code reads and the byte-difference claims checkable from a clone.
-
-The pass above cannot be back-filled without re-fetching 240 bodies, which would break
-its closed request accounting; its log names every affected claim individually instead
-([source: findings-log/2026-10-15-area-f1-portal-chunks/FINDINGS.md §8b]), and ships a
-zero-request `verify-derivable.py` that machine-checks the half that *is* checkable.
-**Closing this means the next corpus pass writes the index while the bodies are on disk.**
-
-#### Successor to area F — 1c: the **224** two pages still publish for a **225**-chunk corpus
-
-**Derived from the pass above, and it is a denominator, not a topic.** `docs/10`'s
-config-pointer row and this page's own text (`git show ab28f58:docs/11-suggested-research-areas.md
-| grep -nF '224 lazy chunks are mined for endpoints and field names'`, **1 hit at
-merge-base `ab28f58`, line 1254** — the in-tree count is not published (this page quotes
-the command, so the count tracks it; see the note above)) both say the portal lazy-chunk
-corpus is **224** chunks. **The count is pinned to merge-base so this passage cannot be
-counted into it.** The 2026-10-08 record
-that number came from is explicit about
-why:
-*"holds a 225-entry webpack chunk map … so the filenames are `<id>.<hash>.js`"* and
-*"**224 fetched. One entry returned the SPA fallback**"* — it built URLs in the **id**
-form, and the one entry whose id form is not the name `f.u` emits is id **2076**, which
-`f.u` maps to `common`. This pass re-derived both builds' `f.u`, requested the emitted
-names, and got **225 of 225** with **0** fallbacks.
-
-**Blocker:** **zero requests.** Both figures are already in committed text; the question
-is which is right, and the arithmetic answers it. **Attribution of the lost entry to
-2076 is INFERRED, not tested** — the 2026-10-08 record says "one entry" and does not
-name it.
-
-**Closes when:** `docs/10`'s row and this page's own "224 lazy chunks" sentence both read
-**225**, with the 224 named as the id-form count and the `f.u` substitution named as the
-cause; and area K's §8 successor — *"the 224-chunk clinic sweep had 'One entry returned
-the SPA fallback' — never explained"* — is answered by that same sentence. **A negative
-counts.**
-
-**Assumptions (INFERRED):** that the unnamed fallback entry is id 2076 rather than a
-fetch error, resting on three OBSERVED facts (the id form answers the 5 518 B shell and
-the `common` form answers `application/javascript`, on **both** builds — this ledger,
-seq 4/5/11/12 — plus `f.u` naming `common` for 2076 and no other id) **and** that
-assumption. **Not claimed.**
-
-#### Successor to area F — 2: the new pin's stated limit — the 69-key **count** is not the **set**
-
-**Derived from the pin this pass added.** `regression/hurl/05-public-config.check.sh` now
-asserts `keys | length` = 69 on all **three** patient deployments, which completes the
-third copy the claim asked for. What it deliberately does **not** do is pin the key
-**set**: a deployment that swapped one key for another would keep 69 and pass. Area E
-proved the sets identical on 2026-10-13 from its own sweep, and that proof is
-**log-level and not re-derivable from a clean clone**, because the response bodies were
-transient by design.
-
-**Blocker:** none for the artefact, **zero requests, for the next sweep that is reading
-the bulk document anyway.** The bodies are already on disk inside
-`05-public-config.check.sh` at the point the three key-count checks run, so a committed
-`keys.tsv` — the **sorted key list** per deployment, which is a *vocabulary* and not a
-value — can be emitted from the same parse with **no additional request** and no value
-disclosure. Area E's `findings-log/2026-10-13-area-w-per-key/keys.txt` is the EU list and
-it **already exists**, so the EU row needs nothing new; only `.com` and `-trials` do.
-
-**Closes when:** the suite emits a sorted per-deployment key list alongside the count, or
-the prose says plainly that the count is a count and the set claim is log-only. **Either
-counts as closed.**
-
-**Assumptions (INFERRED):** none beyond the quoted addenda — this is arithmetic about a
-file this repo controls, and the only judgement is whether a *vocabulary* is publishable
-when the *values* are held back, which this row does not pre-decide.
-
-#### Addendum (2026-10-15, from pool worker F, issue #123, round 13) — successor: a `^`-anchored scrub pattern cannot work in the gate's diff path
-
-**Derived from this pass, not from a topic**, and **it is a gate finding rather than a
-research one**, which is why it is a successor and not a fix.
-
-**What is missing.** `scripts/research-gate.sh:108` builds its **diff-mode** subject text
-with a `git diff -U0 | grep '^+' | grep -v '^+++'` construction, which **keeps the
-leading plus**. Every line the gate greps on that path therefore begins with `+`, so **a
-`^`-anchored pattern can never reach its token.** Measured on the one anchored net in the
-list:
-
-| control placed… | `grep -cEi` against the reCAPTCHA pattern |
-|---|---:|
-| bare, at line start | **1** |
-| mid-line | **0** |
-| **at line start behind a leading `+` — diff mode** | **0** |
-
-**Which nets, exactly.** `reCAPTCHA site keys` is the **only** `^`-anchored pattern in
-`scripts/scrub-patterns.txt` — 1 anchored of 10, checked with the gate's own
-`IFS='|' read` parsing. The other nine are unanchored. **CI runs bare
-`./scripts/research-gate.sh` — diff mode — on every pull request**
-([`research-gate.yml`](../../.github/workflows/research-gate.yml):43-44), with `--all`
-running only on push to `main` (`:47`). **So the net is dead on the path every PR is
-checked by and live only on the post-merge path.**
-
-**The distinction that is easy to get wrong, recorded because it is the useful part.**
-`machine-specific paths|(^|[^a-z])/[hH]ome/…` **does** fire behind a `+`, because
-`[^a-z]` matches the plus. **⚠ Corrected 2026-10-15 (area D, #134): this addendum stated that as a two-way
-division — anchored at `^` versus has an alternative accepting any non-letter — and it
-is not a partition.** The right-hand side is satisfied by **1 of the 10** patterns; the
-other eight are unanchored *and* carry no such alternative, and are live anyway. The
-rule is **one-directional**: **a net is dead behind `+` iff every alternative is
-`^`-anchored.** Carrying a non-letter alternative is one *sufficient* way to satisfy
-that, not a necessary one. The mechanism above is unchanged and survives the correction
-— it is the partition that was wrong, and all ten patterns are re-classified against the
-one-directional rule in [findings-log/2026-10-15-gate-scrub-diffmode/FINDINGS.md §3b].
-**The pattern list records which is which for none of its ten entries.**
-
-**Blocker:** **both** available repairs touch the gate's own machinery — strip the `+` at
-`research-gate.sh:108`, or rewrite the pattern to tolerate a leading `+` — and `docs/09`
-§4 records that widening or altering a check **in the same PR the check passed** is a
-maintainer decision, not a research pass's. **Neither is attempted here.**
-
-**Closes when:** either the `+` is stripped from the diff-mode subject lines, **or**
-`scripts/scrub-patterns.txt` records per pattern whether it survives a leading `+` —
-**and a control exists for each of the ten that proves the answer**, because a net whose
-liveness is unstated is a net whose liveness nobody notices has stopped.
-
-**Assumptions (INFERRED):** that `:108` is the only `+`-prefixed subject path — `staged`
-mode at `:104` uses the same construction and `--all` at `:106` uses `cat`, so that is a
-reading of the three lines together, not of `:108` alone. Zero requests.
-
-> ⚠ **CORRECTED 2026-10-15 (area D, #134) — both halves of the sentence above are false.**
-> Read at the file: `:104` is
-> `[ -f "$f" ] || continue`, a guard inside the per-file loop, **not** the `staged`
-> construction, which is at **`:107`**; and `:108` is **not** the only `+`-prefixed path —
-> `:107` is a second one with identical semantics, so the count is **2, not 1**. The
-> `105,109` block carries exactly 2 occurrences of `grep '^+' | grep -v '^+++'` and exactly
-> 1 `cat "$f"`, counted rather than read. The premise this sentence supports — *"dead on the
-> path every PR is checked by"* — also **understates** it: the anchored net is dead on
-> **two** paths, `diff` **and** `staged`, and is only partly live in `--all`. Correction,
-> counts and the cell table: the next addendum on this page (area D, §"The correction"), and
-> [findings-log/2026-10-15-gate-scrub-diffmode/FINDINGS.md §1a]. The correction is also
-> appended to the log this addendum came from
-> ([`FINDINGS.md`](../findings-log/2026-10-14-pool-f-timeline-caller/FINDINGS.md),
-> `## Correction (2026-10-15)`), so the correction is reachable from the source as well as
-> from here. **The superseded wording is retained above rather than deleted** — the same
-> convention the Closed-areas L row uses.
-
-#### Addendum (2026-10-15, area D, pool lane D, issue #134) — the measurement branch: a control cell for each of the ten
-
-**The close condition's second branch is now met on the measurement side, and the area's
-stated assumption above is corrected by the measurement rather than inherited.**
-
-**What was measured** [source: findings-log/2026-10-15-gate-scrub-diffmode/FINDINGS.md §3].
-Every verdict comes from running the gate's own bytes — the `84,94` subject selection, the
-`105,109` `ADDED` construction and the whole `114,136` matching loop are `eval`'d out of
-`scripts/research-gate.sh` at run time, not re-implemented — against a scratch git repo
-holding synthetic lines, in **all three modes**. **45 cells × 10 patterns × 3 modes = 1350
-rows.** Zero requests.
-
-| | `--all` | `staged` | `diff` |
-|---|---|---|---|
-| patterns **live** (≥1 cell fires) | **10 of 10** | **9 of 10** | **9 of 10** |
-| patterns **dead** (0 of 4 cells fire) | 0 | **1** | **1** |
-| patterns **undecidable** | 0 | 0 | 0 |
-| dead net | — | `reCAPTCHA site keys` | `reCAPTCHA site keys` |
-
-**The correction.** The assumption recorded above was that `:108` is the only `+`-prefixed
-subject path and that `staged` sits at `:104`. Both are wrong: **`:107` is a second
-`+`-prefixed path** with identical semantics, and `:104` is `[ -f "$f" ] || continue`, not
-a construction. Counted rather than read — the `105,109` block holds **exactly 2**
-occurrences of `grep '^+' | grep -v '^+++'` and **exactly 1** `cat "$f"`
-[FINDINGS.md §1a]. So the anchored net is dead on **two** paths, not one, and the area's
-premise *"dead on the path every PR is checked by"* understates it.
-
-**The finding the addendum did not have: the `$` end-anchor is the larger restriction.**
-`reCAPTCHA site keys` is anchored at **both** ends, so it does not merely miss a leading
-`+` — it misses **any token not alone on its line**, in `--all` mode too. Cell-for-cell: 1
-of 4 in `--all` (bare at line start), **0 of 4** in `staged` and in `diff`
-[FINDINGS.md §3a]. A key inside a captured response body — where a key of that shape
-actually arrives — would not be caught by this net **in any mode**.
-
-**The distinction the addendum named is now measured, not asserted — and restated, because
-the phrasing it used is not a partition.**
-`machine-specific paths` fires in **4 of 4** cells in **all three modes**, including behind
-a leading `+`, because `[^a-z]` accepts the plus. ⚠ **Corrected 2026-10-15 (verifier round
-1, F3):** the area-F addendum stated the dividing line as a two-way partition — anchored at
-`^` *versus* has an alternative accepting any non-letter — and **1 of the 10** patterns
-satisfies its right-hand side. The other eight are unanchored and carry no such alternative,
-and are live anyway. **The rule is one-directional: a net is dead behind `+` iff every
-alternative is `^`-anchored.** A non-letter alternative is one *sufficient* way to satisfy
-that, not a necessary one — and that is the only correction, because the mechanism is
-unchanged and was independently re-derived rather than read back. All ten patterns are
-re-classified against the one-directional rule in [FINDINGS.md §3b], and the pattern file
-records which is which for **none** of its ten entries.
-
-**Two zero-means-different-things cells** are recorded so a later reader does not merge
-them [FINDINGS.md §3c]: an added line whose **content** starts with `++` renders as `+++…`,
-is indistinguishable from the `+++ b/file` header, and is **dropped whole** by the
-`^+++` filter — no pattern ever sees it. And the loop's only per-pattern carve-out
-(`:123-124`) is currently **not load-bearing**: the documented machine-path example reads
-**0** with the carve-out and **0** without, and **0** either way across the real `--all`
-text at `ab28f58` (206 files, 43,687 non-empty lines).
-
-**Blocker:** the maintenance decision the area already names — strip the `+`, or record
-per pattern whether it survives one, or de-anchor the one anchored net. **Not attempted
-here**, for the `docs/09` §4 reason above.
-
-**Closes when:** that decision is taken and recorded, **and** the committed control set
-(`findings-log/2026-10-15-gate-scrub-diffmode/`) is re-run against it — the harness exits
-non-zero if the gate's blocks move, and its mutation test fails if the measurement stops
-responding to the thing it measures.
-
-**Assumptions (INFERRED):** that `research-gate.yml:43-44` — bare
-`./scripts/research-gate.sh`, i.e. diff mode — is the mode a pull request actually gets.
-It is the ordinary case, but `research-gate.sh:76-82` **fails closed into `--all`** when
-`origin/main` is unresolvable, and this pass observed no CI run. The verdict table is
-therefore stated **per mode** and is not generalised.
-
-> **Update, same day, after the branch was pushed.** The one CI run this PR triggered —
-> `pull_request`, head `research/D-scrub-diffmode-control`, SHA `33895ee` — printed
-> `--- leak scan (mode: diff) ---` as its own mode line and concluded `GATE PASS`
-> [source: findings-log/2026-10-15-gate-scrub-diffmode/FINDINGS.md §4]. So for **one**
-> same-repository pull request the mode is **OBSERVED**, not inferred, and the `diff`
-> column above is the column that PR was actually checked by. The remaining
-> INFERRED part narrows to the `push to main` event and to a **fork** pull request, and
-> successor 1 below is re-scoped to exactly those.
-
-#### Successor to the area-D addendum — 1: which mode do the *other* two events get?
-
-**Derived from what this pass could not establish.** Every verdict above is per-mode. The
-`pull_request` case is now **observed once** (`FINDINGS.md` §4), which retires half of this
-row: what is left is the event CI takes when the diff is gone, and the checkout shape that
-makes the gate change mode without saying so.
-
-**Blocker:** none — zero requests. The gate prints its own mode at `:73`, and
-`research-gate.yml` keeps logs.
-
-**Closes when:** the `--- leak scan (mode: …) ---` line has been read from a real
-`research-gate` run of **each** remaining shape — **`push` to `main`** (which `:47` routes
-to `--all`), and a **fork** pull request or any checkout where `origin/main` does not
-resolve, which is where `:76-82`'s fail-closed fallback decides the mode on its own. **A
-fork PR may not be constructible without an outside contributor's consent, and if so that
-counts as the answer with the reason stated.** Any other mode observed counts equally.
-
-**Assumptions (INFERRED):** that `actions/checkout@v4` with `fetch-depth: 0`
-(`research-gate.yml:15-17`) leaves `origin/main` resolvable for same-repo pull requests.
-⚠ **Corrected 2026-10-15 (verifier round 2) — two axes, and only one of them moved.**
-This row said "supported by one observation … which is one source". Both halves were right
-and the *observation* half then went stale: a second run (`38766246282`, head `d86a21b`,
-`GATE PASS`) has since printed the same `--- leak scan (mode: diff) ---` line, so **two
-runs are observed (`38762357329`, `38766246282`) from one source — this repository's own
-CI**. `AGENTS.md` §2.1's **independence count is unchanged at 1**: two runs of the same
-workflow file, on the same event type, in this repository, are two samples of one source
-(`docs/03` §3a.4), so *independently* is still unavailable. The count that was wrong was
-the observation count, and saying "once" about it was `AGENTS.md` §6 item 1 — a sentence no
-reader could point at. **The INFERRED boundaries are untouched by the second run:** the
-`push to main` event, a fork PR, and any checkout where `origin/main` does not resolve.
-Not load-bearing: the verdict does not depend on it.
-
-#### Successor to the area-D addendum — 2: a per-pattern liveness column, and the fact that no control set can be committed
-
-**Derived from the control set this pass committed.** Two facts fell out of building it: one
-is new to the page, the other restates the addendum above.
-
-⚠ **Partly a restatement, and said so.** The **close condition** below is not new *in shape*
-— the addendum's F3 already asks for the same thing: annotate each pattern's `+`-liveness
-**and** ship a control that proves the answer. It differs in strength: F3 asks for a control
-for **each of the ten**, this successor for **one in ten** (a sample), and it adds the escape
-hatch that fact 1 forces — the control must be assembled at run time, because a committed
-instance would make the gate fire on itself. Of the two facts below, **only the first is new
-to the page** — that no control set can be committed at all; the second (that the `^+++`
-filter is positional) is **carried forward** from **this pass's own addendum above**, not
-from F3: it is new to `main`, and it is only *not new* to a reader who has just read this
-page. Restated here only to keep this successor self-contained. A maintainer reading only
-`main` has seen the close condition's **shape** (F3) and neither fact; one reading this page
-has seen all of it.
-
-1. **All ten nets are self-referential**, so no control set can live in the repo as a
-   fixture: an instance that matches pattern P is by construction text that P matches, and
-   committing one makes the gate fire on its own control. The one literal pattern is worse —
-   its only positive instance is the published value itself, which only the file the gate
-   exempts at `:67` may hold. This pass therefore **assembles instances at runtime from
-   fragments** and commits only counts (`cells.tsv`). The generalisable form: *a gate whose
-   nets are self-referential has no testable fixture form, so "add a fixture" is not an
-   available repair for any of them.*
-2. **The `^+++` filter is positional** (`FINDINGS.md` §3c): a line whose content begins with
-   `++` is deleted before any pattern sees it, and a scan that reports only counts cannot
-   distinguish that from a pattern that did not match.
-
-**Blocker:** none — zero requests, all local.
-
-**Closes when:** `scripts/scrub-patterns.txt` carries a **per-pattern column** stating
-whether the net survives a leading `+`, and one in ten patterns ships a committed control
-that runs **without** writing an instance into a scanned file — e.g. instances derived from
-the exempt pattern file at run time, which is what this pass does and which works. **A
-negative counts**: if the maintainer judged per-pattern annotation unnecessary because
-`:108` is simply fixed, this successor is moot and should be closed with the reason.
-⚠ **The column must state the one-directional rule, not the two-way one this pass first
-published.** A column whose test is *"anchored at `^` versus has an alternative accepting
-any non-letter"* leaves **8 of 10** entries unclassified (verifier round 1, F3): the test
-is **dead behind `+` iff every alternative is `^`-anchored**
-[`FINDINGS.md` §3b], which classifies **10 of 10** with **0** disagreements. **Also here:
-the `docs/09` §4 `.txt` extension-blindness row (`docs/09:206`) has counts measured at
-`cd626d6` that are now stale, and it is annotated in place rather than re-derived** — its
-own counting rule is `git ls-files '*.txt'` against `git ls-files '*.md' '*.yml' '*.yaml'
-'*.sh' '*.hurl'` minus the two excluded files, so whoever picks it up has the command
-already written down and this pass does not vouch for `31`, `126` or `1216`.
-
-**Assumptions (INFERRED):** that a per-pattern annotation is cheaper than the alternative
-of stripping the `+`. The opposite is defensible — the area records both repairs, and this
-row does not argue for one.
-
-
-## Tier 2 — cheap, moderate value
-
 ### P (closed 2026-10-13) Recover the request schema from the vendor's own app, statically
 
 Half of `docs/10`'s open questions — the `markers[]` per-entry field names, the
@@ -4023,38 +3292,6 @@ verdict.
 
 ---
 
-### BX. Does the six-capture "no separating header" negative survive a seventh committed `400` capture, and are the five varying headers specific to this response family?
-
-**What is known, labelled and cited.** A 0-request census of the six committed subject heads (BA's two plus BF's four) found **15 distinct header names, 16 header lines per head, 5 varying** — `date`, `via`, `x-amz-cf-id`, `content-security-policy` and `x-amz-cf-pop`, the corrected five-header census inherited from BF — and **0 separating** under a partition rule that requires exactly the two body-digest blocks; both edge and CSP values occur inside both classes [source: findings-log/2026-12-06-area-bu-header-census/FINDINGS.md §3–§4]. BA also committed a **seventh** `care-partner/search` `400` capture on `carelink-support.medtronic.com` (`sup-cps-with.h`/`.b`, body digest `c9481609f74aa447…`), outside the six [source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md §4], plus two non-`400` control heads (a `200` and a `404`) in BF's log [source: findings-log/2026-12-06-area-bf-field-order/FINDINGS.md §2].
-
-**What is missing, and why it matters.** Whether the zero-separating result holds once the seventh subject cell joins the partition, and whether the five varying names track the `400` error family rather than the field order — a header present in a control head but constant across the seven subjects would describe the family, not the flip. A client choosing between the two orders from response bytes is affected either way: a negative narrows the choice to parsing both entries as a set. **A negative counts.**
-
-**Blocker:** none — **0 requests**. Re-read the committed heads and bodies with the same digest-asserted, fail-closed rule; assert the support capture's digest before reading it; no network, no new host, no `POST`.
-
-**Closes when:** the per-head value-tuple partitions of all 15 names are recomputed over seven subject cells and either one equals the two-order-class partition (name the value and both classes), or none does and the result is stated as a seven-capture negative; the two control heads are checked for the same five varying names, with any difference labelled. **A negative closes it.**
-
-**Assumptions (INFERRED):** that BA's support capture is comparable with BA's and BF's four-plus-two despite its separate run; that a seventh cell does not change the definition of the two order classes; and that a header association, even if found, would be association rather than mechanism — no handler was read.
-
-**Non-duplicate:** BU measured exactly six subject heads and closed on that population; BF settled host-order stability, and no `docs/10` §1 row asks the seven-cell question. **Labelled:** the two classes and the six-head census are OBSERVED re-reads; the seventh-cell consequence is unmeasured.
-
----
-
-> **Area BB is CLOSED** (2026-12-05, claim #255) — see the Closed table at the foot of
-> this page and
-> [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md](../../findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md).
-> **NEGATIVE, and the negative is the finding: the result holds on all three hosts.**
-> `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu` all answer
-> `/app` and `/app/` byte-identically, both forms of `/hcp/configuration` with `404` / 0 B / no
-> `Content-Type`, `/` and `//` byte-identically, and only `/hcp` vs `/hcp/` disagree (`200` entry
-> vs `404`) — so AX's `/hcp`-specific result is a property of the **deployment family across four
-> clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu` /
-> `carelinkhp`, `f637c8d0…` on support). **30 of a 30 cap**, GET only, ≥ 2.5 s same-host (kernel-mtime
-> floors `.eu` 2.596 s, support 2.665 s, `carelinkhp` 2.603 s, 0 gaps under 2.5 s; the ledger
-> `t_sent` clock carries 4 short gaps and 3 corrupt negative durations, disclosed in §1a of the log,
-> no cause asserted), 6 of 6 controls first, 0 failures. **Not claimed:** a census of all prefixes,
-> or any mechanism (INFERRED in the log). **Not a disclosure** — an SPA entry document at unmatched
-> paths is ordinary configuration.
-
 ### BG. Does the `/hcp` trailing-slash pair survive on a **deeper** `/hcp/<subtree>` path?
 
 **What is known, labelled and cited.** On each of the four clinic hosts, `/hcp` (bare) answers
@@ -4196,41 +3433,6 @@ mutually-exclusive field vocabularies — DP said "two disjoint vocabularies" an
 which group `plgmLgsState`'s members come from. Also INFERRED: that auto mode will exercise the fired
 states more often; it may exercise them less, since SmartGuard's whole purpose is to prevent the low that
 triggers them.
-
----
-
-### BO. Does any other named client corpus read the nine unread `lastAlarm` members — and do `version` / `pnpId` have a definition anywhere offline?
-
-**What is known (SOURCE-OBSERVED, [source: findings-log/2026-12-05-bm-lastalarm-client-reads/FINDINGS.md
-§3–§5]).** In the two digest-asserted bodies BM read, the client reads **5 of the 14** wire members
-(`code`, `datetime`, `type`, `flash`, `kind`) and shows no read of **9**: `instanceId`, `messageId`, `sg`
-(as an alarm member), `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`,
-`alertSilenced`, `version`. Seven of the nine are **0 raw hits in both bodies**; `version` is 0 in the
-chunk and `sg`'s hits all belong to `lastSG`/`sgs`/`sgBelowLimit`/`msgType`. `pnpId` and `version` have
-no client-side definition in either body, so BM left both explicitly uninterpreted. Both bodies are
-one lazy chunk plus the eager patient main bundle — **not** the whole shipped client.
-
-**What is missing.** The 211 patient lazy chunks, the 225 clinic chunks and the two portal builds are
-named corpora on this page with recorded digests, but none was swept for these nine names. If any of
-them reads `relativeOffset`, `pnpId`, `referenceGUID` or `messageId`, BM's "not read" is a two-body
-observation rather than a client-wide fact. Likewise, a definition of `version: 1` or `pnpId: "1.3"` in
-another artefact would settle what BM had to leave open.
-
-**Blocker:** no token and no network are needed, but the corpora's **bodies are not tracked by git** — only
-their digests are recorded in the closed rows (AU, AV). A verifier needs digest-asserted local copies of
-those named corpora before any offline grep; without them the question is unanswerable, not answered no.
-
-**Closes when:** each of the nine fields carries a `read` / `not read` row per named corpus, with
-`file:line` for every read and an asserted digest for the body it came from. **A negative counts** —
-zero reads for all nine across every named corpus closes it as firmly as a positive. Separately, record
-either a `file:line` definition of `version: 1` / `pnpId: "1.3"` or an explicit "no definition in any
-named corpus, both uninterpreted" negative.
-
-**Assumptions (INFERRED):** that zero textual hits mean no read — a computed property access
-(`O[<dynamic>]`) would evade the grep, though BM measured 0 such accesses in the chunk; that a digest
-match establishes which bytes were read but not where the local cache obtained them; and that these
-bodies belong to the same client generation as the captured `lastAlarm` payload — no version-stability
-check was made.
 
 ---
 
@@ -4376,112 +3578,6 @@ and area AA record only a 100-byte body head and digests for `v11`). No
 
 ---
 
-### BV. Does the 109/99 country-count split in the discovery document track the host or the base?
-
-**What is known (labelled and cited).** At base `v11` on `clcloud.minimed.eu`, the
-three-entry `android/3.6` document reports **109** `supportedCountries` and one
-advertised base `https://clcloud-trials.minimed.com/connect/carepartner/v13`
-(OBSERVED, [source: findings-log/2026-12-06-area-bn-v11-literal/FINDINGS.md §3]).
-The `v13` control bought in that same run also reports **109** (OBSERVED, same
-source §3), so the split is not simply `v11` against `v13`. At base `v11` on
-`clcloud.minimed.com`, area BE recorded a two-entry fallback document with
-**99**, advertised base `…/v2` and neither SSO key (OBSERVED in BE, re-read here
-— one source, [source: findings-log/2026-12-05-be-sso-base-axis/FINDINGS.md §3]).
-BN did not re-request that cell, so no new observation of the 99 exists.
-
-**What is missing, and why it matters.** No pass has assigned the recorded
-discovery cells their host and base from their **own harnesses** and compared
-country counts cell by cell; a filename prefix is not a host authority. If the
-split is host-scoped, a bridge pointed at `.com` sees a different published
-population from one pointed at `.eu` at the same base; if base-scoped, it is a
-property of the document family. Nothing observed here decides between them.
-
-**Blocker:** **0 requests** — an offline census of committed ledgers, gated on a
-reader that resolves each cell's host from the harness that fetched it and
-checks that the passes projected `supportedCountries` the same way (counts from
-different projections are not comparable). Not "more research" and not a token.
-
-**Closes when:** every committed discovery cell carrying a country count is
-listed with host, base, tail, byte count and count, and the census states
-whether any two cells at the same base disagree by host or any two at the same
-host disagree by base. **A negative counts** — no disagreement closes it as
-firmly as finding one.
-
-**Assumptions (INFERRED):** that `n_supported_countries` denotes the same field
-in every harness's projection (the reader must verify this before comparing);
-that a 109-vs-99 difference is a stable property of the served document rather
-than a transient rollout, which two observations on two dates do not establish;
-and that the `.com` 99 cell is the only comparison point, which is a claim about
-the committed corpus, not about the vendor's full estate.
-
-**Non-duplicate:** no `### BV.` heading exists on this page; `docs/10` §1's
-cumulus-version row asks which version returns the data the bridge wants
-(token-gated), not what the country count tracks, and the Closed table's
-`certificates[]` row is a different discriminator.
-
----
-
-> **Area BH is CLOSED** (2026-12-05, claim #262) — see the Closed table at the foot of
-> this page and
-> [findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md](../../findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md).
-> **Split verdict: negative on the resolver, positive on reachability.** Both build digests were
-> asserted before extraction. All **10 export call sites per build** (20 total, from three
-> importing modules per build) were enumerated by byte offset: the `AI` export reads only
-> `SENSOR`/`StandaloneCGM` and returns **null** for all four long keys, but `dZ` flattens
-> `Object.entries(I.PUMP)` and `checkDeviceModel` reads the static table through
-> `97298.Zc → 42205.Zc → 68462.Z`, returning the label **`Pump`** for each. `dZ`→`Mk` yields
-> `MiniMed™ 780G` if the runtime config table carries the rows (INFERRED). **0 of a 0 cap** —
-> no GET, no OPTIONS, no network; `results.jsonl` empty because no request was sent. Controls:
-> `MMT-5100JC1` → `Synergy Sensor` through `AI`, fabricated `MMT-9999XZZ` → null on both readers.
-> The area's own "three call sites" premise was the three *importing modules*, not three
-> invocations; no lazy chunk was read. The question as it stood before the run is preserved in
-> issue #262; what the run changed is the successor below.
-
----
-
-### BP. Does any committed patient lazy chunk name the four long `PUMP` keys, or is `"Pump"` the only label the shipped clients can produce?
-
-**What is known, labelled and cited.** Area BH enumerated every export call site of module `1287`
-in both digest-asserted builds and found **10 per build**: `AI` never consults `PUMP` (all four
-keys → null), while `dZ` flattens `I.PUMP` and `checkDeviceModel` iterates all sections of the
-static table, returning `83562.B.PUMP === "Pump"` for each of `MMT-1884XCU`, `MMT-1885XCE`,
-`MMT-1886XCE`, `MMT-1886XCF` (OBSERVED,
-[source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md] §3–§6). The `dZ`→`Mk` path
-would yield the product name `MiniMed™ 780G` if `configState.deviceModelMapping` carries those
-rows — INFERRED, because that value is populated from an authenticated profile this pass did not
-read. Area AU fetched **211 chunks under a 225 cap** on `carelink.minimed.eu` and swept them for
-`7896`, finding no SKU-tail code and one zxcvbn false-hit class — it did **not** sweep for these
-`MMT-` keys ([source: findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md] §5).
-
-**What is missing, and why it matters.** Whether a fourth reader in the chunk corpus names these
-four keys with the *product* name rather than the section label. This is the last place a
-display name could live without a token: the eager builds are fully enumerated, and the runtime
-config half is unobservable at 0 requests.
-
-**Blocker:** nothing external for the offline half — the two bodies and area AU's chunk corpus are
-already on disk with committed digests. What stops it is that BH read **no** lazy chunk and AU
-swept a different token; a bounded census for the four literal keys, with digest assertions and
-the `7896` false-hit class separated by form, has never been run.
-
-**Closes when:** every chunk body with a committed digest is enumerated for the four keys by byte
-offset and either a reader that names one is quoted with its code, or **0 quoted-pair hits / 0
-readers across the whole corpus** is reported. **A negative counts** — "`"Pump"` is the only label
-the shipped clients produce" is a complete answer. Keep raw substring hits labelled separately:
-`78963`/`78965` once counted as codes were zxcvbn dictionary entries in module `14520`
-([source: findings-log/2026-11-11-area-av-portal-device-table/FINDINGS.md] §3).
-
-**Assumptions (INFERRED):** that area AU's 211 bodies are the complete lazy set for this question —
-the clinic build loads its own runtime, so a patient-plane chunk may never be reachable there; that
-a literal hit is a reader rather than dictionary noise, which is why the close condition requires
-the form to be separated; and that no authenticated configuration supplies a name the bundles
-cannot (unobserved at 0 requests).
-
-**Non-duplicate:** area BJ asks whether chunk `7187`'s `mapDeviceModelName` copy has a router edge
-and how `shortName` falls back; it does not census the four `MMT-` PUMP keys, and BH did not read
-any chunk. Neither `docs/10` §1 nor the Closed table carries this token set.
-
----
-
 ### BI (closed 2026-12-05) Does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix?
 
 > **Area BI is CLOSED** (2026-12-05, claim #263) — see the Closed table at the foot of this page
@@ -4524,47 +3620,6 @@ field" retires the hazard.
 **Assumptions (INFERRED):** that the split's *display* is the only thing at stake, i.e. that no other
 client path maps these codes; and that area AI's family-map row (which publishes the 13-character
 form on the patient side) is evidence about the *patient* plane, not the clinic one this table serves.
-
----
-
-### BZ. Does any committed capture or shipped client path supply a comma-bearing `sensorModel` value, with or without whitespace around the comma?
-
-**What is known (OBSERVED, [source: findings-log/2026-12-06-area-bq-comma-trimming/FINDINGS.md §2–§4]).**
-Both digest-asserted builds pass `sensorModel.split(",")` into module `1287`'s resolver with
-**no per-item `.trim()`**, and a simulated comma-plus-space value drops one of two codes to
-*null* while a clean comma drops none. The payload half is still unobserved: BQ explicitly
-claimed no wire value, no render and no runtime config. Area BI had already closed the call
-site's *provenance* ([source: findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md §3]), so what
-remains is the **population of committed values**, not the call expression.
-
-**What is missing, and why it matters.** No pass has separated the literal `split(",")` in
-client source from an actual comma-bearing field value in a captured payload. If no committed
-artefact ever carries one, BQ's drop is a client-side conditional rather than a measured
-display risk; if one does, the whitespace form decides whether a code is silently lost. This is
-the difference between "the resolver would drop a code" (simulated) and "a client was handed a
-value it would drop" (unobserved).
-
-**Blocker:** **0 requests** — an offline census of committed captures, ledgers and client
-artefacts, gated on a reader that resolves each value to its artefact and digest and keeps wire
-field values distinct from source-code literals. Not a token and not "more research".
-
-**Closes when:** every committed `sensorModel` value is listed with its artefact, `file:line`
-or ledger row and digest, and the census states how many contain a comma and how many of those
-carry whitespace on either side. **A negative counts** — zero comma-bearing values in the
-measured corpus retires the display hazard for that corpus, without generalising to uncommitted
-payloads.
-
-**Assumptions (INFERRED):** that committed captures are representative of the values a client
-receives (they are a sample, not the estate); that a captured field was recorded verbatim rather
-than normalised by an earlier harness, which the reader must check before counting it; and that
-a `split(",")` literal in client source is evidence of a code path, not of a payload.
-
-**Non-duplicate:** BI closed the argument's provenance and stopped at `.split(",")`; BQ closed
-the resolver's item handling and the conditional drop; BJ covers lazy-chunk reachability of a
-different `mapDeviceModelName`. No `### BZ.` heading exists on this page, and neither `docs/10`
-§1 nor the Closed table names a census of captured `sensorModel` values.
-
----
 
 ---
 
@@ -4879,6 +3934,161 @@ negative; CI asks for an independent delivery total; this asks what the ceiling
 is a function of.
 
 
+
+### CN. Do any of the non-INSTINCT entries in the committed `model-mapping/{US,GB,DE}` documents lack `features.dataCalendar` — and would the chunk's `shortName` or raw-code branch fire on them?
+
+**What is known, labelled and cited.** The chunk `7187` `mapDeviceModelName` chain is
+`features.dataCalendar` → `shortName` → raw code, and the eager copy's is
+`features.dataCalendar` → `null`
+[source: findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md §5;
+source: findings-log/2026-12-05-area-bj-router-reachability/FINDINGS.md §4–6]. On the **124
+committed INSTINCT rows**, area BR measured **120** taking `dataCalendar` (label `MiniMed
+Go`), **4** taking `shortName` (all `MMT-5420`, label `Instinct™ Sensor`, where the eager
+copy returns `null`), **0** falling through to the raw code, and **120** both-set rows whose
+values differ but still do not split the implementations
+[source: findings-log/2026-12-15-area-br-device-model-branches/FINDINGS.md]. Those 124
+rows are an **INSTINCT-filtered extract**: AM's `extract.py` emits a row only when
+`family == "INSTINCT"` or `"nstinct"` is in the name
+[source: findings-log/2026-11-11-area-am-instinct-name-hunt/FINDINGS.md §Reproducing]. The
+two distinct committed documents carry **194 entries each** across five categories
+(`StandaloneCGM` 19, `InsulinDelivery` 14, `METER` 29, `SENSOR` 59, `PUMP` 73) — **31 of
+194 entries per body are in the TSV and 163 per body were never extracted**
+[source: findings-log/2026-11-11-area-am-instinct-name-hunt/FINDINGS.md §The four documents].
+The chunk's function iterates `Object.values(this.deviceModelConfig)` with an
+`a.hasOwnProperty(t)` test and no category filter
+[source: findings-log/2026-11-11-area-au-lazy-chunk-sweep/FINDINGS.md §5], so a row in any
+category can reach either fallback.
+
+**What is missing, and why it matters.** Whether any of the **163 unextracted entries per
+body** has `features.dataCalendar` absent and `shortName` present — which would extend the
+`shortName` class beyond `MMT-5420` — or has neither field, which would exercise the
+raw-code fall-through that is 0 of 124 in the INSTINCT subset. A report segment's
+`deviceModel` could be a `PUMP`, `METER`, `StandaloneCGM` or `InsulinDelivery` code, not
+only an INSTINCT sensor code, and the branch determines whether the chunk renders
+`dataCalendar`, falls back to `shortName`, or prints the raw code.
+
+**Blocker:** the full documents are not on disk. AM's bodies are not committed (only the
+INSTINCT-filtered TSV and the scripts are); the two distinct documents can be re-fetched
+unauthenticated: `GET /patient/configuration/system/model-mapping/US` and `…/GB` (`GB` and
+`DE` are byte-identical, and `US` is byte-identical on `.com` and `.eu`). **2 requests**, cap
+2, ≥2 s between requests to the same host, no token.
+
+**Closes when:** a per-category count over **all 194 entries of both distinct documents**
+(`US`, and `GB`/`DE`) gives rows taking `dataCalendar`, rows taking `shortName`, rows
+falling through to the raw code, and the code list of any `shortName` or raw-code row,
+stating whether anything outside `MMT-5420` reaches a fallback. **A negative counts**:
+"apart from `MMT-5420`, every entry in both documents has a non-empty
+`features.dataCalendar`" closes it, as does "no entry outside the INSTINCT filter lacks
+`dataCalendar`".
+
+**Assumptions (INFERRED):** (1) that a blank TSV cell means the JSON field is absent or
+empty — AM's `extract.py` uses `.get("dataCalendar", "")` / `.get("shortName", "")`, which
+collapse absent and `""`; (2) that a report segment's `deviceModel` can be a non-INSTINCT
+code — no live segment has been observed by BJ or BR; (3) that the chunk's
+`deviceModelConfig` is the whole mapping document (AU §5 binds it to
+`this.userService.deviceModelMapping`).
+
+**Non-duplicate:** `docs/10` §1 has no model-mapping row; the Closed table has no such
+question (AU closed the chunk sweep and route existence, BJ closed reachability and gating,
+BH closed the PUMP long-key resolver — a different function on the device-table dict —
+and BR closed only the 124-row INSTINCT census); no open `docs/11` heading covers the
+163-per-body unextracted remainder. This question is derived from BR's own scope limit.
+
+### CO. Does the `carelink-support.medtronic.com` response envelope differ from `.com`/`.eu` at the header-vocabulary level across every status — and does any header name identify the host rather than the status?
+
+**What is known, labelled and cited.** In the 30 response heads committed by BA and BF, the header vocabulary splits cleanly by host: every `carelink-support.medtronic.com` head (8 of 8, covering `200`, `400`, `401`, `404` and `412`, on `/hcp/patients/care-partner/search`, `/hcp/patients/otc-linking/allowed` and `/hcp/configuration/public/pow.crm.settings`) carries `access-control-allow-headers: X-System-ID`, omits `content-security-policy`, `x-content-type-options` and `strict-transport-security`, and carries `x-amz-cf-pop: LHR61-P7`; every `.com` head (10) and `.eu` head (12) carries the long `X-System-ID, Content-Type, authorization` value plus CSP, XCTO and HSTS, with `LHR86-P3` on `.com` and `LHR3-P4` on `.eu` (OBSERVED, re-read in area BX from BA's and BF's committed head files). The support `400` whose body is byte-identical to BA-com's `c9481609…` still carries the short shape [source: findings-log/2026-12-05-area-ba-patients-host-portability/headers/sup-cps-with.h], [source: findings-log/2026-12-05-area-ba-patients-host-portability/headers/sup-cps-with.b], so the shape does not track the order class. In BX's seven-cell partition no name separated the order classes; CSP and `x-amz-cf-pop` were host-constant across all 30 heads, and the two non-`400` `.com` controls carried the same five varying names as the `400` heads [source: findings-log/2026-12-15-area-bx-header-control/FINDINGS.md §3–§5].
+
+**What is missing, and why it matters.** All 30 heads come from two runs on `2026-12-05`/`2026-12-06`, two `.com` hosts and one support host; the support sample is 8 cells from one session, and `carelinkhp.minimed.eu` has no committed head in these logs. Whether the short support shape is a host deployment property, a path or edge property, or a session artefact is unmeasured — as is whether a non-`.com` `200`/`404` control head shows the same vocabulary. That decides whether a client can use CSP, `access-control-allow-headers` or `x-amz-cf-pop` as a host fingerprint, and whether the missing CSP/XCTO/HSTS on support is a browser-visible difference in behaviour (headers only show presence, not enforcement). **A negative counts** — if every committed head across hosts shares one vocabulary, the split is not host-level and the earlier reading is refuted.
+
+**Blocker:** none for the committed-heads half — **0 requests**; census every committed head under `findings-log/` with the same digest-asserted rule. A cell on the fourth clinic host (`carelinkhp.minimed.eu`) or a fresh support capture is **a request budget, not a token** (bounded GET cells, ≥2 s spacing, controls first).
+
+**Closes when:** every committed head under `findings-log/` is classified by host, status and path for the four names (`access-control-allow-headers`, `content-security-policy`, `x-content-type-options`, `strict-transport-security`) and `x-amz-cf-pop`, with digests asserted first; the result either states the per-host shape table with counts and statuses (and any cell that breaks the host rule), or states that no host-level difference exists. **A negative counts.** If any name is tested for separating host from status, the two-block partition rule of areas BU/BX is used and the outcome named either way.
+
+**Assumptions (INFERRED):** that BA's eight support heads (one session, `2026-12-05T22:27:42–22:28:02Z`) are representative of the support host rather than a single-session edge state; that `carelinkhp.minimed.eu` shares the clinic build's envelope (no committed head in these logs shows it); that the vocabulary tracks deployment rather than route, since BA's support cells span two routes and one config key but not every route; and that a header difference is association, not mechanism — no edge or application configuration was read.
+
+**Non-duplicate:** BU measured header *values* against the two order classes in six captures; BX added the seventh capture and the two `400`-vs-control comparison, closing on order separation. Neither asks the host-envelope question, no `docs/10` §1 row names it, and the Closed table has no row on support-host header vocabulary. **Derived:** the split was only visible once the seventh (support) head was parsed against the 30-head corpus.
+
+### CP. At base `v11` on `clcloud.minimed.com`, does any tail return the 109-country three-entry document, or is the whole `v11` base pinned to the 99-country legacy class?
+
+
+**What is known (labelled and cited).** The committed census in area BV has **69** count-bearing discovery cell records from 6 passes; at `(host=clcloud.minimed.com, base=v11)` only two tails are recorded, both returning the two-entry legacy document with **99** countries and **18105 B**: `android/3.6` (OBSERVED, [source: findings-log/2026-12-05-be-sso-base-axis/results.jsonl] seq 5; re-read at [source: findings-log/2026-10-17-area-aa-appversion-axis/structure.txt] seq 2 and [source: findings-log/2026-11-10-area-ae-appversion-tail/results.jsonl] seq 2) and `android/3.9` (OBSERVED, [source: findings-log/2026-12-05-be-sso-base-axis/results.jsonl] seq 6). On the same host at base `v13`, tails `3.5`, `3.6`, `3.7` and `3.8` return the three-entry **109**-country document (20256 B) while `3.9` returns the legacy **99** (OBSERVED, [source: findings-log/2026-11-11-area-ao-adr-pin-guard/results.jsonl] seq 3–6; [source: findings-log/2026-11-10-area-ah-discovery-4x/results.jsonl] seq 1; [source: findings-log/2026-10-17-area-aa-appversion-axis/structure.txt] seq 3–4). On `clcloud.minimed.eu` at `v11`, tail `3.6` instead returns the three-entry **109**-country document, 20345 B (OBSERVED, [source: findings-log/2026-12-06-area-bn-v11-literal/results.jsonl] seq 3). The BV census therefore leaves the `.com` `v11` row of the `(host, base, tail)` table only sampled at its two ends.
+
+**What is missing, and why it matters.** Whether the `.com` `v11` legacy response is a host-scoped fallback for the whole base (every tail → 99/18105), or whether `.com` `v11` has its own tail table that could return the 109-country current document at `3.5`, `3.7` or `3.8`. That decides whether the 109/99 split at `v11` is a simple host difference (`.com` always legacy) or a host-specific version table — the distinction a bridge pinned to a base needs to know. No committed cell exists at `.com v11` for any tail other than `3.6` and `3.9`.
+
+**Blocker:** **three absent cells** — `GET /connect/carepartner/v11/discover/android/{3.5,3.7,3.8}` on `clcloud.minimed.com`, unauthenticated GET only, ≥2.5 s apart, no token/cookie. This is a bounded 3-request sweep (4 if the already recorded `3.9` control is re-bought); no cell exists because the pass's ledger covers only `3.6` and `3.9` at this base, not because of a token.
+
+**Closes when:** all three tails answer `200` with count **99** and 18105 B — a **negative** (the whole `.com v11` base is pinned to the legacy class) — **or** any tail returns the three-entry **109** / 20256-class document, naming its exact tail, byte count and digest. A negative counts. Count is `len(supportedCountries)`; assert the positive control `.com v13/3.6` → 109/20256 and the negative control `.com v11/3.9` → 99/18105 before reading the three cells, and do not use the `200` status as an oracle (legacy and current both answer `200`).
+
+**Assumptions (INFERRED):** that the `.com v11` cells are still served as they were on 2026-12-05 and that the selected document is a function of `(host, base, tail)` with no fourth input; that `3.5`/`3.7`/`3.8` are the right probes because they are the tails that select the 109-class on `.com v13`; and that count alone (not the country-list membership) is the question this successor answers — the 99-vs-76 legacy host difference and any list difference remain unmeasured without a body projection.
+
+### CQ. Does an authenticated patient payload carry a `sensorModel` value at all — and if so, is it comma-bearing, and with what whitespace form?
+
+
+**What is known (OBSERVED, [source: findings-log/2026-12-15-area-bz-sensormodel-comma/FINDINGS.md §2–§3]).** The committed corpus contains **no recorded `sensorModel` value**: `sensorModel` occurs on 82 lines in 16 tracked files, all field-name, source-code, offset, prose or simulation mentions, with **0** occurrences in committed captures or ledgers. BQ proved the shipped resolver drops a code for a comma-plus-space value and drops none for a clean comma ([source: findings-log/2026-12-06-area-bq-comma-trimming/FINDINGS.md §4]); BI proved the call site passes the wire field untruncated into `split(",")` ([source: findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md §3]). The empty-account pass recorded the field as absent there ([source: findings-log/2026-11-11-authenticated-account-empty/FINDINGS.md:77]). What remains untested is the payload half only.
+
+**What is missing, and why it matters.** BZ closed the committed-corpus negative; whether a real patient record's `sensorModel` carries a single clean code, a comma-separated list, or a space-padded list decides whether BQ's resolver hazard is ever exercised. If the field is always a single code or a clean comma, the drop is a conditional with no observed trigger; if a space-padded list occurs, a code is silently lost from the displayed name. The committed corpus cannot answer this because no capture contains the field.
+
+**Blocker:** an **authenticated patient payload** containing the `sensorModel` field — owner-supplied as a redacted capture (field value only, no identifiers/tokens) or a single authorised capture by the owner on their own account. No request from this repository; a token-gated live probe is not required if the owner supplies the redacted field value.
+
+**Closes when:** one authenticated patient payload's `sensorModel` value is recorded (redacted to the field value) with its provenance, and the pass states: the exact value form; whether it contains a comma; if so, whether whitespace sits before or after the comma (leading / trailing / both / none); and whether BQ's `split(",")` resolver would drop a code from it. **A negative counts** — a single clean value with no comma (or absence of the field) settles the payload form for that account, without generalising to the estate.
+
+**Assumptions (INFERRED):** that one account's authenticated payload is representative of at least the field's possible forms; that an owner-supplied redacted value is verbatim rather than normalised; and that the clinic/patient field carries the same comma-delimited convention implied by `split(",")` — the convention itself is inferred from client code, not observed in a payload.
+
+**Non-duplicate:** BZ is the offline committed-corpus census (closed negative); BQ closed resolver item handling; BI closed call-site provenance; BI/BQ both explicitly recorded the payload value as unobserved. No `### CQ.` heading or `docs/10` §1 row asks for the authenticated payload's `sensorModel` form.
+
+### CR. Does the 225-chunk clinic lazy corpus name the four long `PUMP` keys — and does the clinic build carry a fourth reader the patient corpus lacks?
+
+
+**What is known (OBSERVED, [source: findings-log/2026-12-15-area-bp-pump-keys-chunks/FINDINGS.md §2–§4]).** The 211 patient lazy chunks contain **0** occurrences of `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE` and `MMT-1886XCF`, and **0** `MiniMed`/`780G` literals; all 211 bodies were digest- and length-asserted against area AU's committed census before counting, with a positive control (`AUTO_BASAL_DELIVERY`, 2 hits) and two negative controls (`MMT-1884XCX`, `MMT-9999XZZ`, both 0). Area BH had already enumerated the two eager builds: `checkDeviceModel` returns the section label `"Pump"` for each of the four keys without config, while `dZ`→`Mk` would return `MiniMed™ 780G` only if `configState.deviceModelMapping` carries the rows (INFERRED) ([source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md §3–§6]). The clinic side is unmeasured by BP: its **225** bodies are present locally and match the 225 committed rows of area K by SHA-256 and byte length, but BP swept only the patient corpus, as the area names.
+
+**What is missing, and why it matters.** The patient bundle is the only plane the BP question quoted; the clinic portal loads its own runtime (with a larger chunk denominator and a different device table, area BJ/BR), so a product-name table for the four keys could exist only in the clinic chunks or in a clinic reader that the patient build lacks. BP's close condition is met for the patient corpus; whether the "no reader anywhere in the shipped chunk corpora" statement holds on the clinic plane is untested, and it is the last offline half of the label question.
+
+**Blocker:** nothing external — the 225 clinic bodies are on disk with committed digests (`findings-log/2026-10-13-area-k-clinic-denominator/results.jsonl`); the only blocker is that no pass has asserted those digests and swept the four keys (plus `MiniMed`/`780G` and the `7896` class) by byte offset. **0 requests**; no network needed.
+
+**Closes when:** the 225 clinic chunk bodies are each asserted against their committed SHA-256 and byte length and enumerated for the four keys by byte offset, with the same positive/negative controls as BP, and the report is either a reader quoted with its code, or **0 quoted-pair hits / 0 readers across the clinic corpus**. **A negative counts** — "no chunk in either plane names the four keys" completes the corpus-side negative. If a clinic hit is found, quote its module and byte offset and state whether it is a name table or dictionary noise (the `7896` class must stay separated).
+
+**Assumptions (INFERRED):** that area K's 225 rows are the complete clinic lazy set as emitted by `f.u` on `carelinkhp.minimed.eu`; that the clinic bodies on disk are the vendor's unmodified bytes (they are digest-asserted, but not committed — only digests are); and that a literal hit is a reader rather than a dictionary/asset string, which is why the form must be checked. The authenticated half — whether `configState.deviceModelMapping` actually carries the four rows and renders `MiniMed™ 780G` — remains unobserved at 0 requests and is **not** this successor.
+
+**Non-duplicate:** BP is closed on the patient chunks only and explicitly records the clinic bodies as present but unswept ([source: findings-log/2026-12-15-area-bp-pump-keys-chunks/FINDINGS.md §1, §7]); BH is the eager-build enumeration, not a chunk census; BR/BJ concern device-model rows and router reachability, not the four `MMT-1884…1886` PUMP keys; no `### CR.` heading or `docs/10` §1 row asks for the clinic-chunk sweep of these four keys.
+
+### CS. Do the third-party consumers that declare the nine unread `lastAlarm` members read them — and does any of them give `version` / `pnpId` a meaning the vendor corpora do not?
+
+**What is known (SOURCE-OBSERVED, [source: findings-log/2026-12-15-area-bo-lastalarm-members/FINDINGS.md §§3, 5–6]).**
+Across the 211 patient lazy chunks, 225 clinic chunks and two portal builds, no body
+outside patient chunk `6746` names `lastAlarm`; six of the nine unread members are
+0 raw hits in all 438 bodies, and the hits for `messageId`, `sg` and `version` are
+all false-hit classes (Worker RPC, `lastSG`/`sgs`/locale/report keys, and library
+versions/`conversion` substrings). `pnpId` is 0 in all 438 bodies and `version` is 0
+in `6746`, so both remain uninterpreted. Two untracked consumer-side working trees
+do declare some of the nine: carelink-bridge's `CareLinkAlarm` declares
+`version: number` and optional `messageId`, `referenceGUID`, `instanceId`, `sg`,
+`pumpDeliverySuspendState`, `alertSilenced`, and its
+`CareLinkMedicalDeviceInformation` declares `pnpId?: string`; its
+`src/last-alarm.ts:428–434` reads `referenceGUID` then `instanceId` for a
+`notificationHistory` match. xDrip's `Notification.java:14–18` declares `instanceId`,
+`messageId`, `pumpDeliverySuspendState`, `pnpId` and `relativeOffset`. These are
+consumer data models, not vendor definitions, and none is at a named commit inside
+this repository.
+
+**What is missing.** Whether those declarations are *reads* of the wire members or
+only type-level mirroring, and whether any third-party consumer assigns `pnpId` or
+`lastAlarm.version` a semantics or default. BO settled the vendor corpora only; the
+consumer side is the remaining offline place where a meaning could exist.
+
+**Blocker:** a digest-asserted copy of each consumer source at a named commit (the
+carelink-bridge and xDrip checkouts are local working trees; a verifier needs their
+commit ids, which BO did not record).
+
+**Closes when:** each of the nine names carries a read / not-read row per named
+third-party consumer with `file:line` and an asserted digest, plus either a
+`file:line` definition of `version` / `pnpId` semantics or an explicit "no definition
+in any named consumer" negative. **A negative counts.**
+
+**Assumptions (INFERRED):** that a textual declaration without an access is not a
+read; that these consumer copies correspond to the vendor client generation BO
+swept — no version-stability check was made; and that an untracked consumer working
+tree is evidence about that consumer only, not about Medtronic's wire.
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
@@ -4976,6 +4186,12 @@ being superseded — never silently. Letters are not reused.
 | AH — do the `android/4.x` discovery cells still serve cumulus v2, and is the Instinct track still reachable? | 2026-11-10 | **Closed: the OBSERVATION holds and the READING does not — and the control, not the candidates, is what decides it.** **The fallback finding comes first because it inverts the question.** The certainly-absent control `android/zz-absent-8713` and a tail above every string this axis has ever served (`99.99`, against a recorded maximum of `12.0`) both answered **`200`** and returned **the same document as all four 4.x cells** — after the echoed tail is replaced with a fixed marker, all six bodies are `cmp`-identical per host (18 104 B on `.com`, 16 368 B on `-trials`, **zero byte delta**). So **`baseUrlCumulus` `/connect/carepartner/v2` is the DEFAULT document, not a version selection**, and *"the 4.x cells return cumulus v2"* carries no more information than *"4.x is not in the table"*. **Only two tails were keyed: `3.4` → cumulus `v11`, `CP[]` 3 with **CLINICAL**, `baseUrlPde` `v2`, 109 countries; `3.6` → cumulus `v13`, `CP[]` 3 with CLINICAL, `baseUrlPde` `v3`, 109 countries** — both byte-identical across the two hosts, and `3.6` re-derives area AE's `7ad212402d7f…` exactly (the same one source). The fallback document is host-specific: 99 countries with an EU SSO entry on `.com`, 76 with a US-only entry on `-trials`. **The spike's Instinct INFERENCE is WITHDRAWN, by this pass, dated 2026-11-10** — `findings-log/cumulus-v2-spike.md:16` argued *"the cumulus-v2 shape may be the transport the Instinct-era Cumulus API rides on"* from the 4.x cells' v2 selection, and that step takes a property **every string** has as evidence about **one string**. The spike file is superseded, **not edited** (append-only). The hypothesis is **not refuted**: it now rests on the xDrip #4318 report alone, which is where it should have been recorded. The same reasoning supersedes the 2026-08-05 note that `4.1` "confirms 4.x is a distinct legacy product track" — **4.x is indistinguishable from a tail the server does not know.** **Two `docs/03` claims refuted and corrected in place:** `docs/03:164`'s *"`Auth0SSOConfiguration` key now exists on every version 3.4 → 5.0"* — measured **present on `3.6` only**, absent on `3.4`/`4.0`/`4.1`/`4.2`/`5.0` and on both fabricated tails, by CP-entry key membership rather than substring; and `docs/03:156`'s grouping of `3.4` with the v2 cells, which its own source (`PROBE-FINDINGS:63`, "3.3, 3.4 → v11, 3 regions") always contradicted. Consequence for the ADR 0002 guard: the `??` fallback has nothing to fall back to on those five cells, so the described failure mode cannot run there — the guard's inertness is **unscoped, not known**, and the five unmeasured tails (`3.5`, `3.7`, `3.8`, `3.9`, `3.10`) are carried to **AM**. **16 of a 20 cap**, GET only, `sleep 2.5` inside the per-host `flock`, **≥ 2.5 s between requests to the same host**, controls first per host, **0 failures, 0 retries**; 4 held back and unspent. The cap was never revised: 12 for the sweep + 2 for the `docs/03:164` lower bound + 2 for the fallback confirmation, both addenda recorded in `probe.sh` **before** sending. Measured same-host floor **2.962 s** (`.com`) / **2.986 s** (`-trials`) by kernel body-mtime, **0 gaps under 2.5 s on either host**; the ledger clock reads 2.399 s with **two negative durations** (seq 4, 5 — the known corrupt-`t0` class, **no cause asserted**). **No pin added** — a 4-cell pin costs 4 requests on every PR gate *and* per weekly sweep to guard a value that no client reads, since the fallback document is not a version selection. **One source** — no strength word used (`AGENTS.md` §2.1) | [findings-log/2026-11-10-area-ah-discovery-4x/FINDINGS.md] | #180 |
 | BI — does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix? | 2026-12-05 | **Closed NEGATIVE on the hazard — the argument is the WHOLE wire value, not a truncated prefix.** Both builds re-asserted against AV's pinned digests (`2a7fa8e7…` / 3 397 615 B clinic, `a054555a…` / 3 410 666 B support) before any byte was read; `trace.py` exits 0. Module `1287` sits at byte 53 447 in both, its two `slice(0,8)` fallbacks at 55 805 / 55 902; its one `AI` caller passes `(Qe?.sensorModel ?? "").split(",")` at byte 3 296 604 → 3 296 556 (A) / 3 098 528 → 3 098 480 (B), with `deviceModel.split(",")` as `V`, straight from the patient object. Table source is `configState.deviceModelMapping` (byte 3 290 926 / 3 092 850). Truncation is a fallback *inside* `P` after a whole-key miss, never an argument; a second class `mapDeviceModelName` (def 3 127 967 / 2 929 810) does a whole-key `hasOwnProperty` lookup on wire `deviceModel` with no `slice`. Simulated `P`: `SKU-78960-01` → `Instinct™ Sensor`, `SKU-78954-01` → `Instinct™ Go` (whole), `SKU-7895` / `SKU-7896` / `SKU-78963-01` → *null*, `MMT-5100JC1` → `MMT-5100` via the 8-char fallback — in both builds, so nulls are lookup misses, not harness failures. **No rendered string claimed** (no authenticated render, no captured `sensorModel`); that the wire carries the whole key is INFERRED. ⚠ The claim's "13-character" premise is off by one: the literal is **12 bytes** (`SKU-` + 5 digits + `-01`); 12 > 8 either way. **0 of a 0 cap**, `results.jsonl` empty. Successor minted: **BQ** (comma-split item trimming). | [findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md] | #263 |
 | CJ — Does the 0.025 U grid and glucose coupling reproduce on a second, non-overlapping day? | 2026-12-15 | **PARTIAL REPRODUCIBILITY — grid reproduced, coupling reproduced in sign, ceiling did NOT reproduce.** On a second non-overlapping window (2026-12-14, 23.67 h, 153 `AUTO_BASAL_DELIVERY` markers, two identical fetches 41 s apart): every one of 153 amounts sits on the exact 0.025 U grid (max deviation 5.96e-9 U; 9 distinct values; median 0.2 U; sum 23.8 U), and glucose coupling is again positive (r = **+0.272** vs +0.317 on 2026-12-06; band medians <4.4: n=1 0.6, 4.4–6.1: n=45 1.2, 6.1–8.9: n=82 2.4, ≥8.9: n=25 2.4). **The ceiling did not reproduce:** `maxAutoBasalRate` was **2.4635 U/h** against 2.3859 U/h on 2026-12-06, with the per-marker amount distribution shifted up (median 0.15 → 0.2 U; grid-rate median 1.8 → 2.4 U/h) while the actual-time per-slot rate median stayed flat (1.824 → 1.776 U/h; p90 2.416 → 2.431 U/h). It also does **not** bound the per-slot amount on a ×12 basis: **17 of 153** markers at 0.225 U = **2.70 U/h** exceed 2.4635 U/h by **9.6 %**, so what the field bounds is unresolved (carried to CM). Gaps stay absent-not-zero (110 exact-5-min, 18 5–10, 14 10–20, 8 20–60, 2 >60; max 81.3 min; ~54 % slot coverage). One source (owner's own authenticated fetch series); no strength word used. Successor minted as **CM** (what sets the ceiling, and what it bounds). **0 requests from this repo of a 0 cap** | [findings-log/2026-12-15-area-cj-second-day/FINDINGS.md] | #312 |
+| BR — How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both? | 2026-12-15 | **Census positive on the split class; negative on the fall-through and on a both-set split.** Re-derived offline from the committed `instinct-model-mapping.tsv` (`sha256 aee3ec63…`, 14 526 B, **124** INSTINCT rows = 4 deployment/country groups × 31): **120 rows over 30 codes** take `features.dataCalendar` and both implementations return `MiniMed Go`; **4 rows, all the single code `MMT-5420`** (US/.com, US/.eu, GB, DE — two distinct documents served four ways), take the chunk's `shortName` branch, where the chunk returns `Instinct™ Sensor` and the eager copy returns `null` (caller keeps the raw `deviceModelAlias`); **0 rows** fall through to the raw code. **120 rows have both fields set and all 120 differ in value** (`MiniMed Go` vs `Instinct Sensor`), but because `dataCalendar` is tested first in both implementations those rows still agree — **0 rows have both set with equal values and 0 both-set rows split the implementations** (the question's "which would also split" parenthetical does not hold). **OBSERVED** (direct re-measure of the committed TSV) / **SOURCE-OBSERVED** branch order (AU §5; BJ §6) / **INFERRED** only the live-segment assumption; **0 of a 0 cap**, no network. | [findings-log/2026-12-15-area-br-device-model-branches/FINDINGS.md] | #315 |
+| BX — does the six-capture "no separating header" negative survive a seventh committed `400` capture, and are the five varying headers specific to this response family? | 2026-12-15 | **Closed NEGATIVE at seven captures — the negative is the close, and the five varying names are not `400`-specific.** With BA's seventh subject cell (`sup-cps-with.h` on `carelink-support.medtronic.com`, head sha `75764da5…`, body `c9481609…`, class C) included, the seven-cell order partition is `{BA-eu, BF-com, BF-eu-1}` vs `{BA-com, BA-sup, BF-eu-2, BF-eu-3}`; all nine digests were asserted before any content was parsed. Still **15 distinct header names** across the seven heads, **0 of 15 separating** under the same partition rule (absence counted as a distinct value). The seventh head is a **different host-level vocabulary** — 13 header lines / 12 names, missing `content-security-policy`, `x-content-type-options` and `strict-transport-security`, `access-control-allow-headers: X-System-ID` (not the long value), `x-amz-cf-pop: LHR61-P7` — and all 8 of BA's support heads share it; across all 30 committed BA/BF heads these names are **host-constant** (`.com` / `.eu` / support), so `x-amz-cf-pop` and CSP track host, not order. Eight names vary across the seven cells (the inherited five plus ACAH/XCTO/HSTS through the support absence/shortening). **Controls:** all **five** varying names (`date`, `via`, `x-amz-cf-id`, `content-security-policy`, `x-amz-cf-pop`) are present in both BF non-`400` control heads (`com-c1-pow.h` `200`, `com-c2-absent.h` `404`); the three per-request names vary there too and the other two carry `.com` / `LHR86-P3` values already seen in `400` heads, so **none is specific to the `400` family on `.com`** (both controls are `.com` only). **0 of a 0 cap**, `GET` 0 / `OPTIONS` 0 / `POST` 0, no network, no `results.jsonl` by design, ≥ 2 s spacing rule vacuous at zero requests. **INFERRED:** a header would be association not mechanism; the negative is bounded to these seven captures and an eighth is not excluded; host-vocabulary cause unread. Successor **`<NEXT>`** (support-host header vocabulary across all committed statuses). | [findings-log/2026-12-15-area-bx-header-control/FINDINGS.md] | #316 |
+| BV — does the 109/99 country-count split in the discovery document track the host or the base? | 2026-12-15 | **Closed: NEITHER axis alone — the count tracks the document class, selected jointly by `(host, base, tail)`.** **69** committed count-bearing discovery cell records across **6** pass logs (**55** `results.jsonl` rows + **14** area AA `structure.txt` cells; **54** distinct `(host, base, tail)` triples, 0 re-read disagreements). At `(v11, 3.6)` the split is host-scoped: `.com` **99** (18105 B) vs `.eu` and `-trials` **109** (20345 B). At `(.com, 3.6)` it is base-scoped: `v13` **109** (20256 B) vs `v11` **99** (18105 B). At `.eu` `3.6` both bases are **109**. The legacy 2-entry class itself is host-split: **99** on `.com`/`.eu`, **76** on `-trials`; the current 3-entry class is **109** on all three. Host resolved from each harness's `host`/`url` field (0 mismatches), and every count is verified `len(supportedCountries)` in that pass's committed harness; no prose counts admitted. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no network or token. Successor: **CM**. | [findings-log/2026-12-15-area-bv-country-split/FINDINGS.md] | #317 |
+| BZ — does any committed capture or shipped client path supply a comma-bearing `sensorModel` value, with or without whitespace around the comma? | 2026-12-15 | **Closed NEGATIVE — the committed corpus holds 0 `sensorModel` values, comma-bearing or otherwise.** Digest-asserted census of all **4,748** git-tracked files at `b7fecc9…`: `sensorModel` appears on **82 lines in 16 files**, all Markdown/Python/TSV/log — **0** occurrences in any committed `.json`/`.jsonl`/`.body`/`.b`/`.h` capture or ledger. Wire values/records **0**; comma-bearing values **0**; leading-space **0**, trailing-space **0**, any whitespace around comma **0**. The 82 mentions are field names/schema paths (`y.deviceDetails.sensorModel`), source-code expressions (23 lines mention `split(",")`, BQ/BI's code path, not payloads), offset labels, prose, and BQ's **4** explicitly simulated comma-bearing input strings; the only compared sentinel literal is `"NO_SENSOR"` (no comma, not a recorded value). Positive controls: token search finds the 82 lines and a committed config capture yields a quoted value (`"deviceType": "Cosmos"`, k024 body line 241); negative controls: fabricated token returns **0** and a comma-binding value regex returns **0**. **0 of a 0 cap**, no `GET`/`OPTIONS`/POST/token/network. **Not claimed:** any live/uncommitted payload, a rendered name, a runtime `configState` value; the negative is corpus-scoped and does not generalise beyond committed files. Successor **CM** asks the authenticated-payload half. | [findings-log/2026-12-15-area-bz-sensormodel-comma/FINDINGS.md] | #318 |
+| BP — does any committed patient lazy chunk name the four long `PUMP` keys, or is `"Pump"` the only label the shipped clients can produce? | 2026-12-15 | **Closed NEGATIVE on the chunk corpus — 0 hits for all four keys across all 211 digest-asserted patient chunk bodies.** `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`: **0 occurrences, 0 bodies, 0 quoted-string hits** each in the 211 bodies (2 874 939 B) whose SHA-256 and byte length were asserted against `census-all.jsonl` before counting; `MiniMed` and `780G` are likewise **0**, so no lazy chunk supplies a product-name reader. The nearest content is **17 short-form `MMT-` codes in 3 bodies** — `MMT-1880…1883` in a `["MMT-1880",…].includes(f)` UI branch at `/6746` byte 47 558, not a name table. **The `7896` false-hit class is separated:** 15 bare `7896` hits, all inside the zxcvbn word list in `/8141`; 6 under the digit-anchored `(?<![0-9])7896[0-9]` form, all in pure digit runs, `sku_like` **0**; `SKU-` 0. Controls: positive `AUTO_BASAL_DELIVERY` **2 hits** (`/6746` bytes 65 511/65 532), `mapDeviceModelName` 4 hits; negative one-char mutation `MMT-1884XCX` **0** and fabricated `MMT-9999XZZ` **0**; substring traps `1884` 5 hits all module id `21884`, `XCE` 1 hit inside `EXCEPTION`. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no token/network; 211/211 bodies available, 225/225 clinic bodies also present and digest-matching but **not swept**. No fourth reader: the chunk corpus adds no label beyond area BH's eager-build result (`"Pump"` via `checkDeviceModel`; `MiniMed™ 780G` via `dZ`→`Mk` only if `configState.deviceModelMapping` carries the rows — INFERRED). Successor **`<NEXT>`** asks the clinic 225-chunk half offline. | [findings-log/2026-12-15-area-bp-pump-keys-chunks/FINDINGS.md] | #320 |
+| BO — does any other named client corpus read the nine unread `lastAlarm` members — and do `version` / `pnpId` have a definition anywhere offline? | 2026-12-15 | **Closed NEGATIVE across all three named corpora — no other corpus names `lastAlarm` at all.** SOURCE-OBSERVED offline over digest-asserted local copies: patient 211 lazy chunks (211/211 sha256 match `census-all.jsonl`, 2,874,939 B, 211 distinct), clinic 225 chunks (225/225 match the denominator `results.jsonl`, 4,374,660 B), portal builds A 3,397,615 B `2a7fa8e7…` and B 3,410,666 B `a054555a…`, and BM's two bodies re-asserted (`eee8093c…`, `0fb4fbd4…`). **`lastAlarm` occurs 29 times, all in chunk `6746`**; it is **0** in the other **437** named-corpus bodies. Six of the nine names are **0 raw hits** in all 438 (`instanceId`, `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`); `messageId` hits 40 times in one patient chunk (`6280`, byte 182,782) and every hit is a duckdb-wasm Worker `postMessage({messageId:…})` field, not an alarm read; `sg` hits are `lastSG`/`sgs`/`sgBelowLimit`/`msgType`, locale `en-sg`, clinic report/translation keys and minified identifiers; `version` hits are `conversion` substrings, library versions (duckdb 1.32.0, Highcharts 11.4.8, core-js 3.41.0, dompurify 3.4.1), SVG `version="1.1"`, dictionary words and one clinic `{version:1,data:t}` localStorage state — none in an alarm context. **No vendor definition of `version` or `pnpId` exists in any named corpus**: `pnpId` is 0 in all 438, `version` 0 in `6746`; both remain uninterpreted. Only consumer-side type declarations were found offline (bridge `CareLinkAlarm.version: number` and `CareLinkMedicalDeviceInformation.pnpId?: string`; xDrip `Notification.pnpId: String`), with no value or semantics. **0 of a 0 cap**, no GET/OPTIONS/POST/token/network, `results.jsonl` absent by design; positive control `code`/`datetime`/`type`/`flash`/`kind` reproduce BM's 6746 reads (`O.code`=2, `O.datetime`=5, `O.type`=1, `O.flash`=1, `O.kind`=1), negative control a fabricated token 0 across all bodies. INFERRED, stated: static grep cannot see a computed access and digest match proves bytes not provenance. No correction to BM; its two-body negative generalises to the named corpora | [findings-log/2026-12-15-area-bo-lastalarm-members/FINDINGS.md] | #319 |
 | BB — does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts? | 2026-12-05 | **NEGATIVE, and the negative is the finding: AX's result holds on all three.** On `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu`, `/app` vs `/app/` and `/` vs `//` are byte-identical `200` / `text/html; charset=UTF-8` / 5518 B, both `/hcp/configuration` forms answer `404` / 0 B / no `Content-Type`, and `/hcp` alone disagrees with `/hcp/` (`200` entry vs real `404`, 0 B, no CT) — so the `/hcp`-specific asymmetry is a property of the **deployment family across four clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu`/`carelinkhp`, `f637c8d0…` on support, 96/97 B control split `a977733a…`/`370e3bba…`), which a 5518 B size alone would not discriminate. **30 of a 30 cap**, GET only, 6 of 6 controls first, 0 failures, 0 retries; kernel-mtime spacing floors `.eu` 2.596 s / support 2.665 s / `carelinkhp` 2.603 s, 0 gaps under 2.5 s on all three, 10/10 distinct mtimes per host. ⚠ The ledger `t_sent` clock shows 4 short gaps (`.eu` 2.485 s; support 1.927/2.072 s; `carelinkhp` 2.136 s) and 3 corrupt negative durations (seq 13/16/24) — the known corrupt-`t0` class, **no cause asserted**, values written live and not edited; clock B proves no delay rule was breached. **Not claimed:** a census of all prefixes, or any mechanism (INFERRED; AN §6). Successor minted as **BG** (deeper `/hcp/<subtree>` pairs). **Not a disclosure** — an SPA serving its entry document at unmatched paths is ordinary configuration | [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] | #255 |
 
 
