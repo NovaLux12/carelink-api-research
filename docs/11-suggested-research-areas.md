@@ -4530,31 +4530,47 @@ split is stated. A negative counts. **Assumptions (INFERRED):** that AQ's
 literal list is the full 404 class. **Non-duplicate:** AQ measured `GET`; DF
 measured the bare collection only.
 
-### CW. Which field(s) separate the accepted EU report body from the earlier `400 "Malformed JSON"` body — and is the pinned bundle's literal `clientTime` shape accepted?
+### CW (closed 2026-12-15) — `clientTime` fractional seconds cause the 400; period-B dates are not required
 
-**What is known, labelled and cited.** Area CL sent one complete EU browser-shaped
-JSON body to the direct route (`POST /patient/reports/generateReport`) with the
-bridge's own token and got **200**, then a ready status and a CSV
-[source: findings-log/2026-12-15-area-cl-report-route/FINDINGS.md]. The earlier
-eight attempts returned `400 "Malformed JSON in request body"`; no body from
-those attempts is committed
-[source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md].
+**Closed POSITIVE.** 5 of a 5 cap (1 `GET /patient/users/me` + 4 authenticated
+`POST /patient/reports/generateReport`): baseline 200; removing both period-B
+dates still 200; adding `.000` fractional seconds to `clientTime` gives **400,
+30 B, `Malformed JSON in request body`** (the exact earlier failure); a UTC `Z`
+suffix still 200. So the load-bearing member is the `clientTime` format, not the
+period-B dates; second-precision date-time is required and fractional seconds
+are rejected, offset optional. The pinned bundle's overridden `z()().format()`
+(patient-bundle copy, CJ §4 byte 2 402 607; clinic eager copy byte 2 652 259)
+emits the literal `Z` for a UTC instance (CW's accepted `ct_z` cell) and the
+empty string for a non-UTC instance (untested; carried to DL). Run interactively under
+the owner's standing live-calls instruction on his own account with the bridge
+token; sequential calls, no per-request timestamps recorded (spacing not
+asserted). One source; no strength word.
+[source: findings-log/2026-12-15-area-cw-report-ablation/FINDINGS.md]
 
-**What is missing, and why it matters.** The accepted body differed from the
-earlier attempts in several fields at once (all report days in
-`dailyDetailReportDays`, period-B dates, twelve flags, `charset=UTF-8`,
-`clientTime` local offset), so no field is individually shown to be load-bearing;
-and the pinned bundle's literal `clientTime: z()().format()` shape was never
-sent. A client that reproduces the bundle's serializer could still get 400.
+**Successor minted as DL — Is the fractional-second rejection specific to
+`clientTime`, or field-wide — and what does the bundle's non-UTC empty-string
+`clientTime` return?** Blocker: a bounded `generateReport` budget (3–4 POSTs;
+6 with a baseline).
 
-**Blocker:** a bounded report-generation budget (each ablation is an
-authenticated `generateReport` POST) and owner authorisation for that body set.
+### DL. Is the fractional-second rejection specific to `clientTime`, or field-wide — and what does the bundle's non-UTC empty-string `clientTime` return?
 
-**Closes when:** at least one accepted-body ablation isolates the load-bearing
-member(s), or the bundle-derived body is tried and its result recorded. A
-negative counts. **Assumptions (INFERRED):** that the earlier attempts differed
-only in the fields the accepted body carries. **Non-duplicate:** area O owns the
-unauthenticated method oracle; CL proved acceptance; neither ablated a body.
+**What is known, labelled and cited.** CW isolated `clientTime`: `.000` → 400
+"Malformed JSON", UTC `Z` and offset second-precision → 200; period-B dates not
+required [source: findings-log/2026-12-15-area-cw-report-ablation/FINDINGS.md].
+
+**What is missing, and why it matters.** If every date-time member is parsed by
+the same strict validator, a client sending a time in `startDate` would 400; and
+the bundle's overridden format sends an **empty string** `clientTime` outside
+UTC — whether that is accepted decides whether the pinned client works at all
+outside UTC.
+
+**Blocker:** a bounded `generateReport` budget (3–4 POSTs; 6 with a baseline
+control).
+
+**Closes when:** those variants' statuses are recorded, or the validator's scope
+is stated. A negative counts. **Assumptions (INFERRED):** that the same JSON
+parser handles all date-time members. **Non-duplicate:** CL proved acceptance;
+CW isolated `clientTime`; DL asks whether the rule is field-wide.
 
 ### CX. What is the composition and cutoff of the `Aggregated Auto Insulin Data` daily total, and what delivery occurs in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker?
 
@@ -4720,19 +4736,48 @@ stated. A negative counts. **Assumptions (INFERRED):** that the header gate is
 the same on the two untested hosts. **Non-duplicate:** CU measured the anonymous
 pair; DB measured two gated keys on two hosts.
 
-### DC. Where does the clinic's `deviceModelConfig` object come from — and does any unauthenticated clinic response or public build literal carry entries keyed by the four long `PUMP` keys?
+### DC (closed 2026-12-15) — `deviceModelConfig` is fed from the authenticated `appContext`; the static eager build carries the four PUMP keys
 
-**What is known, labelled and cited.** Across all 225 digest-asserted clinic lazy chunk bodies, the four long keys `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE` and `MMT-1886XCF` are **0 occurrences / 0 bodies / 0 quoted-string hits** each, and `deviceModelMapping` is 0; but the clinic corpus carries a reader `mapDeviceModelName(t)` in `/9448.1ea5c77dff62bced.js` byte 117 578 that iterates `Object.values(this.deviceModelConfig)`, tests `a.hasOwnProperty(t)` for a model code `t`, and returns `features.dataCalendar || shortName || t` (SOURCE-OBSERVED, [source: findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md §2, §4–§5]). `deviceModelConfig` is not a literal table in the chunks: in `/391.6eb37181e753a853.js` byte 165 325 it is a store/stream value and in `/9448` byte 118 831 an input property; its categories are read dynamically (`OLID_SENSOR`, `InsulinDelivery`, `OLID_APP`) and `isOlidAppTargetDevice` falls back to the literal `"MMT-8602"` ([source: findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md §5]). The clinic eager build was enumerated by area BH: `checkDeviceModel` returns `"Pump"` for the four keys from the static table without config, while the product name `MiniMed™ 780G` comes from `dZ`→`Mk` only if the runtime mapping carries the rows (INFERRED) ([source: findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md §3–§6]).
+**Closed, offline (0 of a 0 requests).** Across the 225 digest-asserted clinic
+chunks `deviceModelConfig` is never assigned: it is a component `@Input` fed by
+`deviceModelConfig$ = store.select(…)`, both selectors naming module 97298 which
+chains 97298 → 2728 → 35527 → 92582 to `configState.deviceModelMapping`; that
+field is written by one reducer case `on(Wa.xT, …)` at 2 864 823 from the single
+dispatch at 3 310 880 inside `loadAppContext()` after
+`GET hcp/configuration/appContext` (which answers **401**, 48 B, `247825a4…`
+anonymously on three hosts). The unauthenticated static eager build
+(`main.fb5f8cb7eb60c4d5.js`, 3 397 615 B, `2a7fa8e7…`) **does** carry all four
+long keys in module 68462 `PUMP`, mapped to `MiniMed™ 780G`. Not claimed: that
+the authenticated response repeats those rows (0 captured response bodies
+contain `deviceModelMapping`). One source; no strength word.
+[source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md]
 
-**What is missing, and why it matters.** Where `deviceModelConfig` is populated from is unrecorded: which state slice, service call or endpoint in the clinic build assigns it, and whether that source is unauthenticated (a public config/JWKS/runtime JSON or a literal in the eager build) or authenticated (a profile field). If an unauthenticated source carries the table, the clinic plane could name the four keys at 0 requests; if only an authenticated profile carries it, the corpus-side negative is final and the remaining question is the authenticated render itself. The clinic reader `mapDeviceModelName` is a distinct code path the patient corpus lacks (`deviceModelMapping` 0 in clinic, `deviceModelConfig` 30 hits/2 bodies), so this is the one unexamined place a key→name row could exist outside a token.
+**Successor minted as DM — Does one authenticated `GET hcp/configuration/appContext`
+carry `deviceModelMapping` rows for the four long PUMP keys, and what product
+name does it give them?** Blocker: 1 authenticated GET (cap 1).
 
-**Blocker:** none for the offline half — the clinic eager build (`/main.fb5f8cb7eb60c4d5.js`, 3 397 615 B, `2a7fa8e7af519c2b493caf62c00b46c5e75a357048444dbf7abff6136bfc02ba`, AV pin) and the 225 lazy bodies are on disk and digest-asserted; the live half (whether an endpoint returns `deviceModelConfig`) needs a request budget and, for the authenticated profile, a token.
+### DM. Does one authenticated `GET /hcp/configuration/appContext` carry `deviceModelMapping` rows for the four long `PUMP` keys — and what name does it give them?
 
-**Closes when:** each assignment/call site of `deviceModelConfig` in the clinic eager build and the 225 lazy chunks is enumerated with module, byte offset and digest, and either (a) an unauthenticated source returning the table is named and its rows for the four keys quoted, or (b) a negative: the only sources are the authenticated profile/config state, with the `file:line` chain shown. **A negative counts.** If an authenticated read is permitted later, the close condition adds whether the four keys appear in the returned `deviceModelConfig` and which `shortName`/`features.dataCalendar` string renders.
+**What is known, labelled and cited.** DC traced `deviceModelConfig` to
+`configState.deviceModelMapping`, populated by `loadAppContext()` after the
+authenticated `appContext` call
+[source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md]; the
+route answers 401/48 B anonymously; the static eager build maps the four keys to
+`MiniMed™ 780G`
+[source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md].
 
-**Assumptions (INFERRED):** that `deviceModelConfig` is an object whose values are category maps keyed by model code (from the `mapDeviceModelName` loop); that the AV-pinned clinic eager build matches the clinic deployment whose lazy chunks area K captured; that a literal in the eager build would have been visible to area BH's table scan but a *dynamic* provider (HTTP response, environment JSON) would not; and that no computed `MMT-…` string exists in the lazy corpus.
+**What is missing, and why it matters.** Whether the served mapping actually
+contains `PUMP` rows for the four keys decides whether a clinician's rendered
+view can show `MiniMed™ 780G` at all; the static table alone is INFERRED for the
+runtime.
 
-**Non-duplicate:** CR closed the clinic lazy-chunk literal sweep (0 hits for the four keys, 0 `deviceModelMapping`, reader `mapDeviceModelName` quoted but table runtime-only) ([source: findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md]); BH enumerated the static table in the two eager builds and did not trace `deviceModelConfig`'s provider; BP swept the patient lazy chunks only; no closed row or open area traces where the clinic's runtime model-name table is populated from.
+**Blocker:** 1 authenticated GET under a 1-request cap (owner-authorised).
+
+**Closes when:** the response's mapping rows for the four keys (or their
+absence) are recorded with provenance and no identifiers. A negative counts.
+**Assumptions (INFERRED):** that the appContext response is the only writer of
+`deviceModelMapping`. **Non-duplicate:** CR/DC measured static corpora and the
+anonymous 401; DM asks the authenticated payload.
 
 ### DD (closed 2026-12-15) — a fresh capture reproduces the ACAH/POP split across five cells; the support asset path is HTML
 
@@ -4891,6 +4936,8 @@ being superseded — never silently. Letters are not reused.
 | DB — With `X-System-ID: ProWeb`, are the header-gated deeper pages slash-insensitive too? | 2026-12-15 | **Closed POSITIVE.** 8 of a 8 cap, GET only: `cua.crm.settings` 200 bare+slashed, 104 B `.eu` / 105 B support, byte-identical within each host; `logbook.supported.entry.types` 200, 226 B, one digest `44eabb0f401db765…` across all four cells. Slash-insensitivity holds under the header; the `/hcp` root asymmetry does not recur at depth. Successor **DI**. | [source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md] |
 | DD — Does the committed-head ACAH/POP host split survive a fresh capture, and do the CSP/XCTO/HSTS omissions have a browser-visible effect? | 2026-12-15 | **Closed POSITIVE on reproduction; enforcement unobserved.** 15 of a 15 cap, GET only, 5 cells × 3 hosts: ACAH host-constant (long `.com`/`.eu`, short support) across 200/404/412/405 **and** an asset path; POP host-constant (`LHR86-P3`/`LHR3-P4`/`LHR61-P7`); CSP/XCTO/HSTS present on `.com`/`.eu` non-asset cells, absent on the `.com`/`.eu` asset and on every support cell. New: the asset path serves 3,397,615 B JS on `.com`/`.eu` but **5,518 B HTML** `f637c8d0…` on support. Browser effect: presence only. Successor **DJ**. | [source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md] |
 | DF — What does `OPTIONS /hcp/patients` (the bare collection, 404 on GET) answer on the four hosts? | 2026-12-15 | **Closed NEGATIVE — no bare-collection handler.** 4 of a 4 cap: all four hosts answer **404**, 0 B, no `Allow`, no `Content-Type`, same shape as their absent children and the recorded `GET` 404. A 404 means no handler for both methods; child 200 preflights identify a mounted handler. Successor **DG**. | [source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md] |
+| CW — Which field(s) separate the accepted EU report body from the earlier `400 "Malformed JSON"` body — and is the pinned bundle's literal `clientTime` shape accepted? | 2026-12-15 | **Closed POSITIVE.** 5 of a 5 cap (1 GET me + 4 POST generateReport): baseline 200; no period-B dates 200; `clientTime` with `.000` → 400 "Malformed JSON in request body" (30 B); UTC `Z` → 200. Load-bearing member is the `clientTime` format (second precision; offset optional; fractional seconds rejected); period-B dates not required; bundle's overridden `z()().format()` emits literal `Z` for UTC (accepted `ct_z`) and empty string for non-UTC (untested, DL). Owner-authorised interactive live calls with the bridge token; sequential, spacing not measured. Successor **DL**. | [source: findings-log/2026-12-15-area-cw-report-ablation/FINDINGS.md] |
+| DC — Where does the clinic's `deviceModelConfig` come from — and does any unauthenticated clinic response or public build literal carry entries keyed by the four long PUMP keys? | 2026-12-15 | **Closed (0 of a 0 cap, offline).** `deviceModelConfig` never assigned in the 225 chunks: `@Input` fed from store selector module 97298 → 92582 → `configState.deviceModelMapping`, written by one reducer case at 2 864 823 from `loadAppContext()` after `GET hcp/configuration/appContext` (401/48 B `247825a4…` anonymously). The static eager build (3 397 615 B `2a7fa8e7…`) does carry the four long keys in module 68462 PUMP → `MiniMed™ 780G`. Runtime repetition not claimed. Successor **DM**. | [source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md] |
 | CY — What is the boundary and rule behind the `.com v11` tail table — does `3.5` only match `v13 3.5`, and do neighbouring tails or the `.eu`/`-trials` `v11` bases share the non-monotone table? | 2026-12-15 | **Closed POSITIVE.** 9 of a 9 cap, GET only: `v11` tail `3.5` is one shared 109-country 20,256 B document `192c47c062d71c15…` on `.com`, `.eu` and `-trials`; `.com` `3.4` is a different 109-country 19,283 B doc, `3.51`/`3.55` are 99-country 18,106 B, `3.6` 18,105 B; `.eu`/`-trials` `3.6` is 109-country 20,345 B `94b739dd…`. Successor **DK**. | [source: findings-log/2026-12-15-area-cy-v11-tails/FINDINGS.md] |
 | CR — does the 225-chunk clinic lazy corpus name the four long `PUMP` keys, and does the clinic build carry a fourth reader the patient corpus lacks? | 2026-12-15 | **Closed NEGATIVE on the four keys across all 225 digest-asserted clinic chunk bodies — but the clinic corpus is not a copy of the patient one.** All 225 bodies matched area K's committed rows by SHA-256 and byte length (225/225, 0 mismatches, 4 374 660 B, 225 distinct digests) before counting. `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`: **0 occurrences, 0 bodies, 0 quoted-string hits** each (case-sensitive and `-i`). **Nearest content is real and clinic-specific:** `MiniMed` **4 hits / 2 bodies** (UI copy `"only available for MiniMed Flex, MiniMed Flex 2 and MiniMed 780G"` in `/186` bytes 51 474/51 488/51 507; display table `{normalized:"minimed go",display:"MiniMed™ Go"}` in `/298` byte 22 393); `780G` **6 hits / 2 bodies** (1 UI literal in `/186` byte 51 515, 5 in the identifier `is780GSelected` in `/2503`); only **3 `MMT-` tokens** — `MMT-XXXX` placeholder (`/259` byte 32 116), `MMT-8602` fallback (`/9448` byte 113 696), and short-form `MMT-1886` inside a static fixture `/7883` byte 13 247 (`dM:"MMT-1886"`), not the long key. **The clinic reader exists but has no shipped table:** `/9448.1ea5c77dff62bced.js` byte 117 578 `mapDeviceModelName(t)` looks `t` up in a runtime `deviceModelConfig` object (`hasOwnProperty(t)`) and returns `features.dataCalendar \|\| shortName \|\| t`; `deviceModelMapping` is **0** in all 225 bodies (patient `/7187` had 1) while `deviceModelConfig` is 30 hits/2 bodies and `mapDeviceModelName` 4 hits/1 body, so for the four keys the answer is **0 readers, 0 literals**. The `7896` class is **absent**: bare 0, anchored 0, unanchored 0, `SKU-` 0. Controls: positive `webpackChunkpow` 450/225 bodies, `device_780` 6, `sg` 70/9 (agrees with BO), `mapDeviceModelName` 4; negative `MMT-1884XCX` 0 and `MMT-9999XZZ` 0; traps `1884` 9 (all module id `21884`), `XCE` 1 (`EXCEPTION`), `Minimed` 44 (41 `isMinimedGo*`, 2 logo alt, 1 `regulationMinimed`). `AUTO_BASAL_DELIVERY` and `lastSG` are 0 in clinic, so they were not usable positives. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no token/network. The remaining half — whether runtime `deviceModelConfig` carries rows for the four keys and renders `MiniMed 780G` — is authenticated and unobserved at 0 requests; successor minted as **DC** asks where `deviceModelConfig` is populated from. | [findings-log/2026-12-15-area-cr-clinic-pump-keys/FINDINGS.md] | #332 |
 | CO — does the `carelink-support.medtronic.com` response envelope differ from `.com`/`.eu` at the header-vocabulary level across every status, and does any header name identify host rather than status? | 2026-12-15 | **Closed POSITIVE on a host-level `access-control-allow-headers` split across 129 full clinic heads, with two corrections to the 30-head generalisation.** Full census at `765a7d6`: **2,403** tracked `.h` files under `findings-log/` → **2,346** parse as one HTTP response head (2,346 distinct head sha256; 0 status mismatches against sibling `results.jsonl`), **57** are not response heads (37 zero-byte + 20 non-empty `.sent.h`), and **58** of the parsed heads are `KEEP`-whitelist filtered captures that drop CSP/XCTO/HSTS/`x-amz-cf-pop` by harness construction and are excluded from absence claims; the remaining **2,288** are full raw heads. On the **129 full heads** of the three BA/BF hosts (`.com` 35, `.eu` 48, `carelink-support.medtronic.com` 46; statuses `200`/`400`/`401`/`404`/`412`), **`access-control-allow-headers` is host-constant and status/path-independent: support 46/46 `X-System-ID`, `.com` 35/35 and `.eu` 48/48 `X-System-ID, Content-Type, authorization`; 0 breakers.** Under the BX two-block partition rule over 129 cells and 21 header names, **ACAH is the only name matching the support-vs-rest host partition; `x-amz-cf-pop` is the only name matching the three-block host partition (`LHR86-P3` 35 / `LHR3-P4` 48 / `LHR61-P7` 46); neither matches any single-status-vs-rest split.** **Two corrections:** (1) the earlier "every `.com`/`.eu` head carries CSP/XCTO/HSTS" is broken by **8 full heads** (3 `.com`, 5 `.eu`, all `200` static `/main*.js` asset paths, long ACAH + host pop present) — CSP/XCTO/HSTS presence is not a clean host fingerprint; (2) **`carelinkhp.minimed.eu` does have committed heads — 491 (488 full, 3 filtered)** — with a fourth shape (long ACAH, no CSP/XCTO/HSTS, `LHR5-P7`), so "no CSP/XCTO/HSTS" is not support-only; `carelink-support.medtronic.eu` also carries the short support shape (31/31, `LHR95-P2`). 23 paths appear on all three BA/BF hosts and every shared-path cell follows the host rule, so the split is not confounded by the sampled paths/statuses; it remains an association (no mechanism; no live probe). Digest/length check: 2,239 rows record a 64-hex body digest, 2,344 record body bytes; 408 committed bodies present, 404 match, 4 differ only by documented `x-api-key` redaction (`2026-10-17-hcp-config-deployments/REDACTIONS.md`), 1,860 digest rows have no committed body. **0 of a 0 cap**, `GET` 0 / `OPTIONS` 0 / `POST` 0, no network, no `results.jsonl` by design, ≥ 2 s rule vacuous. Successor minted as **DD** (live fresh-capture test of the ACAH/pop host split and browser-visible CSP/XCTO/HSTS behaviour). | [findings-log/2026-12-15-area-co-support-envelope/FINDINGS.md] | #333 |
