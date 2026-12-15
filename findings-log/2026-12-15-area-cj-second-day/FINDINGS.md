@@ -122,3 +122,44 @@ statistic, or moves only on a settings change — or the question is explicitly
 retired. **Assumptions (INFERRED):** the value is the pump's own auto-basal limit
 and not a display cap. **Non-duplicate:** CJ asks whether the grid, ceiling and
 coupling reproduce on a second day — this asks what the ceiling is a function of.
+
+## Correction (2026-12-15) — after merge of PR #321: `maxAutoBasalRate` is fetch-time metadata, not a per-marker historical value
+
+A third capture at **2026-12-15T00:20:47Z** (window 2026-12-14T00:40:44Z →
+2026-12-15T00:15:49Z) supplies the missing control. Over **149 common 5-minute
+slots** that appear in both the 2026-12-14T23:53:20Z capture and the 00:20:47Z
+capture:
+
+- **Amounts are identical in 149 of 149 slots** — 0 amount differences. The
+  delivery series is stable across captures, extending the 41-second pair to a
+  27-minute separation.
+- **`dataValues.maxAutoBasalRate` differs in 149 of 149 slots**: every marker
+  carried `2.4635 U/h` at 23:53:20Z and the same slots carried `2.4489 U/h` at
+  00:20:47Z. The ceiling value is therefore **re-stamped onto the whole returned
+  window at fetch time**; it is not a historical per-slot property and it is not
+  a per-window constant.
+
+The change happened between 23:53:20Z and 00:20:47Z. Its exact moment was not
+captured, and the coincidence with local midnight is consistent with a scheduled
+recalculation but is **INFERRED, not observed**.
+
+What this corrects:
+
+1. The §1 row "`maxAutoBasalRate` constant on every marker" is true **within one
+   fetch** only. The correct statement is: constant across all markers in a
+   fetch, and mutable between fetches for the same historical slots.
+2. The §2 title "the ceiling did not reproduce" remains true of the **values read
+   at each capture** (2.3859 on 2026-12-06, 2.4635 at 2026-12-14 23:53:20Z, 2.4489 at
+   2026-12-15 00:20), but the interpretation changes: this is not a day-to-day
+   property of the therapy. A read-only view must store `maxAutoBasalRate` as a
+   **fetch-time observation** and never as a per-marker historical fact.
+3. The CM successor's "constant within the window and different between windows"
+   is superseded: the field is current-at-fetch, and the same slot can carry
+   different values in two fetches minutes apart.
+
+No request was sent by this repository. The 00:20:47Z capture was one read-only
+owner-authorised fetch through the same `CareLinkClient.fetch()` path (the
+third and last planned capture in this phase). Aggregates only; no per-marker
+amount, timestamp, identifier or glucose value is committed here beyond the two
+acceptance-window endpoints already disclosed in the parent finding.
+
