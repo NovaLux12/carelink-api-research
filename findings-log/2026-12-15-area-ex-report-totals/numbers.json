@@ -1,0 +1,424 @@
+{
+ "_meta": {
+  "area": "EX",
+  "revision": 2,
+  "date": "2026-12-15",
+  "supersedes_revision_1": true,
+  "requests_to_carelink_host_in_lane": 0,
+  "request_cap": 0,
+  "scripts": [
+   "ex3_analysis.py",
+   "ex3c_markers.py",
+   "ex3_build.py"
+  ],
+  "inputs": [
+   "run5/EY2/report.txt (pdftotext -layout, 34-page DataTable PDF, 13-14 Dec)",
+   "run5/EY3/ia.txt (pdftotext -layout, InsulinAssessment PDF, 13-14 Dec)",
+   "scratch/ds_all.json (Nightscout devicestatus reservoir)",
+   "scratch/tr_all.json (Nightscout treatments)",
+   "scratch/basal-capture-*-events.json (pump marker captures)",
+   "scratch/carelink-report-*.csv (daily-report CSVs)"
+  ],
+  "omitted_on_purpose": [
+   "per-event amounts",
+   "sensor glucose",
+   "carb totals",
+   "pump serial",
+   "patient identifiers"
+  ]
+ },
+ "datatable": {
+  "dec13": {
+   "rows": 42,
+   "rows_sum": 49.246,
+   "first_iso": "2026-12-13T09:36:49+00:00",
+   "last_iso": "2026-12-13T23:56:07+00:00",
+   "ac_n": 39,
+   "ac_sum": 21.746,
+   "meal_n": 3,
+   "meal_sum": 27.5,
+   "meal_amounts": [
+    6.2,
+    7.0,
+    14.3
+   ],
+   "rows_minus_sets": 0.0
+  },
+  "dec14": {
+   "rows": 30,
+   "rows_sum": 32.99,
+   "first_iso": "2026-12-14T00:06:23+00:00",
+   "last_iso": "2026-12-14T21:36:09+00:00",
+   "ac_n": 27,
+   "ac_sum": 11.69,
+   "meal_n": 3,
+   "meal_sum": 21.3,
+   "meal_amounts": [
+    5.9,
+    7.0,
+    8.4
+   ],
+   "rows_minus_sets": 0.0
+  },
+  "printed_totals": {
+   "total_insulin": 76.025,
+   "total_bolus": 49.253,
+   "total_basal": 26.772,
+   "sg_fc_n": 3.0,
+   "sg_fc_u": 27.5,
+   "auto_bolus_n": 39.0,
+   "auto_bolus_u": 21.75,
+   "auto_basal_u": 26.772,
+   "auto_basal_n": 126.0
+  },
+  "totals_checks": {
+   "bolus_plus_basal": 76.025,
+   "equals_total_insulin": true,
+   "meals_plus_auto_2dp": 49.25,
+   "auto_implied_from_bolus_minus_meals": 21.753,
+   "auto_printed_2dp": 21.75,
+   "auto_set_sum_3dp": 21.746,
+   "auto_set_sum_minus_implied": -0.007,
+   "rows_sum_minus_total_bolus": -0.007,
+   "auto_basal_equals_total_basal": true,
+   "basal_per_auto_delivery": 0.212476
+  },
+  "parse": {
+   "delivery_rows_total": 72,
+   "set_lines_total": 72,
+   "set_times_unresolved": 0,
+   "auto_correction_sets": 66,
+   "meal_sets": 6,
+   "delivery_types": [
+    "N"
+   ]
+  }
+ },
+ "daily_review_1dp_figures": [
+  "Sunday 13/12                                               TDD 76.0U           Total Basal 35% | 26.7U            Total Bolus 65% | 49.3U                {         Bolus 56% | 27.5U                  +        Auto Correction 44% | 21.8U            }",
+  "Monday 14/12                                               TDD --         Total Basal -- | --   Total Bolus -- | 33.0U               {          Bolus -- | 21.3U              +        Auto Correction -- | 11.7U                  }                       Time in Range"
+ ],
+ "reservoir": {
+  "dec13": {
+   "after": 76.1,
+   "before": 76.0
+  },
+  "dec14_w2137": {
+   "after": 60.5,
+   "before": 60.6
+  },
+  "dec14_w2136": {
+   "after": 60.5,
+   "before": 59.9
+  },
+  "dec14_full": {
+   "after": 68.6,
+   "before": 68.7
+  },
+  "dec13_mid": {
+   "value": 201.2,
+   "lag_s": 112.7
+  },
+  "dec14_mid": {
+   "value": 125.1,
+   "lag_s": 39.5
+  },
+  "dec14_2136": {
+   "value": 64.6,
+   "lag_s": 97.9
+  }
+ },
+ "treatments": {
+  "raw": 685,
+  "deduped": 680,
+  "dropped": 5,
+  "dec13": {
+   "rows": 42,
+   "sum": 57.475,
+   "corr_n": 39,
+   "corr_sum": 29.975,
+   "meal_n": 3,
+   "meal_sum": 27.5
+  },
+  "dec14_w2137": {
+   "rows": 30,
+   "sum": 38.525,
+   "corr_n": 27,
+   "corr_sum": 17.225,
+   "meal_n": 3,
+   "meal_sum": 21.3
+  },
+  "dec14_full": {
+   "rows": 37,
+   "sum": 44.85,
+   "corr_n": 34,
+   "corr_sum": 23.55,
+   "meal_n": 3,
+   "meal_sum": 21.3
+  }
+ },
+ "markers": {
+  "raw": 111,
+  "after_5s_dedupe": 48,
+  "activation_types": [
+   "AUTOCORRECTION",
+   "RECOMMENDED"
+  ],
+  "ac_after_dedupe": 43,
+  "prog_ne_deliv": 0,
+  "not_completed": 0,
+  "coverage_first": "2026-12-13T23:55:45+00:00",
+  "coverage_last": "2026-12-15T12:54:26+00:00",
+  "dec13": {
+   "n": 1,
+   "sum": 0.6,
+   "first": "2026-12-13T23:55:45+00:00",
+   "last": "2026-12-13T23:55:45+00:00"
+  },
+  "dec14": {
+   "n": 34,
+   "sum": 23.55,
+   "first": "2026-12-14T00:05:44+00:00",
+   "last": "2026-12-14T23:55:41+00:00"
+  }
+ },
+ "marker_basal_stream": {
+  "auto_basal_raw": 464,
+  "auto_basal_deduped": 260,
+  "autocorr_deduped": 43,
+  "basal_amt_distinct": [
+   0.025,
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.175,
+   0.2,
+   0.225
+  ],
+  "basal_amt_min": 0.02500000037252903,
+  "basal_amt_max": 0.22499999403953552,
+  "basal_coverage": [
+   "2026-12-14T00:00:52+00:00",
+   "2026-12-15T12:10:46+00:00"
+  ],
+  "corr_coverage": [
+   "2026-12-13T23:55:45+00:00",
+   "2026-12-15T11:55:42+00:00"
+  ]
+ },
+ "marker_sums": {
+  "dec13": {
+   "basal_n": 0,
+   "basal_sum": 0,
+   "basal_mean": null,
+   "corr_n": 1,
+   "corr_sum": 0.6,
+   "both_sum": 0.6
+  },
+  "dec14_w2137": {
+   "basal_n": 138,
+   "basal_sum": 22.0,
+   "basal_mean": 0.15942,
+   "corr_n": 27,
+   "corr_sum": 17.225,
+   "both_sum": 39.225
+  }
+ },
+ "correction_offset": {
+  "dec13": {
+   "tr_n": 39,
+   "set_n": 39,
+   "paired": 39,
+   "unmatched_tr": 0,
+   "unmatched_sets": 0,
+   "sum_tr": 29.975,
+   "sum_set_all": 21.746,
+   "sum_tr_matched": 29.975,
+   "sum_set_matched": 21.746,
+   "sum_diff": 8.229,
+   "diff_is_constant": true,
+   "diff_min": 0.211,
+   "diff_max": 0.211,
+   "mean_diff": 0.211,
+   "max_gap_s": 65.0,
+   "distinct_diffs": [
+    0.211
+   ]
+  },
+  "dec14_w2137": {
+   "tr_n": 27,
+   "set_n": 27,
+   "paired": 27,
+   "unmatched_tr": 0,
+   "unmatched_sets": 0,
+   "sum_tr": 17.225,
+   "sum_set_all": 11.69,
+   "sum_tr_matched": 17.225,
+   "sum_set_matched": 11.69,
+   "sum_diff": 5.535,
+   "diff_is_constant": true,
+   "diff_min": 0.205,
+   "diff_max": 0.205,
+   "mean_diff": 0.205,
+   "max_gap_s": 50.0,
+   "distinct_diffs": [
+    0.205
+   ]
+  }
+ },
+ "csv_aggregated_rows": {
+  "carelink-report-2026-12-13_2026-12-14-2026-12-14T23-53-56-799Z.csv": [
+   {
+    "day": "2026/12/14",
+    "time": "00:00:00",
+    "bolus_type": "Normal",
+    "selected": "33.682",
+    "delivered": "33.682",
+    "source": "CLOSED_LOOP_AUTO_INSULIN"
+   },
+   {
+    "day": "2026/12/13",
+    "time": "00:00:00",
+    "bolus_type": "Normal",
+    "selected": "40.353",
+    "delivered": "40.303",
+    "source": "CLOSED_LOOP_AUTO_INSULIN"
+   }
+  ],
+  "carelink-report-2026-12-14T23-52-59-371Z.csv": [
+   {
+    "day": "2026/12/14",
+    "time": "00:00:00",
+    "bolus_type": "Normal",
+    "selected": "33.682",
+    "delivered": "33.682",
+    "source": "CLOSED_LOOP_AUTO_INSULIN"
+   }
+  ]
+ },
+ "row_composition": {
+  "dec13": {
+   "csv_row": 40.303,
+   "datatable_ac": 21.746,
+   "datatable_meals": 27.5,
+   "datatable_bolus": 49.246,
+   "printed_total_basal": 26.772,
+   "reservoir_drop": 76.1,
+   "true_basal_drop_minus_dt_bolus": 26.854,
+   "marker_basal_sum": null,
+   "marker_basal_n": 0,
+   "row_minus_dt_ac": 18.557,
+   "row_minus_marker_basal": null,
+   "marker_basal_plus_dt_ac": null,
+   "residual_marker_basal_plus_ac_minus_row": null,
+   "true_basal_minus_marker_basal": null,
+   "excess_total": 8.229,
+   "total_insulin_printed": 76.025,
+   "bolus_delivered_plus_dt_ac": 49.246,
+   "sum_marker_stream": null,
+   "marker_stream_vs_reservoir_drop": null,
+   "note": "no auto-basal marker capture covers 13 Dec (coverage starts 2026-12-13T23:55Z): the marker-dependent cells are not tested on this day"
+  },
+  "dec14_w2137": {
+   "csv_row": 33.682,
+   "datatable_ac": 11.69,
+   "datatable_meals": 21.3,
+   "datatable_bolus": 32.99,
+   "printed_total_basal": null,
+   "reservoir_drop": 60.5,
+   "true_basal_drop_minus_dt_bolus": 27.51,
+   "marker_basal_sum": 22.0,
+   "marker_basal_n": 138,
+   "row_minus_dt_ac": 21.992,
+   "row_minus_marker_basal": 11.682,
+   "marker_basal_plus_dt_ac": 33.69,
+   "residual_marker_basal_plus_ac_minus_row": 0.008,
+   "true_basal_minus_marker_basal": 5.51,
+   "excess_total": 5.535,
+   "total_insulin_printed": null,
+   "bolus_delivered_plus_dt_ac": 32.99,
+   "sum_marker_stream": 39.225,
+   "marker_stream_vs_reservoir_drop": -21.275
+  }
+ },
+ "offset_structure": {
+  "marker_amounts_on_0.025_grid": true,
+  "delivered_amounts_shifted_grid_residue_mod_0.025": {
+   "dec13": 0.014,
+   "dec14_w2137": 0.02
+  },
+  "offset_per_event": {
+   "dec13": 0.211,
+   "dec14_w2137": 0.205
+  },
+  "offset_constant_within_day": {
+   "dec13": true,
+   "dec14_w2137": true
+  },
+  "offset_equals_an_observed_basal_pulse": false,
+  "observed_basal_pulse_values_U": [
+   0.025,
+   0.05,
+   0.075,
+   0.1,
+   0.125,
+   0.15,
+   0.175,
+   0.2,
+   0.225
+  ],
+  "basal_pulse_mean_w2137": 0.15942,
+  "basal_pulse_mean_full_day_dec14": 0.155556,
+  "printed_basal_per_auto_basal_delivery_dec13": 0.212476
+ },
+ "negatives": {
+  "row_equals_true_basal_plus_auto_correction": {
+   "dec13": 48.6,
+   "dec14_w2137": 39.2,
+   "target": {
+    "dec13": 40.303,
+    "dec14_w2137": 33.682
+   },
+   "verdict": "refuted by 8.2 U and 5.5 U respectively"
+  },
+  "row_equals_true_basal_plus_auto_correction_note": "both refutations are larger than any measurement floor in play (>= 5.5 U)",
+  "row_equals_total_insulin_minus_meals": {
+   "dec13": 48.525,
+   "dec14_w2137": 39.2,
+   "verdict": "refuted"
+  },
+  "row_equals_marker_stream_total": {
+   "dec14_w2137": 39.225,
+   "verdict": "refuted (39.23 vs 33.68)"
+  },
+  "excess_is_one_co_delivered_basal_pulse": {
+   "verdict": "refuted: the offset is invariant across all 66 corrections; basal pulses are quantised to 0.025 U and vary event to event, and neither 0.211 nor 0.205 is an observed pulse size"
+  },
+  "row_is_a_cumulative_prefix_of_delivery_rows": {
+   "verdict": "refuted: no prefix of the delivered rows on either day is within 0.02 U of the row"
+  }
+ },
+ "render_stability": {
+  "identical_1dp_figures_in_two_report_bodies_generated_2_min_apart": true,
+  "bodies": [
+   "34-page DataTable PDF (14:38)",
+   "9-page InsulinAssessment PDF (14:40)"
+  ],
+  "note": "same account, same vendor chain: agreement, not independence"
+ },
+ "dec14_data_end": {
+  "last_dt_delivery": "2026-12-14T21:36:09+00:00",
+  "last_csv_sensor_row": "2026-12-14T21:18:43Z",
+  "reservoir_at_2136": {
+   "value": 64.6,
+   "lag_s": 97.9
+  },
+  "reservoir_drop_full_day": {
+   "after": 68.6,
+   "before": 68.7
+  },
+  "next_day_first_dt_delivery": null
+ }
+}

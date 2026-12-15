@@ -252,3 +252,83 @@ result and its §3.8 autocorrection correction, which this pass re-derived uncha
 **Reproduction.** The §2 inputs and the identity in §3.1 are sufficient to recompute every
 window total, block and edge-envelope figure above; `numbers.json` carries the derived
 values. No network request is involved.
+
+
+## Correction (2026-12-15) — area RECON: the bolus term was inflated; delivered basal is higher,
+and the marker stream is *not* a complete basal record
+
+**Append-only.** Nothing above this line is edited. **Revisions: 1 → 2.**
+
+**What changed the answer.** A CareLink **Data Table** report for 13–14 Dec was obtained after
+this page closed (PDF, 1 346 480 B, SHA-256 `921d50e0…b4000b`). It prints, per bolus event, the
+amount the pump *set for delivery*, alongside its own daily `Total Bolus` / `Total Basal` split.
+Reconciled event by event against the treatment feed (39/39 corrections on 13 Dec, 27/27 on
+14 Dec), every **auto-correction** in the feed exceeds the pump's bolus amount by a **constant**:
+**+0.211 U** on 13 Dec and **+0.205 U** on 14 Dec, min = max in each day and independent of the
+bolus size; every **meal bolus** matches exactly (0.000 U, 6 of 6). The constant is one five-minute
+cycle at that day's `maxAutoBasalRate` (2.4635 U/h × 5/60 = 0.2053 → 0.205), and the pump's own
+13 Dec split — bolus 49.253 U, basal 26.772 U, total 76.025 U against a 76.1 U reservoir drain —
+excludes it from bolus and includes it in basal. **INFERRED** that it is basal insulin co-delivered
+with the correction; the report's classification of it is what is observed, not the pump's reason.
+Full arithmetic: `findings-log/2026-12-15-area-recon-datatable-accounting/FINDINGS.md`.
+
+### Retraction 1 — §3.1, the three window totals
+
+The bolus term in the identity was every treatment row with `insulin > 0`, and in this feed that
+includes the co-delivered basal quantum on each auto-correction. Every delivered-basal figure on
+this page is therefore **low by n_corrections × quantum**:
+
+| Window | §3.1 basal | n corr. | Quantum | **Delivered basal** | Check |
+|---|---:|---:|---:|---:|---|
+| A — 14 Dec UTC day | 23.850 | 34 | 0.205 | **30.820** | markers 23.800 + 6.970 = 30.770 |
+| B — the report's window | 21.975 | 27 | 0.205 | **27.510** | markers 22.000 + 5.535 = 27.535 |
+| C — 15 Dec partial | 16.625 | 8 | 0.205 | **18.265** | markers 16.750 + 1.640 = 18.390 |
+
+The 13 Dec row this page left unreconciled ("still no marker capture covering 13 Dec") is now
+reconciled by the report itself: `Total Basal` **26.772 U**, against 18.525 + 39 × 0.211 =
+**26.754 U** (Δ 0.018 U).
+
+### Retraction 2 — §4.5 and §6, "the markers account for all delivered basal"
+
+> **Withdrawn:** "the markers account for **all** delivered basal on 14 Dec (23.8 of 23.75 ± 0.1)
+> … and block by block to within one quantum (§3.3)."
+
+The `AUTO_BASAL_DELIVERY` sum is short of delivered basal by exactly the corrections' quanta:
+30.820 − 23.800 = **7.02 U on 14 Dec (22.8 %)**, of which 6.97 U is the quantum total; 5.535 U in
+the report window (22.000 of 27.535); 1.640 U on 15 Dec (16.750 of 18.390). The missing basal is
+real, recorded, and inside the `INSULIN` markers — which is why §3.5 found treatments and
+`deliveredFastAmount` equal to 0.001 U: both are inflated by the same amount.
+
+**Restated:** *the marker stream as a whole accounts for all delivered insulin (reservoir drop =
+Σ `AUTO_BASAL_DELIVERY` + Σ `INSULIN` + Σ `MEAL`, to the quantum). It is the split between the two
+marker types that this page got wrong, not the completeness of the record.*
+
+### Retraction 3 — §3.1, §3.3 and §3.5, the agreement as evidence
+
+`drop − treatment bolus = marker basal sum` is **algebraically forced** once the quantum exists:
+subtracting an inflated bolus removes precisely the term that is basal. The edge sweep (worst
+|Δ| 0.225 U) and the block table (|Δ| ≤ 0.15 U) therefore bound where a window is *cut*, not
+whether the basal markers are complete, and must not be cited for completeness. Two records
+agreeing because they share one error is the failure mode AGENTS.md §6 describes as a hash
+comparison over a null.
+
+### What survives unchanged, or nearly so
+
+- **§3.4, the ≥ 8 min gap residual: same numbers, different meaning.** 42 gaps, 14.51 h,
+  **−0.475 U**. Re-run with the corrected bolus the same gaps give **+6.495 U** against **+6.970 U**
+  predicted by the 34 corrections that fall inside them. What the test bounds is delivery that no
+  marker records at all: **±0.5 U over 14.5 h**. That bound stands and is the part of this page
+  worth keeping.
+- **§4.1, the marker-less fill stays refuted, with half the margin.** Delivered basal in the
+  report window is 27.510 U, not 21.975 U, so EP's deepest fill model (b, 34.156 U) is 6.65 U
+  high rather than 12.2 U, and the row is 6.172 U above delivered basal rather than 11.707 U.
+  Still ≫ the ±0.2 U a two-read one-decimal mass balance can carry. **Model g** (flat 1.2 U/h,
+  25.956 U) moves from "4.0 U above" to **1.55 U below** — still outside the ±0.23 U bound, so
+  still not a description of delivery, but no longer refuted by a wide margin.
+- **§5, `pump.reservoir` as the pump's own reading.** Unchanged and now better supported: it is
+  the reservoir, not the feed, that agrees with the pump's printed split on both complete windows
+  available (13 Dec, and 11–12 Dec in aggregate).
+
+**Limitation.** The quantum is measured on two days (0.211, 0.205) and infers a per-day rate; on
+any day whose rate differed by more than ±4 % the revised figure is off by that much of
+n_corrections × quantum. The direction of this correction is not in doubt; its third decimal is.

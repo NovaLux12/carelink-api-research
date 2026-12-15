@@ -1,0 +1,254 @@
+{
+  "area": "EU",
+  "readings": [
+    {
+      "capture": "2026-12-06 (time not recorded)",
+      "value": 2.3859,
+      "src": "CI"
+    },
+    {
+      "capture": "2026-12-14T23:52:39Z",
+      "value": 2.4635,
+      "src": "agg 23-52-39"
+    },
+    {
+      "capture": "2026-12-14T23:53:20Z",
+      "value": 2.4635,
+      "src": "agg 23-53-20"
+    },
+    {
+      "capture": "2026-12-15T00:20:47Z",
+      "value": 2.4489,
+      "src": "agg 00-20-47"
+    },
+    {
+      "capture": "2026-12-15T13:20:01Z",
+      "value": 2.4489,
+      "src": "agg 13-20-01"
+    }
+  ],
+  "distinct_ceilings": [
+    2.3859,
+    2.4489,
+    2.4635
+  ],
+  "ceiling_spread_Uph": {
+    "abs": 0.0776,
+    "pct": 3.252
+  },
+  "candidate_quantities": {
+    "pump_max_basal_setting_Uph": 2.4,
+    "programmed_basal_Uph": 1.2,
+    "programmed_basal_24h_U": 28.8,
+    "max_bolus_U": 20.0,
+    "TDD_13Dec_U": 76.0,
+    "total_basal_13Dec_U": 26.7,
+    "total_bolus_13Dec_U": 49.3,
+    "bolus_14Dec_U": 33.0,
+    "delivered_basal_14Dec_U": 23.85,
+    "mean_basal_11d_U_per_day": 21.023,
+    "mean_total_11d_U_per_day": 80.41,
+    "reservoir_drop_06Dec_U": 86.6,
+    "reservoir_drop_14Dec_U": 68.7
+  },
+  "ratios": [
+    {
+      "quantity": "pump_max_basal_setting_Uph",
+      "value": 2.4,
+      "ratios_ceiling_over_q": [
+        0.994125,
+        1.020375,
+        1.026458
+      ],
+      "ratio_min": 0.994125,
+      "ratio_max": 1.026458,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "programmed_basal_Uph",
+      "value": 1.2,
+      "ratios_ceiling_over_q": [
+        1.98825,
+        2.04075,
+        2.052917
+      ],
+      "ratio_min": 1.98825,
+      "ratio_max": 2.052917,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "programmed_basal_24h_U",
+      "value": 28.8,
+      "ratios_ceiling_over_q": [
+        0.082844,
+        0.085031,
+        0.085538
+      ],
+      "ratio_min": 0.082844,
+      "ratio_max": 0.085538,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "max_bolus_U",
+      "value": 20.0,
+      "ratios_ceiling_over_q": [
+        0.119295,
+        0.122445,
+        0.123175
+      ],
+      "ratio_min": 0.119295,
+      "ratio_max": 0.123175,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "TDD_13Dec_U",
+      "value": 76.0,
+      "ratios_ceiling_over_q": [
+        0.031393,
+        0.032222,
+        0.032414
+      ],
+      "ratio_min": 0.031393,
+      "ratio_max": 0.032414,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "total_basal_13Dec_U",
+      "value": 26.7,
+      "ratios_ceiling_over_q": [
+        0.08936,
+        0.091719,
+        0.092266
+      ],
+      "ratio_min": 0.08936,
+      "ratio_max": 0.092266,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "total_bolus_13Dec_U",
+      "value": 49.3,
+      "ratios_ceiling_over_q": [
+        0.048396,
+        0.049673,
+        0.04997
+      ],
+      "ratio_min": 0.048396,
+      "ratio_max": 0.04997,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "bolus_14Dec_U",
+      "value": 33.0,
+      "ratios_ceiling_over_q": [
+        0.0723,
+        0.074209,
+        0.074652
+      ],
+      "ratio_min": 0.0723,
+      "ratio_max": 0.074652,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "delivered_basal_14Dec_U",
+      "value": 23.85,
+      "ratios_ceiling_over_q": [
+        0.100038,
+        0.102679,
+        0.103291
+      ],
+      "ratio_min": 0.100038,
+      "ratio_max": 0.103291,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "mean_basal_11d_U_per_day",
+      "value": 21.023,
+      "ratios_ceiling_over_q": [
+        0.11349,
+        0.116487,
+        0.117181
+      ],
+      "ratio_min": 0.11349,
+      "ratio_max": 0.117181,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "mean_total_11d_U_per_day",
+      "value": 80.41,
+      "ratios_ceiling_over_q": [
+        0.029672,
+        0.030455,
+        0.030637
+      ],
+      "ratio_min": 0.029672,
+      "ratio_max": 0.030637,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "reservoir_drop_06Dec_U",
+      "value": 86.6,
+      "ratios_ceiling_over_q": [
+        0.027551,
+        0.028278,
+        0.028447
+      ],
+      "ratio_min": 0.027551,
+      "ratio_max": 0.028447,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    },
+    {
+      "quantity": "reservoir_drop_14Dec_U",
+      "value": 68.7,
+      "ratios_ceiling_over_q": [
+        0.034729,
+        0.035646,
+        0.035859
+      ],
+      "ratio_min": 0.034729,
+      "ratio_max": 0.035859,
+      "ratio_spread_pct": 3.25,
+      "fixed_multiple_within_0.1pct": false
+    }
+  ],
+  "delta_from_2_40": {
+    "2.3859": {
+      "abs": -0.0141,
+      "pct": -0.588
+    },
+    "2.4489": {
+      "abs": 0.0489,
+      "pct": 2.038
+    },
+    "2.4635": {
+      "abs": 0.0635,
+      "pct": 2.646
+    }
+  },
+  "tdd_fixed_alpha_test": {
+    "alpha_from_14Dec": 0.8606,
+    "implied_6Dec_TDD": 66.54,
+    "measured_6Dec_drop": 86.6,
+    "error_pct": -23.2
+  },
+  "grid": {
+    "amount_quantum_U": 0.025,
+    "implied_Uph_lattice": 0.3,
+    "off_grid_all_readings": true
+  },
+  "requests": {
+    "spent": 0,
+    "cap": 0
+  }
+}

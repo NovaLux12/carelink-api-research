@@ -1,0 +1,7 @@
+category	entries	dataCalendar	shortName	raw	has_features_key	has_withSensor
+StandaloneCGM	19	3	15	1	7	3
+InsulinDelivery	14	14	0	0	14	0
+METER	29	0	28	1	0	0
+SENSOR	59	44	14	1	44	0
+PUMP	73	4	68	1	4	13
+TOTAL	194	65	125	4	69	16

@@ -4495,28 +4495,14 @@ on this surface to pair with the field.
 one paired read of the pump's learned-TDD / auto-basal readout across a ceiling
 change. Closes when the quantity and the field are read in the same window.
 
-### EU. What pump or cloud quantity sets `maxAutoBasalRate`, given the `display/message` payload carries no setting field?
+### EU (closed 2026-12-15) — UNDETERMINED: `maxAutoBasalRate` is not any printed setting and no offline quantity was observed moving with it
 
-**What is known, labelled and cited.** The live `display/message` payload has
-`maxAutoBasalRate` 2.4489 U/h, `maxBolusAmount` 20, `basal: null`, no setting,
-TDD or profile keys; the field moved 2.4635 → 2.4489 U/h within 27 minutes and
-held 13 h
-[source: findings-log/2026-12-15-area-ek-display-message-fields/FINDINGS.md].
-Medtronic documents the manual Max basal rate setting as manual-mode-only (do
-not pair with that screen).
+**Closed UNDETERMINED, one candidate family eliminated (0 of a 0 cap).** Five ceiling reads give three distinct values 2.3859 / 2.4635 / 2.4489 U/h (3.25 % band); only change bracketed by 27 min 27 s; reads 41 s and 12 h 59 m apart are identical. The printed Maximum Basal Rate on the 14/12 settings page is 2.40 U/h while the field read 2.4635 U/h that day (+0.0635 U/h, +2.646 %), and other reads sit at −0.588 % and +2.038 % — so it is not the manual max-basal setting nor a fixed conversion of it, and no printed setting/daily total explains all three. A fixed fraction of daily total insulin is refuted by the 06/12 vs 14/12 totals; a multiple of daily delivered basal is not excluded but has no power at n=2; nightly recalculation is consistent with one midnight crossing and unproven. The learned-TDD readout does not exist in the offline payloads. Successor **EZ**.
+[source: findings-log/2026-12-15-area-eu-maxautobasal-setter/FINDINGS.md]
 
-**What is missing, and why it matters.** A pump or cloud quantity that moves
-with the ceiling would explain both the intraday change and the 2.4–2.5 U/h
-range.
+### EZ. With two dated Settings pages bracketing a change in `maxAutoBasalRate`, does any printed setting or daily total move with the ceiling?
 
-**Blocker:** one paired read of the pump's learned-TDD / auto-basal readout
-across a ceiling change, or a settings route that carries it.
-
-**Closes when:** a value and `maxAutoBasalRate` are observed changing together,
-or the bounded attempts record none. **Assumptions (INFERRED):** the ceiling is
-derived rather than fixed. **Non-duplicate:** EK exhausted the display/message
-payload fields; EU asks what outside the payload drives it.
-
+**What is known.** Offline the manual Max Basal setting and every printed setting/total are excluded as a constant or fixed conversion; the ceiling moved once in five reads across midnight [source: findings-log/2026-12-15-area-eu-maxautobasal-setter/FINDINGS.md]. **What is missing:** a second dated settings snapshot bracketing a change. **Blocker:** catching a ceiling change — sample `display/message` daily until the ceiling moves, then generate one 2-day PDF at each end (cap 6: two generates, two fetches, two display reads; ≥ 2 s spacing). **Closes when:** a printed quantity moves with the ceiling, or every printed quantity stays fixed while the ceiling moves. **Assumptions (INFERRED):** a 2-day report's Settings page is dated inside its range. **Non-duplicate:** EU excluded the max-basal family offline; EZ tests whether any printed settings move at all.
 ### EQ (closed 2026-12-15) — expanded CSV report flags add nothing: all-sections body refused 403, accepted CSV byte-identical, three sections only
 
 **Closed NEGATIVE on the CSV flag axis.** 9 of a 10 cap: three all-flags bodies
@@ -4566,28 +4552,10 @@ those sections, and does its daily Total Basal / Auto Correction split
 reconcile with the marker stream?** Blocker: one wait-first PDF generation with
 those three flags true.
 
-### EY. With `reportShowInsulinAssessment`, `reportShowSettingsHistory` and `reportShowDataTable` true, what sections does the PDF render, and do they expose the daily basal/bolus split?
+### EY (closed 2026-12-15) — PDF report flags are separate toggles: DataTable renders 25 pages of event detail; InsulinAssessment is accepted but adds no page; SettingsHistory is refused 403
 
-**What is known, labelled and cited.** With those three flags `false`, the PDF
-renders nine pages of Assessment/Weekly/Meal/Adherence/Sensor/Logbook/Device
-Settings/Daily Review, including the programmed `Basal 1` pattern (1.20 U/hr,
-28.800 U/24 h) and a Daily Review `Total Basal` / `Total Bolus` split that does
-not match the marker-stream partition
-[source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md]. Whether the
-three excluded sections exist in PDF format is untested.
-
-**What is missing, and why it matters.** `DataTable` could list per-bolus
-events; `InsulinAssessment` and `SettingsHistory` could expose the basal total
-and the report's `Auto Correction` definition; together they might settle EX.
-
-**Blocker:** one wait-first PDF generation (3 requests, 60 s wait) with those
-three flags true.
-
-**Closes when:** the sections are read or refused. **Assumptions (INFERRED):**
-the flags are honoured in PDF as they are for the present pages.
-**Non-duplicate:** ET tested the PDF format with baseline flags; EY tests the
-three sections the CSV route refuses.
-
+**Closed POSITIVE (10 of a 16 cap across three phases; min observed gap 2.20 s).** `reportShowDataTable:true` alone: generate 200 / 47 B; `reportPdf` at 60.05 s returned **200 / 1,346,480 B / application/pdf / 34 pages** — the nine baseline pages plus Data Table pages 9–33 and Daily Review moved to page 34. Printable detail: per-event `N:` bolus rows, `Auto Correction Bolus set for delivery` annotations, `SmartGuard` meal-estimate blocks; 13 Dec Daily Totals 76.025 = 49.253 + 26.772 U, 39 auto corrections 21.75 U, 126 auto-basal deliveries; 14 Dec has no totals block and stops at 21:36:09Z. `reportShowInsulinAssessment:true` alone: 200, 9 pages, 1,208,204 B, text identical to ET baseline apart from the generation clock (no new section). `reportShowSettingsHistory:true` alone: **403 / 0 B** (all three true also 403 / 0 B). Pages 1–8 are token-identical across renders. A second fetch of the same render 60 s later was byte-identical. The all-three refusal is not decomposed further (no DataTable+InsulinAssessment pair cell); SettingsHistory alone suffices to refuse.
+[source: findings-log/2026-12-15-area-ey-pdf-flags-expanded/FINDINGS.md]
 ### EP (closed 2026-12-15; corrected by ER 2026-12-15) — marker stream vs the Aggregated Auto Insulin total: arithmetic stands, the fill reading is retracted
 
 **Closed with arithmetic; conclusions corrected by ER.** 0 of a 0 cap
@@ -4648,34 +4616,15 @@ missing/partial treatment feed, 7/10/11 Dec duplicate rows exceeding the
 reservoir fall, 15 Dec partial.
 [source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md]
 
-### EX. What is the composition of the CareLink report's insulin totals — the CSV `Aggregated Auto Insulin Data` row (33.682 U on 14 Dec) and the PDF Daily Review `Total Basal` / `Total Bolus` split (26.7 / 49.3 U on 13 Dec; 33.0 U Total Bolus on 14 Dec) — now that reservoir drops and marker sums show 23.85 U basal + 44.85 U bolus on 14 Dec?
+### EX (closed 2026-12-15) — report totals reconciled to the pump's DataTable: the CSV row is auto-basal records + delivered auto-corrections; the daily basal series is corrected by RECON
 
-**What is known, labelled and cited.** The CSV row sits in bolus columns (`Bolus
-Type Normal`, empty `Basal Rate (U/h)`, selected = delivered = 33.682 U,
-`Bolus Source CLOSED_LOOP_AUTO_INSULIN`). The PDF Daily Review prints 13 Dec
-TDD 76.0 U = Total Basal 26.7 U + Total Bolus 49.3 U (Bolus 27.5 U + Auto
-Correction 21.8 U), and 14 Dec Total Bolus 33.0 U (Bolus 21.3 U + Auto
-Correction 11.7 U) with TDD/basal `--`. Physical reservoir drops and marker
-sums give 14 Dec basal 23.85 U against markers 23.80 U and bolus 44.85 U
-[source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md]
-[source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md]
-[source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md]
-[source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md].
-None of the report splits equals the physical basal/bolus partition; their
-definitions are unknown.
+**Closed POSITIVE (0 of a 0 cap; EY's live PDFs supply the DataTable).** On 13 Dec the DataTable prints Total Insulin Delivered **76.025 U** = Total Bolus **49.253 U** + Total Basal **26.772 U** (39 auto corrections 21.75 U, 3 meals 27.5 U, 126 auto-basal deliveries); 14 Dec stops at 21:36:09Z and prints Total Bolus 33.0 U = 21.3 meal + 11.7 correction. Summed `N:` rows give 49.246 / 32.990 U and the `Auto Correction` annotations give 21.746 / 11.690 U (39 / 27 events), closing to 0.007–0.01 U. Every treatment/marker auto-correction amount exceeds the pump's delivered amount by a day-constant **+0.211 U** (13 Dec, 39/39) and **+0.205 U** (14 Dec, 27/27), while meal boluses match exactly; rescued basal is 26.75–26.85 U on 13 Dec (printed 26.772), 27.510 U in the 14 Dec report window and 30.820 U full day. The CSV **Aggregated Auto Insulin Data** row (33.682 U on 14 Dec) equals the auto-basal record sum 22.000 + delivered corrections 11.690 = 33.690 (+0.008 U); 13 Dec 40.303 fits 18.557 implied + 21.746. Residual X's cause is unresolved: adding n×X per correction to the `AUTO_BASAL` records closes the reservoir on both days, consistent with a co-delivered basal quantum at the day's ceiling rate (INFERRED, no per-cycle basal rows exist). Successor **FD** (complete 11–12 Dec DataTable pair).
+[source: findings-log/2026-12-15-area-ex-report-totals/FINDINGS.md]
+[source: findings-log/2026-12-15-area-recon-datatable-accounting/FINDINGS.md]
 
-**What is missing, and why it matters.** The row is the only daily aggregate
-the CSV offers; without its definition it cannot be used as a basal or bolus
-total. It is a report-definition question, not unlogged delivery.
+### FD. With a complete 2-day DataTable for 11–12 Dec, do the printed basal/bolus totals close against the reservoir and does the per-correction offset X stay day-constant across three complete days?
 
-**Blocker:** a vendor definition, or a report section (PDF / Insulin Assessment
-/ Settings History) that exposes its composition.
-
-**Closes when:** the composition is established or retired. **Assumptions
-(INFERRED):** none about composition. **Non-duplicate:** EP did the arithmetic;
-ER measured delivered basal and refuted the fill; EX asks what the report row
-counts.
-
+**What is known.** One complete day (13 Dec) and one partial day (14 Dec) show the report's bolus rows equal delivered boluses, meal rows 0.000 U, correction rows shorter than the treatment stream by a day-constant X (0.211 / 0.205 U), and the pump's total basal 26.772 U against a 76.1 U reservoir drain [source: findings-log/2026-12-15-area-ex-report-totals/FINDINGS.md]. **What is missing:** a second complete day pair, so the composition test has n=1 direct day and X has only two days. **Blocker:** one `reportShowDataTable` PDF for 11–12 Dec (3 requests: generate, wait ≈ 60 s, fetch; 2-day range is accepted by ET). **Closes when:** three complete days' printed totals are compared with the reservoir and X is tested per day. **Assumptions (INFERRED):** the report window accepts 11–12 Dec and the pump rows are complete for both. **Non-duplicate:** EX/EY covered 13–14 Dec only; FD adds the second complete pair.
 ### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
 **Closed NEGATIVE for `sensorModel` presence.** Two read-only owner-authorised
@@ -4712,22 +4661,14 @@ identical values — `sensorProductModel` `"SKU-"` (bare), `sensorModel` absent,
 in the patient bundle, and is the portal's sensor-model path live or dead?**
 Blocker: none — offline trace at 0 requests.
 
-### EI. Which component produces `deviceDetails.sensorModel` in the patient bundle, and is the portal's sensor-model path live or dead?
+### EI (closed 2026-12-15) — POSITIVE on the producer: `deviceDetails.sensorModel` is a member of the authenticated dashboard response saved by one dispatch; wire presence still INFERRED
 
-**What is known, labelled and cited.** Two selectors read
-`deviceDetails.sensorModel`; `sensorProductModel` has no reader in the two
-bundles [source: findings-log/2026-12-15-area-dn-sensorproductmodel-reader/FINDINGS.md].
+**Closed POSITIVE on the producer (0 of a 0 cap).** Two local bundles (3,417,255 B patient main and the 101,594 B chunk) have 0 assignments to `deviceDetails` and 0 writes of `sensorModel`; the only three reads are in the dashboard component. The one producer is `fetchPatientDashboard()` → `this.http.get(target_url + dashboard.base_uri)` at offset 2,157,650, dispatched as `dispatch(Rk({dashboardData:j}))` at 2,160,961; the store selector reads `Dashboard.dashboardData.ResponsePayload`. The field is used only as a lookup key into `deviceModelMapping.StandaloneCGM` / a glucose-range map, plus a `"NO_SENSOR"` sentinel guard — not a dead UI path, but no response body is on disk so wire presence is INFERRED; the storing reducer case lives in absent chunk 8699. Successor **FB**.
+[source: findings-log/2026-12-15-area-ei-sensormodel-producer/FINDINGS.md]
 
-**What is missing, and why it matters.** If nothing populates `deviceDetails`,
-the `deviceDetails.sensorModel` path is dead; if it is populated from the wire,
-the model field has a live reader.
+### FB. Does the authenticated `personalWebView` dashboard response contain a `deviceDetails` member with a `sensorModel` key?
 
-**Blocker:** none for an offline trace.
-
-**Closes when:** the producer is named with offsets, or its absence recorded.
-**Assumptions (INFERRED):** `deviceDetails` is populated in the same bundle.
-**Non-duplicate:** DN found the reader; EI traces its producer.
-
+**What is known.** The client stores the dashboard response wholesale and reads `deviceDetails.sensorModel` as a lookup key; no response body has been captured [source: findings-log/2026-12-15-area-ei-sensormodel-producer/FINDINGS.md]. **What is missing:** present/absent and member key names on the wire. **Blocker:** one authenticated GET of the `personalWebView` response (1 of a1 cap; record only key names, no values or identifiers). **Closes when:** `deviceDetails` and `sensorModel` are observed, one is observed absent, or the route refuses. **Assumptions (INFERRED):** the route name in the published config still resolves. **Non-duplicate:** EI traced the client producer; FB reads the one wire response.
 ### CV (closed 2026-12-15) — the remaining 14 literals carry the same `OPTIONS` preflight on four hosts
 
 **Closed POSITIVE.** All 14 remaining AQ POST-only `hcp/patients/` literals were
@@ -4897,21 +4838,14 @@ full local day, does the Auto Insulin daily total equal basal +
 auto-corrections over that day, and what fills the marker-less slots?**
 Blocker: snapshot rollover (one GET to check, then one `generateReport` POST).
 
-### EM. Once `snapshotTimelinesRange` end advances past a full local day, does the Auto Insulin daily total equal basal + auto-corrections over that day, and what fills the marker-less slots?
+### EM (closed 2026-12-15) — BLOCKED: `snapshotTimelinesRange` is still pinned at `2026-12-14T21:37:47Z`
 
-**What is known, labelled and cited.** Snapshot end pinned at
-`2026-12-14T21:37:47Z` across 12.72 h; partial-window report 33.682 U vs 22.0 U
-marker sum [source: findings-log/2026-12-15-area-dx-snapshot-still-pinned/FINDINGS.md].
+**Closed BLOCKED (1 of a 1 cap ledgered; one earlier exploratory GET returned the same).** At 2026-12-15T14:38:03.881Z–14:38:03.942Z `GET /patient/reports/snapshotTimelinesRange` returned 200 / 69 B with `start 2016-01-01T00:00:00.000Z`, `end 2026-12-14T21:37:47.000Z` — unchanged from CX/DX earlier the same day. No report was generated. Successor **FA**.
+[source: findings-log/2026-12-15-area-em-snapshot-recheck/FINDINGS.md]
 
-**What is missing, and why it matters.** The aggregate's cut-off and components
-decide whether it can serve as an independent basal total.
+### FA. Once `snapshotTimelinesRange` advances past a full local day, does a complete DataTable day close the Auto Insulin total against the reservoir?
 
-**Blocker:** snapshot rollover (one GET to check, then one `generateReport` POST).
-
-**Closes when:** a full-day report total is compared with the same-window series.
-**Assumptions (INFERRED):** rollover makes a 00:00–24:00 row available.
-**Non-duplicate:** CI/CX/DX had only the partial window; EM is the full-day test.
-
+**What is known.** The snapshot end has been pinned at 2026-12-14T21:37:47Z since 14 Dec 23:53Z; 14 Dec is partial and stops at 21:36:09Z [source: findings-log/2026-12-15-area-em-snapshot-recheck/FINDINGS.md]. **What is missing:** a full day after 13 Dec. **Blocker:** the snapshot rollover; one daily GET until the end advances, then one 2-day PDF (3 requests: generate, 60 s wait, fetch). **Closes when:** a complete day's printed basal/bolus totals are compared with the same-window pump rows, marker sum and reservoir. **Assumptions (INFERRED):** the report aggregates only to the snapshot end. **Non-duplicate:** CX/DX/EM record the pinned end; FA performs the full-day comparison.
 ### CY (closed 2026-12-15) — `v11` tail `3.5` is one shared 109-country document on all three hosts; `.com` is non-monotone around it
 
 **Closed POSITIVE.** 9 of a 9 cap, `GET` only: at base `v11`, tail `3.5`
@@ -4998,22 +4932,14 @@ code (INFERRED for the server-side half).
 return, and does it carry `shortName`-only codes?** Blocker: 1–2 authenticated
 GETs; the route path as recovered is `patient/configuration/system/model-mapping/{V}`.
 
-### EJ. What does the server-side `model-mapping` route return, and does it carry `shortName`-only codes?
+### EJ (closed 2026-12-15) — model-mapping is country-keyed: `…/MMT-1885` returns the GB document byte-identically, and that document carries MMT-1885 as a `shortName`-only row
 
-**What is known, labelled and cited.** The client defers mapping to
-`GET patient/configuration/system/model-mapping/{V}` (byte 3374346); its static
-tables stop at `MMT-1883` [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md].
+**Closed POSITIVE on the document, NEGATIVE on route keying (2 of a 2 cap, GET, anonymous, one host, min gap 2.80 s).** `GET /patient/configuration/system/model-mapping/MMT-1885` → **200 / 40,105 B / `7f73c467…`**, byte-identical to the `GB` control and to AM/CN's pinned GB digest. The path segment is a country code in the client call site, not a pump version: a pump code in the slot is not rejected and returns the default market document. The GB document has 194 entries (19/14/29/59/73), 65 `dataCalendar` / 125 `shortName` / 4 raw; `PUMP/MMT-1885` has `name "MiniMed™ 780G"`, `shortName "780G"`, `withSensor` for INSTINCT/SIMPLERA, **no `features` key** (no dataCalendar). US not fetched; authenticated variant unobserved. Successor **FC**.
+[source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md]
 
-**What is missing, and why it matters.** The served mapping for `MMT-1885` (and
-whether rows use `dataCalendar` or `shortName`) decides how non-INSTINCT pumps
-render.
+### FC. Does `…/model-mapping/<certainly-absent-literal>` also return the default-country document, and what is the host's market default?
 
-**Blocker:** 1–2 authenticated GETs.
-
-**Closes when:** the route's status and row classes (or its absence) are
-recorded. **Assumptions (INFERRED):** the version placeholder is the pump
-version. **Non-duplicate:** DO read the client; EJ reads the server.
-
+**What is known.** A pump code in the country slot returns the GB document byte-identically; one unrecognised literal does not discriminate fallback from a specific value [source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md]. **What is missing:** an absent-literal cell and a US control. **Blocker:** 2 GETs (`…/model-mapping/ZZ` and `…/US` on `.eu`; `ZZ` must be added to a bounded candidate list by a human). **Closes when:** both statuses and digests are recorded and the fallback rule is stated. **Assumptions (INFERRED):** `ZZ` is not a namespace country code. **Non-duplicate:** EJ tested a non-country pump code; FC tests a certainly-absent literal.
 ### DA (closed 2026-12-15) — the 412 is the missing `X-System-ID`, and the gate lifts to 400/401, not a page
 
 **Closed POSITIVE, at 0 requests — answered by the committed BA pass.** With
@@ -5368,9 +5294,15 @@ being superseded — never silently. Letters are not reused.
 | EQ — Do expanded CSV report flags (DataTable, InsulinAssessment, SettingsHistory) expose auto-basal detail? | 2026-12-15 | **Closed NEGATIVE (CSV flag axis).** 9 of a 10 cap: all-flags bodies 403/0 B; control 200 gives 61,012 B CSV byte-identical to default (3 sections: Pump 74, Aggregated Auto Insulin Data 2, Sensor 569); AUTO_BASAL/TDD/Total Daily/Max Basal/Total Basal 0; only 2 CLOSED_LOOP_AUTO_INSULIN daily rows. Successor **ET**. | [source: findings-log/2026-12-15-area-eq-report-flags-expanded/FINDINGS.md] |
 | ET — Does the same report endpoint with a PDF-format catalogue value carry the DataTable / InsulinAssessment / SettingsHistory sections the CSV renderer never emits? | 2026-12-15 | **Closed POSITIVE on the PDF route.** 17 of a 20 cap: `generateReport` PDF 200/47 B; `reportPdf` at ≈4.1 s 200/28 B JSON `NOT_READY`; at 60.2 s 200/1,208,193 B `application/pdf` `%PDF-1.4` 9 pages. Settings: programmed Basal 1 1.20 U/Hr / 28.800 U; max basal 2.40 U/Hr; max bolus 20.0 U; CR 7.0/5.0; ISF 2; target 6.1. Daily Review: 13/12 TDD 76.0 U = basal 26.7 U + bolus 49.3 U (27.5 + 21.8); 14/12 basal/TDD `--`, bolus 33.0 U (21.3 + 11.7). 19-day PDF request 400/100 B; 2-day control 200. Successor **EY**; printed daily split not reconciled with physical reservoir drops (open **EX**). | [source: findings-log/2026-12-15-area-et-pdf-report/FINDINGS.md] |
 | EP — What is the best estimate of SmartGuard auto-basal delivery per day from the marker stream and report total, and do they reconcile? | 2026-12-15 | **Closed with arithmetic; conclusion corrected by ER.** 0 of a 0 cap: Dec14 full day 153 markers 23.8 U (53.12 % slots, 0.992 U/h); Dec15 00:00–12:10 107 / 16.75 U (73.21 %); report Dec13 40.303 U, Dec14 33.682 U vs marker 22.0 U (138/259.56 slots); basal+autocorr 39.225 U after CI boundary correction (17.225 U); marker amounts stable across captures. Original "zero-fill ruled out" and 1.2 U/h fill retracted by **ER**; report row composition open as **EX**. | [source: findings-log/2026-12-15-area-ep-auto-basal-arithmetic/FINDINGS.md] |
-| ER — What does the loop deliver in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker? | 2026-12-15 | **Closed POSITIVE (zero-fill).** 0 of a 0 cap: reservoir mass balance 14 Dec 68.7 − 44.850 = 23.850 U vs 153 markers 23.800 U (Δ +0.050); report window 21.975 vs 22.000 U (Δ −0.025); 15 Dec→12:05 16.625 vs 16.600 U (Δ +0.025); six 4-h blocks max deviation 0.150 U; endpoint-corrected ≥ 8 min gap residual −0.475 U / 14.51 h; 1.15 U/h fill refuted. | [source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md] |
-| EW — SmartGuard auto-basal delivery per day and effective basal rate from reservoir mass balance? | 2026-12-15 | **Closed POSITIVE (11 screened days).** 0 of a 0 cap: mean **21.02 U/day**, median 19.83, SD 2.99, range 17.00–25.93 U, mean effective 0.878 U/h over 263.37 h; ~26 % of ~80.4 U/day total insulin leaving reservoir; 15 Dec partial 17.33 U / 13.75 h = 1.260 U/h; fills and adjacent duplicate rows excluded by stated rules; 8 excluded days. | [source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md] |
+| ER — What does the loop deliver in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker? | 2026-12-15 | **Closed POSITIVE (zero-fill); corrected by RECON 2026-12-15.** Original ER figures used the treatment bolus; reliable partition: 14 Dec partial report window **27.510 U basal** (22.000 markers + 5.535 quantum), full day **30.820 U**; 15 Dec partial 18.265 U; marker-less fill still refuted; marker stream alone under-counts basal (needs INSULIN marker quantum). | [source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md] |
+| EW — SmartGuard auto-basal delivery per day and effective basal rate from reservoir mass balance? | 2026-12-15 | **Closed POSITIVE (11 screened days); corrected by RECON 2026-12-15.** Corrected daily series: mean **28.52 U/day** (band 27.97–29.06), median 29.70, SD 3.16, range 23.36–33.07 U, mean effective **1.19 U/h**, ~35.5 % of ~80.4 U/day; 15 Dec partial 18.265 U / 13.75 h = 1.33 U/h; original 21.02 U/day was low by n_corr×0.205. | [source: findings-log/2026-12-15-area-ew-daily-auto-basal/FINDINGS.md] |
 | EL — Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values? | 2026-12-15 | **Closed NEGATIVE (whole population).** 212 of a 215 cap: 211 GET sweep bodies (2,874,939 B; all 212 responses incl. 21,157 B control 2,896,096 B; 211 distinct digests because the control is also member 48 and was re-fetched at seq 49); `bolusAmount`/`maxAutoBasalRate`/`dataValues`/`iconIdentifier` all 0; `AUTO_BASAL_DELIVERY` 2 in `6746…` only (enum declaration, offsets 65511/65532), no renderer case; `deliverySuspended` reader is for LOW_GLUCOSE_SUSPENDED only. Successor **EV**. | [source: findings-log/2026-12-15-area-el-lazy-chunk-basal-token/FINDINGS.md] |
+| EX — What is the composition of the CareLink report's insulin totals? | 2026-12-15 | **Closed POSITIVE.** DataTable 13 Dec: 76.025 = bolus 49.253 + basal 26.772 U; 39 auto corrections 21.75 U, 126 auto-basal deliveries. 42/30 `N:` rows sum 49.246/32.990; treatment auto-corrections exceed pump delivered by +0.211 (39/39) / +0.205 (27/27), meals match. CSV 33.682 = 22.000 auto-basal records + 11.690 delivered corrections (+0.008); 13 Dec 40.303 fits 18.557+21.746. Successor **FD**. | [source: findings-log/2026-12-15-area-ex-report-totals/FINDINGS.md] |
+| EY — With DataTable / InsulinAssessment / SettingsHistory true, what does the PDF render? | 2026-12-15 | **Closed POSITIVE.** 10 of a 16 cap: DataTable alone 200 / 1,346,480 B / 34 pages (25 Data Table pages, daily totals 76.025 = 49.253 + 26.772); InsulinAssessment alone 200 / 9 pages / 1,208,204 B, no new section; SettingsHistory alone 403 / 0 B; all three 403 / 0 B; min gap 2.20 s. | [source: findings-log/2026-12-15-area-ey-pdf-flags-expanded/FINDINGS.md] |
+| EU — What quantity sets `maxAutoBasalRate`? | 2026-12-15 | **Closed UNDETERMINED.** 0 of a 0 cap: five reads three values 2.3859/2.4635/2.4489 U/h; manual max basal 2.40 excluded (+2.646 % day mismatch); no printed setting/total explains all; nightly recalc consistent unproven; learned TDD absent offline. Successor **EZ**. | [source: findings-log/2026-12-15-area-eu-maxautobasal-setter/FINDINGS.md] |
+| EI — Which component produces `deviceDetails.sensorModel`? | 2026-12-15 | **Closed POSITIVE on producer.** 0 of a 0 cap: 0 writes in two bundles; single fill `dispatch(Rk({dashboardData:j}))` from authenticated `personalWebView` response; three reads in dashboard; key only, never rendered; wire presence INFERRED. Successor **FB**. | [source: findings-log/2026-12-15-area-ei-sensormodel-producer/FINDINGS.md] |
+| EJ — What does `model-mapping` return for `MMT-1885`, and is it `shortName`-only? | 2026-12-15 | **Closed POSITIVE document / NEGATIVE route keying.** 2 of a 2 cap: `…/MMT-1885` 200 / 40,105 B identical to GB control; route is country-keyed; GB doc 194 entries, `PUMP/MMT-1885` `shortName 780G`, no dataCalendar/features; US unobserved. Successor **FC**. | [source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md] |
+| EM — Snapshot rollover full-day Auto Insulin total | 2026-12-15 | **Closed BLOCKED.** 1 of a 1 cap ledgered: snapshot end still 2026-12-14T21:37:47Z at 14:38Z; no report generated. Successor **FA**. | [source: findings-log/2026-12-15-area-em-snapshot-recheck/FINDINGS.md] |
 
 
 ---
