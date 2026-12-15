@@ -1,0 +1,10 @@
+2026-12-15T10:20:42.435Z BEGIN host=carelink.medtronic.com
+2026-12-15T10:20:45.821Z seq=1 GET https://carelink.medtronic.com/hcp/patients/otc-linking/allowed status=401 exit=0 tag=dh-com-a-otc-allowed
+2026-12-15T10:20:49.193Z seq=2 GET https://carelink.medtronic.com/hcp/patients/care-partner/search status=400 exit=0 tag=dh-com-b-search
+2026-12-15T10:20:52.528Z seq=3 GET https://carelink.medtronic.com/hcp/patients/care-partner/search?arg0=test status=400 exit=0 tag=dh-com-c-search-arg0
+2026-12-15T10:20:52.531Z END host=carelink.medtronic.com
+2026-12-15T10:20:52.534Z BEGIN host=carelink.medtronic.eu
+2026-12-15T10:20:55.654Z seq=4 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/allowed status=401 exit=0 tag=dh-eu-a-otc-allowed
+2026-12-15T10:20:58.793Z seq=5 GET https://carelink.medtronic.eu/hcp/patients/care-partner/search status=400 exit=0 tag=dh-eu-b-search
+2026-12-15T10:21:01.933Z seq=6 GET https://carelink.medtronic.eu/hcp/patients/care-partner/search?arg0=test status=400 exit=0 tag=dh-eu-c-search-arg0
+2026-12-15T10:21:01.937Z END host=carelink.medtronic.eu

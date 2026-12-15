@@ -3910,21 +3910,22 @@ Helm chart, or public config name the `/hcp/` exclusion or an absence handler?**
 Blocker: none for a PUBLISHED source; bounded search of public registries and
 vendor docs.
 
-### DY. Does any vendor-published deployment descriptor, Helm chart, or public config name the `/hcp/` exclusion or an absence handler?
+### DY (closed 2026-12-15) — bounded public search found no vendor-published descriptor naming the `/hcp/` exclusion (retired)
 
-**What is known, labelled and cited.** AN/AW measured the wire boundary; no
-repo artefact names the mechanism
-[source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md].
+**Closed NEGATIVE (bounded search), retired — no successor.** 0 of a 0 cap: 5
+web searches and 1 page read, no request to a vendor host. No vendor-published
+deployment descriptor, Helm chart, ingress manifest, Apache vhost or public
+config names `carelink.minimed.eu` / `carelink.medtronic.eu` or an `/hcp/`
+exclusion, absence handler or `Location` handler. One vendor quick-reference
+guide (8545-092020) assigns host roles only (patient `carelink.minimed.eu`,
+clinic `carelink.medtronic.eu`) — coherence, not corroboration. Recall was poor
+(this repo ranked top on 4 of 5 queries): public absence is weak evidence, and
+the remaining mechanism question stays answered only at the wire boundary (AW).
+[source: findings-log/2026-12-15-area-dy-published-descriptor/FINDINGS.md]
 
-**What is missing, and why it matters.** A public descriptor naming an absence
-handler would attribute the boundary without any server access.
-
-**Blocker:** none for a PUBLISHED source.
-
-**Closes when:** a public artefact names the mechanism, or the bounded search
-records none. A negative counts. **Assumptions (INFERRED):** that such a
-descriptor would be public if it exists. **Non-duplicate:** AN/AW measured the
-wire; DY looks only for a PUBLISHED configuration source.
+**Retired.** The question is not re-minted: settling it needs a non-public
+artefact (archived edge config or incident write-up), not another search.
+[source: findings-log/2026-12-15-area-dy-published-descriptor/FINDINGS.md]
 
 ### BK (closed 2026-12-15) — absent-object bodies on `clcloud.*` cannot be probed without that leg's token; UNDETERMINED
 
@@ -3942,21 +3943,38 @@ scores on `clcloud.*` are unsound where the body is unread).
 absent-key list (≤6 keys, ≥2.5 s spacing), do other absent objects also return
 200 with an S3 error body?** Blocker: a `clcloud.*` credential.
 
-### DZ. With an authenticated `clcloud.*` token and a bounded absent-key list, do other absent `clcloud.*` objects return 200 with an S3 error body?
+### DZ (closed 2026-12-15) — absent `discover` tails do not return `200`+S3 errors; the v13 tail is not an object key
 
-**What is known, labelled and cited.** One known case (`v12/discover/android/3.6`
-→ 200 + 282 B NoSuchKey)
-[source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md].
+**Closed NEGATIVE.** 6 of a 6 cap, anonymous. On the v13 leg, all four absent
+tails returned `200` with **genuine discover JSON** (14.5–19.3 KB), zero S3 error
+bodies in five reads; the v13 `3.5` control reproduced 20,256 B `192c47c0…`.
+Decisive sentinel: `v13/discover/android/99.9` — a version that cannot exist —
+returned a real 18,106 B discover document, so the `{version}` tail is not an
+object key on this leg and no tail probe there can prove a version exists.
+`v12/discover/android/3.6` anonymous answers `401`, 36 B — confirming BK's
+`200`+`NoSuchKey` read was authenticated and is the unbacked v12 base, not a
+property of absent objects generally. Floor: 5 gaps ≥2.5 s, 14.08 s wall.
+[source: findings-log/2026-12-15-area-dz-clcloud-absent-tails/FINDINGS.md]
 
-**What is missing, and why it matters.** If the pattern generalises, every
-status-only score on that host needs re-reading as body-unread.
+**Successor minted as EN — With an authenticated `clcloud` token, do absent
+objects on the v12/v14 base paths return `200`+`NoSuchKey`, and what does the
+v13 tail actually select on?** Blocker: a `clcloud.*` credential.
+
+### EN. With an authenticated `clcloud` token, do absent objects on the v12/v14 base paths return `200`+`NoSuchKey`, and what does the v13 tail actually select on?
+
+**What is known, labelled and cited.** Anonymous v13 tails always return a
+document; v12 anonymous is `401`; BK's authenticated v12 `3.6` returned 282 B
+`NoSuchKey` [source: findings-log/2026-12-15-area-dz-clcloud-absent-tails/FINDINGS.md].
+
+**What is missing, and why it matters.** The authenticated half decides whether
+`200`+S3 errors are a v12-only base artefact and what the v13 tail keys on.
 
 **Blocker:** a `clcloud.*` credential.
 
-**Closes when:** at least one other absent key is read with its body, or a
-bounded attempt records the token still cannot be obtained. **Assumptions
-(INFERRED):** that the token is obtainable through the ordinary login path.
-**Non-duplicate:** BK recorded the one known case; DZ tests generalisation.
+**Closes when:** an authenticated v12/v14 absent key body is read, or the token
+cannot be obtained. **Assumptions (INFERRED):** v14 exists behind the token.
+**Non-duplicate:** BK recorded one authenticated v12 case; DZ tested the
+anonymous leg; EN is the authenticated half.
 
 ### BL (closed 2026-12-15) — no PLGM suspend/resume capture; the fourth `plgmLgsState` member is UNDETERMINED
 
@@ -3979,22 +3997,37 @@ SmartGuard, what sequence of `plgmLgsState` values appears and does
 `pumpBannerState` distinguish the two fired states?** Blocker: a continuous
 capture spanning an actual suspend/resume.
 
-### EA. Across a captured PLGM suspend and resume on SmartGuard, what sequence of `plgmLgsState` values appears and does `pumpBannerState` distinguish the two fired states?
+### EA (closed 2026-12-15) — the GET payload is a 24-byte stub with no algorithm state; undetermined
 
-**What is known, labelled and cited.** Three members observed in static
-payloads; `SUSPEND_FIRED_LGS` unobserved
-[source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md].
+**Closed UNDETERMINED.** 0 of a 0 cap (shared Area DV's payload): the 24 B body
+`{"deviceFamily":"BLE_X"}` contains **zero** occurrences of
+`therapyAlgorithmState`, `plgmLgsState`, `pumpBannerState` and
+`medicalDeviceSuspended`. No suspend/resume transition was captured and the GET
+surface carries no state field at all; a state sequence needs the BLE/cumulus
+POST payload. A non-vendor look at the uploader's devicestatus found no loop
+algorithm-state field on any row either (one source, not corroboration).
+[source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md]
 
-**What is missing, and why it matters.** The fired-state sequence would decide
-whether a fourth member exists and whether the banner alone identifies the
-state.
+**Successor minted as EO — From BLE/cumulus POST payloads captured across a
+PLGM suspend/resume transition, what sequence of `plgmLgsState` values appears
+and does `pumpBannerState` distinguish the two fired states?** Blocker: an
+explicit POST capture authorisation spanning an actual suspend/resume.
 
-**Blocker:** a continuous capture spanning an actual suspend/resume.
+### EO. From BLE/cumulus POST payloads captured across a PLGM suspend/resume transition, what sequence of `plgmLgsState` values appears and does `pumpBannerState` distinguish the two fired states?
+
+**What is known, labelled and cited.** BL closure: the observed-member count is
+unsettled and `SUSPEND_FIRED_LGS` unobserved; EA found the GET payload is a stub
+[source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md].
+
+**What is missing, and why it matters.** The fired-state sequence decides whether
+a fourth member exists and whether the banner alone identifies the state.
+
+**Blocker:** an explicit POST capture authorisation spanning an actual
+suspend/resume.
 
 **Closes when:** the sequence is recorded; a negative counts. **Assumptions
-(INFERRED):** that a suspend/resume occurs within a capture window. **Non-duplicate:**
-BL asked whether a fourth member exists from five static payloads; EA is the
-longitudinal capture.
+(INFERRED):** a suspend/resume occurs in a capture window. **Non-duplicate:**
+BL/EA read static GET payloads; EO needs the POST stream across a transition.
 
 ### BE (closed 2026-12-05) — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too?
 
@@ -4346,22 +4379,36 @@ contains a producer or reader of the v13 `AUTO_BASAL_DELIVERY` `data` members?**
 Blocker: fetch the v13-era client segment by its public asset route and commit
 digest + offsets only.
 
-### DW. Which shipped bundle (digest-asserted, offsets only) contains a producer or reader of the v13 `AUTO_BASAL_DELIVERY` `data` members?
+### DW (closed 2026-12-15) — the live patient bundle has not rotated and carries no v13 amount tokens; its lazy chunk has only the enum
 
-**What is known, labelled and cited.** CH swept two local bundles offline and
-found no producer/reader of the `data` amount tokens
-[source: findings-log/2026-12-15-area-ch-v13-producer/FINDINGS.md].
+**Closed NEGATIVE for the eager bundle.** 2 of a 3 cap: the patient portal still
+serves `main.6595daf83bd6d4b1.js` with sha256 `0fb4fbd4…` (3,417,255 B
+decompressed; 1,072,157 B gzip on the wire), identical to the known bundle — no
+rotation. All six v13 amount tokens and `iconIdentifier` are **0** in it;
+controls: `deviceModel` 27, `ngModel` 39, `insulin` 58,
+`getDeviceModelMapping` 2. `AUTO_BASAL_DELIVERY` is 1 enum member in lazy chunk
+`6746` (offsets 65511, 65532; module `56358`), `basalRate` 16; `BolusAmount` at
+78518 is a producer (`n.sLastBolusAmount = y.amount`), not a reader.
+[source: findings-log/2026-12-15-area-dw-current-bundle-token-sweep/FINDINGS.md]
 
-**What is missing, and why it matters.** If a v13-era bundle does render the
-`data` values, CH's negative is a sampling gap; if none does, the surface is
-server-rendered or from another client.
+**Successor minted as EL — Across all 211 patient lazy chunk bodies, does any
+chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values?** Blocker: the
+211 chunk-body corpus (offline sweep; no live request needed if held).
 
-**Blocker:** fetching the v13-era client segment by its public asset route.
+### EL. Across all 211 patient lazy chunk bodies, does any chunk render `AUTO_BASAL_DELIVERY` data or `bolusAmount` values?
 
-**Closes when:** a digest-asserted body shows a hit with offsets, or a bounded
-chunk sweep records none. A negative counts. **Assumptions (INFERRED):** that a
-v13-era bundle exists at a public route. **Non-duplicate:** CH checked the two
-bundles in the corpus; DW targets the v13-era set.
+**What is known, labelled and cited.** Two bundles and one chunk swept; the
+eager bundle has 0 amount tokens, the chunk has the enum only
+[source: findings-log/2026-12-15-area-dw-current-bundle-token-sweep/FINDINGS.md].
+
+**What is missing, and why it matters.** If no chunk renders the values, the v13
+surface is server-rendered or from another client; a hit would name the producer.
+
+**Blocker:** the 211 chunk-body corpus.
+
+**Closes when:** a chunk shows a hit with offsets, or the sweep records none.
+**Assumptions (INFERRED):** the corpus is the same build as the eager bundle.
+**Non-duplicate:** DW swept the eager bundle + one chunk; EL is the full chunk set.
 
 ### CM (closed 2026-12-15) — `maxAutoBasalRate` varies within 27 minutes, not just by day; what sets it is undetermined
 
@@ -4381,23 +4428,35 @@ rate setting (2.40 U/h) or a different pump parameter?** Blocker: one fetch
 paired with a pump-settings read-back. Closes when a setting value and the field
 are compared in the same window.
 
-### DV. Does `maxAutoBasalRate` track the pump's Max basal rate setting (2.40 U/h) or a different pump parameter?
+### DV (closed 2026-12-15) — the GET patient payload on a BLE account is a 24-byte stub; pump settings are behind POST routes
 
-**What is known, labelled and cited.** CM recorded values 2.3859, 2.4489 and
-2.4635 U/h, constant within a fetch and changing between fetches 27 minutes
-apart [source: findings-log/2026-12-15-area-cm-maxautobasal-source/FINDINGS.md].
+**Closed UNDETERMINED (negative on the GET surface).** 2 of a 2 cap:
+`GET /patient/monitor/data` → `200`, 24 B, exactly `{"deviceFamily":"BLE_X"}`;
+`GET /patient/connect/data?cpSerialNumber=NONE&msgType=last24hours&requestTime=<ts>`
+→ `204`, empty body. Zero keys match `basal|limit`, no `maxAutoBasalRate` value
+exists on this surface, so `maxAutoBasalRate` (2.4489/2.4635 U/h) cannot be
+compared with any setting. From source (INFERRED): on `BLE_X` the
+settings-bearing payload sits behind POST routes (`fetchBleDeviceData` / `post`).
+[source: findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md]
 
-**What is missing, and why it matters.** The three values hover near 2.4, the
-pump's Max basal rate figure as recorded from the clinic settings; if the field
-is that setting echoed at fetch time, it carries no historical delivery meaning
-beyond a ceiling label.
+**Successor minted as EK — On a BLE_X account, does the POST `connect/data`
+payload carry a max-basal/pump-setting field that pairs with
+`maxAutoBasalRate`?** Blocker: an explicit POST capture authorisation.
 
-**Blocker:** one fetch paired with a pump-settings read-back.
+### EK. On a BLE_X account, does the POST `connect/data` payload carry a max-basal/pump-setting field that pairs with `maxAutoBasalRate`?
 
-**Closes when:** a setting value and the field are compared in the same window.
-A negative counts. **Assumptions (INFERRED):** that the field and the pump
-setting are candidates for identity. **Non-duplicate:** CM asked what sets it;
-DV compares it to a named setting.
+**What is known, labelled and cited.** The GET surface returns a 24-byte
+`{"deviceFamily":"BLE_X"}` stub or 204; settings are behind POST routes
+[source: findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md].
+
+**What is missing, and why it matters.** Comparing the setting with
+`maxAutoBasalRate` in one window decides whether the field echoes a setting.
+
+**Blocker:** an explicit POST capture authorisation.
+
+**Closes when:** a setting value and the field are compared in the same window;
+a negative counts. **Assumptions (INFERRED):** the POST payload carries the
+settings. **Non-duplicate:** DV exhausted the GET surface; EK is the POST surface.
 
 ### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
@@ -4415,22 +4474,41 @@ committed; no body. One account, one day; no strength word.
 string rather than `SKU-`, and does any client surface read it?** Blocker: 2–3
 authenticated fetches across sensor changes plus an offline grep.
 
-### DN. Does `sensorProductModel` ever carry a full model string (rather than `SKU-`), and does any client surface read `sensorProductModel`?
+### DN (closed 2026-12-15) — `sensorProductModel` reads `SKU-` on two samples 30.5 s apart, and no local bundle reads it
 
-**What is known, labelled and cited.** CQ found `sensorProductModel = "SKU-"`
-(no comma) in one authenticated payload and no `sensorModel` key
-[source: findings-log/2026-12-15-area-cq-sensormodel-payload/FINDINGS.md].
+**Closed NEGATIVE on the reader question.** 2 of a 3 cap: two authenticated
+read-only fetches 30.517 s apart (`10:20:42.713Z`, `10:21:13.230Z`) returned
+identical values — `sensorProductModel` `"SKU-"` (bare), `sensorModel` absent,
+`modelNumber` `MMT-1885`, `medicalDeviceFamily` `NGP`, `sensorType` `OEM`,
+`calFreeSensor` `true`, `sensorFirmwareRevision` `1.4.2.130`. Offline:
+`sensorProductModel` has **0 occurrences** in both patient bundles (`patient-main.js`
+3,417,255 B, `0fb4fbd4…`; `6746.c6795ff7e9ff468d.js` 101,594 B, `eee8093c…`);
+`sensorModel` has 5 selectors in `patient-main.js` (bytes 2135869, 2135924,
+2138304, 2138361, 2138402) reading `deviceDetails.sensorModel` behind a
+`NO_SENSOR` sentinel with `deviceDetails.deviceModel` fallback. Controls:
+`sensorModel` 5 vs `sensorProductModel` 0 in the same body, `NO_SENSOR` 2,
+`deviceModel` 27. Limits: two bodies only; no sensor change occurred.
+[source: findings-log/2026-12-15-area-dn-sensorproductmodel-reader/FINDINGS.md]
 
-**What is missing, and why it matters.** A transient `SKU-` would mean the
-comma question reappears if the field ever holds a full name; and if no client
-reads `sensorProductModel`, the `sensorModel` code path is dead on this payload.
+**Successor minted as EI — Which component produces `deviceDetails.sensorModel`
+in the patient bundle, and is the portal's sensor-model path live or dead?**
+Blocker: none — offline trace at 0 requests.
 
-**Blocker:** 2–3 authenticated fetches across sensor changes plus an offline grep.
+### EI. Which component produces `deviceDetails.sensorModel` in the patient bundle, and is the portal's sensor-model path live or dead?
 
-**Closes when:** a value and the client reader (or its absence) are recorded.
-A negative counts. **Assumptions (INFERRED):** that `SKU-` is a transient
-placeholder. **Non-duplicate:** BZ/CQ measured absence of comma-bearing
-`sensorModel`; DN asks what the actual field carries over time and who reads it.
+**What is known, labelled and cited.** Two selectors read
+`deviceDetails.sensorModel`; `sensorProductModel` has no reader in the two
+bundles [source: findings-log/2026-12-15-area-dn-sensorproductmodel-reader/FINDINGS.md].
+
+**What is missing, and why it matters.** If nothing populates `deviceDetails`,
+the `deviceDetails.sensorModel` path is dead; if it is populated from the wire,
+the model field has a live reader.
+
+**Blocker:** none for an offline trace.
+
+**Closes when:** the producer is named with offsets, or its absence recorded.
+**Assumptions (INFERRED):** `deviceDetails` is populated in the same bundle.
+**Non-duplicate:** DN found the reader; EI traces its producer.
 
 ### CV (closed 2026-12-15) — the remaining 14 literals carry the same `OPTIONS` preflight on four hosts
 
@@ -4489,25 +4567,33 @@ the delay rule is vacuous (no same-host gap). One source; no strength word.
 `sendInviteToPersonal`) also answer 404 to `OPTIONS` on all four hosts?**
 Blocker: a bounded `OPTIONS` budget (12–16).
 
-### DG. Do the three AQ `404` literals answer `404` to empty-body `OPTIONS` on all four hosts, or does any carry a mounted handler the `GET` 404 hid?
+### DG (closed 2026-12-15) — the three AQ `GET`-404 literals also answer `404` to empty-body `OPTIONS` on all four hosts
 
-**What is known, labelled and cited.** AQ recorded `GET 404` on the three
-literals on `carelinkhp`
-[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md §5];
-DF measured the bare collection only
-[source: findings-log/2026-12-15-area-df-bare-options/FINDINGS.md].
+**Closed NEGATIVE.** 16 of a 16 cap: 12 subject cells (3 literals × 4 hosts) all
+`404`, 0 B, no `Allow`, no `Content-Type`; 4 in-run controls
+(`OPTIONS /hcp/patients/getPatient`) all `200`, 13 B, `Allow: POST, OPTIONS`,
+sha256 `16f1efa4…`. So the `GET` 404 was not hiding a preflight-capable handler
+on any host. Per-host body-mtime floors 3.103–3.174 s, 0 gaps under 2.5 s.
+[source: findings-log/2026-12-15-area-dg-options-404-literals/FINDINGS.md]
 
-**What is missing, and why it matters.** A mounted handler can answer `OPTIONS`
-200 while `GET` 404s; if any of these does, the `GET`-404 class is not a
-no-handler class.
+**Successor minted as EB — Does an unmounted-literal `404` differ in header or
+body from a certainly-absent path's `404` on the same host?** Blocker: 4 requests.
 
-**Blocker:** a bounded empty-body `OPTIONS` budget (3 × 4 hosts = 12; 16 with an
-in-run control).
+### EB. Does an unmounted-literal `404` differ in any header or body from a certainly-absent path's `404` on the same host?
 
-**Closes when:** each cell's status / `Allow` / digest is recorded per host, or a
-split is stated. A negative counts. **Assumptions (INFERRED):** that AQ's
-literal list is the full 404 class. **Non-duplicate:** AQ measured `GET`; DF
-measured the bare collection only.
+**What is known, labelled and cited.** The three AQ literals answer `404` 0 B
+with no `Allow`/`Content-Type` to OPTIONS, matching the absent-control shape
+[source: findings-log/2026-12-15-area-dg-options-404-literals/FINDINGS.md].
+
+**What is missing, and why it matters.** If the two 404 shapes are identical the
+edge cannot distinguish an unmounted literal from a fabricated path.
+
+**Blocker:** 4-request OPTIONS/GET budget.
+
+**Closes when:** the two 404 classes are compared header-for-header, or a split
+is stated. **Assumptions (INFERRED):** both pass through the same edge.
+**Non-duplicate:** DG measured the three literals; EB compares them to the
+absent-path class.
 
 ### CW (closed 2026-12-15) — `clientTime` fractional seconds cause the 400; period-B dates are not required
 
@@ -4531,25 +4617,36 @@ asserted). One source; no strength word.
 `clientTime` return?** Blocker: a bounded `generateReport` budget (3–4 POSTs;
 6 with a baseline).
 
-### DL. Is the fractional-second rejection specific to `clientTime`, or field-wide — and what does the bundle's non-UTC empty-string `clientTime` return?
+### DL (closed 2026-12-15) — `startDate` is date-only and empty `clientTime` is rejected; all three return the same 30 B `Malformed JSON`
 
-**What is known, labelled and cited.** CW isolated `clientTime`: `.000` → 400
-"Malformed JSON", UTC `Z` and offset second-precision → 200; period-B dates not
-required [source: findings-log/2026-12-15-area-cw-report-ablation/FINDINGS.md].
+**Closed NEGATIVE on both variants.** 5 of a 6 cap: baseline `200`; empty
+`clientTime` (`""`, the pinned bundle's non-UTC output) → `400`, 30 B
+`Malformed JSON in request body`; `startDate` `2026-12-14T00:00:00.000Z` → `400`;
+`startDate` `2026-12-14T00:00:00Z` → `400`. So `startDate` is a date-only field
+(date-time spelling fails with or without a fraction), and an empty `clientTime`
+is not defaulted — it fails server-side. All three rejections share one generic
+deserialiser message. No conclusion on fractional-second handling is drawn from
+this lane. [source: findings-log/2026-12-15-area-dl-report-validator-scope/FINDINGS.md]
 
-**What is missing, and why it matters.** If every date-time member is parsed by
-the same strict validator, a client sending a time in `startDate` would 400; and
-the bundle's overridden format sends an **empty string** `clientTime` outside
-UTC — whether that is accepted decides whether the pinned client works at all
-outside UTC.
+**Successor minted as EG — Are `endDate` and the period-B date fields also
+date-only, and does any report field accept an ISO date-time value?** Blocker:
+4–6 POSTs.
 
-**Blocker:** a bounded `generateReport` budget (3–4 POSTs; 6 with a baseline
-control).
+### EG. Are `endDate` and the period-B date fields also date-only, and does any report field accept an ISO date-time value?
 
-**Closes when:** those variants' statuses are recorded, or the validator's scope
-is stated. A negative counts. **Assumptions (INFERRED):** that the same JSON
-parser handles all date-time members. **Non-duplicate:** CL proved acceptance;
-CW isolated `clientTime`; DL asks whether the rule is field-wide.
+**What is known, labelled and cited.** `startDate` rejects both date-time
+spellings; `clientTime=""` rejects; the generic 30 B message is shared
+[source: findings-log/2026-12-15-area-dl-report-validator-scope/FINDINGS.md].
+
+**What is missing, and why it matters.** If every date field is date-only, a
+client must send dates in `YYYY-MM-DD` and use `clientTime` for time; a field
+accepting ISO date-time would be the exception to document.
+
+**Blocker:** 4–6 POSTs.
+
+**Closes when:** each field's accepted shape is recorded. **Assumptions
+(INFERRED):** `endDate` is validated like `startDate`. **Non-duplicate:** CW/DL
+tested `clientTime` and `startDate`; EG covers `endDate`/period-B.
 
 ### CX (closed 2026-12-15) — blocked: the report snapshot has not advanced; the partial-window comparison stands
 
@@ -4568,22 +4665,34 @@ stands and is not extended.
 does the Auto Insulin total equal basal + auto-corrections over that day?**
 Blocker: snapshot rollover (one GET to check, then one `generateReport` POST).
 
-### DX. Once `snapshotTimelinesRange` end advances past a full local day, does the Auto Insulin daily total equal basal + auto-corrections over that day, and what fills the marker-less slots?
+### DX (closed 2026-12-15) — blocked: the report snapshot is still pinned at `2026-12-14T21:37:47Z`
 
-**What is known, labelled and cited.** The end has been pinned at
-2026-12-14T21:37:47.000Z since at least 23:53Z on 2026-12-14; the partial-window
-report total is 33.682 U against a 22.0 U marker sum
-[source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md].
+**Closed BLOCKED.** 1 of a 1 cap: `GET /patient/reports/snapshotTimelinesRange` →
+`200`, 69 B, `start` `2016-01-01T00:00:00.000Z`, `end` `2026-12-14T21:37:47.000Z`
+— 12.72 h stale and 2 h 22 min short of `2026-12-15T00:00Z`. No report generated.
+So the full-day comparison cannot yet be made; CI's partial-window result stands.
+[source: findings-log/2026-12-15-area-dx-snapshot-still-pinned/FINDINGS.md]
+[source: findings-log/2026-12-15-area-ci-report-total/FINDINGS.md]
+
+**Successor minted as EM — Once `snapshotTimelinesRange` end advances past a
+full local day, does the Auto Insulin daily total equal basal +
+auto-corrections over that day, and what fills the marker-less slots?**
+Blocker: snapshot rollover (one GET to check, then one `generateReport` POST).
+
+### EM. Once `snapshotTimelinesRange` end advances past a full local day, does the Auto Insulin daily total equal basal + auto-corrections over that day, and what fills the marker-less slots?
+
+**What is known, labelled and cited.** Snapshot end pinned at
+`2026-12-14T21:37:47Z` across 12.72 h; partial-window report 33.682 U vs 22.0 U
+marker sum [source: findings-log/2026-12-15-area-dx-snapshot-still-pinned/FINDINGS.md].
 
 **What is missing, and why it matters.** The aggregate's cut-off and components
-decide whether it can be used as an independent basal total.
+decide whether it can serve as an independent basal total.
 
 **Blocker:** snapshot rollover (one GET to check, then one `generateReport` POST).
 
-**Closes when:** a full-day report total is compared with the same-window
-series. **Assumptions (INFERRED):** that rollover makes a 00:00–24:00 row
-available. **Non-duplicate:** CI/CX only had the partial window; DX is the
-full-day test.
+**Closes when:** a full-day report total is compared with the same-window series.
+**Assumptions (INFERRED):** rollover makes a 00:00–24:00 row available.
+**Non-duplicate:** CI/CX/DX had only the partial window; EM is the full-day test.
 
 ### CY (closed 2026-12-15) — `v11` tail `3.5` is one shared 109-country document on all three hosts; `.com` is non-monotone around it
 
@@ -4603,24 +4712,35 @@ shared `3.5` document crosses hosts. One source; no strength word.
 `v13` and at the `-trials` host's neighbouring tails, and is `.com` `3.4`
 (19,283 B) shared or `.com`-only?** Blocker: a bounded `GET` budget (4–6).
 
-### DK. Does the shared `3.5` document stay byte-identical at `v13` and on the `-trials` host's neighbouring tails — and is the `.com` `3.4` document shared or `.com`-only?
+### DK (closed 2026-12-15) — the `vNN` segment is inert at `3.4`/`3.5` and decisive at `3.6`; `v11 3.4` is a shared document
 
-**What is known, labelled and cited.** CP and CY measured `v11` tails: `3.5` is
-one shared 109-country 20,256 B document on `.com`/`.eu`/`-trials`; `.com` `3.4`
-is a different 109-country 19,283 B document
-[source: findings-log/2026-12-15-area-cp-v11-base/FINDINGS.md;
-source: findings-log/2026-12-15-area-cy-v11-tails/FINDINGS.md].
+**Closed POSITIVE on both questions.** 6 of a 6 cap. `v13 3.5` is 20,256 B, digest
+`192c47c0…`, on `.com`, `.eu` and `-trials` — byte-identical to v11 `3.5`;
+`v11 3.4` on `.eu` and `-trials` is 19,283 B, digest `7469d22a…` — the same
+document as `.com`, so `3.4` is shared across hosts, not `.com`-only. The base is
+**not** decorative in general: `v13 3.6` on `.com` is 20,256 B, digest `f8488626…`,
+while `v11 3.6` on `.com` is 18,105 B, digest `2103b7e8…`. Two cells new
+(`v11 3.4` on `.eu`/`-trials`); the three `v13 3.5` cells restate AA/AO.
+Floor 14.673 s over 3 gaps. [source: findings-log/2026-12-15-area-dk-v13-tails/FINDINGS.md]
 
-**What is missing, and why it matters.** Whether `3.4` is shared like `3.5` and
-whether the `v13` table carries the same `3.5` entry decides whether the tail is
-a document-id shared across bases or a per-base entry.
+**Successor minted as EF — What do the remaining `v12`/`v13` tails `3.4`–`3.6`
+return on `.com`, and `.eu`/`-trials` `3.4` — is there a per-base table?**
+Blocker: a bounded 6-request GET budget.
 
-**Blocker:** a bounded `GET` budget (4–6).
+### EF. What do the remaining `v12`/`v13` tails `3.4`–`3.6` return on `.com`, and `.eu`/`-trials` `3.4` — is there a per-base table?
 
-**Closes when:** those cells' status / bytes / digest are recorded and the
-entry scope is stated. A negative counts. **Assumptions (INFERRED):** that the
-same path family applies at `v13`. **Non-duplicate:** CP swept `.com v11`; CY
-swept three hosts' `v11` around `3.5`; DK asks the `3.4` scope and `v13 3.5`.
+**What is known, labelled and cited.** Base-independent at `3.4`/`3.5`;
+base-specific at `3.6` on `.com` (`f8488626…` vs `2103b7e8…`)
+[source: findings-log/2026-12-15-area-dk-v13-tails/FINDINGS.md].
+
+**What is missing, and why it matters.** A full small matrix distinguishes a
+tail-keyed document id from a per-base table and tells a client which base to call.
+
+**Blocker:** a bounded 6-request GET budget.
+
+**Closes when:** the cells are filled or a rule is stated. **Assumptions
+(INFERRED):** that `v12` behaves like v11 or v13. **Non-duplicate:** DK filled
+the two `3.4` hosts and one `v13 3.6` cell; EF is the remaining matrix.
 
 ### CZ (closed 2026-12-15) — the live patient payload has no `deviceModel`; the model string is `modelNumber = MMT-1885`
 
@@ -4639,23 +4759,42 @@ source; no strength word.
 `shortName`-only code reachable from `modelNumber = MMT-1885`?** Blocker: an
 offline grep of the patient bundle for readers of `modelNumber`/`deviceModel`.
 
-### DO. Which client component turns this payload into the `deviceModel` the mapping tables are keyed by — and is a non-INSTINCT `shortName`-only code reachable from `modelNumber = MMT-1885`?
+### DO (closed 2026-12-15) — the qualified reader `pumpModelNumber` exists in chunk 6746; `MMT-1885` is absent from both bundles' model tables
 
-**What is known, labelled and cited.** CN counted the mapping classes; CZ found
-no `deviceModel` in the authenticated payload, only `modelNumber = MMT-1885`
-[source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md].
+**Closed CORRECTED — the bare token is absent but a qualified reader exists,
+and it excludes `MMT-1885`.** 0 of a 0 cap, offline over the two digest-asserted
+local patient artefacts. Bare `modelNumber` has 0 occurrences in both bundles;
+**`pumpModelNumber` is read 5× in chunk `6746`** (offsets 46746, 47360, 78697,
+78715, 87598; 0 in the eager bundle), with clamp tables at 44040
+(`MMT-1800..1817`) and 44139 (`MMT-1818`, `MMT-1880..1882`). `MMT-1885` occurs
+**0** times in either artefact (13 distinct `MMT` literals, highest `MMT-1883`);
+`shortName` 0 and `deviceModelConfig` 0 in both; eager `mapDeviceModelName`
+(581734) returns `features.dataCalendar || null`, no `shortName` fallback. The
+mapping is server-side: `getDeviceModelMapping(V)` at byte 3374346 does
+`GET patient/configuration/system/model-mapping/{V}`. So a non-INSTINCT
+`shortName`-only code is **not** reachable from `MMT-1885` through the observed
+code (INFERRED for the server-side half).
+[source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md]
 
-**What is missing, and why it matters.** If the client's lookup key is derived
-from `modelNumber`, an 8-char code could select a `shortName`-only row; if not,
-the `deviceModel` path reads a different response.
+**Successor minted as EJ — What does the server-side `model-mapping` route
+return, and does it carry `shortName`-only codes?** Blocker: 1–2 authenticated
+GETs; the route path as recovered is `patient/configuration/system/model-mapping/{V}`.
 
-**Blocker:** an offline grep of the patient bundle for readers of
-`modelNumber`/`deviceModel`.
+### EJ. What does the server-side `model-mapping` route return, and does it carry `shortName`-only codes?
 
-**Closes when:** a reader is named with offset or its absence is recorded. A
-negative counts. **Assumptions (INFERRED):** that the client derives the lookup
-key from this payload. **Non-duplicate:** CN was a static document census; CZ
-measured the live payload keys.
+**What is known, labelled and cited.** The client defers mapping to
+`GET patient/configuration/system/model-mapping/{V}` (byte 3374346); its static
+tables stop at `MMT-1883` [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md].
+
+**What is missing, and why it matters.** The served mapping for `MMT-1885` (and
+whether rows use `dataCalendar` or `shortName`) decides how non-INSTINCT pumps
+render.
+
+**Blocker:** 1–2 authenticated GETs.
+
+**Closes when:** the route's status and row classes (or its absence) are
+recorded. **Assumptions (INFERRED):** the version placeholder is the pump
+version. **Non-duplicate:** DO read the client; EJ reads the server.
 
 ### DA (closed 2026-12-15) — the 412 is the missing `X-System-ID`, and the gate lifts to 400/401, not a page
 
@@ -4674,26 +4813,36 @@ One source; no strength word.
 and does the `400` validation list change when a parameter is supplied?**
 Blocker: a bounded `GET` budget with the header (4–6).
 
-### DH. Does the `401` on `otc-linking/allowed` advertise a `WWW-Authenticate` challenge, and is the `400` on `care-partner/search` parameter-sensitive?
+### DH (closed 2026-12-15) — the header-present `401` carries no `WWW-Authenticate`, and `?arg0=test` does not clear the `400`
 
-**What is known, labelled and cited.** BA recorded the header-present statuses
-and the two `400` entries; the `401` is 48 B `application/json`, digest
-`247825a426460798…`, identical on three hosts
-[source: findings-log/2026-12-05-area-ba-patients-host-portability/FINDINGS.md].
+**Closed NEGATIVE on both.** 6 of a 6 cap. `GET /hcp/patients/otc-linking/allowed`
+with `X-System-ID: ProWeb` answers `401`, 48 B `application/json`, top-level
+`error`, **no `WWW-Authenticate`, no `Location`**, digest `247825a4…` identical on
+`.com` and `.eu`; the only scheme vocabulary is CORS
+`access-control-allow-headers`. `GET /hcp/patients/care-partner/search` with the
+header answers `400`, 237 B naming `searchCarePartners.arg0`/`.arg2` (digests
+`c9481609…` `.com`, `0a6863f9…` `.eu`, matching BA); adding `?arg0=test` still
+returns `400`/237 B with both fields — not query-bound. Unresolved: the `.com`
+`?arg0=test` digest equals the `.eu` no-query value (`0a6863f9…`). Floor 3.138 s
+over 4 gaps. [source: findings-log/2026-12-15-area-dh-auth-challenge-search-400/FINDINGS.md]
 
-**What is missing, and why it matters.** Whether the 401 advertises a challenge
-decides whether a client can discover the credential; whether the 400's field
-list changes with an argument decides whether it is a fixed validator or a real
-parameter parse.
+**Successor minted as EC — What do the four 237 B `400` body texts say, and what
+is the `401`'s `error` string?** Blocker: 3 requests on `.com`, 6 with `.eu`.
 
-**Blocker:** a bounded `GET` budget with the header (2 literals × 2 hosts = 4;
-6 with a parameter-bearing control).
+### EC. What do the four 237 B `400` body texts say, and what is the `401`'s `error` string?
 
-**Closes when:** the 401's challenge headers and the parameter-bearing status/body
-are recorded, or a split is stated. A negative counts. **Assumptions
-(INFERRED):** that the 401 is an authorisation challenge. **Non-duplicate:** BA
-measured the header-present statuses; DH asks what the 401 advertises and
-whether the 400 is parameter-sensitive.
+**What is known, labelled and cited.** Statuses, lengths and digests are recorded;
+the `.com` `?arg0=test` digest equals the `.eu` no-query digest
+[source: findings-log/2026-12-15-area-dh-auth-challenge-search-400/FINDINGS.md].
+
+**What is missing, and why it matters.** Without the texts the byte-variant flip
+and the 401 message are unknown; the error string may name the refused scheme.
+
+**Blocker:** 3 requests on `.com`, 6 with `.eu`.
+
+**Closes when:** the texts are read and the digest flip is explained. **Assumptions
+(INFERRED):** bodies are short static JSON. **Non-duplicate:** DH measured
+statuses/headers; EC reads the bodies.
 
 ### DB (closed 2026-12-15) — header-present deeper pages are slash-insensitive on both hosts
 
@@ -4711,23 +4860,35 @@ asymmetry does not recur at depth. 8 of a 8 cap, `GET` only, floors 2.795/2.875 
 `.com` and `carelinkhp`, and does the logbook digest remain identical on all
 four hosts?** Blocker: a bounded `GET` budget with the header (8).
 
-### DI. Do the two header-present deeper pairs stay slash-insensitive on `carelink.medtronic.com` and `carelinkhp.minimed.eu`?
+### DI (closed 2026-12-15) — header-present slash pairs hold on all four hosts; `cua.crm.settings` splits 104 B / 105 B across hosts
 
-**What is known, labelled and cited.** DB measured `.eu` and support: both keys
-answer 200 bare and slashed, logbook with one digest across all four cells
-[source: findings-log/2026-12-15-area-db-header-slash/FINDINGS.md].
+**Closed POSITIVE.** 8 of an 8 cap: on `.com` and `carelinkhp`, both keys
+(`cua.crm.settings`, `logbook.supported.entry.types`) answer `200` with
+`X-System-ID: ProWeb`, bare and slashed forms byte-identical per host.
+`logbook.supported.entry.types` is 226 B, digest `44eabb0f…`, identical on **all
+four hosts**. `cua.crm.settings` is 104 B `3e412c66…` on `.eu` + `carelinkhp`
+and 105 B `f197d88e…` on `.com` + support — a split cutting across the CSP and
+ACAH groups. `carelinkhp` sends the long ACAH but omits CSP/XCTO/HSTS. Floor
+5.719 s; 0 gaps under 2.5 s.
+[source: findings-log/2026-12-15-area-di-header-slash-com-hp/FINDINGS.md]
 
-**What is missing, and why it matters.** `.com` and `carelinkhp` are untested
-with the header; a split there would make the slash rule per-host, not
-family-wide.
+**Successor minted as ED — Do the 104 B and 105 B `cua.crm.settings` bodies
+differ in content, and does the host pairing reproduce on a second pass?**
+Blocker: 4–8 GETs with the header and body-text read.
 
-**Blocker:** a bounded `GET` budget with the header (2 hosts × 2 keys × 2 forms
-= 8).
+### ED. Do the 104 B and 105 B `cua.crm.settings` bodies differ in content, and does the host pairing reproduce on a second pass?
 
-**Closes when:** each cell's status / bytes / digest is recorded, or a split is
-stated. A negative counts. **Assumptions (INFERRED):** that the header gate is
-the same on the two untested hosts. **Non-duplicate:** CU measured the anonymous
-pair; DB measured two gated keys on two hosts.
+**What is known, labelled and cited.** Pairing by digest: `.eu`+`carelinkhp`
+104 B, `.com`+support 105 B [source: findings-log/2026-12-15-area-di-header-slash-com-hp/FINDINGS.md].
+
+**What is missing, and why it matters.** A one-byte gap is either a value
+difference (region/deployment) or formatting; stability decides its scope.
+
+**Blocker:** 4–8 GETs with the header and body-text read.
+
+**Closes when:** the diff (or its absence) and the pairing are stated. **Assumptions
+(INFERRED):** bodies are small plain JSON. **Non-duplicate:** DI recorded
+digests; ED reads the content.
 
 ### DC (closed 2026-12-15) — `deviceModelConfig` is fed from the authenticated `appContext`; the static eager build carries the four PUMP keys
 
@@ -4749,28 +4910,38 @@ contain `deviceModelMapping`). One source; no strength word.
 carry `deviceModelMapping` rows for the four long PUMP keys, and what product
 name does it give them?** Blocker: 1 authenticated GET (cap 1).
 
-### DM. Does one authenticated `GET /hcp/configuration/appContext` carry `deviceModelMapping` rows for the four long `PUMP` keys — and what name does it give them?
+### DM (closed 2026-12-15) — the clinic `appContext` route refuses a patient token with `401` 75 B `access.not.allowed`
 
-**What is known, labelled and cited.** DC traced `deviceModelConfig` to
-`configState.deviceModelMapping`, populated by `loadAppContext()` after the
-authenticated `appContext` call
-[source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md]; the
-route answers 401/48 B anonymously; the static eager build maps the four keys to
-`MiniMed™ 780G`
-[source: findings-log/2026-12-15-area-dc-devicemodelconfig/FINDINGS.md].
+**Closed NEGATIVE with a discriminator.** 1 of a 1 cap:
+`GET carelink.medtronic.eu/hcp/configuration/appContext` with the patient
+`Bearer` token, `Accept: application/json` and `X-System-ID: ProWeb` answers
+`401`, 75 B, `application/json`, sha256 `ea6e5d45…`, body
+`{"field":null,"message":"access.not.allowed","params":null}`. This differs from
+the anonymous `401`/48 B/`247825a4…`, so the credential was transmitted and
+evaluated — an authorisation refusal, not an expiry. No `WWW-Authenticate`,
+`x-ca-err` or `Set-Cookie`. `deviceModelMapping` rows: **not observed** (not
+measured-absent); the four `PUMP` keys remain unconfirmed at runtime.
+[source: findings-log/2026-12-15-area-dm-appcontext-patient-token/FINDINGS.md]
 
-**What is missing, and why it matters.** Whether the served mapping actually
-contains `PUMP` rows for the four keys decides whether a clinician's rendered
-view can show `MiniMed™ 780G` at all; the static table alone is INFERRED for the
-runtime.
+**Successor minted as EH — With a clinician ProWeb session, what
+`deviceModelMapping` rows does `appContext` return for `MMT-1884XCU`,
+`MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`?** Blocker: a clinician credential.
 
-**Blocker:** 1 authenticated GET under a 1-request cap (owner-authorised).
+### EH. With a clinician ProWeb session, what `deviceModelMapping` rows does `appContext` return for `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`?
 
-**Closes when:** the response's mapping rows for the four keys (or their
-absence) are recorded with provenance and no identifiers. A negative counts.
-**Assumptions (INFERRED):** that the appContext response is the only writer of
-`deviceModelMapping`. **Non-duplicate:** CR/DC measured static corpora and the
-anonymous 401; DM asks the authenticated payload.
+**What is known, labelled and cited.** The patient token is refused (`401`,
+`access.not.allowed`); the static eager build maps the four keys to `MiniMed™
+780G` [source: findings-log/2026-12-15-area-dm-appcontext-patient-token/FINDINGS.md].
+
+**What is missing, and why it matters.** Whether the served table carries those
+rows decides whether a clinician's rendered view can show `MiniMed™ 780G` at all.
+
+**Blocker:** a clinician credential/ProWeb session.
+
+**Closes when:** the response's mapping rows (or their absence) are recorded.
+**Assumptions (INFERRED):** `appContext` is the only writer of
+`deviceModelMapping`. **Non-duplicate:** DM tested the patient token; EH needs
+the clinic session.
 
 ### DD (closed 2026-12-15) — a fresh capture reproduces the ACAH/POP split across five cells; the support asset path is HTML
 
@@ -4795,27 +4966,37 @@ in the log. One source; no strength word.
 do those responses keep the short ACAH / no-CSP shape while `.com`/`.eu` keep the
 long ACAH / no-CSP asset shape?** Blocker: a bounded `GET` budget (6–8).
 
-### DJ. Is the support asset-path HTML fallback generic across `.com`/`.eu` JS asset paths — and does each host keep its ACAH/CSP shape on those 200s?
+### DJ (closed 2026-12-15) — the 5,518 B asset fallback is generic on three hosts, not support-only; it is per-host, per-path
 
-**What is known, labelled and cited.** DD measured one asset path: `.com`/`.eu`
-serve 3,397,615 B JS `2a7fa8e7…` with long ACAH and no CSP/XCTO/HSTS; support
-serves 5,518 B HTML `f637c8d0…` with short ACAH and the same three omissions
-[source: findings-log/2026-12-15-area-dd-fresh-envelope/FINDINGS.md].
+**Closed POSITIVE on the question, with a correction to DD.** 8 of an 8 cap. On
+`.com` and `.eu`, **both** extra asset paths (`/main.759cddab23085086.js`,
+`/main.6595daf83bd6d4b1.js`) return the 5,518 B `text/html` fallback digest
+`0f2c5f62…`; support serves `/main.759cddab…` as real JS (3,410,666 B, digest
+`a054555a…`, reproducing area G) and falls back only on `/main.6595daf…`
+(`f637c8d0…`). The fallback is the entry document for any name a host lacks, not
+a support property. Shape is host-constant (long ACAH `.com`/`.eu`, short
+support; POP per host); CSP/XCTO/HSTS absent on all six cells; in-run 200
+controls carry CSP on `.com`. Floor 6.100 s; 0 gaps under 2.5 s.
+[source: findings-log/2026-12-15-area-dj-asset-fallback-generic/FINDINGS.md]
 
-**What is missing, and why it matters.** One path cannot distinguish a
-path-prefix fallback from a single missing file; a second and third path decide
-whether support serves HTML for any unknown `/main…js`, which changes how a
-client should cache or probe assets.
+**Successor minted as EE — Which asset names does each host's entry document
+reference, and do listed names serve real JS while unlisted names fall back?**
+Blocker: one fetch each of three entry pages plus listed names (≤8).
 
-**Blocker:** a bounded `GET` budget (2 more asset paths × 3 hosts = 6; 8 with an
-in-run 200-page control).
+### EE. Which asset names does each host's entry document reference, and do listed names serve real JS while unlisted names fall back?
 
-**Closes when:** each path's status / bytes / digest / ACAH / CSP shape is
-recorded per host, or a split is stated. A negative counts. **Assumptions
-(INFERRED):** that the fallback is a path-prefix rule, not one file.
-**Non-duplicate:** CO's asset exception was committed-head only; DD measured one
-path live.
+**What is known, labelled and cited.** Two unlisted paths fall back to 5,518 B
+HTML on `.com`/`.eu`; support serves one listed bundle as real JS and falls back
+on the other [source: findings-log/2026-12-15-area-dj-asset-fallback-generic/FINDINGS.md].
 
+**What is missing, and why it matters.** If the fallback serves the complement of
+names the entry document lists, the content type alone identifies unknown assets.
+
+**Blocker:** one fetch each of three entry pages plus listed names (≤8).
+
+**Closes when:** the lists and their served forms are recorded. **Assumptions
+(INFERRED):** each entry document lists its real asset names. **Non-duplicate:**
+DJ tested two extra names; EE asks what the host lists.
 
 ## Closed areas
 
@@ -4950,6 +5131,21 @@ being superseded — never silently. Letters are not reused.
 | AW — What excludes the 5518 B fallback from `/hcp/…`? | 2026-12-15 | **Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline. Boundary (`/hcp/` literal, anchored, normalised) established; three mechanisms indistinguishable externally; no config artefact. Successor **DY**. | [source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md] |
 | BK — Does `clcloud.*` answer 200 with an error body for other absent objects? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. One known case (282 B S3 NoSuchKey at v12/discover/android/3.6); no `clcloud.*` token for other keys. Successor **DZ**. | [source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md] |
 | BL — Does `plgmLgsState`'s fourth member exist? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. one observed member (SUSPEND_FIRED_PLGM) in alarm-semantics (8 payloads, 24.2 h); BD row claims 4 but its cite has 0 plgm hits; no suspend/resume capture. Successor **EA**. | [source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md] |
+| DG — Do the three AQ `404` literals answer `404` to empty-body `OPTIONS` on all four hosts? | 2026-12-15 | **Closed NEGATIVE.** 16 of a 16 cap: 12 cells all 404/0 B/no Allow/no Content-Type; 4 `getPatient` controls 200/13 B/`Allow: POST, OPTIONS`/16f1efa4…; floors 3.103–3.174 s. Successor **EB**. | [source: findings-log/2026-12-15-area-dg-options-404-literals/FINDINGS.md] |
+| DH — Does the `401` on `otc-linking/allowed` advertise a `WWW-Authenticate`, and is the `400` on `care-partner/search` parameter-sensitive? | 2026-12-15 | **Closed NEGATIVE on both.** 6 of a 6 cap: 401 48 B 247825a4… no WWW-Authenticate/no Location; 400 237 B c9481609… (.com)/0a6863f9… (.eu) naming arg0/arg2; ?arg0=test still 400; .com ?arg0 digest = .eu no-query (unresolved); floor 3.138 s. Successor **EC**. | [source: findings-log/2026-12-15-area-dh-auth-challenge-search-400/FINDINGS.md] |
+| DI — Do the two header-present deeper pairs stay slash-insensitive on `.com` and `carelinkhp`? | 2026-12-15 | **Closed POSITIVE.** 8 of an 8 cap: all 200 header-present, pairs byte-identical; logbook 226 B 44eabb0f… on all four hosts; cua 104 B 3e412c66… (.eu+carelinkhp) vs 105 B f197d88e… (.com+support); carelinkhp long ACAH no CSP/XCTO/HSTS; floor 5.719 s. Successor **ED**. | [source: findings-log/2026-12-15-area-di-header-slash-com-hp/FINDINGS.md] |
+| DJ — Is the support asset-path HTML fallback generic across `.com`/`.eu` JS assets? | 2026-12-15 | **Closed POSITIVE (corrects DD).** 8 of an 8 cap: .com/.eu both extra paths → 5,518 B HTML 0f2c5f62…; support serves /main.759cddab… real JS 3,410,666 B a054555a…, falls back on 6595daf… f637c8d0…; per-host per-path; floor 6.100 s. Successor **EE**. | [source: findings-log/2026-12-15-area-dj-asset-fallback-generic/FINDINGS.md] |
+| DK — Does `3.5` stay byte-identical at v13 and on `-trials` neighbours, and is `3.4` shared? | 2026-12-15 | **Closed POSITIVE.** 6 of a 6 cap: v13 3.5 20,256 B 192c47c0… on three hosts (= v11 3.5); v11 3.4 19,283 B 7469d22a… on .eu/-trials (= .com); v13 3.6 .com 20,256 B f8488626… ≠ v11 3.6 18,105 B 2103b7e8…; floor 14.673 s. Successor **EF**. | [source: findings-log/2026-12-15-area-dk-v13-tails/FINDINGS.md] |
+| DL — Is the fractional-second rejection `clientTime`-specific or field-wide, and what does empty `clientTime` return? | 2026-12-15 | **Closed NEGATIVE on variants.** 5 of a 6 cap: baseline 200; `clientTime=""` 400/30 B; startDate `.000Z` 400; startDate `Z` 400; startDate is date-only; empty clientTime rejected; shared "Malformed JSON in request body". Successor **EG**. | [source: findings-log/2026-12-15-area-dl-report-validator-scope/FINDINGS.md] |
+| DM — Does an authenticated `GET /hcp/configuration/appContext` carry `deviceModelMapping` rows for the four PUMP keys? | 2026-12-15 | **Closed NEGATIVE (patient token).** 1 of a 1 cap: 401 75 B ea6e5d45… `access.not.allowed`, distinct from anonymous 48 B 247825a4…; mapping rows not observed. Successor **EH**. | [source: findings-log/2026-12-15-area-dm-appcontext-patient-token/FINDINGS.md] |
+| DN — Does `sensorProductModel` ever carry a full model string, and does any client read it? | 2026-12-15 | **Closed NEGATIVE on the reader.** 2 of a 3 cap: two fetches 30.517 s apart identical `SKU-`, sensorModel absent, modelNumber MMT-1885; sensorProductModel 0 hits both bundles; sensorModel 5 hits in patient-main reading deviceDetails.sensorModel (bytes 2135869…). Successor **EI**. | [source: findings-log/2026-12-15-area-dn-sensorproductmodel-reader/FINDINGS.md] |
+| DO — Which client component turns the payload into the `deviceModel` the mapping tables are keyed by? | 2026-12-15 | **Closed CORRECTED.** 0 of a 0 cap: bare `modelNumber` 0; `pumpModelNumber` 5 hits in `6746` (46746…); `MMT-1885` 0 in either artefact (max MMT-1883); `shortName` 0; mapping server-side `GET patient/configuration/system/model-mapping/{V}` (byte 3374346). Successor **EJ**. | [source: findings-log/2026-12-15-area-do-pumpmodelnumber-reader/FINDINGS.md] |
+| DV — Does `maxAutoBasalRate` track the pump's Max basal rate setting? | 2026-12-15 | **Closed UNDETERMINED (GET negative).** 2 of a 2 cap: `/patient/monitor/data` 200 24 B `{"deviceFamily":"BLE_X"}`; `/patient/connect/data` 204; no basal/limit keys, no maxAutoBasalRate value. Successor **EK**. | [source: findings-log/2026-12-15-area-dv-pump-settings-get-negative/FINDINGS.md] |
+| DW — Which shipped bundle contains a producer/reader of the v13 marker `data` members? | 2026-12-15 | **Closed NEGATIVE (eager bundle).** 2 of a 3 cap: live main.6595daf… still 0fb4fbd4… 3,417,255 B; six amount tokens + iconIdentifier 0; AUTO_BASAL_DELIVERY enum only (offsets 65511, 65532); BolusAmount producer only. Successor **EL**. | [source: findings-log/2026-12-15-area-dw-current-bundle-token-sweep/FINDINGS.md] |
+| DX — Full-day Auto Insulin total after snapshot rollover | 2026-12-15 | **Closed BLOCKED.** 1 of a 1 cap: snapshot end still 2026-12-14T21:37:47Z, 12.72 h stale; no report generated. Successor **EM**. | [source: findings-log/2026-12-15-area-dx-snapshot-still-pinned/FINDINGS.md] |
+| DY — Does any vendor-published descriptor name the `/hcp/` exclusion or an absence handler? | 2026-12-15 | **Closed NEGATIVE (bounded search), retired.** 0 of a 0 cap: 5 searches + 1 page read; none names an exclusion/handler; recall poor; no successor. | [source: findings-log/2026-12-15-area-dy-published-descriptor/FINDINGS.md] |
+| DZ — Do other absent `clcloud` objects return 200 with an S3 error body? | 2026-12-15 | **Closed NEGATIVE.** 6 of a 6 cap: anonymous v13 tails 3.4/3.10/2.0/99.9 all 200 real discover JSON; sentinel 99.9 returns 18,106 B → tail not an object key; v12 3.6 anonymous 401/36 B. Successor **EN**. | [source: findings-log/2026-12-15-area-dz-clcloud-absent-tails/FINDINGS.md] |
+| EA — Across a captured PLGM suspend and resume, what sequence of `plgmLgsState` values appears? | 2026-12-15 | **Closed UNDETERMINED.** 0 of a 0 cap (shared DV payload): 24 B `{"deviceFamily":"BLE_X"}` has 0 therapyAlgorithmState/plgmLgsState/pumpBannerState/medicalDeviceSuspended. Successor **EO**. | [source: findings-log/2026-12-15-area-ea-plgm-ble-payload/FINDINGS.md] |
 
 
 ---

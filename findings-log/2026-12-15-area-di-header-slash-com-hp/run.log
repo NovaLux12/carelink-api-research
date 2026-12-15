@@ -1,0 +1,8 @@
+2026-12-15T10:19:44.148Z seq=1 GET https://carelink.medtronic.com/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=di-com-cua-bare
+2026-12-15T10:19:46.983Z seq=2 GET https://carelinkhp.minimed.eu/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=di-hp-cua-bare
+2026-12-15T10:19:49.881Z seq=3 GET https://carelink.medtronic.com/hcp/configuration/public/cua.crm.settings/ status=200 exit=0 tag=di-com-cua-slash
+2026-12-15T10:19:52.702Z seq=4 GET https://carelinkhp.minimed.eu/hcp/configuration/public/cua.crm.settings/ status=200 exit=0 tag=di-hp-cua-slash
+2026-12-15T10:19:58.363Z seq=5 GET https://carelink.medtronic.com/hcp/configuration/public/logbook.supported.entry.types status=200 exit=0 tag=di-com-logbook-bare
+2026-12-15T10:20:01.594Z seq=6 GET https://carelinkhp.minimed.eu/hcp/configuration/public/logbook.supported.entry.types status=200 exit=0 tag=di-hp-logbook-bare
+2026-12-15T10:20:04.604Z seq=7 GET https://carelink.medtronic.com/hcp/configuration/public/logbook.supported.entry.types/ status=200 exit=0 tag=di-com-logbook-slash
+2026-12-15T10:20:07.424Z seq=8 GET https://carelinkhp.minimed.eu/hcp/configuration/public/logbook.supported.entry.types/ status=200 exit=0 tag=di-hp-logbook-slash

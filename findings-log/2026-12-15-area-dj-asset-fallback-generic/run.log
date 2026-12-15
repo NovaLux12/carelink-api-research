@@ -1,0 +1,8 @@
+2026-12-15T10:20:41.480Z seq=1 GET https://carelink.medtronic.com/main.759cddab23085086.js status=200 exit=0 tag=dj-com-a1
+2026-12-15T10:20:43.881Z seq=2 GET https://carelink.medtronic.eu/main.759cddab23085086.js status=200 exit=0 tag=dj-eu-a1
+2026-12-15T10:20:47.465Z seq=3 GET https://carelink-support.medtronic.com/main.759cddab23085086.js status=200 exit=0 tag=dj-sup-a1
+2026-12-15T10:20:50.471Z seq=4 GET https://carelink.medtronic.com/main.6595daf83bd6d4b1.js status=200 exit=0 tag=dj-com-a2
+2026-12-15T10:20:53.288Z seq=5 GET https://carelink.medtronic.eu/main.6595daf83bd6d4b1.js status=200 exit=0 tag=dj-eu-a2
+2026-12-15T10:20:56.316Z seq=6 GET https://carelink-support.medtronic.com/main.6595daf83bd6d4b1.js status=200 exit=0 tag=dj-sup-a2
+2026-12-15T10:20:59.341Z seq=7 GET https://carelink.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=dj-com-ctrl
+2026-12-15T10:21:02.415Z seq=8 GET https://carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=dj-sup-ctrl
