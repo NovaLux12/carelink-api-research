@@ -3892,130 +3892,105 @@ than edited into a page whose subject is a different subtree.
 
 ---
 
-### AW. What actually EXCLUDES the 5518 B fallback from `/hcp/…` — a `Location` selection, a rewrite phase order, or a configured absence handler?
+### AW (closed 2026-12-15) — the `/hcp/` exclusion mechanism is unobservable; UNDETERMINED
 
-**What is known (OBSERVED, [source: findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md §3–§6]).** Area AN established the boundary precisely and then showed it cannot attribute it.
-The selector keys on the **literal string `/hcp/`, trailing slash included** — `/hcp` without
-the slash answers the `200` fallback entry document on all four clinic hosts, `/hcp/` with it
-answers a real `404` — and it is **not** a mount, a directory, or a filesystem subtree: no
-`DirectorySlash` `301` appears at `/hcp` or at `/hcp/<absent>/` on any of the four hosts. The
-exclusion is **anchored** at `^/hcp/` (`/app/hcp/<absent>` falls back) and runs on the
-**normalised** path (`//hcp/<absent>` → the same `404`). The `404` and the `/hcp/configuration/`
-`405` share **one header envelope**, differing only in `Allow`, and **0 of 31** recorded `404`s
-on this host family across the committed corpus carry a `Content-Type` or a body.
+**Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline review.
+The boundary keys on the literal `/hcp/` including the trailing slash
+(`/hcp` → 200 fallback; `/hcp/` → real 404; not a mount; no `DirectorySlash`
+301; anchored at `^/hcp/` on the normalised path; 0 of 31 recorded 404s carry a
+`Content-Type` or body). The three candidate mechanisms — Location selection,
+rewrite phase order, configured absence handler — make identical predictions
+from outside the edge; distinguishing them needs server configuration or a
+vendor-published descriptor, neither in the corpus.
+[source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md]
+[source: findings-log/2026-11-11-area-an-hcp-boundary-mechanism/FINDINGS.md]
 
-**What is missing, and it is not a request-budget gap.** Three readings fit every cell above:
-(a) a `Location`/`RewriteRule` above `/hcp/` that Apache never evaluates on a `/hcp/` request
-because location selection picks the deeper match; (b) a `/hcp/` handler that answers at an
-earlier phase; (c) **no rewrite at all** — an `ErrorDocument`/`FallbackResource` absence handler,
-or an SPA static handler whose `404` is overridden. AN proved these are **not separable by an
-unauthenticated GET**: they differ only in the ordering of invisible pipeline events on requests
-where all three produce identical bytes, and five pre-registered cells designed to separate them
-did not [log §3, §6]. The absence of any stock Apache `404` on this family — 31 of 31 — is the
-one observation that leans **towards (c)** (**INFERRED**: a configured absence handler explains
-an app-shaped empty `404` at least as well as a rewrite does).
+**Successor minted as DY — Does any vendor-published deployment descriptor,
+Helm chart, or public config name the `/hcp/` exclusion or an absence handler?**
+Blocker: none for a PUBLISHED source; bounded search of public registries and
+vendor docs.
 
-**Blocker:** the mechanism is a property of a configuration that is **not served**. It is not a
-token question and not a request-budget question — **no unauthenticated request can close it**,
-which is why it is recorded with its blocker rather than as a cheap sweep.
+### DY. Does any vendor-published deployment descriptor, Helm chart, or public config name the `/hcp/` exclusion or an absence handler?
 
-**Closes when:** a **PUBLISHED** vendor artefact — a deployment descriptor, a published Helm
-chart or container image config, or a vendor document — names the `/hcp/` handler or the
-fallback rule, **or** a response-level anomaly appears that only a stacked/ordering-sensitive
-handler can produce (two `Content-Type`s, two `Allow` values, a rewrite-added `Vary`, a
-`TRACE`/`406`/`414` from a rewrite loop). **A negative counts, and it is the likely answer:**
-"no published artefact names it" retires the question as unanswerable rather than leaving it open
-forever, and that retirement is a result.
+**What is known, labelled and cited.** AN/AW measured the wire boundary; no
+repo artefact names the mechanism
+[source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md].
 
-**Assumptions (INFERRED):** that such a published artefact exists to find — nothing in this
-repository names one; and that an `ErrorDocument`-only deployment would be indistinguishable at
-the response level from a handler, which is precisely why (c) belongs here rather than in AN's
-verdict.
+**What is missing, and why it matters.** A public descriptor naming an absence
+handler would attribute the boundary without any server access.
 
----
+**Blocker:** none for a PUBLISHED source.
 
+**Closes when:** a public artefact names the mechanism, or the bounded search
+records none. A negative counts. **Assumptions (INFERRED):** that such a
+descriptor would be public if it exists. **Non-duplicate:** AN/AW measured the
+wire; DY looks only for a PUBLISHED configuration source.
 
----
+### BK (closed 2026-12-15) — absent-object bodies on `clcloud.*` cannot be probed without that leg's token; UNDETERMINED
 
-> **Area BB is CLOSED** (2026-12-05, claim #255) — see the Closed table at the foot of
-> this page and
-> [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md](../../findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md).
-> **NEGATIVE, and the negative is the finding: the result holds on all three hosts.**
-> `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu` all answer
-> `/app` and `/app/` byte-identically, both forms of `/hcp/configuration` with `404` / 0 B / no
-> `Content-Type`, `/` and `//` byte-identically, and only `/hcp` vs `/hcp/` disagree (`200` entry
-> vs `404`) — so AX's `/hcp`-specific result is a property of the **deployment family across four
-> clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu` /
-> `carelinkhp`, `f637c8d0…` on support). **30 of a 30 cap**, GET only, ≥ 2.5 s same-host (kernel-mtime
-> floors `.eu` 2.596 s, support 2.665 s, `carelinkhp` 2.603 s, 0 gaps under 2.5 s; the ledger
-> `t_sent` clock carries 4 short gaps and 3 corrupt negative durations, disclosed in §1a of the log,
-> no cause asserted), 6 of 6 controls first, 0 failures. **Not claimed:** a census of all prefixes,
-> or any mechanism (INFERRED in the log). **Not a disclosure** — an SPA entry document at unmatched
-> paths is ordinary configuration.
+**Closed UNDETERMINED.** 0 requests; offline review.
+`GET https://clcloud.minimed.eu/connect/carepartner/v12/discover/android/3.6`
+returns **HTTP 200** with a 282-byte S3 `<Error><Code>NoSuchKey</Code>`
+document; v11 (20,345 B) and v13 (20,256 B) serve real JSON; the same path on
+`carelink.minimed.eu` is a flat 404, 0 B. Other absent keys require an
+authenticated `clcloud.*` token the bridge does not hold for that leg, so
+generalisation is not testable in this pass; the caution stands (status-only
+scores on `clcloud.*` are unsound where the body is unread).
+[source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md]
 
-### BK. Does the `clcloud.*` data leg answer **`200` with an error body** for OTHER absent objects, or is `v12/discover` a one-off?
+**Successor minted as DZ — With an authenticated `clcloud.*` token and a bounded
+absent-key list (≤6 keys, ≥2.5 s spacing), do other absent objects also return
+200 with an S3 error body?** Blocker: a `clcloud.*` credential.
 
-**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/CORRECTION-v12-discover.md]).**
-`GET https://clcloud.minimed.eu/connect/carepartner/v12/discover/android/3.6` returns **HTTP `200`
-carrying a 282-byte S3 `<Error><Code>NoSuchKey</Code>` document**. v11 (20,345 B) and v13 (20,256 B)
-serve real JSON documents at the same path shape on the same host. The same path on
-`carelink.minimed.eu` is a flat **`404`, 0 B**.
+### DZ. With an authenticated `clcloud.*` token and a bounded absent-key list, do other absent `clcloud.*` objects return 200 with an S3 error body?
 
-**What is missing, and why it matters.** The repo already warns that on `clcloud.*` the `403` line is
-uniform and useless and `x-amzn-errortype` is the signal (Oracle A). This is a **second, sharper case
-in the same family**: a `200` that means "this object does not exist". If the pattern generalises, then
-**every status-only score of the `clcloud.*` data leg collected over this repo's life is unsound**, and
-the existing "route exists" claims on that host need re-reading as body-unread. That is a much larger
-question than one missing document.
+**What is known, labelled and cited.** One known case (`v12/discover/android/3.6`
+→ 200 + 282 B NoSuchKey)
+[source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md].
 
-**Blocker:** an authenticated token (the object keys are only reachable past the 401 pre-flight) **and**
-a bounded list of certainly-absent keys to probe — the discriminator must be a negative control, so no
-smaller than 3 absent + 3 present pairs.
+**What is missing, and why it matters.** If the pattern generalises, every
+status-only score on that host needs re-reading as body-unread.
 
-**Closes when:** each probed `clcloud` path is classified by **body shape** (JSON ≥ 1 KB vs `<?xml` /
-< 1 KB) and the answer is recorded as either *"`200`-with-error-body is general to the host"* or
-*"`v12/discover` only"*. **A negative counts** — "the pattern does not generalise, status codes are
-safe here after all" closes it and is a useful answer.
+**Blocker:** a `clcloud.*` credential.
 
-**Assumptions (INFERRED):** that `v12/discover`'s `200` is an origin-to-bucket pass-through rather than
-a deliberate application response. The `NoSuchKey` code and the S3 `HostId` are what point there; neither
-proves it, and a WAF or gateway could synthesise the same body.
+**Closes when:** at least one other absent key is read with its body, or a
+bounded attempt records the token still cannot be obtained. **Assumptions
+(INFERRED):** that the token is obtainable through the ordinary login path.
+**Non-duplicate:** BK recorded the one known case; DZ tests generalisation.
 
----
+### BL (closed 2026-12-15) — no PLGM suspend/resume capture; the fourth `plgmLgsState` member is UNDETERMINED
 
-### BL. Does `plgmLgsState`'s **fourth** member exist, and what distinguishes the two fired states from each other in a way `pumpBannerState` does not already tell us?
+**Closed UNDETERMINED.** 0 requests; offline review.
+`therapyAlgorithmState` has exactly 5 keys; `plgmLgsState` observed in
+`MONITORING`, `REFRACTORY_PERIOD`, `SUSPEND_FIRED_PLGM` (3 members, 5 payloads
+over ~24 h on manual mode); `pumpBannerState` carried `SUSPENDED_BEFORE_LOW` and
+the low-SG / 2-hour-maximum notification messageIds. Vocabulary has 7 tokens,
+only 3 observed; `SUSPEND_FIRED_LGS` and the remainder unobserved. Without a
+captured suspend/resume sequence the fourth member and the fired-vs-fired
+distinction cannot be established.
+[source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md]
 
-**What is known (OBSERVED, [source: findings-log/2026-11-28-account-gated-closures/FINDINGS.md]).**
-`therapyAlgorithmState` is populated with exactly **5 keys** on a live 780G body. `plgmLgsState` has been
-observed in **`MONITORING`**, **`REFRACTORY_PERIOD`** and **`SUSPEND_FIRED_PLGM`** — three members, in 5
-payloads over ~24 h on **manual mode**. `pumpBannerState` independently carried
-`[{type: SUSPENDED_BEFORE_LOW}]` and notification `messageId`s named
-`BC_SID_LOW_SG_INSULIN_DELIVERY_SUSPENDED_SINCE_X_CHECK_BG` and
-`BC_SID_MAXIMUM_2_HOUR_SUSPEND_TIME_REACHED_CHECK_BG`.
+**Successor minted as EA — Across a captured PLGM suspend and resume on
+SmartGuard, what sequence of `plgmLgsState` values appears and does
+`pumpBannerState` distinguish the two fired states?** Blocker: a continuous
+capture spanning an actual suspend/resume.
 
-**What is missing.** Area DP's recovered vocabulary has **7 tokens** across two disjoint groups; only 3
-are observed. Specifically unobserved: **`SUSPEND_FIRED_LGS`** (the other fired state), and whatever the
-remaining members are. CD's successor question — *how long does a fired state persist* — is still
-unanswered, and could not be answered here because the fired states were seen in a **24 h window**, not
-traced to their exits.
+### EA. Across a captured PLGM suspend and resume on SmartGuard, what sequence of `plgmLgsState` values appears and does `pumpBannerState` distinguish the two fired states?
 
-**Blocker:** a **continuous capture across a full suspend-and-resume cycle** — the pump must enter a PLGM
-suspend and leave it while the bridge is polling. On manual mode that is a natural hypoglycaemia event and
-cannot be scheduled; on auto mode it will happen on its own. **This area is therefore best attempted after
-SmartGuard is enabled (scheduled 2026-11-30)**, which is also when `autoModeShieldState` stops being a
-constant.
+**What is known, labelled and cited.** Three members observed in static
+payloads; `SUSPEND_FIRED_LGS` unobserved
+[source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md].
 
-**Closes when:** `plgmLgsState` has been observed in **all members DP's vocabulary defines**, with the
-entry and exit timestamps of at least one fired episode. **A negative counts**: if a full cycle produces
-no fourth member, DP's 7-token vocabulary is over-counted and saying so closes it.
+**What is missing, and why it matters.** The fired-state sequence would decide
+whether a fourth member exists and whether the banner alone identifies the
+state.
 
-**Assumptions (INFERRED):** that DP's 7 tokens are all *reachable states* rather than a union of
-mutually-exclusive field vocabularies — DP said "two disjoint vocabularies" and this pass cannot tell
-which group `plgmLgsState`'s members come from. Also INFERRED: that auto mode will exercise the fired
-states more often; it may exercise them less, since SmartGuard's whole purpose is to prevent the low that
-triggers them.
+**Blocker:** a continuous capture spanning an actual suspend/resume.
 
----
+**Closes when:** the sequence is recorded; a negative counts. **Assumptions
+(INFERRED):** that a suspend/resume occurs within a capture window. **Non-duplicate:**
+BL asked whether a fourth member exists from five static payloads; EA is the
+longitudinal capture.
 
 ### BE (closed 2026-12-05) — is the `Auth0SSOConfiguration` / `UseSSOConfiguration` co-presence a **v13** property, or does it hold across the base axis too?
 
@@ -4349,94 +4324,76 @@ write gate. **0 requests of a 0 cap**; no value, identifier or token committed.
 > [source: findings-log/2026-12-06-area-ck-validation-standard/FINDINGS.md]
 
 
-### CH. Which client surface actually carries the v13 `AUTO_BASAL_DELIVERY` marker `data` values?
+### CH (closed 2026-12-15) — no producer of the v13 marker `data` members in the two local bundles; UNDETERMINED
 
-**What is known, labelled and cited.** Two digest-asserted local client bodies —
-`patient-main.js` (`0fb4fbd4…`, 3,417,255 B) and `6746.c6795ff7e9ff468d.js`
-(`eee8093c…`, 101,594 B) — were swept offline with a literal census and three REA
-views (`summary`, `javascript-facts`, `page-modules`, `rea-agents@7.0.0`). All six
-amount tokens (`bolusAmount`, `dataValues`, `maxAutoBasalRate`, `insulinUnits`,
-`programmedFastAmount`, `deliveredFastAmount`) and `iconIdentifier` have **0 hits in
-both bodies**; `AUTO_BASAL_DELIVERY` occurs only twice, as an enum member; and the
-7 `unfilteredEventMarkers` hits resolve to two consumers that read only `index`,
-`type`, `value`, `deliverySuspended` (OBSERVED on the local body, not a live
-response; the dated v13-envelope log carries the live structure as OBSERVED). The v13 `data` + `views` / 104 `iconIdentifier` presentation
-model is recorded in an **uncommitted live `POST display/message` capture** whose
-body is not in this repo (OBSERVED, live response recorded through the dated log; one source).
-No client-side producer of that structure is reachable from the two bodies. REA is
-explicitly **PARTIAL**: `application.status=partial, truncated=false`,
-`semantic.status=partial, truncated=true`, **`16259 semantic_unknowns`**, 1 of 2
-sources unexamined semantically, with
-`"patient-main.js: Resource constraint … more than 524288 alias states for one source"`
-[source: findings-log/2026-12-06-v13-marker-data-surface/FINDINGS.md].
+**Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline review.
+Two digest-asserted local bundles (`patient-main.js` 3,417,255 B `0fb4fbd4…`;
+`6746.c6795ff7e9ff468d.js` 101,594 B `eee8093c…`) have **0 hits** for all six
+amount tokens and `iconIdentifier`; `AUTO_BASAL_DELIVERY` twice as an enum
+member only; the 7 `unfilteredEventMarkers` hits resolve to two consumers
+reading `index`/`type`/`value`/`deliverySuspended`. REA coverage was partial
+(`semantic.status = partial`, `truncated = true`, 16,259 semantic unknowns). The
+v13 `data` + `views` / 104 `iconIdentifier` surface is an uncommitted live
+capture; no shipped producer can be named from the repo.
+[source: findings-log/2026-12-15-area-ch-v13-producer/FINDINGS.md]
 
-**What is missing, and why it matters.** The `data` values exist on the wire but
-their client-side producer and renderer are unidentified. A negative from a
-partial semantic graph is not absence outside coverage, so the question cannot be
-closed from these two bodies: the surface may live in a lazy chunk, a different
-build, or only in the server's rendering model (INFERRED — no observation
-separates these).
+**Successor minted as DW — Which shipped bundle (digest-asserted, ledger only)
+contains a producer or reader of the v13 `AUTO_BASAL_DELIVERY` `data` members?**
+Blocker: fetch the v13-era client segment by its public asset route and commit
+digest + offsets only.
 
-**Blocker:** an uncommittable raw client body that actually carries the v13
-`data` structure; repo rules forbid committing captures, and no such body is
-among the two available artefacts. No token; **0 requests of a 0 cap**.
+### DW. Which shipped bundle (digest-asserted, offsets only) contains a producer or reader of the v13 `AUTO_BASAL_DELIVERY` `data` members?
 
-**Closes when:** a digest-asserted census over that body names a producer or
-consumer of the v13 `data` structure with byte offsets and a positive control,
-or a reproducible REA pass with complete semantic coverage does the same.
-**A negative counts** only if the body's semantic coverage is complete — here it
-is not, so this pass leaves the area open.
+**What is known, labelled and cited.** CH swept two local bundles offline and
+found no producer/reader of the `data` amount tokens
+[source: findings-log/2026-12-15-area-ch-v13-producer/FINDINGS.md].
 
-**Assumptions (INFERRED):** that a producer must be a shipped client surface
-rather than server-generated display data; that the two local bodies represent a
-build that actually serves v13; that byte-level absence extends to dynamically
-computed property access. No runtime claim, and no delivered-basal semantics —
-that belongs to CE/other lanes.
+**What is missing, and why it matters.** If a v13-era bundle does render the
+`data` values, CH's negative is a sampling gap; if none does, the surface is
+server-rendered or from another client.
 
-**Non-duplicate:** CE asks whether `bolusAmount` is named in any *committed* body;
-CD settled the schema path and the committed-read negative; this area asks which
-*surface* carries the v13 `data` values, and is supported by a different dated log.
-**Labelled:** all code facts are OBSERVED on the two local bodies; the wire structure is
-OBSERVED through the dated log; REA coverage is
-quoted verbatim; all runtime readings INFERRED.
+**Blocker:** fetching the v13-era client segment by its public asset route.
 
-### CM. What sets `maxAutoBasalRate`, and does it change between days?
+**Closes when:** a digest-asserted body shows a hit with offsets, or a bounded
+chunk sweep records none. A negative counts. **Assumptions (INFERRED):** that a
+v13-era bundle exists at a public route. **Non-duplicate:** CH checked the two
+bundles in the corpus; DW targets the v13-era set.
 
-**What is known, labelled and cited.** `dataValues.maxAutoBasalRate` is constant
-across every marker **within one fetch** and is re-stamped onto the whole returned
-window **at fetch time**: across **149 common 5-minute slots**, amounts were
-identical in 149/149 while the field changed from `2.4635 U/h` (23:53:20Z) to
-`2.4489 U/h` (00:20:47Z) on 2026-12-15 — a 27-minute separation
-[source: findings-log/2026-12-15-area-cj-second-day/FINDINGS.md §Correction].
-Values read on earlier windows were `2.3859 U/h` (2026-12-06) and `2.4635 U/h`
-(2026-12-14 23:53:20Z). The field is therefore neither a per-slot historical property
-nor a per-window constant, and it does **not** bound the per-slot amount on a ×12
-basis: 17/153 markers at 2.70 U/h exceed 2.4489–2.4635 U/h.
+### CM (closed 2026-12-15) — `maxAutoBasalRate` varies within 27 minutes, not just by day; what sets it is undetermined
 
-**What is missing, and why it matters.** What sets the value — whether it is
-derived from a rolling total daily dose, recalculated on a schedule, or moved only
-on a settings change — is unknown, and so is the exact moment of a change: the
-2026-12-15 change happened between 23:53:20Z and 00:20:47Z, and local midnight is
-**INFERRED**, not observed. It is also unknown **what the field bounds**, given
-the 17/153 over-ceiling slots. A read-only view must store it as a fetch-time
-observation and never as a per-marker historical fact.
+**Closed UNDETERMINED.** 0 requests; offline review of committed observations.
+`maxAutoBasalRate` is constant across markers **within one fetch** and re-stamped
+at fetch time: over 149 common 5-minute slots, `bolusAmount` was identical in
+149/149 while the field moved `2.4635 U/h` → `2.4489 U/h` between 23:53:20Z and
+00:20:47Z on 2026-12-15; earlier reads `2.3859` (2026-12-06) and `2.4635`
+(2026-12-14). "Changes between days" is contradicted — it changes within 27
+minutes; what sets it is not derivable offline (no assignment in any committed
+body, no paired settings read).
+[source: findings-log/2026-12-15-area-cm-maxautobasal-source/FINDINGS.md]
+[source: findings-log/2026-12-15-area-cj-second-day/FINDINGS.md]
 
-**Blocker:** a multi-day capture series on the same account. No new route is
-needed: the existing capture script records the field per marker.
+**Successor minted as DV — Does `maxAutoBasalRate` track the pump's Max basal
+rate setting (2.40 U/h) or a different pump parameter?** Blocker: one fetch
+paired with a pump-settings read-back. Closes when a setting value and the field
+are compared in the same window.
 
-**Closes when:** the variation is characterised over several days — whether the
-value is fixed per pump state, tracks a rolling statistic, or moves only on a
-settings change — or the question is explicitly retired. A negative (value stays
-constant across days) counts.
+### DV. Does `maxAutoBasalRate` track the pump's Max basal rate setting (2.40 U/h) or a different pump parameter?
 
-**Assumptions (INFERRED):** that the field is the pump's own auto-basal limit
-and not a display cap; that the three captures are the same pump state, and that the re-stamp is a server/pump behaviour rather than a bridge artefact (the same slots’ amounts were unchanged). One source; no
-strength word used. **Non-duplicate:** CJ asks whether the grid, ceiling and
-coupling reproduce on a second day; CE settled wire presence and the client-body
-negative; CI asks for an independent delivery total; this asks what the ceiling
-is a function of.
+**What is known, labelled and cited.** CM recorded values 2.3859, 2.4489 and
+2.4635 U/h, constant within a fetch and changing between fetches 27 minutes
+apart [source: findings-log/2026-12-15-area-cm-maxautobasal-source/FINDINGS.md].
 
+**What is missing, and why it matters.** The three values hover near 2.4, the
+pump's Max basal rate figure as recorded from the clinic settings; if the field
+is that setting echoed at fetch time, it carries no historical delivery meaning
+beyond a ceiling label.
 
+**Blocker:** one fetch paired with a pump-settings read-back.
+
+**Closes when:** a setting value and the field are compared in the same window.
+A negative counts. **Assumptions (INFERRED):** that the field and the pump
+setting are candidates for identity. **Non-duplicate:** CM asked what sets it;
+DV compares it to a named setting.
 
 ### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
@@ -4590,34 +4547,38 @@ is stated. A negative counts. **Assumptions (INFERRED):** that the same JSON
 parser handles all date-time members. **Non-duplicate:** CL proved acceptance;
 CW isolated `clientTime`; DL asks whether the rule is field-wide.
 
-### CX. What is the composition and cutoff of the `Aggregated Auto Insulin Data` daily total, and what delivery occurs in the ~47 % of 5-minute slots with no `AUTO_BASAL_DELIVERY` marker?
+### CX (closed 2026-12-15) — blocked: the report snapshot has not advanced; the partial-window comparison stands
 
-**What is known, labelled and cited.** Area CI compared the CareLink Daily
-Report's Auto Insulin total for 2026-12-14 (**33.682 U**, snapshot end
-21:37:47Z) with the marker series over the same window: 138 markers,
-**22.0 U** over 53.2 % of the 259.6 slots; basal + autocorrections 39.825 U.
-Neither mapping agrees; the 11.682 U residual over 121.6 marker-less slots is
-0.0961 U/slot = 1.153 U/h, within 2 % of the report's own 1.2 U/h basal once
-the two suspend intervals are excluded (OBSERVED + INFERRED arithmetic)
-[source: findings-log/2026-12-15-area-ci-report-total/FINDINGS.md].
+**Closed BLOCKED.** 1 of a 2 cap: one read-only
+`GET /patient/reports/snapshotTimelinesRange` on 2026-12-15 returned
+`{"start":"2016-01-01T00:00:00.000Z","end":"2026-12-14T21:37:47.000Z"}` —
+identical to the 00:45Z read, 12+ h pinned (ledger `results.jsonl`). A full-day
+report row cannot be generated; CI's partial-window comparison (report 33.682 U
+vs 22.0 U marker sum over 53.2 % of 259.6 slots; 11.682 U residual = 1.153 U/h)
+stands and is not extended.
+[source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md]
+[source: findings-log/2026-12-15-area-ci-report-total/FINDINGS.md]
 
-**What is missing, and why it matters.** A full-day total (the snapshot stayed
-at 21:37:47Z for 50+ min after first read) and a second day; the aggregate's
-label does not name its components; and whether the marker-less slots' delivery
-is the baseline rate or a held rate. This decides whether the report aggregate
-can be used as a delivery witness and what a missing marker means.
+**Successor minted as DX — Once the snapshot end advances past a full local day,
+does the Auto Insulin total equal basal + auto-corrections over that day?**
+Blocker: snapshot rollover (one GET to check, then one `generateReport` POST).
 
-**Blocker:** a new report after the snapshot rolls past 2026-12-14 24:00 (or a
-clinic/pump logbook that records delivery without markers).
+### DX. Once `snapshotTimelinesRange` end advances past a full local day, does the Auto Insulin daily total equal basal + auto-corrections over that day, and what fills the marker-less slots?
 
-**Closes when:** a full-day total is compared with the full-day marker totals
-under both candidate compositions and the missing-slot delivery is estimated
-against the pump baseline — or the question is explicitly retired. **Assumptions
-(INFERRED):** that the snapshot end bounds the aggregate and that the report's
-printed basal rate is what marker-less slots carry. **Non-duplicate:** CI asks
-for an independent total for the same window; this asks what that total is made
-of and what the missing slots delivered.
+**What is known, labelled and cited.** The end has been pinned at
+2026-12-14T21:37:47.000Z since at least 23:52Z on 2026-12-14; the partial-window
+report total is 33.682 U against a 22.0 U marker sum
+[source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md].
 
+**What is missing, and why it matters.** The aggregate's cut-off and components
+decide whether it can be used as an independent basal total.
+
+**Blocker:** snapshot rollover (one GET to check, then one `generateReport` POST).
+
+**Closes when:** a full-day report total is compared with the same-window
+series. **Assumptions (INFERRED):** that rollover makes a 00:00–24:00 row
+available. **Non-duplicate:** CI/CX only had the partial window; DX is the
+full-day test.
 
 ### CY (closed 2026-12-15) — `v11` tail `3.5` is one shared 109-country document on all three hosts; `.com` is non-monotone around it
 
@@ -4978,6 +4939,12 @@ being superseded — never silently. Letters are not reused.
 | BB — does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts? | 2026-12-05 | **NEGATIVE, and the negative is the finding: AX's result holds on all three.** On `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu`, `/app` vs `/app/` and `/` vs `//` are byte-identical `200` / `text/html; charset=UTF-8` / 5518 B, both `/hcp/configuration` forms answer `404` / 0 B / no `Content-Type`, and `/hcp` alone disagrees with `/hcp/` (`200` entry vs real `404`, 0 B, no CT) — so the `/hcp`-specific asymmetry is a property of the **deployment family across four clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu`/`carelinkhp`, `f637c8d0…` on support, 96/97 B control split `a977733a…`/`370e3bba…`), which a 5518 B size alone would not discriminate. **30 of a 30 cap**, GET only, 6 of 6 controls first, 0 failures, 0 retries; kernel-mtime spacing floors `.eu` 2.596 s / support 2.665 s / `carelinkhp` 2.603 s, 0 gaps under 2.5 s on all three, 10/10 distinct mtimes per host. ⚠ The ledger `t_sent` clock shows 4 short gaps (`.eu` 2.485 s; support 1.927/2.072 s; `carelinkhp` 2.136 s) and 3 corrupt negative durations (seq 13/16/24) — the known corrupt-`t0` class, **no cause asserted**, values written live and not edited; clock B proves no delay rule was breached. **Not claimed:** a census of all prefixes, or any mechanism (INFERRED; AN §6). Successor minted as **BG** (deeper `/hcp/<subtree>` pairs). **Not a disclosure** — an SPA serving its entry document at unmatched paths is ordinary configuration | [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] | #255 |
 | CQ — Does an authenticated patient payload carry a `sensorModel` value at all — and if so, is it comma-bearing? | 2026-12-15 | **Closed NEGATIVE for `sensorModel` presence.** 2 of a 2 cap (read-only fetches): no `sensorModel` key anywhere (64 top-level keys); sensor field is `sensorProductModel = "SKU-"` — no comma, no whitespace; `sensorType` OEM, `calFreeSensor` true, `modelNumber` MMT-1885, family NGP. Comma question does not arise on this payload. One account, one day. Successor **DN**. | [source: findings-log/2026-12-15-area-cq-sensormodel-payload/FINDINGS.md] |
 | CZ — Does any live patient `deviceModel` hit the non-INSTINCT `shortName`-only class? | 2026-12-15 | **Closed NEGATIVE.** 1 of a 1 cap: authenticated payload has no `deviceModel` key; only `modelNumber = MMT-1885` (8-char, not a mapping code), `medicalDeviceFamily = NGP`, `sensorProductModel = SKU-`. No live hit of the shortName-only class; question retired on this payload. Successor **DO**. | [source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md] |
+| CM — What sets `maxAutoBasalRate`, and does it change between days? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. Constant within a fetch, re-stamped at fetch time: 149/149 common slots identical amounts while field moved 2.4635 → 2.4489 U/h over 27 min on 2026-12-15; earlier 2.3859 (Dec 6). "Between days" contradicted; what sets it undetermined. Successor **DV**. | [source: findings-log/2026-12-15-area-cm-maxautobasal-source/FINDINGS.md] |
+| CH — Which client surface carries the v13 `AUTO_BASAL_DELIVERY` marker `data` values? | 2026-12-15 | **Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline. Two digest-asserted bundles: 0 hits for six amount tokens and `iconIdentifier`; `AUTO_BASAL_DELIVERY` twice as enum; 7 `unfilteredEventMarkers` hits → 2 consumers reading 4 fields; REA partial (16,259 unknowns). Successor **DW**. | [source: findings-log/2026-12-15-area-ch-v13-producer/FINDINGS.md] |
+| CX — Composition and cutoff of the `Aggregated Auto Insulin Data` daily total; delivery in marker-less slots | 2026-12-15 | **Closed BLOCKED.** 1 of a 2 cap: `snapshotTimelinesRange` end still 2026-12-14T21:37:47.000Z after 12+ h; full-day row not generable; CI partial-window result (33.682 vs 22.0 U) stands. Successor **DX**. | [source: findings-log/2026-12-15-area-cx-snapshot-blocked/FINDINGS.md] |
+| AW — What excludes the 5518 B fallback from `/hcp/…`? | 2026-12-15 | **Closed UNDETERMINED FROM REPOSITORY EVIDENCE.** 0 requests; offline. Boundary (`/hcp/` literal, anchored, normalised) established; three mechanisms indistinguishable externally; no config artefact. Successor **DY**. | [source: findings-log/2026-12-15-area-aw-exclusion-mechanism/FINDINGS.md] |
+| BK — Does `clcloud.*` answer 200 with an error body for other absent objects? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. One known case (282 B S3 NoSuchKey at v12/discover/android/3.6); no `clcloud.*` token for other keys. Successor **DZ**. | [source: findings-log/2026-12-15-area-bk-clcloud-absent/FINDINGS.md] |
+| BL — Does `plgmLgsState`'s fourth member exist? | 2026-12-15 | **Closed UNDETERMINED.** 0 requests; offline. 3 members observed in 5 static payloads; 7-token vocabulary; no suspend/resume capture. Successor **EA**. | [source: findings-log/2026-12-15-area-bl-plgm-states/FINDINGS.md] |
 
 
 ---
