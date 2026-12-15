@@ -46,9 +46,9 @@ By family: **INSTINCT** 31 entries — 30 `dataCalendar` + 1 `shortName`
 entries — 35 `dataCalendar`, **124 `shortName`**, 4 `raw`. The four `raw`
 entries are the `DEFAULT` placeholder keys (one per category), each carrying
 only `minValue`/`maxValue`/`webDashboardEnabled`/`enable14DaysTir`/
-`enable30DaysTir` and no `name` or `shortName`. The US and GB documents give
-identical counts in every cell, as do the entry-level digits-then-letters
-keying (US `78953-01` ↔ GB `MMT-1510`).
+`enable30DaysTir` and no `name` or `shortName`. The US and GB documents carry
+identical key sets in every category (194 entries each; set equality holds in
+all five categories), and identical counts in every cell.
 
 ## 3. Result
 
