@@ -3987,6 +3987,22 @@ verdict.
 
 ---
 
+> **Area BB is CLOSED** (2026-12-05, claim #255) — see the Closed table at the foot of
+> this page and
+> [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md](../../findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md).
+> **NEGATIVE, and the negative is the finding: the result holds on all three hosts.**
+> `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu` all answer
+> `/app` and `/app/` byte-identically, both forms of `/hcp/configuration` with `404` / 0 B / no
+> `Content-Type`, `/` and `//` byte-identically, and only `/hcp` vs `/hcp/` disagree (`200` entry
+> vs `404`) — so AX's `/hcp`-specific result is a property of the **deployment family across four
+> clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu` /
+> `carelinkhp`, `f637c8d0…` on support). **30 of a 30 cap**, GET only, ≥ 2.5 s same-host (kernel-mtime
+> floors `.eu` 2.596 s, support 2.665 s, `carelinkhp` 2.603 s, 0 gaps under 2.5 s; the ledger
+> `t_sent` clock carries 4 short gaps and 3 corrupt negative durations, disclosed in §1a of the log,
+> no cause asserted), 6 of 6 controls first, 0 failures. **Not claimed:** a census of all prefixes,
+> or any mechanism (INFERRED in the log). **Not a disclosure** — an SPA entry document at unmatched
+> paths is ordinary configuration.
+
 ### BG. Does the `/hcp` trailing-slash pair survive on a **deeper** `/hcp/<subtree>` path?
 
 **What is known, labelled and cited.** On each of the four clinic hosts, `/hcp` (bare) answers
@@ -4272,6 +4288,22 @@ and area AA record only a 100-byte body head and digests for `v11`). No
 `### BN.` heading or `| BN —` row exists elsewhere on this page.
 
 ---
+
+> **Area BH is CLOSED** (2026-12-05, claim #262) — see the Closed table at the foot of
+> this page and
+> [findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md](../../findings-log/2026-12-05-area-bh-pump-code-names/FINDINGS.md).
+> **Split verdict: negative on the resolver, positive on reachability.** Both build digests were
+> asserted before extraction. All **10 export call sites per build** (20 total, from three
+> importing modules per build) were enumerated by byte offset: the `AI` export reads only
+> `SENSOR`/`StandaloneCGM` and returns **null** for all four long keys, but `dZ` flattens
+> `Object.entries(I.PUMP)` and `checkDeviceModel` reads the static table through
+> `97298.Zc → 42205.Zc → 68462.Z`, returning the label **`Pump`** for each. `dZ`→`Mk` yields
+> `MiniMed™ 780G` if the runtime config table carries the rows (INFERRED). **0 of a 0 cap** —
+> no GET, no OPTIONS, no network; `results.jsonl` empty because no request was sent. Controls:
+> `MMT-5100JC1` → `Synergy Sensor` through `AI`, fabricated `MMT-9999XZZ` → null on both readers.
+> The area's own "three call sites" premise was the three *importing modules*, not three
+> invocations; no lazy chunk was read. The question as it stood before the run is preserved in
+> issue #262; what the run changed is the successor below.
 
 ### BI (closed 2026-12-05) Does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix?
 
@@ -4787,6 +4819,8 @@ in any named consumer" negative. **A negative counts.**
 read; that these consumer copies correspond to the vendor client generation BO
 swept — no version-stability check was made; and that an untracked consumer working
 tree is evidence about that consumer only, not about Medtronic's wire.
+
+**Non-duplicate:** BO closed the vendor-corpus question (no named corpus reads the nine members; `pnpId`/`version` uninterpreted); this asks whether the third-party consumers that *declare* them actually read them, and whether any supplies a meaning the vendor corpora do not. The closed table has no consumer-read row, and `docs/10` §1 does not name one.
 
 ## Closed areas
 
