@@ -281,23 +281,23 @@ partial 15 Dec day:
 | 12-09 | 28.93 | 24.40 | **−4.53** |
 | 12-15 (partial, excluded) | 17.325 U / 1.26 U/h | 17.325 / 1.260 | 0.00 |
 
-The 12-12 and 12-13 differences are null-bridging differences: 12-12 has four
-null reservoir samples and 12-13 one, and pairing non-null samples (this pass)
-versus differencing a day's first and last sample hides the delivery across each
-null. The 12-06 difference is **not** a null — 12-06 has none: its two +0.1 U
+The 12-06 difference is **not** a null — 12-06 has none: its two +0.1 U
 noise rises (07:30:13Z, 15:34:08Z) are included by the net rule (86.6 U drop →
 22.525 U basal) and excluded by the falls-only preliminary (86.8 U → 22.725 U).
-The 2026-12-09 difference is **not** explained by nulls or noise, and I could
-not reproduce 28.93 by any attribution or refill variant I tried: the day has no
-nulls, its intervals reconcile exactly to its own endpoints (Σ = −145.0 U =
-first − last with the 258.8 U fill removed), and each of the four post-fill
-correction rows (10:59:30Z 0.975, 11:04:31Z 1.70, 11:09:30Z 0.975, 11:14:30Z
-0.775) is matched one-for-one by a reservoir drop of the same size (1.0, 1.7,
-1.0, 0.7 U). On the inputs I was given, **24.40 U is the number 2026-12-09
-supports** and 28.93 is the figure that needs re-deriving. Because 12-09 is the
-maximum, that single day accounts for essentially all of the 0.40 U gap between
-the preliminary mean (21.42) and this pass's (21.02), and it moves the range
-maximum from 28.93 to 25.93.
+The 12-12, 12-13 and 2026-12-09 differences are **not** explained by the
+null-bridging comparison, and I could not reproduce the preliminary values for
+them: on 12-13 first−last is 201.2 − 125.2 = 76.0 U → 18.525 U basal, identical
+to this pass; 12-12's four nulls span 1.50 U across three bridging intervals
+against a 0.48 U gap; and on 2026-12-09 the day has no nulls and its intervals
+reconcile exactly to its endpoints (Σ = −145.0 U = first − last with the 258.8 U
+fill removed), with each of the four post-fill correction rows (10:59:30Z 0.975,
+11:04:31Z 1.70, 11:09:30Z 0.975, 11:14:30Z 0.775) matched one-for-one by a
+reservoir drop of the same size (1.0, 1.7, 1.0, 0.7 U). The preliminary method is
+not on the inputs, so no mechanism is claimed for these three; **24.40 U is the
+number 2026-12-09 supports** and 28.93 is the figure that needs re-deriving.
+Because 12-09 is the maximum, that single day accounts for essentially all of
+the 0.40 U gap between the preliminary mean (21.42) and this pass's (21.02), and
+it moves the range maximum from 28.93 to 25.93.
 
 The preliminary exclusions also fall out of the data here, by a different route:
 Nov-27–30 missing treatment rows (Nov-28 and -29 have literally none),

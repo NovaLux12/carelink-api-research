@@ -343,7 +343,7 @@
     }
   },
   "reconciliation_vs_preliminary_pass": {
-    "note": "preliminary-pass values supplied with the task, checked here; seven of eleven screened days reproduce to <= 0.01 U (rounding), plus the partial Dec15 day",
+    "note": "preliminary-pass values supplied with the task, checked here; seven of eleven screened days reproduce to <= 0.01 U (rounding); the partial Dec15 day matches (daily block)",
     "values": {
       "2026-12-01": [
         23.02,
