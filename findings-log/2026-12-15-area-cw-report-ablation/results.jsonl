@@ -1,0 +1,5 @@
+{"seq": 1, "method": "GET", "path": "/patient/users/me", "role": "identity for patientId", "http_status": "200", "body_bytes": "(not recorded)", "note": "hasId true"}
+{"seq": 2, "method": "POST", "path": "/patient/reports/generateReport", "role": "ablation mode=baseline", "http_status": "200", "content_length": "53", "x_cache": "Miss from cloudfront", "message": ""}
+{"seq": 3, "method": "POST", "path": "/patient/reports/generateReport", "role": "ablation mode=no_periodb", "http_status": "200", "content_length": "53", "x_cache": "Miss from cloudfront", "message": ""}
+{"seq": 4, "method": "POST", "path": "/patient/reports/generateReport", "role": "ablation mode=ct_ms", "http_status": "400", "content_length": "30", "x_cache": "Error from cloudfront", "message": "Malformed JSON in request body"}
+{"seq": 5, "method": "POST", "path": "/patient/reports/generateReport", "role": "ablation mode=ct_z", "http_status": "200", "content_length": "53", "x_cache": "Miss from cloudfront", "message": ""}
