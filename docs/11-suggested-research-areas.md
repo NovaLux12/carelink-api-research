@@ -4709,38 +4709,6 @@ client-body negative; CG settled representation and write gates; neither
 reconciles the units against an independent total.
 
 
-### CJ. Does the 0.025 U grid and glucose coupling reproduce on a second, non-overlapping day?
-
-**What is known, labelled and cited.** The 2026-12-06 wire-positive established,
-on one rolling ~24 h window from one account, that every observed amount sits on
-an exact 0.025 U grid with a stable ceiling and a glucose-coupled rate shape
-(OBSERVED; correlation +0.317, hypo band n=2 so directional only). The set
-advances with the window and within-window gaps persist without back-fill
-(CC, OBSERVED). Nothing yet separates a stable device rule from a one-day
-coincidence. [source: findings-log/2026-12-06-area-ci-wire-positive/FINDINGS.md]
-
-**What is missing, and why it matters.** A second window with no overlap would
-show whether the grid, ceiling and coupling are properties of the algorithm or
-of one day's therapy. Until then, any read-only view built on the field must
-carry the one-window caveat.
-
-**Blocker:** a further owner-authorised read-only fetch after the current
-window has rolled forward far enough not to overlap; no token exchange by this
-repo, and no commitment of raw series or clinical values.
-
-**Closes when:** a second non-overlapping window reproduces the grid, the
-ceiling and a positive glucose coupling with the same gap discipline — or is
-reported as not doing so. **A negative counts** and would narrow the finding to
-one window. Report only aggregates and field names; no per-marker values.
-
-**Assumptions (INFERRED):** that a later window from the same account is a
-separate measurement rather than a continuation of the first; that the
-5-minute slot mapping used for the rate holds on the second day. One source;
-no strength word used. **Non-duplicate:** CI asks for an independent delivery
-total on the *same* window; CA/CC ask about gap meaning and window movement;
-this asks about reproducibility across days.
-
-
 > **Support note (2026-12-06, claim #305) — support note only, no CK area minted; no standard agreed.** Six live
 > checks on one account — presence on every marker, exact `0.025 U` grid, distinct type and
 > all-hour presence, a rate bounded by `maxAutoBasalRate`, stability across three fetches,
@@ -4875,6 +4843,39 @@ an authenticated body-acceptance question. Supported by a different dated log
 [source: findings-log/2026-12-06-area-cj-report-route/FINDINGS.md].
 
 
+### CM. What sets `maxAutoBasalRate`, and does it change between days?
+
+**What is known, labelled and cited.** On two non-overlapping ~24 h windows from
+one account the per-marker `dataValues.maxAutoBasalRate` was constant within the
+window and **different between windows**: `2.3859 U/h` on 2026-12-06
+[source: findings-log/2026-12-06-area-ci-wire-positive/FINDINGS.md:37] and
+`2.4635 U/h` on 2026-12-14, with the per-slot rate distribution moving up
+alongside it (median 1.824 → 2.4 U/h; p90 2.416 → 2.7 U/h)
+[source: findings-log/2026-12-15-area-cj-second-day/FINDINGS.md]. Both figures
+are wire OBSERVED; no other surface read here carries the value.
+
+**What is missing, and why it matters.** What sets the ceiling — whether it is
+derived from a rolling median total daily dose, recalculated nightly, or only on
+a settings change — is unknown. A read-only view that treats the ceiling as a
+constant would mis-state the bound, and the shift is a measurable signal in its
+own right.
+
+**Blocker:** a multi-day capture series on the same account. No new route is
+needed: the existing capture script records the field per marker.
+
+**Closes when:** the variation is characterised over several days — whether the
+value is fixed per pump state, tracks a rolling statistic, or moves only on a
+settings change — or the question is explicitly retired. A negative (value stays
+constant across days) counts.
+
+**Assumptions (INFERRED):** that the field is the pump's own auto-basal limit
+and not a display cap; that both windows are the same pump state. One source; no
+strength word used. **Non-duplicate:** CJ asks whether the grid, ceiling and
+coupling reproduce on a second day; CE settled wire presence and the client-body
+negative; CI asks for an independent delivery total; this asks what the ceiling
+is a function of.
+
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
@@ -4971,6 +4972,7 @@ being superseded — never silently. Letters are not reused.
 | AE — is the `android/<app-version>` tail a lookup table, or a threshold? | 2026-11-10 | **Closed POSITIVE: it is a table keyed on the string, not a threshold — and the discriminator is the ORDER of the documents along the ladder, not the status line and not the document count.** **OBSERVED, 18 of a 20 cap** (2 unspent, GET only, no failures, no retries), controls **first** on each host — `v99` absent -> `403` at the corpus no-route digest `f249b63cb2fc…` on both, `v11` served -> `200` on both — measured same-host floor **3.427 s** over **16** gaps, **0** under 2.5 s. Seven tails strictly inside `(3.6,3.9)` at base `v13` on **both** hosts produce one class sequence, identical on `.com` and `-trials`: `3.61`->L, `3.65`->L, `3.7`->**C**, `3.75`->L, `3.8`->**C**, `3.85`->L, `3.89`->L, where **C** is the `v13`/carelink-v2/CP-3/109-country document (20256 B) and **L** the `v2`/v1/CP-2 one (99 countries on `.com`, 76 on `-trials`). **A threshold is a monotone step function, and a monotone step function that leaves the legacy branch at `3.65`->`3.7` cannot return to it at `3.75` — this sequence returns twice, so no MONOTONE threshold over the numeric value can produce these cells (INFERRED; the sequence it refutes is OBSERVED).** ⚠ **Bound corrected before merge, from a verifier finding:** a *union of disjoint intervals* (`[3.7,3.71) ∪ [3.8,3.81)`) is a step function of the numeric value, is not monotone, and fits all seven cells — so the refuted class is **monotone / single-boundary** thresholds, not every numeric rule; what survives is a string-keyed table **or** a non-monotone interval set, and these cells do not separate them. The current-generation entries among the strings tested are **`{3.6,3.7,3.8}`** — the row `docs/03` §3 carried for `.eu` all along, which retires the generation-step reading AA's two-endpoint sample made possible. **The echo trap held and was defeated:** all 16 `200` bodies echo the requested tail exactly once (`echo_n=1`) and the status is a constant `200` across the whole ladder, so **nothing here is readable from a status code** — the discriminator is the tail-erased digest, computed at send time on the transient body, and no raw body is committed. `3.7` and `3.8` each re-derive AA's `3.6` digest `7ad212402d7f`; the other five re-derive AA's `3.9` digests `7ac09335c7e4` / `9962b3db79b1` (OBSERVED; a **re-derivation — one source**, `§2.1`, no strength word). **A negative stated as one: the ladder found TWO classes, both already known, and NO fourth document** — the verdict rests on ordering alone, and a reader should hold exactly that. **Not measured:** membership across string forms (`3.60`, `3.700`, `3.6.0` — unobserved on this path) and completeness above `3.9`; carried to the AE successor addendum. Truncation to one decimal **is excluded** by the cells themselves (`3.75`/`3.85` -> legacy while `3.7`/`3.8` -> current). **No pin added** — the tempting `3.75`/`3.8` pair would cost 2 requests on every PR gate *and* per weekly sweep while firing on the wrong change; the change that matters is the `3.6`-class entry departing. `docs/03` §3b.5 carries the synthesis | [findings-log/2026-11-10-area-ae-appversion-tail/FINDINGS.md] | #161 |
 | AH — do the `android/4.x` discovery cells still serve cumulus v2, and is the Instinct track still reachable? | 2026-11-10 | **Closed: the OBSERVATION holds and the READING does not — and the control, not the candidates, is what decides it.** **The fallback finding comes first because it inverts the question.** The certainly-absent control `android/zz-absent-8713` and a tail above every string this axis has ever served (`99.99`, against a recorded maximum of `12.0`) both answered **`200`** and returned **the same document as all four 4.x cells** — after the echoed tail is replaced with a fixed marker, all six bodies are `cmp`-identical per host (18 104 B on `.com`, 16 368 B on `-trials`, **zero byte delta**). So **`baseUrlCumulus` `/connect/carepartner/v2` is the DEFAULT document, not a version selection**, and *"the 4.x cells return cumulus v2"* carries no more information than *"4.x is not in the table"*. **Only two tails were keyed: `3.4` → cumulus `v11`, `CP[]` 3 with **CLINICAL**, `baseUrlPde` `v2`, 109 countries; `3.6` → cumulus `v13`, `CP[]` 3 with CLINICAL, `baseUrlPde` `v3`, 109 countries** — both byte-identical across the two hosts, and `3.6` re-derives area AE's `7ad212402d7f…` exactly (the same one source). The fallback document is host-specific: 99 countries with an EU SSO entry on `.com`, 76 with a US-only entry on `-trials`. **The spike's Instinct INFERENCE is WITHDRAWN, by this pass, dated 2026-11-10** — `findings-log/cumulus-v2-spike.md:16` argued *"the cumulus-v2 shape may be the transport the Instinct-era Cumulus API rides on"* from the 4.x cells' v2 selection, and that step takes a property **every string** has as evidence about **one string**. The spike file is superseded, **not edited** (append-only). The hypothesis is **not refuted**: it now rests on the xDrip #4318 report alone, which is where it should have been recorded. The same reasoning supersedes the 2026-08-05 note that `4.1` "confirms 4.x is a distinct legacy product track" — **4.x is indistinguishable from a tail the server does not know.** **Two `docs/03` claims refuted and corrected in place:** `docs/03:164`'s *"`Auth0SSOConfiguration` key now exists on every version 3.4 → 5.0"* — measured **present on `3.6` only**, absent on `3.4`/`4.0`/`4.1`/`4.2`/`5.0` and on both fabricated tails, by CP-entry key membership rather than substring; and `docs/03:156`'s grouping of `3.4` with the v2 cells, which its own source (`PROBE-FINDINGS:63`, "3.3, 3.4 → v11, 3 regions") always contradicted. Consequence for the ADR 0002 guard: the `??` fallback has nothing to fall back to on those five cells, so the described failure mode cannot run there — the guard's inertness is **unscoped, not known**, and the five unmeasured tails (`3.5`, `3.7`, `3.8`, `3.9`, `3.10`) are carried to **AM**. **16 of a 20 cap**, GET only, `sleep 2.5` inside the per-host `flock`, **≥ 2.5 s between requests to the same host**, controls first per host, **0 failures, 0 retries**; 4 held back and unspent. The cap was never revised: 12 for the sweep + 2 for the `docs/03:164` lower bound + 2 for the fallback confirmation, both addenda recorded in `probe.sh` **before** sending. Measured same-host floor **2.962 s** (`.com`) / **2.986 s** (`-trials`) by kernel body-mtime, **0 gaps under 2.5 s on either host**; the ledger clock reads 2.399 s with **two negative durations** (seq 4, 5 — the known corrupt-`t0` class, **no cause asserted**). **No pin added** — a 4-cell pin costs 4 requests on every PR gate *and* per weekly sweep to guard a value that no client reads, since the fallback document is not a version selection. **One source** — no strength word used (`AGENTS.md` §2.1) | [findings-log/2026-11-10-area-ah-discovery-4x/FINDINGS.md] | #180 |
 | BI — does the client pass a 13-character `SKU-` code to the device-table resolver, or the 8-character prefix? | 2026-12-05 | **Closed NEGATIVE on the hazard — the argument is the WHOLE wire value, not a truncated prefix.** Both builds re-asserted against AV's pinned digests (`2a7fa8e7…` / 3 397 615 B clinic, `a054555a…` / 3 410 666 B support) before any byte was read; `trace.py` exits 0. Module `1287` sits at byte 53 447 in both, its two `slice(0,8)` fallbacks at 55 805 / 55 902; its one `AI` caller passes `(Qe?.sensorModel ?? "").split(",")` at byte 3 296 604 → 3 296 556 (A) / 3 098 528 → 3 098 480 (B), with `deviceModel.split(",")` as `V`, straight from the patient object. Table source is `configState.deviceModelMapping` (byte 3 290 926 / 3 092 850). Truncation is a fallback *inside* `P` after a whole-key miss, never an argument; a second class `mapDeviceModelName` (def 3 127 967 / 2 929 810) does a whole-key `hasOwnProperty` lookup on wire `deviceModel` with no `slice`. Simulated `P`: `SKU-78960-01` → `Instinct™ Sensor`, `SKU-78954-01` → `Instinct™ Go` (whole), `SKU-7895` / `SKU-7896` / `SKU-78963-01` → *null*, `MMT-5100JC1` → `MMT-5100` via the 8-char fallback — in both builds, so nulls are lookup misses, not harness failures. **No rendered string claimed** (no authenticated render, no captured `sensorModel`); that the wire carries the whole key is INFERRED. ⚠ The claim's "13-character" premise is off by one: the literal is **12 bytes** (`SKU-` + 5 digits + `-01`); 12 > 8 either way. **0 of a 0 cap**, `results.jsonl` empty. Successor minted: **BQ** (comma-split item trimming). | [findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md] | #263 |
+| CJ — Does the 0.025 U grid and glucose coupling reproduce on a second, non-overlapping day? | 2026-12-15 | **PARTIAL REPRODUCIBILITY — grid reproduced, coupling reproduced in sign, ceiling did NOT reproduce.** On a second non-overlapping window (2026-12-14, 23.67 h, 153 `AUTO_BASAL_DELIVERY` markers, two identical fetches 41 s apart): every one of 153 amounts sits on the exact 0.025 U grid (max deviation 5.96e-9 U; 9 distinct values; median 0.2 U; sum 23.8 U), and glucose coupling is again positive (r = **+0.272** vs +0.317 on 2026-12-06; band medians <4.4: n=1 0.6, 4.4–6.1: n=45 1.2, 6.1–8.9: n=82 2.4, ≥8.9: n=25 2.4). **The ceiling did not reproduce:** `maxAutoBasalRate` was **2.4635 U/h** against 2.3859 U/h on 2026-12-06, with the rate distribution shifting up (median 1.824 → 2.4 U/h, p90 2.416 → 2.7 U/h). Gaps stay absent-not-zero (110 exact-5-min, 18 5–10, 14 10–20, 8 20–60, 2 >60; max 81.3 min; ~54 % slot coverage). One source (owner's own authenticated fetch series); no strength word used. Successor minted as **CM** (what sets the ceiling). **0 requests from this repo of a 0 cap** | [findings-log/2026-12-15-area-cj-second-day/FINDINGS.md] | #312 |
 | BB — does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts? | 2026-12-05 | **NEGATIVE, and the negative is the finding: AX's result holds on all three.** On `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu`, `/app` vs `/app/` and `/` vs `//` are byte-identical `200` / `text/html; charset=UTF-8` / 5518 B, both `/hcp/configuration` forms answer `404` / 0 B / no `Content-Type`, and `/hcp` alone disagrees with `/hcp/` (`200` entry vs real `404`, 0 B, no CT) — so the `/hcp`-specific asymmetry is a property of the **deployment family across four clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu`/`carelinkhp`, `f637c8d0…` on support, 96/97 B control split `a977733a…`/`370e3bba…`), which a 5518 B size alone would not discriminate. **30 of a 30 cap**, GET only, 6 of 6 controls first, 0 failures, 0 retries; kernel-mtime spacing floors `.eu` 2.596 s / support 2.665 s / `carelinkhp` 2.603 s, 0 gaps under 2.5 s on all three, 10/10 distinct mtimes per host. ⚠ The ledger `t_sent` clock shows 4 short gaps (`.eu` 2.485 s; support 1.927/2.072 s; `carelinkhp` 2.136 s) and 3 corrupt negative durations (seq 13/16/24) — the known corrupt-`t0` class, **no cause asserted**, values written live and not edited; clock B proves no delay rule was breached. **Not claimed:** a census of all prefixes, or any mechanism (INFERRED; AN §6). Successor minted as **BG** (deeper `/hcp/<subtree>` pairs). **Not a disclosure** — an SPA serving its entry document at unmatched paths is ordinary configuration | [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] | #255 |
 
 
