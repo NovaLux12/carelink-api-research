@@ -40,10 +40,13 @@ they were not what the earlier eight attempts failed on. Adding fractional
 seconds to `clientTime` (`…T09:22:12.000+00:00`) reproduces the exact earlier
 failure: **400, 30 B, `Malformed JSON in request body`**, `Error from cloudfront`.
 A UTC `Z` suffix (`…T09:22:12Z`) is accepted, so the offset is not required; a
-**second-precision** date-time is. Since the pinned bundle's literal
-`clientTime: z()().format()` (dayjs format `YYYY-MM-DDTHH:mm:ssZ`) is
-second-precision with an offset — the baseline shape — that literal shape is
-accepted. **INFERRED:** the validator parses `clientTime` as a strict
+**second-precision** date-time is. The pinned bundle's `z()().format()` is
+**overridden** in the build:
+`m.format=function(C){return S.call(this,C||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":""))}`.
+For a UTC instance it emits the literal `Z` — CW's accepted `ct_z` cell; for a
+non-UTC instance it emits the **empty string**, not sent here and carried to DL.
+The accepted baseline was offset-shaped, so the bundle shape is not simply "the
+baseline". **INFERRED:** the validator parses `clientTime` as a strict
 ISO-8601 second-precision date-time and rejects fractional seconds; the other
 fields' tolerance was not probed beyond period-B.
 
@@ -59,8 +62,7 @@ fields' tolerance was not probed beyond period-B.
 
 **DL — Is the fractional-second rejection specific to `clientTime`, or does the
 same validator reject fractional seconds in every date-time string in the DTO
-(e.g. a `startDate` carrying a time component) — and is a space separator or a
-date-only `clientTime` accepted?** What is comparable: CW measured `clientTime`
+— and what does the bundle's non-UTC empty-string `clientTime` return?** What is comparable: CW measured `clientTime`
 with `.000` and with `Z`; no other date field carried a time. Blocker: a bounded
 `generateReport` budget (3–4 POSTs; 6 with a baseline control). Closes when the
 status for those variants is recorded, or the validator's scope is stated. A
