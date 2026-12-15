@@ -1,0 +1,24 @@
+2026-12-15T10:19:39.383Z BEGIN host=carelink.medtronic.com
+2026-12-15T10:19:42.765Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/getInviteToPersonalSubjectPlaceholder status=404 exit=0 tag=dg-com-s01-getInviteToPersonalSubjectPlaceholder
+2026-12-15T10:19:45.940Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/getInviteToPersonalTemplate status=404 exit=0 tag=dg-com-s02-getInviteToPersonalTemplate
+2026-12-15T10:19:49.262Z seq=3 OPTIONS https://carelink.medtronic.com/hcp/patients/sendInviteToPersonal status=404 exit=0 tag=dg-com-s03-sendInviteToPersonal
+2026-12-15T10:19:52.421Z seq=4 OPTIONS https://carelink.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=dg-com-control-getPatient
+2026-12-15T10:19:52.424Z END host=carelink.medtronic.com
+2026-12-15T10:19:52.427Z BEGIN host=carelink.medtronic.eu
+2026-12-15T10:19:58.364Z seq=5 OPTIONS https://carelink.medtronic.eu/hcp/patients/getInviteToPersonalSubjectPlaceholder status=404 exit=0 tag=dg-eu-s01-getInviteToPersonalSubjectPlaceholder
+2026-12-15T10:20:02.175Z seq=6 OPTIONS https://carelink.medtronic.eu/hcp/patients/getInviteToPersonalTemplate status=404 exit=0 tag=dg-eu-s02-getInviteToPersonalTemplate
+2026-12-15T10:20:05.298Z seq=7 OPTIONS https://carelink.medtronic.eu/hcp/patients/sendInviteToPersonal status=404 exit=0 tag=dg-eu-s03-sendInviteToPersonal
+2026-12-15T10:20:08.455Z seq=8 OPTIONS https://carelink.medtronic.eu/hcp/patients/getPatient status=200 exit=0 tag=dg-eu-control-getPatient
+2026-12-15T10:20:08.458Z END host=carelink.medtronic.eu
+2026-12-15T10:20:08.460Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T10:20:11.950Z seq=9 OPTIONS https://carelink-support.medtronic.com/hcp/patients/getInviteToPersonalSubjectPlaceholder status=404 exit=0 tag=dg-support-s01-getInviteToPersonalSubjectPlaceholder
+2026-12-15T10:20:15.121Z seq=10 OPTIONS https://carelink-support.medtronic.com/hcp/patients/getInviteToPersonalTemplate status=404 exit=0 tag=dg-support-s02-getInviteToPersonalTemplate
+2026-12-15T10:20:18.576Z seq=11 OPTIONS https://carelink-support.medtronic.com/hcp/patients/sendInviteToPersonal status=404 exit=0 tag=dg-support-s03-sendInviteToPersonal
+2026-12-15T10:20:21.881Z seq=12 OPTIONS https://carelink-support.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=dg-support-control-getPatient
+2026-12-15T10:20:21.884Z END host=carelink-support.medtronic.com
+2026-12-15T10:20:21.886Z BEGIN host=carelinkhp.minimed.eu
+2026-12-15T10:20:25.219Z seq=13 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/getInviteToPersonalSubjectPlaceholder status=404 exit=0 tag=dg-hp-s01-getInviteToPersonalSubjectPlaceholder
+2026-12-15T10:20:28.320Z seq=14 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/getInviteToPersonalTemplate status=404 exit=0 tag=dg-hp-s02-getInviteToPersonalTemplate
+2026-12-15T10:20:31.433Z seq=15 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/sendInviteToPersonal status=404 exit=0 tag=dg-hp-s03-sendInviteToPersonal
+2026-12-15T10:20:34.579Z seq=16 OPTIONS https://carelinkhp.minimed.eu/hcp/patients/getPatient status=200 exit=0 tag=dg-hp-control-getPatient
+2026-12-15T10:20:34.582Z END host=carelinkhp.minimed.eu

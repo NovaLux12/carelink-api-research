@@ -1,0 +1,15 @@
+2026-12-15T10:19:40.558Z BEGIN
+2026-12-15T10:19:43.872Z seq=1 GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/3.5 status=200 exit=0 tag=dk-v13-com-01
+2026-12-15T10:19:46.759Z seq=2 GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/3.5 status=200 exit=0 tag=dk-v13-eu-02
+2026-12-15T10:19:58.363Z seq=3 GET https://clcloud-trials.minimed.com/connect/carepartner/v13/discover/android/3.5 status=200 exit=0 tag=dk-v13-trials-03
+2026-12-15T10:20:01.839Z seq=4 GET https://clcloud.minimed.eu/connect/carepartner/v11/discover/android/3.4 status=200 exit=0 tag=dk-v11-eu-04
+2026-12-15T10:20:11.198Z seq=5 GET https://clcloud-trials.minimed.com/connect/carepartner/v11/discover/android/3.4 status=200 exit=0 tag=dk-v11-trials-05
+2026-12-15T10:20:11.228Z END
+2026-12-15T10:20:53.987Z BEGIN
+2026-12-15T10:20:53.996Z SKIP dk-v13-com-01 already in ledger
+2026-12-15T10:20:54.892Z SKIP dk-v13-eu-02 already in ledger
+2026-12-15T10:20:54.230Z SKIP dk-v13-trials-03 already in ledger
+2026-12-15T10:20:54.373Z SKIP dk-v11-eu-04 already in ledger
+2026-12-15T10:20:54.514Z SKIP dk-v11-trials-05 already in ledger
+2026-12-15T10:20:57.285Z seq=6 GET https://clcloud.minimed.com/connect/carepartner/v13/discover/android/3.6 status=200 exit=0 tag=dk-v13-com-06-spare
+2026-12-15T10:20:57.289Z END
