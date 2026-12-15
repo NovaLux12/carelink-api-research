@@ -4328,7 +4328,7 @@ write gate. **0 requests of a 0 cap**; no value, identifier or token committed.
 
 > **Support note (2026-12-06, claim #305) — support note only, no CK area minted; no standard agreed.** Six live
 > checks on one account — presence on every marker, exact `0.025 U` grid, distinct type and
-> all-hour presence, a rate bounded by `maxAutoBasalRate` (later qualified by CJ/CM: 17/153 markers reach 2.70 U/h on the 5-min grid against a 2.4635 U/h field, and the field proved to be fetch-time metadata), stability across three fetches,
+> all-hour presence, a rate bounded by `maxAutoBasalRate` (later qualified by CJ/CM: one fetch showed 17/153 markers at 0.225 U — 2.70 U/h on the 5-min grid — against a 2.4635 U/h field, which the CJ log reads as consistent with 0.025 U grid quantisation (INFERRED), not proof of delivery above the bound; and that field changed between fetches, so it is fetch-time metadata rather than a per-slot historical value), stability across three fetches,
 > and glucose-coupled delivery shape — are **OBSERVED live (one source)** and make
 > "behaviourally validated auto-basal" supportable, but **do not establish absolute delivered
 > units**: every check is internal to one payload, so a systematic scale, an offset, or a
