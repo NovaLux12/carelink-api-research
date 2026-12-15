@@ -1,0 +1,16 @@
+2026-12-15T00:37:13.573Z BEGIN host=carelink.medtronic.eu
+2026-12-15T00:37:16.368Z seq=1 GET https://carelink.medtronic.eu/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=bg-eu-c1-pow
+2026-12-15T00:37:19.189Z seq=2 GET https://carelink.medtronic.eu/hcp/zz-bg-absent-3141 status=404 exit=0 tag=bg-eu-c2-absent
+2026-12-15T00:37:22.931Z seq=3 GET https://carelink.medtronic.eu/hcp/user status=404 exit=0 tag=bg-eu-user-bare
+2026-12-15T00:37:24.808Z seq=4 GET https://carelink.medtronic.eu/hcp/user/ status=404 exit=0 tag=bg-eu-user-slash
+2026-12-15T00:37:27.631Z seq=5 GET https://carelink.medtronic.eu/hcp/clinics status=404 exit=0 tag=bg-eu-clinics-bare
+2026-12-15T00:37:30.422Z seq=6 GET https://carelink.medtronic.eu/hcp/clinics/ status=404 exit=0 tag=bg-eu-clinics-slash
+2026-12-15T00:37:30.425Z END host=carelink.medtronic.eu
+2026-12-15T00:37:30.427Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T00:37:33.471Z seq=7 GET https://carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=bg-support-c1-pow
+2026-12-15T00:37:36.526Z seq=8 GET https://carelink-support.medtronic.com/hcp/zz-bg-absent-3141 status=404 exit=0 tag=bg-support-c2-absent
+2026-12-15T00:37:39.542Z seq=9 GET https://carelink-support.medtronic.com/hcp/user status=404 exit=0 tag=bg-support-user-bare
+2026-12-15T00:37:42.574Z seq=10 GET https://carelink-support.medtronic.com/hcp/user/ status=404 exit=0 tag=bg-support-user-slash
+2026-12-15T00:37:45.575Z seq=11 GET https://carelink-support.medtronic.com/hcp/clinics status=404 exit=0 tag=bg-support-clinics-bare
+2026-12-15T00:37:48.431Z seq=12 GET https://carelink-support.medtronic.com/hcp/clinics/ status=404 exit=0 tag=bg-support-clinics-slash
+2026-12-15T00:37:48.433Z END host=carelink-support.medtronic.com

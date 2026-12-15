@@ -1,0 +1,8 @@
+2026-12-15T00:36:59.682Z BEGIN host=carelink.medtronic.eu
+2026-12-15T00:37:02.503Z seq=1 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/code/zz-bt-absent-3141 status=404 exit=0 tag=bt-eu-absent
+2026-12-15T00:37:05.318Z seq=2 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/code/email/send status=405 exit=0 tag=bt-eu-leaf
+2026-12-15T00:37:05.321Z END host=carelink.medtronic.eu
+2026-12-15T00:37:05.324Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T00:37:08.441Z seq=3 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/code/zz-bt-absent-3141 status=404 exit=0 tag=bt-support-absent
+2026-12-15T00:37:11.473Z seq=4 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/code/email/send status=405 exit=0 tag=bt-support-leaf
+2026-12-15T00:37:11.476Z END host=carelink-support.medtronic.com

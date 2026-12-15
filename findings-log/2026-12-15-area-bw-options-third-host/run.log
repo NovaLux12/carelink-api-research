@@ -1,0 +1,18 @@
+2026-12-15T00:37:50.608Z BEGIN host=carelink.medtronic.com
+2026-12-15T00:37:53.782Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=bw-com-c1-getpatient
+2026-12-15T00:37:56.847Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/zz-bw3-absent-3141 status=404 exit=0 tag=bw-com-c2-absent
+2026-12-15T00:37:59.702Z seq=3 OPTIONS https://carelink.medtronic.com/hcp/patients/addPatient status=200 exit=0 tag=bw-com-s1-addpatient
+2026-12-15T00:38:02.711Z seq=4 OPTIONS https://carelink.medtronic.com/hcp/patients/linkPatient status=200 exit=0 tag=bw-com-s2-linkpatient
+2026-12-15T00:38:02.714Z END host=carelink.medtronic.com
+2026-12-15T00:38:02.716Z BEGIN host=carelink.medtronic.eu
+2026-12-15T00:38:05.534Z seq=5 OPTIONS https://carelink.medtronic.eu/hcp/patients/getPatient status=200 exit=0 tag=bw-eu-c1-getpatient
+2026-12-15T00:38:08.350Z seq=6 OPTIONS https://carelink.medtronic.eu/hcp/patients/zz-bw3-absent-3141 status=404 exit=0 tag=bw-eu-c2-absent
+2026-12-15T00:38:11.165Z seq=7 OPTIONS https://carelink.medtronic.eu/hcp/patients/addPatient status=200 exit=0 tag=bw-eu-s1-addpatient
+2026-12-15T00:38:13.983Z seq=8 OPTIONS https://carelink.medtronic.eu/hcp/patients/linkPatient status=200 exit=0 tag=bw-eu-s2-linkpatient
+2026-12-15T00:38:13.986Z END host=carelink.medtronic.eu
+2026-12-15T00:38:13.988Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T00:38:16.998Z seq=9 OPTIONS https://carelink-support.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=bw-support-c1-getpatient
+2026-12-15T00:38:20.123Z seq=10 OPTIONS https://carelink-support.medtronic.com/hcp/patients/zz-bw3-absent-3141 status=404 exit=0 tag=bw-support-c2-absent
+2026-12-15T00:38:23.183Z seq=11 OPTIONS https://carelink-support.medtronic.com/hcp/patients/addPatient status=200 exit=0 tag=bw-support-s1-addpatient
+2026-12-15T00:38:25.883Z seq=12 OPTIONS https://carelink-support.medtronic.com/hcp/patients/linkPatient status=200 exit=0 tag=bw-support-s2-linkpatient
+2026-12-15T00:38:25.886Z END host=carelink-support.medtronic.com
