@@ -1,0 +1,1 @@
+{"seq":1,"method":"GET","path":"/patient/reports/snapshotTimelinesRange","status":200,"bytes":69,"t_sent":"2026-12-15T14:38:03.881Z","t_done":"2026-12-15T14:38:03.942Z","start":"2016-01-01T00:00:00.000Z","end":"2026-12-14T21:37:47.000Z"}

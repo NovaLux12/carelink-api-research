@@ -343,3 +343,85 @@ duplicates, marker hourly, summary). No network access; no vendor request.
 ```
 python3 ew_final2.py
 ```
+
+## Correction (2026-12-15) — area RECON: the daily series is 28.5 U/day, not 21.0; the feed's
+bolus term carries a co-delivered basal quantum
+
+**Append-only.** Nothing above this line is edited. **Revisions: 1 → 2.** Every daily figure in
+§4.3 is superseded; the method, the exclusions and the fill table stand.
+
+**What changed the answer.** A CareLink **Data Table** report for 13–14 Dec (obtained after this
+page closed) prints each bolus event's *set-for-delivery* amount next to its own daily
+`Total Bolus` / `Total Basal` split. Every auto-correction row in the treatment feed exceeds the
+pump's bolus amount by a constant — **+0.211 U** on 13 Dec (39/39 events), **+0.205 U** on
+14 Dec (27/27) — while every meal bolus matches to 0.000 U (6/6). The pump's 13 Dec split
+(bolus 49.253 + basal 26.772 = total 76.025) excludes that quantum from bolus; the reservoir
+(76.1 U drained) agrees with the split, not with the feed (57.475 U of bolus). **INFERRED** that
+it is basal co-delivered with the correction and reported in the basal column.
+Full arithmetic: `findings-log/2026-12-15-area-recon-datatable-accounting/FINDINGS.md`.
+
+### Retraction 1 — §2 step 5 and §4.3, the daily table
+
+Step 5 defined the bolus term as "every treatment row with `insulin > 0`". In this feed that
+includes one basal quantum per auto-correction, so step 5's subtraction removes basal from the
+basal figure: **every day in §4.3 is low by n_corrections × quantum.**
+
+| Day (UTC) | n corr. | §4.3 basal | Revised | Revised U/h |
+|---|---:|---:|---:|---:|
+| 2026-12-01 | 49 | 23.025 | **33.070** | 1.378 |
+| 2026-12-02 | 33 | 25.925 | **32.690** | 1.362 |
+| 2026-12-03 | 54 | 18.700 | **29.770** | 1.240 |
+| 2026-12-04 | 43 | 18.375 | **27.190** | 1.133 |
+| 2026-12-05 | 31 | 19.825 | **26.180** | 1.091 |
+| 2026-12-06 | 35 | 22.525 | **29.700** | 1.238 |
+| 2026-12-08 | 27 | 19.100 | **24.635** | 1.026 |
+| 2026-12-09 | 26 | 24.400 | **29.730** | 1.239 |
+| 2026-12-12 | 31 | 17.000 | **23.355** | 0.973 |
+| 2026-12-13 | 39 | 18.525 | **26.754** | 1.115 |
+| 2026-12-14 | 34 | 23.850 | **30.820** | 1.284 |
+| **11 days** | **402** | **231.25** | **313.894** | **1.189** |
+
+13 and 14 Dec use their measured quantum (0.211, 0.205); the other nine use 0.205 — the one
+INFERRED step. A flat 0.205 gives a mean of 28.515; a flat 0.211, 28.734; a per-day quantum
+anywhere in 0.19–0.22 puts the mean in **27.97–29.06 U/day**. Every day moves up by 5.3–11.1 U,
+so §4.3's figures were lower bounds.
+
+### Retraction 2 — §4.1, the headline
+
+| | §4.1 as published | Revised |
+|---|---:|---:|
+| Mean | 21.02 U/day | **28.54 U/day** (28.536 series mean) |
+| Median | 19.83 | **29.70** |
+| SD | 2.99 | **3.16** |
+| Range | 17.00 – 25.93 | **23.36 – 33.07** |
+| Mean effective rate | 0.878 U/h | **1.19 U/h** |
+| Auto-basal share of reservoir output | ≈ 26 % | **35.5 %** |
+
+The share is the check: the pump prints `Total Basal 35 %` for the one complete day it can print
+it (26.772 / 76.025 = 35.21 %). Published here as 26 %, now 35.5 % — computed from the reservoir
+and the corrections' count, not fitted to the report.
+
+### Retraction 3 — §3, the closure check is an identity
+
+`drop − feed bolus = marker basal sum` holds because the feed's bolus and the basal markers are
+both short by the same quanta. The 0.05 U and 0.03 U agreements in §3 are therefore not evidence
+that the method is right; they are evidence that two quantities share one error. The corrected
+closure — reservoir against `AUTO_BASAL` markers **plus** n × quantum — agrees to 0.050 U on
+14 Dec and 0.025 U in the report window, and that version is a test.
+
+### What is not changed
+
+- **The exclusions in §5 stand**, on the same days, though one reason must be restated: 12-10's
+  residual falls from +4.750 U (0.198 U/h) to **+0.650 U (0.027 U/h)** once the quantum is
+  removed, so it is excluded because it is still below the 0.5 U/h screen, not because its rows
+  are duplicated. 12-07 (−31.225 → −17.90), 12-11 (−10.850 → +1.86) and 11-30 (47.850 → 44.570)
+  are unaffected in substance: each carries a feed defect larger than the quantum.
+- **The fill table (§4.2), the quantum findings (§4.1 series shape) and the point that coverage,
+  not rate, is what varies (§6.1)** are unchanged: they never used the bolus term.
+- **§7's reconciliation with the preliminary pass** is superseded in every cell that reports a
+  basal figure; the 12-09 conclusion (24.40 is the number the data supports, against a
+  preliminary 28.93) survives as a statement about the uncorrected method, and becomes 29.730
+  under the corrected one.
+- **§8's falsification test** ("a day where the marker capture and the reservoir disagree by more
+  than ~1 U over a full 24 h") is now known to be satisfiable by the quantum alone — 6.97 U on
+  14 Dec — so it must be restated as *after* removing n_corrections × quantum.
