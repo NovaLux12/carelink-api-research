@@ -371,3 +371,126 @@ the last report sensor reading) bounds the aggregate and that the report's
 printed 1.2 U/h is the rate the missing slots would carry. **Non-duplicate:** CI
 established the disagreement; this pass does the candidate arithmetic exactly
 and corrects CI's autocorrection total by one boundary marker.
+
+## Correction (2026-12-15) — area ER: zero-fill is not ruled out; the fill is refuted, not fitted
+
+**Append-only.** Nothing above this line is edited. This section retracts the
+zero-fill exclusion and the fill models; it does not change the arithmetic
+tables above. **Revisions: 1 → 2.**
+
+**What changed the answer.** EP solved for marker-less delivery because it had no
+delivery record independent of markers. Area ER supplied one: the Nightscout
+`pump.reservoir` series (one-decimal, read-only export), differenced across
+bounded intervals and net of boluses:
+
+```
+delivered basal = (reservoir@t0 − reservoir@t1) − Σ insulin recorded as bolus in (t0, t1]
+```
+
+Full arithmetic, request accounting and limitations:
+[source: findings-log/2026-12-15-area-er-markerless-reservoir/FINDINGS.md].
+Recomputed from the local exports:
+
+| Window | Reservoir drop | Bolus (deduped) | **Delivered basal** | `AUTO_BASAL_DELIVERY` markers | Δ |
+|---|---:|---:|---:|---:|---:|
+| 2026-12-14 UTC day | 68.7 | 44.850 (37) | **23.850** | 153 → 23.800 | **+0.050** |
+| 2026-12-14 00:00:39 → 21:37:46 (the report window) | 60.5 | 38.525 (30) | **21.975** | 138 → 22.000 | **−0.025** |
+| 2026-12-15 → 12:05:37 | 24.8 | 8.175 (9) | **16.625** | 105 → 16.600 | **+0.025** |
+
+The agreement survives every window placement tried (start edge displaced by
+−300 / −60 / 0 / +60 / +300 s and end edge by −300 / 0 / +300 s, 15
+combinations with the marker sum held fixed: worst |Δ| 0.225 U, 0.225 U,
+0.200 U; with both edges and markers displaced, 0.05 / 0.125 / 0.125 U) and
+every 4-hour block of 14 Dec (six blocks, |Δ| ≤ 0.150 U, total −0.050 U).
+After subtracting the
+endpoint marker's own cycle from each ≥ 8 min marker-less interval, the residual
+is −0.475 U over 14.51 h (capture A) and −0.250 U over 12.33 h (capture C) —
+below the one-decimal reservoir resolution, so no nonzero missing-slot rate is
+measurable.
+
+### Retraction 1 — §6, item 1 ("Absent = 0 U")
+
+> **Withdrawn:** "**Absent = 0 U.** 22.0 U against 33.682 U is a deficit of
+> 11.682 U (34.7 % of the report total). A zero-fill reading of the marker
+> stream cannot be the report's total."
+
+**The arithmetic stands; the inference does not.** 22.0 U is indeed 11.682 U
+below the row — but the row is not a delivered-basal figure, and a zero-fill
+reading of the marker stream *does* reproduce delivered basal: 23.8 U against a
+measured 23.85 U on the day, and 22.0 U against a measured 21.975 U **inside
+the report's own window**.
+
+**Restated:** *absent = 0 U is what the pump delivered. The marker stream is an
+effectively complete record of auto-basal; the 33.682 U row is therefore not
+delivered auto-basal over its window, and the deficit is a property of the
+report's total, not of the marker stream.*
+
+### Retraction 2 — §4, the candidate reconciliations
+
+Every row of the §4 table except model a was scored against 33.682 U as if that
+were a delivery witness. It is not one, so the table's *ranking* no longer
+answers a question about delivery:
+
+| §4 model | §4 total | Status after ER |
+|---|---:|---|
+| a — zero-fill | 22.0000 | **Not ruled out. Correct for delivery** (measured 21.975 U in that window, 23.85 U on the day). The −11.682 residual is against the report row, which is not a basal total. |
+| b — 1.2 U/h = 0.1 U/slot | 34.1557 | **Refuted as delivery**: 12.2 U more than the reservoir shows was delivered in the same window. |
+| c / c′ — 0.1 U/slot less the 880 s suspend | 33.8623 / 33.8067 | **Refuted as delivery**, same reason. The 880 s suspend derivation (§4, from report Section A) remains correct as a fact about the pump-event rows; its application to auto-mode delivery is now moot. |
+| d — present-slot mean | 41.3786 | **Refuted as delivery** (+19.4 U against the measured 21.975 U). |
+| f — step-hold to next marker | 35.5308 | **Refuted as delivery.** |
+| g — 1.2 U/h over every slot | 25.9557 | **Refuted as delivery**: 4.0 U above the measured 21.975 U. |
+| h — 2.4 U/h ceiling | 46.3113 | **Refuted as delivery.** |
+| e — solve the implied rate | 33.6820 | Retained **only** as arithmetic: the row implies 1.1532 U/h on marker-less slots, and the loop did not deliver it. As a delivery model it is refuted. |
+
+> **Withdrawn** (§4): "a fill near 1.15–1.2 U/h on the marker-less slots
+> reproduces the report total to within 0.5–1.4 %, and no fill near zero, near
+> the present-slot mean, or at the rate ceiling does."
+
+**Restated:** *no fill reproduces the report total, because the report total is
+not a delivered basal total. A fill near zero reproduces the **delivered**
+basal. Whether the row is auto-basal alone under another cutoff, auto-basal plus
+a subset of autocorrections, or something else, is undetermined and unaddressed
+by any fill model.*
+
+### Retraction 3 — §7, "What a missing marker means"
+
+> **Withdrawn:** "**What a missing marker means.** That the absent slots
+> evidently carried delivery near 1.15 U/h is INFERRED from the total, not
+> observed in the marker stream. It is equally consistent with (i) the wire
+> omitting low-rate cycles, (ii) the wire omitting cycles during some pump
+> state, or (iii) the report counting delivery the markers do not represent.
+> No capture distinguishes these."
+
+**Restated:** *the absent slots carry no measurable delivery — after the
+endpoint marker's own cycle is removed the ≥ 8 min gap residual is −0.475 U over
+14.51 h (capture A) and −0.250 U over 12.33 h (capture C). Why the marker is
+absent is still open — LOOP suspension, a minimum-delivery state, an omitted
+low-rate cycle, or a reporting threshold all remain consistent with the
+measurement — but the three earlier readings are no longer equally weighted:
+(iii) is refuted, and (i)/(ii) must now explain near-zero delivery rather than
+near-profile delivery. No vendor semantics are claimed.*
+
+### What this pass did not change
+
+Re-derived and unchanged: §3.1 and §3.3 counts and sums (153 markers / 23.8 U
+full day; 107 / 16.75 U for 15 Dec to 12:10:46); §3.2 four-hour buckets; §3.4
+cross-capture stability (0 amount differences on 149 and 52 common slots,
+uniform −2 s / −1 s re-stamping); §3.5 the report's Section A/B/C row counts and
+the 33.682 / 40.303 delivered values; §3.7 and §3.8 the autocorrection totals
+(17.225 U over 27 markers inside the window, 21.775 U over 32 for the day, and
+CI's 17.825 U being 0.600 U high by one boundary row); §3.6's window and slot
+arithmetic; §5's glucose observation as an observation.
+
+§5's *use*, however, lapses: it was offered to remove the simplest reason to
+read missing slots as zero. Missing slots are now measured as giving no
+measurable delivery, so the glucose comparison no longer carries that argument
+either way and should not be cited for it.
+
+**Limitation stated plainly.** The reservoir series is one decimal, so a two-read
+interval carries ±0.1 U (worst case ±0.2 U), and each of the 42 gap intervals
+inherits the same ±0.1 U. The claim made here is bounded accordingly: the marker
+sum accounts for delivered basal to **≤ 0.05 U on a day and ≤ 0.23 U under any
+window placement tried**, and the 1.15 U/h fill is short by **≈ 11.7 U**, which
+is more than 50× that bound. Nothing here claims missing-slot delivery is
+mathematically zero; the measured residual is below the quantisation floor.
+

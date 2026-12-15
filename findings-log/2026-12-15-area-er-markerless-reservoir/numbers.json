@@ -1,0 +1,1183 @@
+{
+  "generated": "2026-12-15T13:59:58.996887+00:00",
+  "inputs": {
+    "ds_rows": 8071,
+    "ds_null_reservoir": 13,
+    "ds_used": 8058,
+    "ds_span": [
+      "2026-11-27T20:44:03.774000+00:00",
+      "2026-12-15T13:45:34.737000+00:00"
+    ],
+    "treatment_rows": 685,
+    "insulin_rows": 635
+  },
+  "requests_to_carelink_hosts": 0,
+  "windows": {
+    "A_dec14": {
+      "t0": "2026-12-13T23:57:52.400000+00:00",
+      "r0": 125.2,
+      "t1": "2026-12-14T23:59:46.371000+00:00",
+      "r1": 56.5,
+      "drop": 68.7,
+      "bolus": 44.85,
+      "n_bolus": 37,
+      "basal": 23.85,
+      "marker_n": 153,
+      "marker_sum": 23.8,
+      "diff": 0.05,
+      "diff_pct_of_markers": 0.21,
+      "hours": 24.032,
+      "basal_u_per_h": 0.992
+    },
+    "B_report": {
+      "t0": "2026-12-14T00:00:39.545000+00:00",
+      "r0": 125.1,
+      "t1": "2026-12-14T21:37:46.905000+00:00",
+      "r1": 64.6,
+      "drop": 60.5,
+      "bolus": 38.525,
+      "n_bolus": 30,
+      "basal": 21.975,
+      "marker_n": 138,
+      "marker_sum": 22.0,
+      "diff": -0.025,
+      "diff_pct_of_markers": -0.11,
+      "hours": 21.619,
+      "basal_u_per_h": 1.016
+    },
+    "C_dec15": {
+      "t0": "2026-12-14T23:59:46.371000+00:00",
+      "r0": 56.5,
+      "t1": "2026-12-15T12:05:37.146000+00:00",
+      "r1": 31.7,
+      "drop": 24.8,
+      "bolus": 8.175,
+      "n_bolus": 9,
+      "basal": 16.625,
+      "marker_n": 105,
+      "marker_sum": 16.6,
+      "diff": 0.025,
+      "diff_pct_of_markers": 0.15,
+      "hours": 12.097,
+      "basal_u_per_h": 1.374
+    }
+  },
+  "blocks_4h_dec14": [
+    {
+      "window": [
+        "2026-12-14T00:00:39.545000+00:00",
+        "2026-12-14T03:55:38.166000+00:00"
+      ],
+      "drop": 3.1,
+      "bolus": 0.975,
+      "basal": 2.125,
+      "marker_n": 19,
+      "marker_sum": 2.225,
+      "diff": -0.1
+    },
+    {
+      "window": [
+        "2026-12-14T03:55:38.166000+00:00",
+        "2026-12-14T08:00:42.091000+00:00"
+      ],
+      "drop": 7.9,
+      "bolus": 0.45,
+      "basal": 7.45,
+      "marker_n": 43,
+      "marker_sum": 7.3,
+      "diff": 0.15
+    },
+    {
+      "window": [
+        "2026-12-14T08:00:42.091000+00:00",
+        "2026-12-14T12:00:36.768000+00:00"
+      ],
+      "drop": 8.5,
+      "bolus": 3.15,
+      "basal": 5.35,
+      "marker_n": 35,
+      "marker_sum": 5.475,
+      "diff": -0.125
+    },
+    {
+      "window": [
+        "2026-12-14T12:00:36.768000+00:00",
+        "2026-12-14T16:00:36.444000+00:00"
+      ],
+      "drop": 19.7,
+      "bolus": 16.925,
+      "basal": 2.775,
+      "marker_n": 17,
+      "marker_sum": 2.8,
+      "diff": -0.025
+    },
+    {
+      "window": [
+        "2026-12-14T16:00:36.444000+00:00",
+        "2026-12-14T20:00:37.299000+00:00"
+      ],
+      "drop": 13.0,
+      "bolus": 10.575,
+      "basal": 2.425,
+      "marker_n": 14,
+      "marker_sum": 2.45,
+      "diff": -0.025
+    },
+    {
+      "window": [
+        "2026-12-14T20:00:37.299000+00:00",
+        "2026-12-14T23:59:46.371000+00:00"
+      ],
+      "drop": 16.4,
+      "bolus": 12.775,
+      "basal": 3.625,
+      "marker_n": 25,
+      "marker_sum": 3.55,
+      "diff": 0.075
+    }
+  ],
+  "blocks_4h_totals": {
+    "basal": 23.75,
+    "marker_sum": 23.8,
+    "diff": -0.05
+  },
+  "gaps_A_dec14": {
+    "n": 42,
+    "gap_hours": 14.51,
+    "measured_basal": 5.625,
+    "measured_u_per_h": 0.388,
+    "model_1p15_u_per_h": 16.68,
+    "shortfall_vs_model": 11.06,
+    "rows": [
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T00:00:52+00:00",
+        "end": "2026-12-14T00:10:52+00:00",
+        "drop": 1.1,
+        "bolus": 0.975,
+        "basal": 0.125,
+        "u_per_h": 0.75,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 19.93,
+        "start": "2026-12-14T00:20:50+00:00",
+        "end": "2026-12-14T00:40:46+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.301,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 80.03,
+        "start": "2026-12-14T00:40:46+00:00",
+        "end": "2026-12-14T02:00:48+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.075,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T02:05:46+00:00",
+        "end": "2026-12-14T02:15:46+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 30.0,
+        "start": "2026-12-14T02:15:46+00:00",
+        "end": "2026-12-14T02:45:46+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.2,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 15.07,
+        "start": "2026-12-14T02:45:46+00:00",
+        "end": "2026-12-14T03:00:50+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 10.07,
+        "start": "2026-12-14T03:00:50+00:00",
+        "end": "2026-12-14T03:10:54+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.596,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 30.07,
+        "start": "2026-12-14T06:05:48+00:00",
+        "end": "2026-12-14T06:35:52+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.2,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.03,
+        "start": "2026-12-14T07:40:52+00:00",
+        "end": "2026-12-14T07:50:54+00:00",
+        "drop": 0.9,
+        "bolus": 0.45,
+        "basal": 0.45,
+        "u_per_h": 2.691,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 14.97,
+        "start": "2026-12-14T08:05:48+00:00",
+        "end": "2026-12-14T08:20:46+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T08:25:46+00:00",
+        "end": "2026-12-14T08:35:46+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.6,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 10.1,
+        "start": "2026-12-14T08:35:46+00:00",
+        "end": "2026-12-14T08:45:52+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.594,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T09:20:52+00:00",
+        "end": "2026-12-14T09:30:52+00:00",
+        "drop": 0.7,
+        "bolus": 0.475,
+        "basal": 0.225,
+        "u_per_h": 1.35,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.02,
+        "start": "2026-12-14T09:35:54+00:00",
+        "end": "2026-12-14T09:45:55+00:00",
+        "drop": 1.0,
+        "bolus": 0.725,
+        "basal": 0.275,
+        "u_per_h": 1.647,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T09:55:52+00:00",
+        "end": "2026-12-14T10:05:52+00:00",
+        "drop": 0.8,
+        "bolus": 0.55,
+        "basal": 0.25,
+        "u_per_h": 1.5,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.03,
+        "start": "2026-12-14T10:05:52+00:00",
+        "end": "2026-12-14T10:15:54+00:00",
+        "drop": 0.5,
+        "bolus": 0.45,
+        "basal": 0.05,
+        "u_per_h": 0.299,
+        "endpoint_marker": 0.175
+      },
+      {
+        "minutes": 15.0,
+        "start": "2026-12-14T10:40:52+00:00",
+        "end": "2026-12-14T10:55:52+00:00",
+        "drop": 1.1,
+        "bolus": 0.95,
+        "basal": 0.15,
+        "u_per_h": 0.6,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-14T11:25:48+00:00",
+        "end": "2026-12-14T11:35:46+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 15.0,
+        "start": "2026-12-14T11:35:46+00:00",
+        "end": "2026-12-14T11:50:46+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.4,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 40.0,
+        "start": "2026-12-14T11:55:48+00:00",
+        "end": "2026-12-14T12:35:48+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 55.03,
+        "start": "2026-12-14T12:50:46+00:00",
+        "end": "2026-12-14T13:45:48+00:00",
+        "drop": 6.0,
+        "bolus": 5.9,
+        "basal": 0.1,
+        "u_per_h": 0.109,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 10.1,
+        "start": "2026-12-14T13:50:48+00:00",
+        "end": "2026-12-14T14:00:54+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.594,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 25.0,
+        "start": "2026-12-14T14:35:54+00:00",
+        "end": "2026-12-14T15:00:54+00:00",
+        "drop": 2.5,
+        "bolus": 2.35,
+        "basal": 0.15,
+        "u_per_h": 0.36,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-14T15:00:54+00:00",
+        "end": "2026-12-14T15:10:52+00:00",
+        "drop": 0.7,
+        "bolus": 0.475,
+        "basal": 0.225,
+        "u_per_h": 1.355,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.27,
+        "start": "2026-12-14T15:10:52+00:00",
+        "end": "2026-12-14T15:21:08+00:00",
+        "drop": 0.9,
+        "bolus": 0.675,
+        "basal": 0.225,
+        "u_per_h": 1.315,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 49.73,
+        "start": "2026-12-14T15:21:08+00:00",
+        "end": "2026-12-14T16:10:52+00:00",
+        "drop": 7.7,
+        "bolus": 7.525,
+        "basal": 0.175,
+        "u_per_h": 0.211,
+        "endpoint_marker": 0.175
+      },
+      {
+        "minutes": 19.97,
+        "start": "2026-12-14T16:30:54+00:00",
+        "end": "2026-12-14T16:50:52+00:00",
+        "drop": 2.5,
+        "bolus": 2.175,
+        "basal": 0.325,
+        "u_per_h": 0.977,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 44.9,
+        "start": "2026-12-14T16:55:52+00:00",
+        "end": "2026-12-14T17:40:46+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 0.267,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 81.27,
+        "start": "2026-12-14T17:40:46+00:00",
+        "end": "2026-12-14T19:02:02+00:00",
+        "drop": 8.4,
+        "bolus": 8.4,
+        "basal": -0.0,
+        "u_per_h": -0.0,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 18.87,
+        "start": "2026-12-14T19:02:02+00:00",
+        "end": "2026-12-14T19:20:54+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.318,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 20.0,
+        "start": "2026-12-14T19:25:52+00:00",
+        "end": "2026-12-14T19:45:52+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 0.6,
+        "endpoint_marker": 0.175
+      },
+      {
+        "minutes": 25.0,
+        "start": "2026-12-14T20:15:54+00:00",
+        "end": "2026-12-14T20:40:54+00:00",
+        "drop": 3.3,
+        "bolus": 3.075,
+        "basal": 0.225,
+        "u_per_h": 0.54,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 14.97,
+        "start": "2026-12-14T20:40:54+00:00",
+        "end": "2026-12-14T20:55:52+00:00",
+        "drop": 2.0,
+        "bolus": 1.825,
+        "basal": 0.175,
+        "u_per_h": 0.702,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.93,
+        "start": "2026-12-14T21:05:56+00:00",
+        "end": "2026-12-14T21:15:52+00:00",
+        "drop": 0.7,
+        "bolus": 0.45,
+        "basal": 0.25,
+        "u_per_h": 1.51,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 14.93,
+        "start": "2026-12-14T21:15:52+00:00",
+        "end": "2026-12-14T21:30:48+00:00",
+        "drop": 0.7,
+        "bolus": 0.475,
+        "basal": 0.225,
+        "u_per_h": 0.904,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 15.1,
+        "start": "2026-12-14T21:30:48+00:00",
+        "end": "2026-12-14T21:45:54+00:00",
+        "drop": 1.4,
+        "bolus": 1.425,
+        "basal": -0.025,
+        "u_per_h": -0.099,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.87,
+        "start": "2026-12-14T21:50:58+00:00",
+        "end": "2026-12-14T22:00:50+00:00",
+        "drop": 0.8,
+        "bolus": 0.75,
+        "basal": 0.05,
+        "u_per_h": 0.304,
+        "endpoint_marker": 0.125
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T22:00:50+00:00",
+        "end": "2026-12-14T22:10:50+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 1.2,
+        "endpoint_marker": 0.15
+      },
+      {
+        "minutes": 10.03,
+        "start": "2026-12-14T22:25:46+00:00",
+        "end": "2026-12-14T22:35:48+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.598,
+        "endpoint_marker": 0.075
+      },
+      {
+        "minutes": 10.1,
+        "start": "2026-12-14T22:45:46+00:00",
+        "end": "2026-12-14T22:55:52+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.594,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 20.07,
+        "start": "2026-12-14T23:05:46+00:00",
+        "end": "2026-12-14T23:25:50+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.299,
+        "endpoint_marker": 0.15
+      },
+      {
+        "minutes": 15.03,
+        "start": "2026-12-14T23:25:50+00:00",
+        "end": "2026-12-14T23:40:52+00:00",
+        "drop": 2.1,
+        "bolus": 2.0,
+        "basal": 0.1,
+        "u_per_h": 0.399,
+        "endpoint_marker": 0.2
+      }
+    ],
+    "endpoint_marker_sum": 6.1,
+    "endpoint_corrected_residual": -0.475,
+    "note": "raw drop-minus-bolus over (t_i,t_j] includes the cycle ending at t_j, whose marker amount is subtracted in endpoint_corrected_residual; residual is within reservoir/edge resolution"
+  },
+  "gaps_C_dec15": {
+    "n": 37,
+    "gap_hours": 12.33,
+    "measured_basal": 5.15,
+    "measured_u_per_h": 0.418,
+    "model_1p15_u_per_h": 14.18,
+    "shortfall_vs_model": 9.03,
+    "rows": [
+      {
+        "minutes": 10.1,
+        "start": "2026-12-14T13:50:47+00:00",
+        "end": "2026-12-14T14:00:53+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.594,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 25.0,
+        "start": "2026-12-14T14:35:53+00:00",
+        "end": "2026-12-14T15:00:53+00:00",
+        "drop": 2.5,
+        "bolus": 2.35,
+        "basal": 0.15,
+        "u_per_h": 0.36,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-14T15:00:53+00:00",
+        "end": "2026-12-14T15:10:51+00:00",
+        "drop": 0.7,
+        "bolus": 0.475,
+        "basal": 0.225,
+        "u_per_h": 1.355,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.27,
+        "start": "2026-12-14T15:10:51+00:00",
+        "end": "2026-12-14T15:21:07+00:00",
+        "drop": 0.9,
+        "bolus": 0.675,
+        "basal": 0.225,
+        "u_per_h": 1.315,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 49.73,
+        "start": "2026-12-14T15:21:07+00:00",
+        "end": "2026-12-14T16:10:51+00:00",
+        "drop": 7.7,
+        "bolus": 7.525,
+        "basal": 0.175,
+        "u_per_h": 0.211,
+        "endpoint_marker": 0.175
+      },
+      {
+        "minutes": 19.97,
+        "start": "2026-12-14T16:30:53+00:00",
+        "end": "2026-12-14T16:50:51+00:00",
+        "drop": 2.5,
+        "bolus": 2.175,
+        "basal": 0.325,
+        "u_per_h": 0.977,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 44.9,
+        "start": "2026-12-14T16:55:51+00:00",
+        "end": "2026-12-14T17:40:45+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 0.267,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 81.27,
+        "start": "2026-12-14T17:40:45+00:00",
+        "end": "2026-12-14T19:02:01+00:00",
+        "drop": 8.4,
+        "bolus": 8.4,
+        "basal": -0.0,
+        "u_per_h": -0.0,
+        "endpoint_marker": 0.05
+      },
+      {
+        "minutes": 18.87,
+        "start": "2026-12-14T19:02:01+00:00",
+        "end": "2026-12-14T19:20:53+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.318,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 20.0,
+        "start": "2026-12-14T19:25:51+00:00",
+        "end": "2026-12-14T19:45:51+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 0.6,
+        "endpoint_marker": 0.175
+      },
+      {
+        "minutes": 25.0,
+        "start": "2026-12-14T20:15:53+00:00",
+        "end": "2026-12-14T20:40:53+00:00",
+        "drop": 3.3,
+        "bolus": 3.075,
+        "basal": 0.225,
+        "u_per_h": 0.54,
+        "endpoint_marker": 0.225
+      },
+      {
+        "minutes": 14.97,
+        "start": "2026-12-14T20:40:53+00:00",
+        "end": "2026-12-14T20:55:51+00:00",
+        "drop": 2.0,
+        "bolus": 1.825,
+        "basal": 0.175,
+        "u_per_h": 0.702,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.93,
+        "start": "2026-12-14T21:05:55+00:00",
+        "end": "2026-12-14T21:15:51+00:00",
+        "drop": 0.7,
+        "bolus": 0.45,
+        "basal": 0.25,
+        "u_per_h": 1.51,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 14.93,
+        "start": "2026-12-14T21:15:51+00:00",
+        "end": "2026-12-14T21:30:47+00:00",
+        "drop": 0.7,
+        "bolus": 0.475,
+        "basal": 0.225,
+        "u_per_h": 0.904,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 15.1,
+        "start": "2026-12-14T21:30:47+00:00",
+        "end": "2026-12-14T21:45:53+00:00",
+        "drop": 1.4,
+        "bolus": 1.425,
+        "basal": -0.025,
+        "u_per_h": -0.099,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.87,
+        "start": "2026-12-14T21:50:57+00:00",
+        "end": "2026-12-14T22:00:49+00:00",
+        "drop": 0.8,
+        "bolus": 0.75,
+        "basal": 0.05,
+        "u_per_h": 0.304,
+        "endpoint_marker": 0.125
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-14T22:00:49+00:00",
+        "end": "2026-12-14T22:10:49+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 1.2,
+        "endpoint_marker": 0.15
+      },
+      {
+        "minutes": 10.03,
+        "start": "2026-12-14T22:25:45+00:00",
+        "end": "2026-12-14T22:35:47+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.598,
+        "endpoint_marker": 0.075
+      },
+      {
+        "minutes": 10.1,
+        "start": "2026-12-14T22:45:45+00:00",
+        "end": "2026-12-14T22:55:51+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.594,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 20.07,
+        "start": "2026-12-14T23:05:45+00:00",
+        "end": "2026-12-14T23:25:49+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.299,
+        "endpoint_marker": 0.15
+      },
+      {
+        "minutes": 15.03,
+        "start": "2026-12-14T23:25:49+00:00",
+        "end": "2026-12-14T23:40:51+00:00",
+        "drop": 2.1,
+        "bolus": 2.0,
+        "basal": 0.1,
+        "u_per_h": 0.399,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 25.0,
+        "start": "2026-12-14T23:40:51+00:00",
+        "end": "2026-12-15T00:05:51+00:00",
+        "drop": 3.7,
+        "bolus": 3.425,
+        "basal": 0.275,
+        "u_per_h": 0.66,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 44.97,
+        "start": "2026-12-15T00:35:49+00:00",
+        "end": "2026-12-15T01:20:47+00:00",
+        "drop": 0.8,
+        "bolus": 0.75,
+        "basal": 0.05,
+        "u_per_h": 0.067,
+        "endpoint_marker": 0.1
+      },
+      {
+        "minutes": 20.0,
+        "start": "2026-12-15T01:25:49+00:00",
+        "end": "2026-12-15T01:45:49+00:00",
+        "drop": 0.2,
+        "bolus": 0,
+        "basal": 0.2,
+        "u_per_h": 0.6,
+        "endpoint_marker": 0.125
+      },
+      {
+        "minutes": 14.97,
+        "start": "2026-12-15T01:45:49+00:00",
+        "end": "2026-12-15T02:00:47+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.075
+      },
+      {
+        "minutes": 39.97,
+        "start": "2026-12-15T02:05:47+00:00",
+        "end": "2026-12-15T02:45:45+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-15T03:10:51+00:00",
+        "end": "2026-12-15T03:20:51+00:00",
+        "drop": 0.9,
+        "bolus": 0.65,
+        "basal": 0.25,
+        "u_per_h": 1.5,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-15T03:35:51+00:00",
+        "end": "2026-12-15T03:45:51+00:00",
+        "drop": 0.6,
+        "bolus": 0.425,
+        "basal": 0.175,
+        "u_per_h": 1.05,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 19.97,
+        "start": "2026-12-15T04:05:47+00:00",
+        "end": "2026-12-15T04:25:45+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.301,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-15T05:30:53+00:00",
+        "end": "2026-12-15T05:40:51+00:00",
+        "drop": 0.6,
+        "bolus": 0.45,
+        "basal": 0.15,
+        "u_per_h": 0.903,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 15.1,
+        "start": "2026-12-15T06:50:45+00:00",
+        "end": "2026-12-15T07:05:51+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 15.07,
+        "start": "2026-12-15T08:25:44+00:00",
+        "end": "2026-12-15T08:40:48+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.398,
+        "endpoint_marker": 0.125
+      },
+      {
+        "minutes": 9.93,
+        "start": "2026-12-15T08:45:50+00:00",
+        "end": "2026-12-15T08:55:46+00:00",
+        "drop": 0.1,
+        "bolus": 0,
+        "basal": 0.1,
+        "u_per_h": 0.604,
+        "endpoint_marker": 0.075
+      },
+      {
+        "minutes": 29.9,
+        "start": "2026-12-15T09:35:52+00:00",
+        "end": "2026-12-15T10:05:46+00:00",
+        "drop": 4.3,
+        "bolus": 4.05,
+        "basal": 0.25,
+        "u_per_h": 0.502,
+        "endpoint_marker": 0.075
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-15T10:05:46+00:00",
+        "end": "2026-12-15T10:15:44+00:00",
+        "drop": 0.0,
+        "bolus": 0,
+        "basal": 0.0,
+        "u_per_h": 0.0,
+        "endpoint_marker": 0.025
+      },
+      {
+        "minutes": 10.0,
+        "start": "2026-12-15T11:20:50+00:00",
+        "end": "2026-12-15T11:30:50+00:00",
+        "drop": 0.8,
+        "bolus": 0.625,
+        "basal": 0.175,
+        "u_per_h": 1.05,
+        "endpoint_marker": 0.2
+      },
+      {
+        "minutes": 9.97,
+        "start": "2026-12-15T11:50:46+00:00",
+        "end": "2026-12-15T12:00:44+00:00",
+        "drop": 0.7,
+        "bolus": 0.575,
+        "basal": 0.125,
+        "u_per_h": 0.753,
+        "endpoint_marker": 0.05
+      }
+    ],
+    "endpoint_marker_sum": 5.4,
+    "endpoint_corrected_residual": -0.25,
+    "note": "raw drop-minus-bolus over (t_i,t_j] includes the cycle ending at t_j, whose marker amount is subtracted in endpoint_corrected_residual; residual is within reservoir/edge resolution"
+  },
+  "edge_envelope": [
+    {
+      "label": "A_dec14",
+      "markers": 23.8,
+      "min": -0.225,
+      "max": 0.05,
+      "worst_abs": 0.225,
+      "samples": [
+        -0.025,
+        0.05,
+        0.0,
+        -0.025,
+        0.05,
+        0.0,
+        -0.025,
+        0.05,
+        0.0,
+        -0.025,
+        0.05,
+        0.0,
+        -0.225,
+        -0.15,
+        -0.2
+      ]
+    },
+    {
+      "label": "B_report",
+      "markers": 22.0,
+      "min": -0.225,
+      "max": 0.075,
+      "worst_abs": 0.225,
+      "samples": [
+        0.0,
+        0.075,
+        -0.025,
+        -0.1,
+        -0.025,
+        -0.125,
+        -0.1,
+        -0.025,
+        -0.125,
+        -0.1,
+        -0.025,
+        -0.125,
+        -0.2,
+        -0.125,
+        -0.225
+      ]
+    },
+    {
+      "label": "C_dec15",
+      "markers": 16.6,
+      "min": -0.075,
+      "max": 0.2,
+      "worst_abs": 0.2,
+      "samples": [
+        0.0,
+        0.1,
+        0.2,
+        -0.075,
+        0.025,
+        0.125,
+        -0.075,
+        0.025,
+        0.125,
+        -0.075,
+        0.025,
+        0.125,
+        -0.025,
+        0.075,
+        0.175
+      ]
+    }
+  ],
+  "bolus_reconciliation": {
+    "A_dec14": {
+      "insulin_markers": 35,
+      "marker_sum": 43.075,
+      "ns_treatments_deduped": 44.85,
+      "ns_rows": 37,
+      "equal": false,
+      "capture_cutoff": {
+        "window_end_marker": "2026-12-14T23:45:45Z",
+        "tail_bolus_after_marker": 1.775,
+        "tail_n": 2
+      },
+      "cutoff_check": {
+        "window": [
+          "2026-12-14T00:00:00Z",
+          "2026-12-14T23:45:45Z"
+        ],
+        "ns_treatments_deduped": 43.075,
+        "ns_rows": 35,
+        "insulin_markers": 43.075,
+        "marker_rows": 35,
+        "equal": true
+      }
+    },
+    "B_report": {
+      "insulin_markers": 30,
+      "marker_sum": 38.525,
+      "ns_treatments_deduped": 38.525,
+      "ns_rows": 30,
+      "equal": true
+    },
+    "C_dec15": {
+      "insulin_markers": 9,
+      "marker_sum": 8.175,
+      "ns_treatments_deduped": 8.175,
+      "ns_rows": 9,
+      "equal": true
+    }
+  },
+  "duplicate_pairs": [
+    {
+      "t": "2026-12-05T18:22:42+00:00",
+      "t2": "2026-12-05T18:22:43+00:00",
+      "amount": 16.0,
+      "activation": "RECOMMENDED",
+      "events": [
+        "Meal Bolus",
+        "Correction Bolus"
+      ],
+      "in_window": false
+    },
+    {
+      "t": "2026-12-10T23:09:59+00:00",
+      "t2": "2026-12-10T23:10:00+00:00",
+      "amount": 0.975,
+      "activation": "AUTOCORRECTION",
+      "events": [
+        "Correction Bolus",
+        "Correction Bolus"
+      ],
+      "in_window": false
+    },
+    {
+      "t": "2026-12-11T01:10:59+00:00",
+      "t2": "2026-12-11T01:11:00+00:00",
+      "amount": 0.475,
+      "activation": "AUTOCORRECTION",
+      "events": [
+        "Correction Bolus",
+        "Correction Bolus"
+      ],
+      "in_window": false
+    },
+    {
+      "t": "2026-12-12T10:34:59+00:00",
+      "t2": "2026-12-12T10:35:00+00:00",
+      "amount": 0.575,
+      "activation": "AUTOCORRECTION",
+      "events": [
+        "Correction Bolus",
+        "Correction Bolus"
+      ],
+      "in_window": false
+    },
+    {
+      "t": "2026-12-14T20:50:59+00:00",
+      "t2": "2026-12-14T20:51:00+00:00",
+      "amount": 0.6,
+      "activation": "AUTOCORRECTION",
+      "events": [
+        "Correction Bolus",
+        "Correction Bolus"
+      ],
+      "in_window": true
+    }
+  ],
+  "refills_gt_1U": [
+    {
+      "t": "2026-11-30T11:54:44.033000+00:00",
+      "before": 84.5,
+      "after": 300.0,
+      "rise": 215.5
+    },
+    {
+      "t": "2026-12-03T11:30:39.727000+00:00",
+      "before": 18.8,
+      "after": 300.0,
+      "rise": 281.2
+    },
+    {
+      "t": "2026-12-06T13:40:02.573000+00:00",
+      "before": 14.7,
+      "after": 266.0,
+      "rise": 251.3
+    },
+    {
+      "t": "2026-12-09T10:46:55.690000+00:00",
+      "before": 41.2,
+      "after": 300.0,
+      "rise": 258.8
+    },
+    {
+      "t": "2026-12-12T11:16:52.678000+00:00",
+      "before": 22.8,
+      "after": 300.0,
+      "rise": 277.2
+    }
+  ],
+  "refills_in_windows": 0,
+  "report_section_b": [
+    {
+      "date": "2026/12/14",
+      "time": "00:00:00",
+      "bolus_type": "Normal",
+      "selected": 33.682,
+      "delivered": 33.682,
+      "basal_rate_field": "",
+      "bolus_source": "CLOSED_LOOP_AUTO_INSULIN"
+    },
+    {
+      "date": "2026/12/13",
+      "time": "00:00:00",
+      "bolus_type": "Normal",
+      "selected": 40.353,
+      "delivered": 40.303,
+      "basal_rate_field": "",
+      "bolus_source": "CLOSED_LOOP_AUTO_INSULIN"
+    }
+  ]
+}

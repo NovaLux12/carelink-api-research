@@ -1,0 +1,825 @@
+{
+  "area": "EW \u2014 SmartGuard auto-basal delivery per day from reservoir mass balance",
+  "generated_from": {
+    "reservoir": "ds_all.json (created_at, pump.reservoir), 8071 rows, 2026-11-27T20:44:03.774000+00:00 .. 2026-12-15T13:45:34.737000+00:00",
+    "treatments": "tr_all.json (created_at, eventType, insulin, notes), 685 rows",
+    "marker_captures": [
+      "basal-capture-2026-12-14T23-53-20-446Z-events.json",
+      "basal-capture-2026-12-15T13-20-01-254Z-events.json"
+    ]
+  },
+  "method": {
+    "reservoir_samples": 8058,
+    "null_samples_skipped": 13,
+    "interval_count": 8057,
+    "excluded_intervals": 62,
+    "refill_rule": "reservoir rise > 1.0 U = refill; that interval and the following 30 min excluded",
+    "dedupe_rule": "adjacent treatment row with the same delivered amount within 120 s, any eventType",
+    "day_boundary": "interval attributed to the UTC day containing its END sample; no interpolation",
+    "screen": "full-day span >= 23.5 h AND 0.5 <= basal/hour <= 1.5 AND treatment rows present"
+  },
+  "reservoir_series": {
+    "min": 14.7,
+    "max": 300,
+    "quantum_U": 0.1,
+    "median_sample_gap_s": 162.1,
+    "gaps_over_600s": 14
+  },
+  "refills": [
+    {
+      "t": "2026-11-30T11:59:43.469000+00:00",
+      "before": 84.5,
+      "after": 300
+    },
+    {
+      "t": "2026-12-03T11:32:40.763000+00:00",
+      "before": 18.8,
+      "after": 300
+    },
+    {
+      "t": "2026-12-06T13:42:37.240000+00:00",
+      "before": 14.7,
+      "after": 266
+    },
+    {
+      "t": "2026-12-09T10:49:26.785000+00:00",
+      "before": 41.2,
+      "after": 300
+    },
+    {
+      "t": "2026-12-12T11:19:28.016000+00:00",
+      "before": 22.8,
+      "after": 300
+    }
+  ],
+  "fill_settle": [
+    {
+      "refill": "2026-11-30T11:59:43.469000+00:00",
+      "before": 84.5,
+      "nominal_after": 300,
+      "settled_to": 263.5,
+      "settle_drop_U": 36.5,
+      "settled_within_min": 10.0
+    },
+    {
+      "refill": "2026-12-03T11:32:40.763000+00:00",
+      "before": 18.8,
+      "nominal_after": 300,
+      "settled_to": 263.9,
+      "settle_drop_U": 36.1,
+      "settled_within_min": 8.3
+    },
+    {
+      "refill": "2026-12-06T13:42:37.240000+00:00",
+      "before": 14.7,
+      "nominal_after": 266,
+      "settled_to": 265.4,
+      "settle_drop_U": 0.6,
+      "settled_within_min": 2.0
+    },
+    {
+      "refill": "2026-12-09T10:49:26.785000+00:00",
+      "before": 41.2,
+      "nominal_after": 300,
+      "settled_to": 287.6,
+      "settle_drop_U": 12.4,
+      "settled_within_min": 2.5
+    },
+    {
+      "refill": "2026-12-12T11:19:28.016000+00:00",
+      "before": 22.8,
+      "nominal_after": 300,
+      "settled_to": 256.9,
+      "settle_drop_U": 43.1,
+      "settled_within_min": 10.2
+    }
+  ],
+  "duplicate_treatment_rows_dropped": [
+    {
+      "t": "2026-12-05T18:22:43+00:00",
+      "eventType": "Correction Bolus",
+      "units": 16.0,
+      "kept_t": "2026-12-05T18:22:42+00:00",
+      "kept_eventType": "Meal Bolus"
+    },
+    {
+      "t": "2026-12-10T23:10:00+00:00",
+      "eventType": "Correction Bolus",
+      "units": 0.975,
+      "kept_t": "2026-12-10T23:09:59+00:00",
+      "kept_eventType": "Correction Bolus"
+    },
+    {
+      "t": "2026-12-11T01:11:00+00:00",
+      "eventType": "Correction Bolus",
+      "units": 0.475,
+      "kept_t": "2026-12-11T01:10:59+00:00",
+      "kept_eventType": "Correction Bolus"
+    },
+    {
+      "t": "2026-12-12T10:35:00+00:00",
+      "eventType": "Correction Bolus",
+      "units": 0.575,
+      "kept_t": "2026-12-12T10:34:59+00:00",
+      "kept_eventType": "Correction Bolus"
+    },
+    {
+      "t": "2026-12-14T20:51:00+00:00",
+      "eventType": "Correction Bolus",
+      "units": 0.6,
+      "kept_t": "2026-12-14T20:50:59+00:00",
+      "kept_eventType": "Correction Bolus"
+    }
+  ],
+  "daily": {
+    "2026-11-27": {
+      "drop": 7.2,
+      "fill_excluded": 0.0,
+      "n_intervals": 39,
+      "bolus": 9.15,
+      "bolus_undeduped": 9.15,
+      "basal": -1.95,
+      "span_h": 3.262,
+      "first_sample": "2026-11-27T20:44:03.774000+00:00",
+      "last_sample": "2026-11-27T23:59:48.341000+00:00"
+    },
+    "2026-11-28": {
+      "drop": 64.0,
+      "fill_excluded": 0.0,
+      "n_intervals": 286,
+      "bolus": 0.0,
+      "bolus_undeduped": 0.0,
+      "basal": 64.0,
+      "span_h": 23.888,
+      "first_sample": "2026-11-28T00:04:47.387000+00:00",
+      "last_sample": "2026-11-28T23:58:03.083000+00:00"
+    },
+    "2026-11-29": {
+      "drop": 70.3,
+      "fill_excluded": 0.0,
+      "n_intervals": 393,
+      "bolus": 0.0,
+      "bolus_undeduped": 0.0,
+      "basal": 70.3,
+      "span_h": 23.945,
+      "first_sample": "2026-11-29T00:03:02.334000+00:00",
+      "last_sample": "2026-11-29T23:59:45.711000+00:00"
+    },
+    "2026-11-30": {
+      "drop": 82.4,
+      "fill_excluded": -179.0,
+      "n_intervals": 515,
+      "bolus": 34.55,
+      "bolus_undeduped": 34.55,
+      "basal": 47.85,
+      "span_h": 23.951,
+      "first_sample": "2026-11-30T00:02:02.161000+00:00",
+      "last_sample": "2026-11-30T23:59:07.360000+00:00"
+    },
+    "2026-12-01": {
+      "drop": 95.3,
+      "fill_excluded": 0.0,
+      "n_intervals": 462,
+      "bolus": 72.275,
+      "bolus_undeduped": 72.275,
+      "basal": 23.025,
+      "span_h": 23.961,
+      "first_sample": "2026-12-01T00:02:01.853000+00:00",
+      "last_sample": "2026-12-01T23:59:40.271000+00:00"
+    },
+    "2026-12-02": {
+      "drop": 75.5,
+      "fill_excluded": 0.0,
+      "n_intervals": 428,
+      "bolus": 49.575,
+      "bolus_undeduped": 49.575,
+      "basal": 25.925,
+      "span_h": 23.917,
+      "first_sample": "2026-12-02T00:04:41.125000+00:00",
+      "last_sample": "2026-12-02T23:59:40.548000+00:00"
+    },
+    "2026-12-03": {
+      "drop": 66.6,
+      "fill_excluded": -244.9,
+      "n_intervals": 426,
+      "bolus": 47.9,
+      "bolus_undeduped": 47.9,
+      "basal": 18.7,
+      "span_h": 23.944,
+      "first_sample": "2026-12-03T00:02:59.666000+00:00",
+      "last_sample": "2026-12-03T23:59:37.091000+00:00"
+    },
+    "2026-12-04": {
+      "drop": 71.1,
+      "fill_excluded": 0.0,
+      "n_intervals": 443,
+      "bolus": 52.725,
+      "bolus_undeduped": 52.725,
+      "basal": 18.375,
+      "span_h": 23.928,
+      "first_sample": "2026-12-04T00:03:58.836000+00:00",
+      "last_sample": "2026-12-04T23:59:39.729000+00:00"
+    },
+    "2026-12-05": {
+      "drop": 87.1,
+      "fill_excluded": 0.0,
+      "n_intervals": 450,
+      "bolus": 67.275,
+      "bolus_undeduped": 83.275,
+      "basal": 19.825,
+      "span_h": 23.96,
+      "first_sample": "2026-12-05T00:01:58.294000+00:00",
+      "last_sample": "2026-12-05T23:59:35.599000+00:00"
+    },
+    "2026-12-06": {
+      "drop": 86.6,
+      "fill_excluded": -250.7,
+      "n_intervals": 421,
+      "bolus": 64.075,
+      "bolus_undeduped": 64.075,
+      "basal": 22.525,
+      "span_h": 23.923,
+      "first_sample": "2026-12-06T00:04:34.834000+00:00",
+      "last_sample": "2026-12-06T23:59:56.627000+00:00"
+    },
+    "2026-12-07": {
+      "drop": 77.7,
+      "fill_excluded": 0.0,
+      "n_intervals": 455,
+      "bolus": 108.925,
+      "bolus_undeduped": 108.925,
+      "basal": -31.225,
+      "span_h": 23.925,
+      "first_sample": "2026-12-07T00:01:01.616000+00:00",
+      "last_sample": "2026-12-07T23:56:30.307000+00:00"
+    },
+    "2026-12-08": {
+      "drop": 75.5,
+      "fill_excluded": 0.0,
+      "n_intervals": 477,
+      "bolus": 56.4,
+      "bolus_undeduped": 56.4,
+      "basal": 19.1,
+      "span_h": 23.967,
+      "first_sample": "2026-12-08T00:01:31.977000+00:00",
+      "last_sample": "2026-12-08T23:59:32.262000+00:00"
+    },
+    "2026-12-09": {
+      "drop": 96.9,
+      "fill_excluded": -241.9,
+      "n_intervals": 584,
+      "bolus": 72.5,
+      "bolus_undeduped": 72.5,
+      "basal": 24.4,
+      "span_h": 23.96,
+      "first_sample": "2026-12-09T00:01:56.262000+00:00",
+      "last_sample": "2026-12-09T23:59:30.750000+00:00"
+    },
+    "2026-12-10": {
+      "drop": 78.3,
+      "fill_excluded": 0.0,
+      "n_intervals": 483,
+      "bolus": 73.55,
+      "bolus_undeduped": 74.525,
+      "basal": 4.75,
+      "span_h": 23.965,
+      "first_sample": "2026-12-10T00:01:55.077000+00:00",
+      "last_sample": "2026-12-10T23:59:48.520000+00:00"
+    },
+    "2026-12-11": {
+      "drop": 85.6,
+      "fill_excluded": 0.0,
+      "n_intervals": 466,
+      "bolus": 96.45,
+      "bolus_undeduped": 96.925,
+      "basal": -10.85,
+      "span_h": 23.974,
+      "first_sample": "2026-12-11T00:01:00.266000+00:00",
+      "last_sample": "2026-12-11T23:59:25.082000+00:00"
+    },
+    "2026-12-12": {
+      "drop": 85.2,
+      "fill_excluded": -234.0,
+      "n_intervals": 460,
+      "bolus": 68.2,
+      "bolus_undeduped": 68.775,
+      "basal": 17.0,
+      "span_h": 23.893,
+      "first_sample": "2026-12-12T00:04:26.060000+00:00",
+      "last_sample": "2026-12-12T23:58:02.640000+00:00"
+    },
+    "2026-12-13": {
+      "drop": 76.0,
+      "fill_excluded": 0.0,
+      "n_intervals": 543,
+      "bolus": 57.475,
+      "bolus_undeduped": 57.475,
+      "basal": 18.525,
+      "span_h": 23.933,
+      "first_sample": "2026-12-13T00:01:52.658000+00:00",
+      "last_sample": "2026-12-13T23:57:52.400000+00:00"
+    },
+    "2026-12-14": {
+      "drop": 68.7,
+      "fill_excluded": 0.0,
+      "n_intervals": 430,
+      "bolus": 44.85,
+      "bolus_undeduped": 45.45,
+      "basal": 23.85,
+      "span_h": 23.985,
+      "first_sample": "2026-12-14T00:00:39.545000+00:00",
+      "last_sample": "2026-12-14T23:59:46.371000+00:00"
+    },
+    "2026-12-15": {
+      "drop": 31.6,
+      "fill_excluded": 0.0,
+      "n_intervals": 234,
+      "bolus": 14.275,
+      "bolus_undeduped": 14.275,
+      "basal": 17.325,
+      "span_h": 13.749,
+      "first_sample": "2026-12-15T00:00:39.645000+00:00",
+      "last_sample": "2026-12-15T13:45:34.737000+00:00"
+    }
+  },
+  "reconciliation_vs_preliminary_pass": {
+    "note": "preliminary-pass values supplied with the task, checked here; seven of eleven screened days reproduce to <= 0.01 U (rounding); the partial Dec15 day matches (daily block)",
+    "values": {
+      "2026-12-01": [
+        23.02,
+        23.025,
+        0.005
+      ],
+      "2026-12-02": [
+        25.92,
+        25.925,
+        0.005
+      ],
+      "2026-12-03": [
+        18.7,
+        18.7,
+        0.0
+      ],
+      "2026-12-04": [
+        18.37,
+        18.375,
+        0.005
+      ],
+      "2026-12-05": [
+        19.83,
+        19.825,
+        0.005
+      ],
+      "2026-12-08": [
+        19.1,
+        19.1,
+        0.0
+      ],
+      "2026-12-14": [
+        23.85,
+        23.85,
+        0.0
+      ],
+      "2026-12-06": [
+        22.73,
+        22.525,
+        -0.205
+      ],
+      "2026-12-12": [
+        16.52,
+        17.0,
+        0.48
+      ],
+      "2026-12-09": [
+        28.93,
+        24.4,
+        -4.53
+      ],
+      "2026-12-13": [
+        18.62,
+        18.525,
+        -0.095
+      ]
+    },
+    "format": "day: [preliminary, this_pass, delta]",
+    "unreproduced": [
+      "2026-12-09: 4.53 U gap; no null samples, day intervals reconcile to endpoints; mechanism not identified"
+    ]
+  },
+  "screened_days": [
+    {
+      "day": "2026-12-01",
+      "drop": 95.3,
+      "bolus": 72.275,
+      "basal": 23.025,
+      "span_h": 23.961,
+      "fill_excluded": 0.0,
+      "n_intervals": 462,
+      "bolus_undeduped": 72.275,
+      "rate": 0.961
+    },
+    {
+      "day": "2026-12-02",
+      "drop": 75.5,
+      "bolus": 49.575,
+      "basal": 25.925,
+      "span_h": 23.917,
+      "fill_excluded": 0.0,
+      "n_intervals": 428,
+      "bolus_undeduped": 49.575,
+      "rate": 1.084
+    },
+    {
+      "day": "2026-12-03",
+      "drop": 66.6,
+      "bolus": 47.9,
+      "basal": 18.7,
+      "span_h": 23.944,
+      "fill_excluded": -244.9,
+      "n_intervals": 426,
+      "bolus_undeduped": 47.9,
+      "rate": 0.781
+    },
+    {
+      "day": "2026-12-04",
+      "drop": 71.1,
+      "bolus": 52.725,
+      "basal": 18.375,
+      "span_h": 23.928,
+      "fill_excluded": 0.0,
+      "n_intervals": 443,
+      "bolus_undeduped": 52.725,
+      "rate": 0.768
+    },
+    {
+      "day": "2026-12-05",
+      "drop": 87.1,
+      "bolus": 67.275,
+      "basal": 19.825,
+      "span_h": 23.96,
+      "fill_excluded": 0.0,
+      "n_intervals": 450,
+      "bolus_undeduped": 83.275,
+      "rate": 0.827
+    },
+    {
+      "day": "2026-12-06",
+      "drop": 86.6,
+      "bolus": 64.075,
+      "basal": 22.525,
+      "span_h": 23.923,
+      "fill_excluded": -250.7,
+      "n_intervals": 421,
+      "bolus_undeduped": 64.075,
+      "rate": 0.942
+    },
+    {
+      "day": "2026-12-08",
+      "drop": 75.5,
+      "bolus": 56.4,
+      "basal": 19.1,
+      "span_h": 23.967,
+      "fill_excluded": 0.0,
+      "n_intervals": 477,
+      "bolus_undeduped": 56.4,
+      "rate": 0.797
+    },
+    {
+      "day": "2026-12-09",
+      "drop": 96.9,
+      "bolus": 72.5,
+      "basal": 24.4,
+      "span_h": 23.96,
+      "fill_excluded": -241.9,
+      "n_intervals": 584,
+      "bolus_undeduped": 72.5,
+      "rate": 1.018
+    },
+    {
+      "day": "2026-12-12",
+      "drop": 85.2,
+      "bolus": 68.2,
+      "basal": 17.0,
+      "span_h": 23.893,
+      "fill_excluded": -234.0,
+      "n_intervals": 460,
+      "bolus_undeduped": 68.775,
+      "rate": 0.712
+    },
+    {
+      "day": "2026-12-13",
+      "drop": 76.0,
+      "bolus": 57.475,
+      "basal": 18.525,
+      "span_h": 23.933,
+      "fill_excluded": 0.0,
+      "n_intervals": 543,
+      "bolus_undeduped": 57.475,
+      "rate": 0.774
+    },
+    {
+      "day": "2026-12-14",
+      "drop": 68.7,
+      "bolus": 44.85,
+      "basal": 23.85,
+      "span_h": 23.985,
+      "fill_excluded": 0.0,
+      "n_intervals": 430,
+      "bolus_undeduped": 45.45,
+      "rate": 0.994
+    }
+  ],
+  "excluded_days": [
+    {
+      "day": "2026-11-27",
+      "reason": "partial day: 3.26 h of reservoir span",
+      "drop": 7.2,
+      "bolus": 9.15,
+      "basal": -1.95,
+      "span_h": 3.262,
+      "rate": -0.598
+    },
+    {
+      "day": "2026-11-28",
+      "reason": "no treatment rows at all; residual absorbs uncaptured boluses",
+      "drop": 64.0,
+      "bolus": 0.0,
+      "basal": 64.0,
+      "span_h": 23.888,
+      "rate": 2.679
+    },
+    {
+      "day": "2026-11-29",
+      "reason": "no treatment rows at all; residual absorbs uncaptured boluses",
+      "drop": 70.3,
+      "bolus": 0.0,
+      "basal": 70.3,
+      "span_h": 23.945,
+      "rate": 2.936
+    },
+    {
+      "day": "2026-11-30",
+      "reason": "mass balance implausible (2.00 U/h); treatment rows over-count deliveries",
+      "drop": 82.4,
+      "bolus": 34.55,
+      "basal": 47.85,
+      "span_h": 23.951,
+      "rate": 1.998
+    },
+    {
+      "day": "2026-12-07",
+      "reason": "mass balance implausible (-1.31 U/h); treatment rows over-count deliveries",
+      "drop": 77.7,
+      "bolus": 108.925,
+      "basal": -31.225,
+      "span_h": 23.925,
+      "rate": -1.305
+    },
+    {
+      "day": "2026-12-10",
+      "reason": "mass balance implausible (0.20 U/h); treatment rows over-count deliveries",
+      "drop": 78.3,
+      "bolus": 73.55,
+      "basal": 4.75,
+      "span_h": 23.965,
+      "rate": 0.198
+    },
+    {
+      "day": "2026-12-11",
+      "reason": "mass balance implausible (-0.45 U/h); treatment rows over-count deliveries",
+      "drop": 85.6,
+      "bolus": 96.45,
+      "basal": -10.85,
+      "span_h": 23.974,
+      "rate": -0.453
+    },
+    {
+      "day": "2026-12-15",
+      "reason": "partial day: 13.75 h of reservoir span",
+      "drop": 31.6,
+      "bolus": 14.275,
+      "basal": 17.325,
+      "span_h": 13.749,
+      "rate": 1.26
+    }
+  ],
+  "summary": {
+    "screened_days": 11,
+    "total_hours": 263.37,
+    "mean_basal_U_per_day": 21.023,
+    "median_basal_U_per_day": 19.825,
+    "min_basal_U_per_day": 17.0,
+    "max_basal_U_per_day": 25.925,
+    "mean_rate_U_per_h": 0.878,
+    "sd_basal_U_per_day": 2.994,
+    "pooled_drop_U": 884.5,
+    "pooled_bolus_U": 653.25,
+    "mean_attribution_spread_U": 0.6,
+    "mean_under_start_attribution": 20.977,
+    "mean_under_mid_attribution": 21.005
+  },
+  "markers": {
+    "dec14_capture": "basal-capture-2026-12-14T23-53-20-446Z-events.json",
+    "dec14_capture_capturedAt": "2026-12-14T23:53:20.445Z",
+    "dec14_markers": 153,
+    "dec14_units": 23.8,
+    "dec14_first_marker": "2026-12-14T00:00:52+00:00",
+    "dec14_last_marker": "2026-12-14T23:40:52+00:00",
+    "dec14_slots_5min": 288,
+    "dec14_slot_coverage_pct": 53.12,
+    "dec14_rate_over_24h": 0.992,
+    "dec14_rate_on_present_cycles": 1.867,
+    "dec14_max_auto_basal_rate_observed": [
+      2.4635
+    ],
+    "dec14_hourly": [
+      {
+        "hour": "00:00",
+        "markers": 5,
+        "units": 0.8,
+        "rate_on_present_cycles": 1.92,
+        "slot_coverage_pct": 41.7
+      },
+      {
+        "hour": "01:00",
+        "markers": 0,
+        "units": 0,
+        "rate_on_present_cycles": 0.0,
+        "slot_coverage_pct": 0.0
+      },
+      {
+        "hour": "02:00",
+        "markers": 4,
+        "units": 0.2,
+        "rate_on_present_cycles": 0.6,
+        "slot_coverage_pct": 33.3
+      },
+      {
+        "hour": "03:00",
+        "markers": 11,
+        "units": 1.3,
+        "rate_on_present_cycles": 1.418,
+        "slot_coverage_pct": 91.7
+      },
+      {
+        "hour": "04:00",
+        "markers": 12,
+        "units": 2.1,
+        "rate_on_present_cycles": 2.1,
+        "slot_coverage_pct": 100.0
+      },
+      {
+        "hour": "05:00",
+        "markers": 12,
+        "units": 2.25,
+        "rate_on_present_cycles": 2.25,
+        "slot_coverage_pct": 100.0
+      },
+      {
+        "hour": "06:00",
+        "markers": 7,
+        "units": 0.725,
+        "rate_on_present_cycles": 1.243,
+        "slot_coverage_pct": 58.3
+      },
+      {
+        "hour": "07:00",
+        "markers": 11,
+        "units": 2.15,
+        "rate_on_present_cycles": 2.345,
+        "slot_coverage_pct": 91.7
+      },
+      {
+        "hour": "08:00",
+        "markers": 8,
+        "units": 0.925,
+        "rate_on_present_cycles": 1.388,
+        "slot_coverage_pct": 66.7
+      },
+      {
+        "hour": "09:00",
+        "markers": 10,
+        "units": 1.95,
+        "rate_on_present_cycles": 2.34,
+        "slot_coverage_pct": 83.3
+      },
+      {
+        "hour": "10:00",
+        "markers": 8,
+        "units": 1.575,
+        "rate_on_present_cycles": 2.363,
+        "slot_coverage_pct": 66.7
+      },
+      {
+        "hour": "11:00",
+        "markers": 9,
+        "units": 1.025,
+        "rate_on_present_cycles": 1.367,
+        "slot_coverage_pct": 75.0
+      },
+      {
+        "hour": "12:00",
+        "markers": 4,
+        "units": 0.35,
+        "rate_on_present_cycles": 1.05,
+        "slot_coverage_pct": 33.3
+      },
+      {
+        "hour": "13:00",
+        "markers": 2,
+        "units": 0.175,
+        "rate_on_present_cycles": 1.05,
+        "slot_coverage_pct": 16.7
+      },
+      {
+        "hour": "14:00",
+        "markers": 8,
+        "units": 1.65,
+        "rate_on_present_cycles": 2.475,
+        "slot_coverage_pct": 66.7
+      },
+      {
+        "hour": "15:00",
+        "markers": 3,
+        "units": 0.625,
+        "rate_on_present_cycles": 2.5,
+        "slot_coverage_pct": 25.0
+      },
+      {
+        "hour": "16:00",
+        "markers": 7,
+        "units": 1.4,
+        "rate_on_present_cycles": 2.4,
+        "slot_coverage_pct": 58.3
+      },
+      {
+        "hour": "17:00",
+        "markers": 1,
+        "units": 0.025,
+        "rate_on_present_cycles": 0.3,
+        "slot_coverage_pct": 8.3
+      },
+      {
+        "hour": "18:00",
+        "markers": 0,
+        "units": 0,
+        "rate_on_present_cycles": 0.0,
+        "slot_coverage_pct": 0.0
+      },
+      {
+        "hour": "19:00",
+        "markers": 6,
+        "units": 1.025,
+        "rate_on_present_cycles": 2.05,
+        "slot_coverage_pct": 50.0
+      },
+      {
+        "hour": "20:00",
+        "markers": 6,
+        "units": 1.025,
+        "rate_on_present_cycles": 2.05,
+        "slot_coverage_pct": 50.0
+      },
+      {
+        "hour": "21:00",
+        "markers": 6,
+        "units": 1.125,
+        "rate_on_present_cycles": 2.25,
+        "slot_coverage_pct": 50.0
+      },
+      {
+        "hour": "22:00",
+        "markers": 9,
+        "units": 0.925,
+        "rate_on_present_cycles": 1.233,
+        "slot_coverage_pct": 75.0
+      },
+      {
+        "hour": "23:00",
+        "markers": 4,
+        "units": 0.475,
+        "rate_on_present_cycles": 1.425,
+        "slot_coverage_pct": 33.3
+      }
+    ],
+    "dec14_mass_balance_basal": 23.85,
+    "dec14_marker_minus_mass": -0.05,
+    "dec15_capture": "basal-capture-2026-12-15T13-20-01-254Z-events.json",
+    "dec15_markers": 107,
+    "dec15_units": 16.75,
+    "dec15_first_marker": "2026-12-15T00:05:51+00:00",
+    "dec15_last_marker": "2026-12-15T12:10:46+00:00",
+    "dec15_elapsed_h": 12.179,
+    "dec15_rate_over_elapsed": 1.375,
+    "dec15_slot_coverage_pct": 73.2,
+    "dec15_mass_balance_to_last_marker": 16.725,
+    "dec15_marker_minus_mass_to_last_marker": 0.025,
+    "dec15_mass_balance_full": 17.325,
+    "dec15_span_h_full": 13.749,
+    "dec15_rate_full": 1.26,
+    "overlap_dec14_1318_2345_units_A": 8.45,
+    "overlap_dec14_1318_2345_units_B": 8.45,
+    "overlap_markers_matched_by_amount": 52,
+    "overlap_timestamp_offset_s": 1
+  }
+}
