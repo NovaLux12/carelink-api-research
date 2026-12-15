@@ -4438,20 +4438,38 @@ is a function of.
 
 
 
-### CQ. Does an authenticated patient payload carry a `sensorModel` value at all — and if so, is it comma-bearing, and with what whitespace form?
+### CQ (closed 2026-12-15) — an authenticated patient payload has no `sensorModel` key; its sensor field is `sensorProductModel = "SKU-"`
 
+**Closed NEGATIVE for `sensorModel` presence.** Two read-only owner-authorised
+CareLink fetches: the payload has **no key named `sensorModel`** anywhere
+(recursive scan; 64 top-level keys) and no `deviceModel`; the sensor field
+present is **`sensorProductModel = "SKU-"`** — no comma, no whitespace —
+with `sensorType = OEM`, `calFreeSensor = true`, `sensorFirmwareRevision =
+1.4.2.130`; pump side `medicalDeviceFamily = NGP`, `modelNumber = MMT-1885`.
+So the comma-parsing question does not arise on this payload. Value-only table
+committed; no body. One account, one day; no strength word.
+[source: findings-log/2026-12-15-area-cq-sensormodel-payload/FINDINGS.md]
 
-**What is known (OBSERVED, [source: findings-log/2026-12-15-area-bz-sensormodel-comma/FINDINGS.md §2–§3]).** The committed corpus contains **no recorded `sensorModel` value**: `sensorModel` occurs on 82 lines in 16 tracked files, all field-name, source-code, offset, prose or simulation mentions, with **0** occurrences in committed captures or ledgers. BQ proved the shipped resolver drops a code for a comma-plus-space value and drops none for a clean comma ([source: findings-log/2026-12-06-area-bq-comma-trimming/FINDINGS.md §4]); BI proved the call site passes the wire field untruncated into `split(",")` ([source: findings-log/2026-12-05-bi-sku-truncation/FINDINGS.md §3]). The empty-account pass recorded the field as absent there ([source: findings-log/2026-11-11-authenticated-account-empty/FINDINGS.md:77]). What remains untested is the payload half only.
+**Successor minted as DN — Does `sensorProductModel` ever carry a full model
+string rather than `SKU-`, and does any client surface read it?** Blocker: 2–3
+authenticated fetches across sensor changes plus an offline grep.
 
-**What is missing, and why it matters.** BZ closed the committed-corpus negative; whether a real patient record's `sensorModel` carries a single clean code, a comma-separated list, or a space-padded list decides whether BQ's resolver hazard is ever exercised. If the field is always a single code or a clean comma, the drop is a conditional with no observed trigger; if a space-padded list occurs, a code is silently lost from the displayed name. The committed corpus cannot answer this because no capture contains the field.
+### DN. Does `sensorProductModel` ever carry a full model string (rather than `SKU-`), and does any client surface read `sensorProductModel`?
 
-**Blocker:** an **authenticated patient payload** containing the `sensorModel` field — owner-supplied as a redacted capture (field value only, no identifiers/tokens) or a single authorised capture by the owner on their own account. No request from this repository; a token-gated live probe is not required if the owner supplies the redacted field value.
+**What is known, labelled and cited.** CQ found `sensorProductModel = "SKU-"`
+(no comma) in one authenticated payload and no `sensorModel` key
+[source: findings-log/2026-12-15-area-cq-sensormodel-payload/FINDINGS.md].
 
-**Closes when:** one authenticated patient payload's `sensorModel` value is recorded (redacted to the field value) with its provenance, and the pass states: the exact value form; whether it contains a comma; if so, whether whitespace sits before or after the comma (leading / trailing / both / none); and whether BQ's `split(",")` resolver would drop a code from it. **A negative counts** — a single clean value with no comma (or absence of the field) settles the payload form for that account, without generalising to the estate.
+**What is missing, and why it matters.** A transient `SKU-` would mean the
+comma question reappears if the field ever holds a full name; and if no client
+reads `sensorProductModel`, the `sensorModel` code path is dead on this payload.
 
-**Assumptions (INFERRED):** that one account's authenticated payload is representative of at least the field's possible forms; that an owner-supplied redacted value is verbatim rather than normalised; and that the clinic/patient field carries the same comma-delimited convention implied by `split(",")` — the convention itself is inferred from client code, not observed in a payload.
+**Blocker:** 2–3 authenticated fetches across sensor changes plus an offline grep.
 
-**Non-duplicate:** BZ is the offline committed-corpus census (closed negative); BQ closed resolver item handling; BI closed call-site provenance; BI/BQ both explicitly recorded the payload value as unobserved. No `### CQ.` heading or `docs/10` §1 row asks for the authenticated payload's `sensorModel` form.
+**Closes when:** a value and the client reader (or its absence) are recorded.
+A negative counts. **Assumptions (INFERRED):** that `SKU-` is a transient
+placeholder. **Non-duplicate:** BZ/CQ measured absence of comma-bearing
+`sensorModel`; DN asks what the actual field carries over time and who reads it.
 
 ### CV (closed 2026-12-15) — the remaining 14 literals carry the same `OPTIONS` preflight on four hosts
 
@@ -4638,31 +4656,40 @@ entry scope is stated. A negative counts. **Assumptions (INFERRED):** that the
 same path family applies at `v13`. **Non-duplicate:** CP swept `.com v11`; CY
 swept three hosts' `v11` around `3.5`; DK asks the `3.4` scope and `v13 3.5`.
 
-### CZ. Does any live patient `deviceModel` hit the non-INSTINCT `shortName`-only class (a pump, meter or CGM code), and does the rendered client show its `shortName` where the eager path returns `null`?
+### CZ (closed 2026-12-15) — the live patient payload has no `deviceModel`; the model string is `modelNumber = MMT-1885`
 
-**What is known, labelled and cited.** In both full `{US,GB}` model-mapping
-documents, 125 of 194 entries lack `features.dataCalendar` and carry a
-top-level `shortName`; 4 are raw `DEFAULT` keys with neither field. 124 of the
-125 are non-INSTINCT, including 68 of 73 `PUMP`, 28 of 29 `METER` and 15 of 19
-`StandaloneCGM` entries (OBSERVED static census)
-[source: findings-log/2026-12-15-area-cn-model-mapping-full/FINDINGS.md].
+**Closed NEGATIVE — no live `deviceModel` field.** One read-only
+owner-authorised fetch: a recursive key scan finds no `deviceModel` key; the
+model strings present are `modelNumber = MMT-1885` (an 8-character pump model,
+not one of the 194 mapping codes), `medicalDeviceFamily = NGP`,
+`sensorProductModel = SKU-`. So no live patient payload in this pass hits the
+non-INSTINCT `shortName`-only class; the eager-vs-chunk split is not
+exercisable from this payload's fields. One request, no body committed; one
+source; no strength word.
+[source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md]
 
-**What is missing, and why it matters.** The chunk's `shortName` branch was
-read from source, not executed, and no live segment's `deviceModel` was
-observed carrying one of those 124 codes. If such a code occurs, the eager path
-shows `null` while the chunk shows the mapped name; if a `DEFAULT` key occurs,
-both differ again.
+**Successor minted as DO — Which client component turns this payload into the
+`deviceModel` the mapping tables are keyed by — and is a non-INSTINCT
+`shortName`-only code reachable from `modelNumber = MMT-1885`?** Blocker: an
+offline grep of the patient bundle for readers of `modelNumber`/`deviceModel`.
 
-**Blocker:** an authenticated patient payload or live rendered segment for one
-such code.
+### DO. Which client component turns this payload into the `deviceModel` the mapping tables are keyed by — and is a non-INSTINCT `shortName`-only code reachable from `modelNumber = MMT-1885`?
 
-**Closes when:** at least one non-INSTINCT `shortName`-only code is observed
-together with the rendered label and the eager `null` — or the question is
-retired. **Assumptions (INFERRED):** that the eager and chunk lookups read the
-same two fields in the same order. **Non-duplicate:** BR measured the INSTINCT
-family row; AM identified the INSTINCT document; CN counted the full 194-entry
-branch census; this asks what a live segment renders.
+**What is known, labelled and cited.** CN counted the mapping classes; CZ found
+no `deviceModel` in the authenticated payload, only `modelNumber = MMT-1885`
+[source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md].
 
+**What is missing, and why it matters.** If the client's lookup key is derived
+from `modelNumber`, an 8-char code could select a `shortName`-only row; if not,
+the `deviceModel` path reads a different response.
+
+**Blocker:** an offline grep of the patient bundle for readers of
+`modelNumber`/`deviceModel`.
+
+**Closes when:** a reader is named with offset or its absence is recorded. A
+negative counts. **Assumptions (INFERRED):** that the client derives the lookup
+key from this payload. **Non-duplicate:** CN was a static document census; CZ
+measured the live payload keys.
 
 ### DA (closed 2026-12-15) — the 412 is the missing `X-System-ID`, and the gate lifts to 400/401, not a page
 
@@ -4949,6 +4976,8 @@ being superseded — never silently. Letters are not reused.
 | BP — does any committed patient lazy chunk name the four long `PUMP` keys, or is `"Pump"` the only label the shipped clients can produce? | 2026-12-15 | **Closed NEGATIVE on the chunk corpus — 0 hits for all four keys across all 211 digest-asserted patient chunk bodies.** `MMT-1884XCU`, `MMT-1885XCE`, `MMT-1886XCE`, `MMT-1886XCF`: **0 occurrences, 0 bodies, 0 quoted-string hits** each in the 211 bodies (2 874 939 B) whose SHA-256 and byte length were asserted against `census-all.jsonl` before counting; `MiniMed` and `780G` are likewise **0**, so no lazy chunk supplies a product-name reader. The nearest content is **17 short-form `MMT-` codes in 3 bodies** — `MMT-1880…1883` in a `["MMT-1880",…].includes(f)` UI branch at `/6746` byte 47 558, not a name table. **The `7896` false-hit class is separated:** 15 bare `7896` hits, all inside the zxcvbn word list in `/8141`; 6 under the digit-anchored `(?<![0-9])7896[0-9]` form, all in pure digit runs, `sku_like` **0**; `SKU-` 0. Controls: positive `AUTO_BASAL_DELIVERY` **2 hits** (`/6746` bytes 65 511/65 532), `mapDeviceModelName` 4 hits; negative one-char mutation `MMT-1884XCX` **0** and fabricated `MMT-9999XZZ` **0**; substring traps `1884` 5 hits all module id `21884`, `XCE` 1 hit inside `EXCEPTION`. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no token/network; 211/211 bodies available, 225/225 clinic bodies also present and digest-matching but **not swept**. No fourth reader: the chunk corpus adds no label beyond area BH's eager-build result (`"Pump"` via `checkDeviceModel`; `MiniMed™ 780G` via `dZ`→`Mk` only if `configState.deviceModelMapping` carries the rows — INFERRED). Successor minted as **CR** asks the clinic 225-chunk half offline. | [findings-log/2026-12-15-area-bp-pump-keys-chunks/FINDINGS.md] | #320 |
 | BO — does any other named client corpus read the nine unread `lastAlarm` members — and do `version` / `pnpId` have a definition anywhere offline? | 2026-12-15 | **Closed NEGATIVE across all three named corpora — no other corpus names `lastAlarm` at all.** SOURCE-OBSERVED offline over digest-asserted local copies: patient 211 lazy chunks (211/211 sha256 match `census-all.jsonl`, 2,874,939 B, 211 distinct), clinic 225 chunks (225/225 match the denominator `results.jsonl`, 4,374,660 B), portal builds A 3,397,615 B `2a7fa8e7…` and B 3,410,666 B `a054555a…`, and BM's two bodies re-asserted (`eee8093c…`, `0fb4fbd4…`). **`lastAlarm` occurs 29 times, all in chunk `6746`**; it is **0** in the other **437** named-corpus bodies. Six of the nine names are **0 raw hits** in all 438 (`instanceId`, `pumpDeliverySuspendState`, `referenceGUID`, `relativeOffset`, `pnpId`, `alertSilenced`); `messageId` hits 40 times in one patient chunk (`6280`, byte 182,782) and every hit is a duckdb-wasm Worker `postMessage({messageId:…})` field, not an alarm read; `sg` hits are `lastSG`/`sgs`/`sgBelowLimit`/`msgType`, locale `en-sg`, clinic report/translation keys and minified identifiers; `version` hits are `conversion` substrings, library versions (duckdb 1.32.0, Highcharts 11.4.8, core-js 3.41.0, dompurify 3.4.1), SVG `version="1.1"`, dictionary words and one clinic `{version:1,data:t}` sessionStorage state (function named `saveAiFilterToLocalStorage`) — none in an alarm context. **No vendor definition of `version` or `pnpId` exists in any named corpus**: `pnpId` is 0 in all 438, `version` 0 in `6746`; both remain uninterpreted. Only consumer-side type declarations were found offline (bridge `CareLinkAlarm.version: number` and `CareLinkMedicalDeviceInformation.pnpId?: string`; xDrip `Notification.pnpId: String`), with no value or semantics. **0 of a 0 cap**, no GET/OPTIONS/POST/token/network, `results.jsonl` absent by design; positive control `code`/`datetime`/`type`/`flash`/`kind` reproduce BM's 6746 reads (`O.code`=2, `O.datetime`=5, `O.type`=1, `O.flash`=1, `O.kind`=1), negative control a fabricated token 0 across all bodies. INFERRED, stated: static grep cannot see a computed access and digest match proves bytes not provenance. No correction to BM; its two-body negative generalises to the named corpora. Successor minted as **CS**. | [findings-log/2026-12-15-area-bo-lastalarm-members/FINDINGS.md] | #319 |
 | BB — does the `/hcp`-ONLY trailing-slash result hold on the **other three** clinic hosts? | 2026-12-05 | **NEGATIVE, and the negative is the finding: AX's result holds on all three.** On `carelink.medtronic.eu`, `carelink-support.medtronic.com` and `carelinkhp.minimed.eu`, `/app` vs `/app/` and `/` vs `//` are byte-identical `200` / `text/html; charset=UTF-8` / 5518 B, both `/hcp/configuration` forms answer `404` / 0 B / no `Content-Type`, and `/hcp` alone disagrees with `/hcp/` (`200` entry vs real `404`, 0 B, no CT) — so the `/hcp`-specific asymmetry is a property of the **deployment family across four clinic hosts**, not one host. The per-build digests reproduce area AN (`0f2c5f62…` on `.eu`/`carelinkhp`, `f637c8d0…` on support, 96/97 B control split `a977733a…`/`370e3bba…`), which a 5518 B size alone would not discriminate. **30 of a 30 cap**, GET only, 6 of 6 controls first, 0 failures, 0 retries; kernel-mtime spacing floors `.eu` 2.596 s / support 2.665 s / `carelinkhp` 2.603 s, 0 gaps under 2.5 s on all three, 10/10 distinct mtimes per host. ⚠ The ledger `t_sent` clock shows 4 short gaps (`.eu` 2.485 s; support 1.927/2.072 s; `carelinkhp` 2.136 s) and 3 corrupt negative durations (seq 13/16/24) — the known corrupt-`t0` class, **no cause asserted**, values written live and not edited; clock B proves no delay rule was breached. **Not claimed:** a census of all prefixes, or any mechanism (INFERRED; AN §6). Successor minted as **BG** (deeper `/hcp/<subtree>` pairs). **Not a disclosure** — an SPA serving its entry document at unmatched paths is ordinary configuration | [findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md] | #255 |
+| CQ — Does an authenticated patient payload carry a `sensorModel` value at all — and if so, is it comma-bearing? | 2026-12-15 | **Closed NEGATIVE for `sensorModel` presence.** 2 of a 2 cap (read-only fetches): no `sensorModel` key anywhere (64 top-level keys); sensor field is `sensorProductModel = "SKU-"` — no comma, no whitespace; `sensorType` OEM, `calFreeSensor` true, `modelNumber` MMT-1885, family NGP. Comma question does not arise on this payload. One account, one day. Successor **DN**. | [source: findings-log/2026-12-15-area-cq-sensormodel-payload/FINDINGS.md] |
+| CZ — Does any live patient `deviceModel` hit the non-INSTINCT `shortName`-only class? | 2026-12-15 | **Closed NEGATIVE.** 1 of a 1 cap: authenticated payload has no `deviceModel` key; only `modelNumber = MMT-1885` (8-char, not a mapping code), `medicalDeviceFamily = NGP`, `sensorProductModel = SKU-`. No live hit of the shortName-only class; question retired on this payload. Successor **DO**. | [source: findings-log/2026-12-15-area-cz-devicemodel-live/FINDINGS.md] |
 
 
 ---
