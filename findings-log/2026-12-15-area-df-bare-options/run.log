@@ -1,0 +1,4 @@
+2026-12-15T09:12:29.845Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients status=404 exit=0 tag=df-com-01
+2026-12-15T09:12:32.669Z seq=2 OPTIONS https://carelink.medtronic.eu/hcp/patients status=404 exit=0 tag=df-eu-01
+2026-12-15T09:12:35.880Z seq=3 OPTIONS https://carelink-support.medtronic.com/hcp/patients status=404 exit=0 tag=df-support-01
+2026-12-15T09:12:38.714Z seq=4 OPTIONS https://carelinkhp.minimed.eu/hcp/patients status=404 exit=0 tag=df-hp-01
