@@ -240,10 +240,9 @@ percentage falls out of it.
 **Bounds, stated exactly.** Only 13 and 14 Dec have a DataTable, so only those two days have a
 *measured* quantum; the other nine carry an assumed one, which is the single INFERRED step in this
 table. Its size is bounded by the two measured values: at a flat **0.205** the mean is 28.515; at a
-flat **0.211**, 28.734; the two days that are measured use their own values. If the true quantum on
-an unmeasured day sat anywhere in 0.19–0.22 — a range five times wider than the two measured values
-differ by, and wide enough to cover a rate change from 2.28 to 2.64 U/h — the mean moves over
-**27.97 – 29.06 U/day** when all eleven days take a flat quantum in 0.19–0.22; fixing only the nine unmeasured days at one value gives the narrower **28.09 – 28.98 U/day**. The *direction and rough size* are certain: EW's figures are lower bounds,
+flat **0.211**, 28.734; the two days that are measured use their own values. If every day's quantum sat
+anywhere in 0.19–0.22 — a range five times wider than the two measured values differ by, and wide
+enough to cover a rate change from 2.28 to 2.64 U/h — the mean moves over **27.97 – 29.06 U/day**; fixing only the nine unmeasured days at one value gives the narrower **28.09 – 28.98 U/day**. The *direction and rough size* are certain: EW's figures are lower bounds,
 and every one of the eleven days moves up by **5.3–11.1 U**. Nothing in this revision depends on
 the 33.682 U report row.
 

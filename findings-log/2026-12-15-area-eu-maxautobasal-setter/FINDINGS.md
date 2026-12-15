@@ -230,8 +230,8 @@ reading lands on 2.40 at all (the other two are −0.588 % and +2.038 % off). Th
 field is therefore not that setting, not a fixed conversion of it, and not a
 fixed conversion of any other printed setting or daily total. Its 3.25 % band,
 four decimals, and off-grid values point at a computed number (INFERRED); which
-computation is not derivable from anything on disk, and the data available can
-a daily-basal multiple is consistent to 0.50% on the two corrected days but
+computation is not derivable from anything on disk, and the data available cannot
+decide it: a daily-basal multiple is consistent to 0.50% on the two corrected days but
 n = 2 cannot promote it to proof; nightly recalculation and cloud-side state no
 served document prints remain open.
 
