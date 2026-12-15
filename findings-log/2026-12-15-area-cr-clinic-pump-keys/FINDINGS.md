@@ -92,7 +92,7 @@ The area's second question: does the clinic corpus carry a reader the patient co
 | Token | hits | bodies | where |
 |---|---:|---:|---|
 | `deviceModelMapping` (case-sensitive and `-i`) | **0** | 0 | **absent** from all 225 clinic bodies (patient `/7187` had 1 hit, BP §4) |
-| `deviceModelConfig` | **30** | 2 | `/391.6eb37181e753a853.js` (4 hits), `/9448.1ea5c77dff62bced.js` (26 hits) |
+| `deviceModelConfig` | **30** | 2 | `/391.6eb37181e753a853.js` (20 hits), `/9448.1ea5c77dff62bced.js` (10 hits) |
 | `mapDeviceModelName` | **4** | 1 | `/9448` bytes 111 444, 114 408, 117 345, 117 578 (patient equivalent was 4 hits in `/7187`) |
 | `deviceModelAlias` | 10 | 1 | `/9448` |
 | `deviceFamily` | 32 | 1 | `/2503` |
@@ -100,7 +100,7 @@ The area's second question: does the clinic corpus carry a reader the patient co
 | `shortName` | 1 | 1 | `/9448` byte 117 781 |
 | `checkDeviceModel` | 0 | 0 | absent from the lazy chunks (it is in the eager build, area BH) |
 
-**The clinic reader, quoted (OBSERVED-of-local-artifact).** `/9448.1ea5c77dff62bced.js` at byte **117 578**:
+**The clinic reader, quoted (SOURCE-OBSERVED).** `/9448.1ea5c77dff62bced.js` at byte **117 578**:
 
 ```js
 mapDeviceModelName(t){var n;for(const a of Object.values(this.deviceModelConfig))if(a.hasOwnProperty(t)){const r=a[t];return(null==(n=null==r?void 0:r.features)?void 0:n.dataCalendar)||(null==r?void 0:r.shortName)||t}return t}
@@ -130,14 +130,14 @@ Controls were run over the same 225 asserted bodies before the four keys were re
 
 | Claim | Class | Source |
 |---|---|---|
-| All 225 clinic chunk bodies available locally with matching byte length and SHA-256; 0 mismatches; 4 374 660 B; 225 distinct digests | **OBSERVED-of-local-artifact** | this pass, against area K `results.jsonl`; BO §1 |
-| 0 occurrences of each of the four long `PUMP` keys across 225 bodies | **OBSERVED-of-local-artifact** | this pass, byte-offset census |
-| `MiniMed` 4 hits in 2 bodies; `780G` 6 hits in 2 bodies (one product-name literal, five `is780GSelected`) | **OBSERVED-of-local-artifact** | this pass, offsets in §4 |
-| `MMT-1886` short form in a static fixture `/7883` byte 13 247; `MMT-XXXX` placeholder; `MMT-8602` fallback | **OBSERVED-of-local-artifact** | this pass |
-| `7896` 0 bare / 0 anchored / 0 unanchored; `SKU-` 0 | **OBSERVED-of-local-artifact** | this pass, AU `TOKENS` rule |
-| Clinic has `deviceModelConfig` (30 hits, 2 bodies) and `mapDeviceModelName` (4 hits, 1 body); `deviceModelMapping` 0 | **OBSERVED-of-local-artifact** | this pass; `/9448` byte 117 578 |
-| `mapDeviceModelName` returns `features.dataCalendar \|\| shortName \|\| t` from a runtime object, not a literal table | **OBSERVED-of-local-artifact** for the function; **INFERRED** that the table is populated only at runtime | this pass; `/391` byte 165 325, `/9448` byte 118 831 |
-| No clinic lazy chunk carries a literal name table for the four keys | **OBSERVED-of-local-artifact** for literals; **INFERRED** that no computed string or config supplies one | this pass; area BH §5–§6 |
+| All 225 clinic chunk bodies available locally with matching byte length and SHA-256; 0 mismatches; 4 374 660 B; 225 distinct digests | **SOURCE-OBSERVED** | this pass, against area K `results.jsonl`; BO §1 |
+| 0 occurrences of each of the four long `PUMP` keys across 225 bodies | **SOURCE-OBSERVED** | this pass, byte-offset census |
+| `MiniMed` 4 hits in 2 bodies; `780G` 6 hits in 2 bodies (one product-name literal, five `is780GSelected`) | **SOURCE-OBSERVED** | this pass, offsets in §4 |
+| `MMT-1886` short form in a static fixture `/7883` byte 13 247; `MMT-XXXX` placeholder; `MMT-8602` fallback | **SOURCE-OBSERVED** | this pass |
+| `7896` 0 bare / 0 anchored / 0 unanchored; `SKU-` 0 | **SOURCE-OBSERVED** | this pass, AU `TOKENS` rule |
+| Clinic has `deviceModelConfig` (30 hits, 2 bodies) and `mapDeviceModelName` (4 hits, 1 body); `deviceModelMapping` 0 | **SOURCE-OBSERVED** | this pass; `/9448` byte 117 578 |
+| `mapDeviceModelName` returns `features.dataCalendar \|\| shortName \|\| t` from a runtime object, not a literal table | **SOURCE-OBSERVED** for the function; **INFERRED** that the table is populated only at runtime | this pass; `/391` byte 165 325, `/9448` byte 118 831 |
+| No clinic lazy chunk carries a literal name table for the four keys | **SOURCE-OBSERVED** for literals; **INFERRED** that no computed string or config supplies one | this pass; area BH §5–§6 |
 | The 225 bodies are the complete clinic lazy set | **INFERRED** | area K's assumption, carried unchanged |
 
 ## 8. Verdict per key

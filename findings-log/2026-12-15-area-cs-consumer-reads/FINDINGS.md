@@ -25,7 +25,7 @@ exactly these two consumer trees and no other: carelink-bridge and xDrip
 
 | consumer | local checkout | commit id (git resolved) | tree state at audit |
 |---|---|---|---|
-| carelink-bridge | `/srv/projects/carelink-bridge` | `0491d6c48e833964ef15b6d75d6743f737a98bdf` | `git rev-parse --verify HEAD` resolved; tracked files match HEAD (`git diff --exit-code HEAD -- src/types/carelink.ts src/last-alarm.ts` exited 0); 3 untracked `scratch-*.ts` files present and excluded (they declare none of the nine members) |
+| carelink-bridge | local checkout (path omitted per §7 scrub convention) | `0491d6c48e833964ef15b6d75d6743f737a98bdf` | `git rev-parse --verify HEAD` resolved; tracked files match HEAD (`git diff --exit-code HEAD -- src/types/carelink.ts src/last-alarm.ts` exited 0); 3 untracked `scratch-*.ts` files present and excluded (they declare none of the nine members) |
 | xDrip | local checkout outside this repository (path omitted per §7 scrub convention) | `366c97a8de5fe644b20910ab008da98a07391c7b` | `git rev-parse --verify HEAD` resolved; `git status --porcelain` empty; all audited files tracked |
 
 Two files are in the `git ls-files` set of carelink-bridge (`src/types/carelink.ts`,
