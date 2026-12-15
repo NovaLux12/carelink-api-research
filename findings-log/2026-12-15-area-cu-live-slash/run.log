@@ -1,0 +1,16 @@
+2026-12-15T00:56:39.444Z BEGIN host=carelink.medtronic.eu
+2026-12-15T00:56:42.306Z seq=1 GET https://carelink.medtronic.eu/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=eu-01-pow-bare
+2026-12-15T00:56:45.122Z seq=2 GET https://carelink.medtronic.eu/hcp/configuration/public/pow.crm.settings/ status=200 exit=0 tag=eu-02-pow-slash
+2026-12-15T00:56:47.911Z seq=3 GET https://carelink.medtronic.eu/hcp/configuration/public/cua.crm.settings status=412 exit=0 tag=eu-03-cua-bare
+2026-12-15T00:56:50.699Z seq=4 GET https://carelink.medtronic.eu/hcp/configuration/public/cua.crm.settings/ status=412 exit=0 tag=eu-04-cua-slash
+2026-12-15T00:56:53.512Z seq=5 GET https://carelink.medtronic.eu/hcp/configuration/public/logbook.supported.entry.types status=412 exit=0 tag=eu-05-logbook-bare
+2026-12-15T00:56:56.338Z seq=6 GET https://carelink.medtronic.eu/hcp/configuration/public/logbook.supported.entry.types/ status=412 exit=0 tag=eu-06-logbook-slash
+2026-12-15T00:56:56.341Z END host=carelink.medtronic.eu
+2026-12-15T00:56:56.343Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T00:56:59.350Z seq=7 GET https://carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings status=200 exit=0 tag=sup-01-pow-bare
+2026-12-15T00:57:02.371Z seq=8 GET https://carelink-support.medtronic.com/hcp/configuration/public/pow.crm.settings/ status=200 exit=0 tag=sup-02-pow-slash
+2026-12-15T00:57:05.373Z seq=9 GET https://carelink-support.medtronic.com/hcp/configuration/public/cua.crm.settings status=412 exit=0 tag=sup-03-cua-bare
+2026-12-15T00:57:08.415Z seq=10 GET https://carelink-support.medtronic.com/hcp/configuration/public/cua.crm.settings/ status=412 exit=0 tag=sup-04-cua-slash
+2026-12-15T00:57:11.324Z seq=11 GET https://carelink-support.medtronic.com/hcp/configuration/public/logbook.supported.entry.types status=412 exit=0 tag=sup-05-logbook-bare
+2026-12-15T00:57:14.326Z seq=12 GET https://carelink-support.medtronic.com/hcp/configuration/public/logbook.supported.entry.types/ status=412 exit=0 tag=sup-06-logbook-slash
+2026-12-15T00:57:14.329Z END host=carelink-support.medtronic.com

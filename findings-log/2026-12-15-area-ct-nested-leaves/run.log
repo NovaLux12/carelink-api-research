@@ -1,0 +1,16 @@
+2026-12-15T00:56:01.799Z BEGIN host=carelink.medtronic.eu
+2026-12-15T00:56:04.653Z seq=1 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/code/email/send status=405 exit=0 tag=eu-01-email-send
+2026-12-15T00:56:07.444Z seq=2 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/code/zz-ct-absent-4173 status=404 exit=0 tag=eu-02-absent-d4
+2026-12-15T00:56:10.276Z seq=3 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/zz-ct-absent-d2 status=404 exit=0 tag=eu-03-absent-d2
+2026-12-15T00:56:13.106Z seq=4 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/code/sms/send status=405 exit=0 tag=eu-04-sms-send
+2026-12-15T00:56:15.964Z seq=5 GET https://carelink.medtronic.eu/hcp/patients/otc-linking/allowed status=412 exit=0 tag=eu-05-allowed
+2026-12-15T00:56:18.796Z seq=6 GET https://carelink.medtronic.eu/hcp/patients/care-partner/search status=412 exit=0 tag=eu-06-search
+2026-12-15T00:56:18.799Z END host=carelink.medtronic.eu
+2026-12-15T00:56:18.802Z BEGIN host=carelink-support.medtronic.com
+2026-12-15T00:56:21.935Z seq=7 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/code/email/send status=405 exit=0 tag=sup-01-email-send
+2026-12-15T00:56:24.868Z seq=8 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/code/zz-ct-absent-4173 status=404 exit=0 tag=sup-02-absent-d4
+2026-12-15T00:56:27.871Z seq=9 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/zz-ct-absent-d2 status=404 exit=0 tag=sup-03-absent-d2
+2026-12-15T00:56:30.749Z seq=10 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/code/sms/send status=405 exit=0 tag=sup-04-sms-send
+2026-12-15T00:56:33.818Z seq=11 GET https://carelink-support.medtronic.com/hcp/patients/otc-linking/allowed status=412 exit=0 tag=sup-05-allowed
+2026-12-15T00:56:36.679Z seq=12 GET https://carelink-support.medtronic.com/hcp/patients/care-partner/search status=412 exit=0 tag=sup-06-search
+2026-12-15T00:56:36.683Z END host=carelink-support.medtronic.com

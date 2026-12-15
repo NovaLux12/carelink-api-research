@@ -4523,61 +4523,6 @@ tree is evidence about that consumer only, not about Medtronic's wire.
 **Non-duplicate:** BO closed the vendor-corpus question (no named corpus reads the nine members; `pnpId`/`version` uninterpreted); this asks whether the third-party consumers that *declare* them actually read them, and whether any supplies a meaning the vendor corpora do not. The closed table has no consumer-read row, and `docs/10` §1 does not name one.
 
 
-### CT. Do the other deeply nested `hcp/patients/` leaves match the 404/405 split at their own depth — and is the `405 + Allow: POST, OPTIONS` value identical across them?
-
-**What is known, labelled and cited.** On `carelink.medtronic.eu` and
-`carelink-support.medtronic.com`, area BT measured a fabricated depth-4 sibling
-under `hcp/patients/otc-linking/code/` as `404`, 0 B, no `Content-Type`, while
-the recorded leaf `otc-linking/code/email/send` answered `405 + Allow: POST,
-OPTIONS` in the same run (OBSERVED; 4 of a 4 cap)
-[source: findings-log/2026-12-15-area-bt-depth4-absence/FINDINGS.md]. AQ had
-measured the two nested leaves only on `carelinkhp.minimed.eu`; BC controlled
-absence at depth 2 only
-[source: findings-log/2026-12-06-area-bc-patients-depth2/FINDINGS.md].
-
-**What is missing, and why it matters.** Whether the other deeply nested
-literals (`otc-linking/code/sms/send`, `otc-linking/allowed`,
-`care-partner/search`) show the same split at their own depth on the two hosts,
-and whether their `Allow` value matches `POST, OPTIONS` and the 13-byte body
-digest. A per-literal split would make any client constant per-route.
-
-**Blocker:** a request budget — a bounded GET sweep of the committed route
-literals, ≥2.5 s inside the per-host lock.
-
-**Closes when:** each literal's status and `Allow` are recorded per host against
-the same-run absence control. A negative counts. **Assumptions (INFERRED):** that
-the committed literals are still mounted and comparable. **Non-duplicate:** AQ
-measured the literals on `carelinkhp` only at unowned depth; BT controls one leaf
-at depth 4 on two hosts; this asks whether the other nested literals behave the
-same at their own depth.
-
-### CU. On a `/hcp/` subtree that actually answers a page, does the bare-vs-slashed pair disagree — and is the root-only asymmetry a property of the `/hcp` selector itself?
-
-**What is known, labelled and cited.** Area BG measured `/hcp/user` vs
-`/hcp/user/` and `/hcp/clinics` vs `/hcp/clinics/` on `carelink.medtronic.eu`
-and `carelink-support.medtronic.com`: every cell answered `404`, 0 B, no
-`Content-Type`, so all four pairs are slash-insensitive; controls (pow key 200
-96/97 B; absent child 404) passed first (OBSERVED; 12 of a 12 cap)
-[source: findings-log/2026-12-15-area-bg-deeper-trailing-slash/FINDINGS.md].
-At the root, `/hcp` answers 200 + the 5518 B entry document while `/hcp/`
-answers 404
-[source: findings-log/2026-12-05-bb-trailing-slash-hosts/FINDINGS.md].
-
-**What is missing, and why it matters.** Both deeper subtrees tested were 404 at
-every cell, so the pass cannot say whether a deeper **existing** page behaves
-like `/hcp` or like `/hcp/configuration`; it only shows absent deeper paths do
-not inherit the root asymmetry. That decides whether the asymmetry is a property
-of the `/hcp` selector itself or of absent paths.
-
-**Blocker:** a bounded GET budget on the same hosts; the `pow.crm.settings` key
-needs no token.
-
-**Closes when:** a live deeper path's bare/slashed pair is scored and compared
-with the root pair. A negative counts. **Assumptions (INFERRED):** that a live
-unauthenticated deeper path exists; that `/hcp/user` and `/hcp/clinics` remain
-absent. **Non-duplicate:** BB measured prefix roots and the apex; BG measured two
-deeper absent subtree pairs; neither tested a live deeper page.
-
 ### CV. Do the remaining 14 AQ POST-only `hcp/patients/` literals answer `200 + Allow: POST, OPTIONS`, 13 B, the same digest across the three hosts — and does `carelinkhp` carry the same digest?
 
 **What is known, labelled and cited.** Area BW measured empty-body `OPTIONS`
@@ -4707,6 +4652,60 @@ same two fields in the same order. **Non-duplicate:** BR measured the INSTINCT
 family row; AM identified the INSTINCT document; CN counted the full 194-entry
 branch census; this asks what a live segment renders.
 
+
+### DA. Does `X-System-ID: ProWeb` alone lift the 412 on `otc-linking/allowed` and `care-partner/search` on `carelink.medtronic.eu` and `carelink-support.medtronic.com` — and what status and body does a header-present GET return?
+
+**What is known, labelled and cited.** On both hosts, anonymous GET on
+`/hcp/patients/otc-linking/allowed` and `/hcp/patients/care-partner/search`
+answers **412**, 0 B, no `Allow`, while `otc-linking/code/sms/send` and the
+`email/send` control answer `405 + Allow: POST, OPTIONS` (OBSERVED)
+[source: findings-log/2026-12-15-area-ct-nested-leaves/FINDINGS.md]. AQ recorded
+the same 412 for the two literals on `carelinkhp.minimed.eu`
+[source: findings-log/2026-11-11-area-aq-hcp-patients-subtree/FINDINGS.md];
+AS/BA's 200/18 B rows on them were empty-body OPTIONS preflights
+(Allow: HEAD, GET, OPTIONS), not GETs.
+
+**What is missing, and why it matters.** Whether the 412 is simply the missing
+`X-System-ID` header (as on some `/hcp/configuration/public/` keys) or a
+different gate, and what a header-present GET returns. That decides whether the
+two depth-2 literals are reachable routes or inert without another credential.
+
+**Blocker:** a bounded GET budget (4 cells with the header; no POST).
+
+**Closes when:** the header-present status, bytes and digest are recorded per
+host, or the gate is shown to need more than that header. A negative counts.
+**Assumptions (INFERRED):** that the header gate on these two routes is the
+same `X-System-ID` gate as on the config keys, and that the gate is unchanged.
+**Non-duplicate:** AQ measured the leaf set on `carelinkhp` only; BT controlled
+`email/send` at depth 4 on two hosts; CT scored the three literals anonymously
+on two hosts; this is the header-present GET follow-up.
+
+### DB. With the documented `X-System-ID: ProWeb` header (no token, no cookie), are the header-gated deeper pages (`cua.crm.settings`, `logbook.supported.entry.types`, or any deeper HTML page) slash-insensitive too — and does any deeper existing HTML page show the `/hcp` root asymmetry?
+
+**What is known, labelled and cited.** The one anonymously live deeper `/hcp/`
+page pair, `/hcp/configuration/public/pow.crm.settings` versus its slashed form,
+answers 200 with identical bytes and digest on both hosts (96 B `a977733a…` on
+`.eu`; 97 B `370e3bba…` on support), so the `/hcp` root asymmetry does not
+recur there (OBSERVED)
+[source: findings-log/2026-12-15-area-cu-live-slash/FINDINGS.md]. By contrast
+`cua.crm.settings` and `logbook.supported.entry.types` answered 412 anonymously
+on both forms and both hosts; their recorded 200s required `X-System-ID: ProWeb`
+[source: findings-log/2026-10-17-hcp-config-deployments/FINDINGS.md].
+
+**What is missing, and why it matters.** No header-present deeper pair was
+scored in this pass, and no deeper live HTML page was tested — so whether a
+slashed deeper page under the gate behaves like `pow.crm.settings` (same 200)
+or like `/hcp/` (404) is unmeasured.
+
+**Blocker:** a bounded GET budget with the header (no POST).
+
+**Closes when:** a header-present live deeper page pair is scored per host and
+compared with the root pair. A negative counts. **Assumptions (INFERRED):** that
+`X-System-ID: ProWeb` unlocks the recorded 200 bodies and that the gate is
+unchanged. **Non-duplicate:** BB measured prefix roots; BG measured two absent
+deeper pairs; CU measured the anonymous live deeper page and the anonymous 412
+pairs; this is the header-present follow-up.
+
 ## Closed areas
 
 Dated, with the verdict and the evidence. An area leaves this table only by
@@ -4811,6 +4810,8 @@ being superseded — never silently. Letters are not reused.
 | CL — Does the direct `/patient/reports/generateReport` route accept the Cosmos DTO the pinned patient bundle actually builds — and is the `400 "Malformed JSON in request body"` a body-format fault or a route-level guard? | 2026-12-15 | **Closed POSITIVE on route acceptance — the earlier 400 was a body-format rejection, not a route-level guard.** A complete EU browser-shaped JSON body (all report days, period-B dates, 12 flags, `aggregatedCsvEnabled`, `clientTime` local offset, `Content-Type: application/json; charset=UTF-8`, `patientId` = `/patient/users/me` `id` string) with the bridge's own token returned **200** + report id; `reportStatus` went ready on poll 2; `reportCsv` returned 200 `application/csv` 30,089 B (1-day) / 61,012 B (2-day), three sections incl. Aggregated Auto Insulin Data. Field-level cause of the earlier 400 not isolated; bundle-literal `clientTime` shape untested → successor **CW**. 14 of a 20 cap; one source; no strength word. | [findings-log/2026-12-15-area-cl-report-route/FINDINGS.md] | #314 |
 | CN — Do any of the non-INSTINCT entries in the committed `model-mapping/{US,GB,DE}` documents lack `features.dataCalendar` — and would the chunk's `shortName` or raw-code branch fire on them? | 2026-12-15 | **Closed POSITIVE — 125 of 194 entries per document lack `features.dataCalendar` and take the `shortName` branch; 4 are raw `DEFAULT` keys.** US 39,157 B `f0efac1d…` and GB 40,105 B `7f73c467…` re-fetched (2 of a 2 cap, body-mtime gap 2.79 s). Per document: `dataCalendar` 65, `shortName` 125, raw 4. INSTINCT 31 = 30 `dataCalendar` + 1 `shortName` (MMT-5420); non-INSTINCT 163 = 35 / 124 / 4. By category: PUMP 4/68/1, METER 0/28/1, StandaloneCGM 3/15/1, SENSOR 44/14/1, InsulinDelivery 14/0/0. The chunk's `shortName` fallback is the dominant branch for non-INSTINCT pumps/meters/CGMs; the eager path would yield `null` for those 125; the 4 `DEFAULT` placeholders would fall to raw code. Static census, no execution or live render; one source; no strength word → successor **CZ**. | [findings-log/2026-12-15-area-cn-model-mapping-full/FINDINGS.md] | #330 |
 | CP — At base `v11` on `clcloud.minimed.com`, does any tail return the 109-country three-entry document, or is the whole `v11` base pinned to the 99-country legacy class? | 2026-12-15 | **Closed POSITIVE — the `.com v11` base is NOT pinned to legacy: tail `3.5` returns the 109-country 20,256 B document byte-identical to the recorded `v13 3.5` digest (`192c47c0…`), while `3.6`/`3.7`/`3.8`/`3.9` at the same base return the 99-country 18,105 B class.** 4 of a 4 cap, GET only, control first; body-mtime floor 3.24 s, 0 gaps under 2.5 s. Cells: `3.9` control 200 18,105 B 99 countries 2 CP; `3.5` 200 20,256 B 109 countries 3 CP sha `192c47c062d71c15…`; `3.7` 200 18,105 B 99/2; `3.8` 200 18,105 B 99/2. `v11` tail table on `.com` is non-monotone (`3.5`→109, `3.6`–`3.9`→99); one host, four tails only → successor **CY**. One source; no strength word. | [findings-log/2026-12-15-area-cp-v11-base/FINDINGS.md] | #329 |
+| CT — Do the other deeply nested `hcp/patients/` leaves match the 404/405 split at their own depth — and is the `405 + Allow: POST, OPTIONS` value identical across them? | 2026-12-15 | **Closed PARTIAL — the depth-4 leaf `otc-linking/code/sms/send` matches 405+`Allow: POST, OPTIONS`, but the depth-2 literals answer 412 (header-gated), not 405.** 12 of a 14 cap, GET only, two hosts; body-mtime floors 2.79 s / 2.86 s, 0 gaps under 2.5 s. Per host, identical: `otc-linking/code/email/send` control 405 `POST, OPTIONS` 0 B; `otc-linking/code/sms/send` **405 `POST, OPTIONS` 0 B**; `otc-linking/allowed` **412** 0 B; `care-partner/search` **412** 0 B; depth-4 and depth-2 fabricated absence controls both **404** 0 B; no `Content-Type` on 404/412/405. So the split is per route family (405 send leaves vs 412 header-gated depth-2 leaves), not a uniform nested-literal class. One source; no strength word → successor **DA**. | [findings-log/2026-12-15-area-ct-nested-leaves/FINDINGS.md] | #335 |
+| CU — On a `/hcp/` subtree that actually answers a page, does the bare-vs-slashed pair disagree — and is the root-only asymmetry a property of the `/hcp` selector itself? | 2026-12-15 | **Closed NEGATIVE for a deeper live page: `pow.crm.settings` bare and slashed are both 200 with the same bytes and digest on both hosts** (96 B `a977733a…` `.eu`; 97 B `370e3bba…` support; `application/octet-stream`). The `/hcp` root asymmetry (`/hcp` 200 vs `/hcp/` 404) does not recur on the live deeper page; it remains a property of the `/hcp` selector. 12 of a 14 cap, GET only, body-mtime floors 2.79 s / 2.91 s, 0 gaps under 2.5 s. `cua.crm.settings` and `logbook.supported.entry.types` answered **412** anonymously on both forms and both hosts (their recorded 200s needed `X-System-ID: ProWeb`; the probe's bare-200 control label was wrong and is corrected in the log). No header sent → header-present deeper pairs to successor **DB**. One source; no strength word. | [findings-log/2026-12-15-area-cu-live-slash/FINDINGS.md] | #336 |
 | BR — How many committed device-model rows take the chunk's `shortName` branch instead of `features.dataCalendar` — and does any row have both? | 2026-12-15 | **Census positive on the split class; negative on the fall-through and on a both-set split.** Re-derived offline from the committed `instinct-model-mapping.tsv` (`sha256 aee3ec63…`, 14 526 B, **124** INSTINCT rows = 4 deployment/country groups × 31): **120 rows over 30 codes** take `features.dataCalendar` and both implementations return `MiniMed Go`; **4 rows, all the single code `MMT-5420`** (US/.com, US/.eu, GB, DE — two distinct documents served four ways), take the chunk's `shortName` branch, where the chunk returns `Instinct™ Sensor` and the eager copy returns `null` (caller keeps the raw `deviceModelAlias`); **0 rows** fall through to the raw code. **120 rows have both fields set and all 120 differ in value** (`MiniMed Go` vs `Instinct Sensor`), but because `dataCalendar` is tested first in both implementations those rows still agree — **0 rows have both set with equal values and 0 both-set rows split the implementations** (the question's "which would also split" parenthetical does not hold). **OBSERVED** (direct re-measure of the committed TSV) / **SOURCE-OBSERVED** branch order (AU §5; BJ §6) / **INFERRED** only the live-segment assumption; **0 of a 0 cap**, no network. Successor minted as **CN**. | [findings-log/2026-12-15-area-br-device-model-branches/FINDINGS.md] | #315 |
 | BX — does the six-capture "no separating header" negative survive a seventh committed `400` capture, and are the five varying headers specific to this response family? | 2026-12-15 | **Closed NEGATIVE at seven captures — the negative is the close, and the five varying names are not `400`-specific.** With BA's seventh subject cell (`sup-cps-with.h` on `carelink-support.medtronic.com`, head sha `75764da5…`, body `c9481609…`, class C) included, the seven-cell order partition is `{BA-eu, BF-com, BF-eu-1}` vs `{BA-com, BA-sup, BF-eu-2, BF-eu-3}`; all nine digests were asserted before any content was parsed. Still **15 distinct header names** across the seven heads, **0 of 15 separating** under the same partition rule (absence counted as a distinct value). The seventh head is a **different host-level vocabulary** — 13 header lines / 12 names, missing `content-security-policy`, `x-content-type-options` and `strict-transport-security`, `access-control-allow-headers: X-System-ID` (not the long value), `x-amz-cf-pop: LHR61-P7` — and all 8 of BA's support heads share it; across all 30 committed BA/BF heads these names are **host-constant** (`.com` / `.eu` / support), so `x-amz-cf-pop` and CSP track host, not order. Eight names vary across the seven cells (the inherited five plus ACAH/XCTO/HSTS through the support absence/shortening). **Controls:** all **five** varying names (`date`, `via`, `x-amz-cf-id`, `content-security-policy`, `x-amz-cf-pop`) are present in both BF non-`400` control heads (`com-c1-pow.h` `200`, `com-c2-absent.h` `404`); the three per-request names vary there too and the other two carry `.com` / `LHR86-P3` values already seen in `400` heads, so **none is specific to the `400` family on `.com`** (both controls are `.com` only). **0 of a 0 cap**, `GET` 0 / `OPTIONS` 0 / `POST` 0, no network, no `results.jsonl` by design, ≥ 2 s spacing rule vacuous at zero requests. **INFERRED:** a header would be association not mechanism; the negative is bounded to these seven captures and an eighth is not excluded; host-vocabulary cause unread. Successor minted as **CO** (support-host header vocabulary across all committed statuses). | [findings-log/2026-12-15-area-bx-header-control/FINDINGS.md] | #316 |
 | BV — does the 109/99 country-count split in the discovery document track the host or the base? | 2026-12-15 | **Closed: NEITHER axis alone — the count tracks the document class, selected jointly by `(host, base, tail)`.** **69** committed count-bearing discovery cell records across **6** pass logs (**55** `results.jsonl` rows + **14** area AA `structure.txt` cells; **54** distinct `(host, base, tail)` triples, 0 re-read disagreements). At `(v11, 3.6)` the split is host-scoped: `.com` **99** (18105 B) vs `.eu` and `-trials` **109** (20345 B). At `(.com, 3.6)` it is base-scoped: `v13` **109** (20256 B) vs `v11` **99** (18105 B). At `.eu` `3.6` both bases are **109**. The legacy 2-entry class itself is host-split: **99** on `.com`/`.eu`, **76** on `-trials`; the current 3-entry class is **109** on all three. Host resolved from each harness's `host`/`url` field (0 mismatches), and every count is verified `len(supportedCountries)` in that pass's committed harness; no prose counts admitted. **0 of a 0 cap**, no `GET`/`OPTIONS`/`POST`, no network or token. Successor minted as **CP**. | [findings-log/2026-12-15-area-bv-country-split/FINDINGS.md] | #317 |
