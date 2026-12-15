@@ -163,3 +163,40 @@ third and last planned capture in this phase). Aggregates only; no per-marker
 amount, timestamp, identifier or glucose value is committed here beyond the two
 acceptance-window endpoints already disclosed in the parent finding.
 
+
+## Correction (2026-12-15) — gap bucket labels, the accounting sentence, and the ceiling quantisation
+
+Three statements in the parent finding needed qualifying. None changes the area's
+verdict (grid reproduced, coupling positive in sign, ceiling value not stable).
+
+1. **The §1 "Gaps" cell names the capture script's buckets, not exact gaps.** The
+   script counts `exact_5` as `|d − 5 min| ≤ 0.2 min` and the next bins as
+   `(5.2, 10.2]`, `(10.2, 20.2]`, `(20.2, 60.2]` minutes. Re-derived from the same
+   local capture the parent reports (the raw file is not committed; 152 raw gaps
+   between 153 markers): **38 are exactly 5.000 min
+   (±1 ms)**, **110 lie in 4.9–5.1 min**, **10 in (5.1, 10]**, **21 in (10, 20]**,
+   **9 in (20, 60]**, **2 above 60** (max 81.267 min). So "110 exact-5-min" should
+   read "110 within the script's 4.8–5.2 min bucket, 38 of them exactly 5.000".
+   The absence-not-zero rule and the ~54 % slot coverage are unchanged.
+2. **The "only the two endpoints" wording in §0 and in the first correction's
+   closing paragraph is ambiguous.** It should read: no per-marker series
+   (timestamp, amount, identifier, glucose) is committed; the only per-marker
+   times disclosed are the two acceptance-window endpoints named in §1, because
+   the window needs dating. It does not mean those two are excluded from the
+   disclosure, nor that a fuller per-marker series exists in the repository.
+3. **The 9.6 % exceedance of the ×12 grid bound is consistent with grid
+   quantisation, not proof of delivery above the bound.** `maxAutoBasalRate` of
+   2.4635 U/h is 0.20529 U per 5-minute slot; rounded up to the pump's 0.025 U
+   amount grid that is 0.225 U (2.70 U/h). The 17 of 153 markers at 0.225 U are
+   therefore what a 0.20529 U cap looks like once written on the 0.025 U grid.
+   This is INFERRED, not established: the ceiling field is a fetch-time value
+   (see the first correction above), so neither reading — bound respected under
+   quantisation, or delivery genuinely above it — is proven from this capture.
+   What remains open for CM is what sets the field and whether it bounds anything
+   at all.
+
+Evidence class: **OBSERVED** for the raw-gap recount — computed from the same
+local capture series the parent finding summarises. That capture file is not
+committed, so this recount is **not independently re-derivable from the
+repository** (the §3 limit already says so). **INFERRED** for the quantisation
+reading. One source throughout: the owner's own authenticated fetch series.
