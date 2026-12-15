@@ -15,7 +15,7 @@
 
 So there is **no fourth reader** in the patient lazy-chunk corpus: the chunks add no display label beyond what area BH already enumerated in the two eager builds. Within shipped client code the only label reached **without an authenticated configuration value** is the section label `"Pump"` from `checkDeviceModel` (SOURCE-OBSERVED, area BH §4–§6); the product name `MiniMed™ 780G` is produced by `dZ`→`Mk` only if `configState.deviceModelMapping` supplies the rows (INFERRED, area BH §5 — not observed at 0 requests). This pass does not change that split; it closes the one place a display name could have lived without a token.
 
-**A negative counts:** "no lazy chunk names these keys" is the complete answer the area's close condition allows. **Not claimed:** that no runtime map or authenticated configuration supplies a name (unobserved at 0 requests); that no chunk builds an `MMT-…` string by concatenation (a literal census cannot exclude computed strings); or anything about the 225 clinic chunks, which are present locally but were not swept here (§8).
+**A negative counts:** "no lazy chunk names these keys" is the complete answer the area's close condition allows. **Not claimed:** that no runtime map or authenticated configuration supplies a name (unobserved at 0 requests); that no chunk builds an `MMT-…` string by concatenation (a literal census cannot exclude computed strings); or anything about the 225 clinic chunks, which are present locally but were not swept here (§1).
 
 ## 1. Corpus and digest assertions
 
