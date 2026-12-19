@@ -75,7 +75,7 @@ fi
 # (16), and it is only correct because this file has exactly one such loop. A
 # second loop would multiply this site by 16 and silently corrupt every derived
 # count in the repo. Same rule, same reason, as the area-E block header.
-check "EU bulk config has the same 69 top-level keys" 'keys | length' '69'
+check "EU bulk config has the same 75 top-level keys" 'keys | length' '75'
 
 # --- The load-bearing claim behind repo issue #95 -------------------------
 # CC880 is the Minimed Flex family, and it contains the six models #93 added.
@@ -212,7 +212,7 @@ else
 fi
 
 # --- Shape -----------------------------------------------------------------
-check "config key count (was 69)"           'keys | length' '69'
+check "config key count (was 75)"           'keys | length' '75'
 
 # =====================================================================
 # AREA T (2026-10-12) — the published-pointer set.
@@ -340,8 +340,8 @@ BODY="$SCRATCH"
 # Pinned at the CURRENT build on purpose, the same convention as the lhpro
 # bounds above: if Medtronic ships a new build this fails and the note gets
 # updated, rather than a host quietly changing build under a stale claim.
-for spec in "carelinkhp.minimed.eu:main.fb5f8cb7eb60c4d5.js" \
-            "carelink-support.medtronic.eu:main.759cddab23085086.js"; do
+for spec in "carelinkhp.minimed.eu:main.10afe8c8478e59b6.js" \
+            "carelink-support.medtronic.eu:main.c04f8488602bfc7a.js"; do
   hp_host="${spec%%:*}"
   hp_chunk="${spec##*:}"
   hp_body=$(curl -s --max-time 25 -A "$UA" "https://$hp_host/")
@@ -399,7 +399,7 @@ curl -s --compressed --max-time 30 -A "$UA" \
   "https://carelink.minimed.com/patient/configuration/system/logbook.supported.entry.types" \
   -o "$BODY_E_PKEY_COM"
 BODY="$BODY_E_COM"
-check ".com bulk config has the same 69 top-level keys"  'keys | length' '69'
+check ".com bulk config has the same 75 top-level keys"  'keys | length' '75'
 BODY="$BODY_E_PKEY_COM"
 # The per-key form answers with the SAME envelope shape on all three
 # deployments: exactly one member, `value`, carrying the config value as a
