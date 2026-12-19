@@ -1,0 +1,8 @@
+# Issue #400 frozen-payload probe ledger. # header rows are not counted by the gate.
+1	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	bridge-client fetch() cumulus
+2	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	manual probe2 v13
+3	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	manual probe2 v12
+4	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	manual probe2 v13
+5	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	manual probe3 census
+6	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	manual probe3 census
+7	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	bridge-client fetch() census re-run

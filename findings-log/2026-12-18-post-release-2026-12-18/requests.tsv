@@ -1,0 +1,20 @@
+# Post-release capture 2026-12-18. One row per hand-issued vendor request, 19 rows. The before-comparison issued 0 requests; the two research-gate.sh runs executed the repo's own 05 suite and are accounted as gate runs, not findings probes.
+1	POST	clcloud.minimed.eu	/connect/carepartner/v11/display/message	206	33B; topKeys=1; gate=yes
+2	POST	clcloud.minimed.eu	/connect/carepartner/v12/display/message	200	130401B; topKeys=2
+3	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	130401B; topKeys=2
+4	POST	clcloud.minimed.eu	/connect/carepartner/v14/display/message	403	176B; topKeys=1
+5	POST	clcloud.minimed.eu	/connect/carepartner/v15/display/message	403	176B; topKeys=1
+6	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.6	200	19824B; topKeys=4; auth0=yes
+7	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.7	200	19824B; topKeys=4; auth0=yes
+8	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.8	200	19824B; topKeys=4; auth0=yes
+9	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/3.9	200	17709B; topKeys=4; auth0=no
+10	GET	clcloud.minimed.eu	/connect/carepartner/v13/discover/android/4.0	200	19824B; topKeys=4; auth0=yes
+11	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	130401B; topKeys=2
+12	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	130401B; topKeys=2
+13	POST	clcloud.minimed.eu	/connect/carepartner/v13/display/message	200	130401B; topKeys=2
+14	GET	carelinkhp.minimed.eu	/ (published build pointer)	200	main.10afe8c8478e59b6.js; gate-diagnosis
+15	GET	carelink-support.medtronic.eu	/ (published build pointer)	200	main.c04f8488602bfc7a.js; gate-diagnosis
+16	GET	carelink.minimed.eu	/patient/v2/configuration/public	200	75 top-level keys; gate-diagnosis
+17	GET	carelinkhp.minimed.eu	/ (published build pointer)	200	main.10afe8c8478e59b6.js; gate-diagnosis repeat with suite UA
+18	GET	carelink-support.medtronic.eu	/ (published build pointer)	200	main.c04f8488602bfc7a.js; gate-diagnosis repeat with suite UA
+19	GET	carelink.minimed.com	/patient/v2/configuration/public	200	75 top-level keys; gate-diagnosis
