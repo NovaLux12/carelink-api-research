@@ -1,4 +1,4 @@
-# Post-release frozen-payload episodes, 2026-12-18/19: freshness stalls then backfills — hop attributed to pump→phone upload cadence
+# Post-release frozen-payload episodes, 2026-12-18/19: freshness stalls then backfills — freeze is upstream of `display/message`; pump→phone INFERRED-leaning (§4.4)
 
 **Evidence class: OBSERVED** for every journal count, Nightscout aggregate and live-probe
 clock reading below, each with its request in `requests.tsv` where a vendor request was made.
@@ -24,10 +24,11 @@ After the 2026-12-18 release the vendor data leg did **not** change structure �
 `POST .../carepartner/v13/display/message` repeatedly answered HTTP 200 with a complete
 288-slot payload whose newest reading stopped advancing for 22–181 minutes, then backfilled
 in one burst. The probe below, run *during* a live freeze at 23:39–23:41 UTC on 2026-12-19,
-settles the hop question the issue left open: **the freeze is at pump→phone upload
-(`lastConduitDateTime` frozen), not at the `display/message` read path** — v12 and v13
-returned byte-identical freeze state, the server clock was current, and the conduit clocks
-were frozen at the last successful upload. Whether the 2026-12-18 release *caused* the
+settles that the freeze is **not** at the `display/message` read path or the cloud clocks
+(OBSERVED): v12 and v13 returned byte-identical freeze state, the server clock was current,
+and the conduit clocks were frozen at the last successful upload. Pump→phone over
+phone→cloud is **INFERRED, leaning pump→phone** (§4.4) — the fields here cannot separate
+the two uploads. Whether the 2026-12-18 release *caused* the
 cadence change is **not** settled (§5).
 
 ## 1. Journal re-measurement — the issue's figures reproduce exactly
@@ -102,7 +103,7 @@ only clocks, counts, enum/bool flags and battery levels were retained.
 | `currentServerTime` vs wall clock | current | **current (age 0.00 min)** |
 | `lastMedicalDeviceDataUpdateServerTime` age | 1.74 min | **148.3 min, identical across all 7 polls** |
 | `lastConduitDateTime` | 18:20:32 (current) | **2026-12-19T21:11:30 — frozen 148 min** |
-| newest good reading | ~4.6 min behind update stamp | 21:06:00, **150.6 min old**; publish offset (update stamp − newest reading) **2.27 min — unchanged** |
+| newest good reading | 18:16:00; publish offset (update stamp − newest reading) **4.56 min** | 21:06:00, **150.6 min old**; publish offset **2.27 min** (see reading 3 — the frozen snapshot's offset reflects the slot it froze mid-upload, not a healthy cadence) |
 | slots | 288, runs of good values | 288; 260 `NO_ERROR_MESSAGE`, 3 `NO_DATA_FROM_PUMP` trailing; last good slot 21:06, then one `sg: 0` / `NO_DATA_FROM_PUMP` slot |
 | `conduitInRange` / `conduitMedicalDeviceInRange` / `conduitSensorInRange` | all `true` | all **`false`** |
 | `pumpCommunicationState` / `gstCommunicationState` | `true` / `true` | **`false` / `false`** |
@@ -122,11 +123,16 @@ Readings:
    stopped being published.
 3. **The conduit clock froze with the readings.** `lastConduitDateTime` (21:11:30) and
    `lastMedicalDeviceDataUpdateServerTime` did not advance by one second across seven polls
-   spanning two minutes, and the publish offset stayed at its healthy 2.27 min — the last
-   upload was a normal upload that included the 21:06 reading, then nothing uploaded
-   again. `medicalDeviceTime` cannot separate the hops: it sits ~1.5–2 min behind
-   `currentServerTime` in *both* the healthy and frozen captures, i.e. it is stamped at
-   render time, not at upload.
+   spanning two minutes. The frozen payload's publish offset (update stamp − newest
+   reading) is 2.27 min against the healthy control's 4.56 min (18:22 capture; 4.51 min in
+   the frozen 09:01 capture's own newest slot) — do not read "unchanged" into either: the
+   frozen snapshot froze mid-upload at 21:09–21:11, so its offset describes that last
+   partial batch, not a healthy cadence. What *is* established: the last upload was a
+   normal upload that included the 21:06 reading, then nothing uploaded again.
+   `medicalDeviceTime` cannot separate the hops (INFERRED mechanism, in §4.3's terms): it
+   sits ~1.5–2 min behind `currentServerTime` in *both* the healthy and frozen captures,
+   consistent with a render-time stamp rather than an upload stamp — the lag values are
+   OBSERVED, the mechanism is INFERRED.
 4. **Pump→phone vs phone→cloud is NOT separated by these fields — stated plainly.**
    `conduitInRange=false`, `pumpCommunicationState=false` and `sensorState=UNKNOWN` are
    all fields *inside the frozen snapshot*; a phone that stopped uploading and a pump that
@@ -206,9 +212,9 @@ to Dec 18–19, and it is **not** cited as evidence for this episode's dates.
 |---|---|---|
 | Dec 12–17 clean; Dec 18 211 / Dec 19 583 refusals; 14 episodes; backfill bursts | OBSERVED | bridge journal parse, §1 (one source) |
 | Reading timestamps near-complete; insert lag to 10,885 s | OBSERVED | Nightscout raw API aggregates, §2 (one source) |
-| Freeze at 23:39–23:41 UTC: server clock current, conduit clocks frozen, publish offset 2.27 min, v12 ≡ v13 | OBSERVED | live probe, §4 + `requests.tsv` (one account) |
+| Freeze at 23:39–23:41 UTC: server clock current, conduit clocks frozen, frozen publish offset 2.27 min (healthy control 4.56 min), v12 ≡ v13 | OBSERVED | live probe, §4 + `requests.tsv` (one account) |
 | Freeze hop is pump→phone upload, not the read path or cloud clocks | OBSERVED (read path + cloud clocks excluded); INFERRED leaning pump→phone over phone→cloud | §4.1–4.4 |
-| `medicalDeviceTime` is render-stamped (~2 min behind server in both states) | OBSERVED | healthy vs frozen captures, §4 |
+| `medicalDeviceTime` lag ~1.5–2 min behind server in both states (values OBSERVED; render-stamp mechanism INFERRED) | OBSERVED values / INFERRED mechanism | healthy vs frozen captures, §4 |
 | Dec 18 release caused the cadence change | INFERRED, unproven (temporal correlation only) | §5.1 |
 | +1 envelope key identity | NOT ESTABLISHED — stated, not guessed | §5.3 |
 | No public Dec 18–19 incident; status page operational | OBSERVED (pages as fetched 23:41 UTC) | §6 |

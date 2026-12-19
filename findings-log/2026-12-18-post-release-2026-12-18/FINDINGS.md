@@ -135,7 +135,7 @@ This drift does **not** touch the bridge's data leg: the public configuration do
 different surface from `display/message`, and none of the 5 failures is on a route the bridge
 reads at runtime.
 
-## 7. Live feed at capture time (2026-12-18 18:24 UTC)
+## 8. Live feed at capture time (2026-12-18 18:24 UTC)
 
 `GET http://127.0.0.1:8081/healthz` → `status: ok`, `liveness: up`, `consecutiveFailures: 0`,
 `circuitOpen: false`, **`dataAgeSeconds: 239`** (3 min 59 s), stale threshold 900 s. The
