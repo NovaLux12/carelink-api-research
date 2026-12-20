@@ -275,10 +275,9 @@ typically produce a same-night on/off pattern with clean hours interleaved.
 
 ### 9.3 No phone-side change is visible either (OBSERVED negatives; one gap named)
 
-- MiniMed Mobile **3.4.0 shipped 2026-12-05** (Play Store listing, fetched this
-  pass) — 13 days before onset, with a clean Dec 12–17 after it. The last
-  sync-relevant app defect on record is the 3.2.0 disconnect safety alert
-  (May 2026). Nothing app-side shipped on Dec 18.
+- MiniMed Mobile US (`com.medtronic.diabetes.minimedmobile.us`) **3.4.0 shipped
+  2026-12-05** (PUBLISHED: vendor Play Store listing, fetched this pass) — 13 days
+  before onset, with a clean Dec 12–17 after it. Nothing app-side shipped on Dec 18.
 - The conduit identity in retained captures is **unchanged** across the onset:
   same `conduitSerialNumber`, pump firmware `28.12.5`, `appModelType BLE_20_COMM`
   on Dec 18 18:22 and Dec 19 09:01 captures (no pairing swap, no firmware step).
