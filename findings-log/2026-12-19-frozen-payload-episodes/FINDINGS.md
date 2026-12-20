@@ -220,3 +220,93 @@ to Dec 18–19, and it is **not** cited as evidence for this episode's dates.
 | No public Dec 18–19 incident; status page operational | OBSERVED (pages as fetched 23:41 UTC) | §6 |
 
 [source: findings-log/2026-12-19-frozen-payload-episodes/FINDINGS.md]
+
+## Correction (2026-12-20) — causation: the 2026-12-18 release is NOT supported; onset is a cliff edge at 15:35 UTC with no measured vendor change
+
+**Evidence class: OBSERVED** for every header, timestamp and journal figure below;
+**INFERRED** only where a mechanism is reasoned, with the assumption named.
+
+This addendum answers the question §5.1 left open — did the 2026-12-18 release
+cause the freeze cadence? — with the measurements the first pass did not run.
+It supersedes §5.1's "temporal correlation only" verdict. **Requests: 5 of a 5 cap**
+(three bulk-config HEADs, two web-build HEADs, §9.1) plus public web fetches
+(no vendor data-leg request). **Methods used: HEAD and GET** (public pages only).
+Inter-request delay **≥ 2 s** between vendor-host requests. **No token endpoint
+call**; the local journal and Nightscout reads issued 0 vendor requests.
+
+### 9.1 Nothing measurable changed on 2026-12-18 (OBSERVED)
+
+The Dec 18 baseline delta that prompted "release-era regression suspected" was:
+five stale pins (bulk-config key counts 69→75, two build assets) whose drift
+**predates** the release — and the re-measurement now dates each piece:
+
+| surface | measured value | dated to | source |
+|---|---|---|---|
+| `carelinkhp.minimed.eu` build `main.10afe8c8478e59b6.js` | `Last-Modified: Sun, 15 Nov 2026 01:27:12 GMT` | **15 Nov** | HEAD, this pass |
+| `carelink-support.medtronic.eu` build `main.c04f8488602bfc7a.js` | `Last-Modified: Sun, 15 Nov 2026 01:28:35 GMT` | **15 Nov** | HEAD, this pass |
+| bulk-config 75 keys (EU = `.com` = trials, identical sets) | trials gained its six keys on **2026-12-10** [source: findings-log/2026-12-10-trials-config-drift/FINDINGS.md]; EU/`.com` matched by Dec 18 | **≤ 10 Dec** | Dec 10 finding + this pass's GETs |
+| `display/message` structure (statuses, Auth0, envelope, 65 keys, no `appVersion` gate) | unchanged Dec 18 and Dec 19 | — | Dec 18 capture, §4 |
+
+No vendor surface this pass can observe moved on 2026-12-18. The maintenance
+notice itself describes a 45-minute **unavailable** window (17:00–17:45) [source:
+findings-log/2026-12-04-carelink-maintenance-window-2026-12-18/FINDINGS.md] — and
+the freeze signature is the opposite of unavailability: HTTP 200, complete
+payloads, current server clock, frozen conduit clocks (§4). A release that
+changed forwarding behaviour without moving any observable surface, starting
+65 minutes *before* its own window, is possible but leaves no measurable trace;
+it is not the supported reading.
+
+### 9.2 The onset is a cliff edge, not a regression ramp (OBSERVED)
+
+Hourly journal cadence, Dec 18: 00:00–14:59 every hour 176–177 successes, zero
+refusals; 15:00 hour 163 successes, 8 refusals; minute level: healthy 20 s polls
+through **15:55:14Z** (last success, treatments uploaded), first refusal at
+**15:55:34Z** aged 20.02 min — i.e. the last good upload was ~15:35Z. Nightscout
+`devicestatus` stops at **15:35:33Z** mid-stream with `conduitSensorInRange: true`
+in its final row; no sensor/session event precedes it (treatments 13:00–17:00Z:
+11 rows, all Correction Bolus, no Sensor Start/Change). Dec 19 then shows the
+freeze arriving in **episodes with clean hours between** (06:00 and 07:00 hours:
+176 successes, 0 refusals; 10:00, 14:00 likewise) — a binary on/off upload
+stall, not a degraded cadence. Two episodes are suspiciously identical
+(21:25→00:06 and 01:40→04:21, both 163 refusals, both age 20→181 min) — the
+same duration twice in one night. **INFERRED:** whatever stalls stalls
+completely and releases completely; a software version change does not
+typically produce a same-night on/off pattern with clean hours interleaved.
+
+### 9.3 No phone-side change is visible either (OBSERVED negatives; one gap named)
+
+- MiniMed Mobile **3.4.0 shipped 2026-12-05** (Play Store listing, fetched this
+  pass) — 13 days before onset, with a clean Dec 12–17 after it. The last
+  sync-relevant app defect on record is the 3.2.0 disconnect safety alert
+  (May 2026). Nothing app-side shipped on Dec 18.
+- The conduit identity in retained captures is **unchanged** across the onset:
+  same `conduitSerialNumber`, pump firmware `28.12.5`, `appModelType BLE_20_COMM`
+  on Dec 18 18:22 and Dec 19 09:01 captures (no pairing swap, no firmware step).
+- **Named gap:** the phone's own state on Dec 18 (app process killed by battery
+  optimisation, OS update, app data cleared) is **not observable from this host**
+  — no device is attached (`adb devices` empty) and no route exposes the app's
+  sync state (§4.4). A phone-side kill at ~15:35Z on Dec 18 remains possible and
+  would produce exactly this signature, including recovery whenever the app next
+  runs. It cannot be confirmed or excluded from here; if it recurs, opening
+  MiniMed Mobile and tapping **Upload Now** during a freeze is the discriminating
+  test (recovery within minutes ⇒ phone-side; no change ⇒ cloud-side ingest).
+
+### 9.4 Verdict (INFERRED, with the OBSERVED base stated)
+
+**The 2026-12-18 release is not supported as the cause.** Every observable
+vendor surface either predates Dec 18 by days-to-weeks (builds 15 Nov, config
+keys ≤10 Dec, app 5 Dec) or did not move at all (structure, identity, firmware);
+the onset is a cliff edge at 15:35Z, 85 minutes before the announced window,
+with no preceding sensor/session event; and no other account's freeze wave is
+visible in public trackers or forums for Dec 18–19 (status page operational;
+trackers show no incident; this remains one account's record — §6 caveat stands).
+What the evidence supports: something in the upload path — pump→phone most
+likely (§4.4's lean), phone-side process state not excluded (§9.3) — began
+stalling completely and intermittently on Dec 18 afternoon. The failure class
+itself is old (Dec 2 episode, §2.1 of the maintenance finding); Dec 18–19 is a
+frequency change, not a new failure mode. Whether it persists, and the
+Upload-Now discriminator (§9.3), are the successor measurements; the journal
+counters in §1 remain the instrument.
+
+§5.1 and the §8 row "Dec 18 release caused the cadence change — INFERRED,
+unproven" are superseded by this section; the rows above them stand.
