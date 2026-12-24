@@ -1,0 +1,6 @@
+2026-12-24T22:30:23.305Z offline check: listed main=/main.10afe8c8478e59b6.js in .eu and .com entry lists; /main.0000000000000000.js absent from all three
+2026-12-24T22:30:23.329Z run start cap=3 delay=2.5
+2026-12-24T22:30:26.555Z seq=1 GET https://carelink.medtronic.com/main.10afe8c8478e59b6.js status=200 exit=0 ct=application/javascript tag=fk-com-listed-01
+2026-12-24T22:30:29.327Z seq=2 GET https://carelink.medtronic.eu/main.0000000000000000.js status=200 exit=0 ct=text/html; charset=UTF-8 tag=fk-eu-absent-02
+2026-12-24T22:30:32.184Z seq=3 GET https://carelink.medtronic.eu/main.10afe8c8478e59b6.js status=200 exit=0 ct=application/javascript tag=fk-eu-listed-03
+2026-12-24T22:30:32.190Z run end rows=3 cap=3
