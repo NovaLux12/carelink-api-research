@@ -1,0 +1,6 @@
+2026-12-24T22:29:28.289Z BEGIN
+2026-12-24T22:29:30.914Z seq=1 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/GB status=200 exit=0 tag=fh-gb-01
+2026-12-24T22:29:33.516Z seq=2 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/ZZ status=200 exit=0 tag=fh-zz-02
+2026-12-24T22:29:36.109Z seq=3 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping status=404 exit=0 tag=fh-bare-03
+2026-12-24T22:29:38.707Z seq=4 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/ status=404 exit=0 tag=fh-slash-04
+2026-12-24T22:29:38.709Z END
