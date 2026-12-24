@@ -1,0 +1,7 @@
+{"observation": "display/message v13 markers[] type vocabulary", "value": ["AUTO_MODE_STATUS", "AUTO_BASAL_DELIVERY", "MEAL", "LOW_GLUCOSE_SUSPENDED", "INSULIN", "BG_READING", "CALIBRATION"], "evidence": "24 archived v13 captures, 30 Nov-23 Dec 2026"}
+{"observation": "INSULIN marker dataValues keys", "value": ["insulinType", "programmedFastAmount", "deliveredFastAmount", "activationType", "completed", "bolusType"], "evidence": "24 archived v13 captures"}
+{"observation": "INSULIN activationType vocabulary", "value": ["AUTOCORRECTION", "RECOMMENDED"], "evidence": "24 archived v13 captures"}
+{"observation": "AUTO_BASAL_DELIVERY dataValues keys", "value": ["bolusAmount", "maxAutoBasalRate"], "evidence": "24 archived v13 captures, 3,554 ticks"}
+{"observation": "AUTO_BASAL_DELIVERY bolusAmount grid", "value": "10 distinct values, 0.025-0.250 U, multiples of 0.025", "evidence": "24 archived v13 captures, 3,554 ticks"}
+{"observation": "autocorrection delivered amount grid", "value": "763 autocorrections, 76 distinct values, min 0.325 U, max 6.625 U, all multiples of 0.025 U", "evidence": "24 archived v13 captures"}
+{"observation": "therapyAlgorithmState vocabularies observed on wire", "value": {"autoModeShieldState": ["AUTO_BASAL", "FEATURE_OFF"], "autoModeReadinessState": ["NO_ACTION_REQUIRED"], "plgmLgsState": ["FEATURE_OFF", "REFRACTORY_PERIOD"]}, "evidence": "24 archived v13 captures"}

@@ -4509,6 +4509,20 @@ change. Closes when the quantity and the field are read in the same window.
 ### EZ. With two dated Settings pages bracketing a change in `maxAutoBasalRate`, does any printed setting or daily total move with the ceiling?
 
 **What is known.** Offline the manual Max Basal setting and every printed setting/total are excluded as a constant or fixed conversion; the ceiling moved once in five reads across midnight [source: findings-log/2026-12-15-area-eu-maxautobasal-setter/FINDINGS.md]. **What is missing:** a second dated settings snapshot bracketing a change. **Blocker:** catching a ceiling change — sample `display/message` daily until the ceiling moves, then generate one 2-day PDF at each end (cap 6: two generates, two fetches, two display reads; ≥ 2 s spacing). **Closes when:** a printed quantity moves with the ceiling, or every printed quantity stays fixed while the ceiling moves. **Assumptions (INFERRED):** a 2-day report's Settings page is dated inside its range. **Non-duplicate:** EU excluded the max-basal family offline; EZ tests whether any printed settings move at all.
+
+> **Addendum 2026-12-24 (offline corpus pass, 0 of a 0 cap).** A 24-day
+> personal capture series of the same v13 `display/message` body (30 Nov–23
+> Dec) re-derives the marker schema at scale and reports an INFERRED
+> relation: `maxAutoBasalRate` tracks a **trailing median TDD over 7–8 days**
+> (r 0.952, permutation p 0.008), matching the vendor booklet's "median TDD …
+> recalculated every 6-12 days" wording. That is one account's data and an
+> inferred rule, not a vendor statement — so **EZ stays open** and this does
+> not close it. Schema + quantum facts (INSULIN `activationType`
+> {AUTOCORRECTION, RECOMMENDED}; `AUTO_BASAL_DELIVERY.dataValues` always
+> `{bolusAmount, maxAutoBasalRate}`; 763 auto-corrections on a 0.025 U grid)
+> are logged in [findings-log/2026-12-24-smartguard-loop-payload/FINDINGS.md].
+> The series itself (patient data) is not in this repo.
+
 ### EQ (closed 2026-12-15) — expanded CSV report flags add nothing: all-sections body refused 403, accepted CSV byte-identical, three sections only
 
 **Closed NEGATIVE on the CSV flag axis.** 9 of a 10 cap: three all-flags bodies
