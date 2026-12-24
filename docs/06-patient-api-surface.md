@@ -134,6 +134,22 @@ findings-log/2026-11-28-token-gated-closures.
 **v12/v13 return `{metadata, patientData}`** — two top-level keys with 64 inside.
 Full structural diff: [source: findings-log/2026-11-28-v13-envelope/FINDINGS.md].
 
+**The `patientData.markers[]` body inside a v13 response (2026-12-24, offline
+corpus — OBSERVED at scale, not a new route claim).** A 24-day authenticated
+capture series confirms and extends EK's single-payload schema census
+[source: findings-log/2026-12-24-smartguard-loop-payload/FINDINGS.md].
+Seven `markers[].type` values: `AUTO_BASAL_DELIVERY`, `INSULIN`, `MEAL`,
+`AUTO_MODE_STATUS`, `LOW_GLUCOSE_SUSPENDED`, `CALIBRATION`, `BG_READING`.
+`INSULIN.dataValues` keys: `insulinType`, `programmedFastAmount`,
+`deliveredFastAmount`, `activationType` ∈ {`AUTOCORRECTION`, `RECOMMENDED`},
+`completed`, `bolusType`. `AUTO_BASAL_DELIVERY.dataValues` is exactly
+`{bolusAmount, maxAutoBasalRate}` on every tick (confirmed at 3,554 ticks),
+`bolusAmount` on a 0.025 U grid (10 values, 0.025–0.250 U); 763
+auto-corrections carry 76 distinct delivered amounts, all 0.025 U multiples,
+min 0.325 U. The markers' `views[]` block is `TBD`-template — the client
+renders these; the wire carries no rendered values. No identifier, name,
+serial or clinical value is recorded in this repo (the series stays outside).
+
 `display/message` at v6/v11/v13 is byte-identical on all three hosts (v6 403, v11 401,
 v13 401); `v12/discover` is 401 on all three. **There is no region split on the data leg.**
 
