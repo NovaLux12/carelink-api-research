@@ -141,3 +141,27 @@ cap 6 enforced in the harness, `sleep 2.5` inside the shared per-host
 `flock -w 180 9`, offline preflight against EE's committed asset lists, ledger
 `results.jsonl`, sanitised `headers/*.h`. Bodies stay in scratch; `--purge`
 deletes them.
+
+## Correction (2026-12-24, verifier round 1) — the gap count is 4 same-host gaps, not 5
+
+The three statements above that count **5 same-host gaps** (the summary's
+`2.808 s over 5 same-host gaps`, §3's `consecutive same-host pairs … 5 gaps`,
+and the table's `0 of 5`) are wrong. `results.jsonl` holds 6 rows across two
+hosts, so the same-host consecutive pairs in request order are 4:
+seq 1→2, 2→3, 3→4 on `carelink.medtronic.com` and 5→6 on
+`carelink-support.medtronic.com`. The 5th consecutive pair, seq 4→5, is
+cross-host and its `t_sent` gap is 1.928 s — under the 2.5 s delay, so it was
+never a measured same-host gate; counting it among the same-host gaps would
+misstate which requests the rule governed.
+
+Re-derived from `results.jsonl`, same-host pairs only:
+
+| Clock | Floor | gaps < 2.5 s |
+|---|---:|---:|
+| `t_sent` | **2.811 s** | 0 of 4 |
+| kernel body `mtime` (`body_mtime_ns`) | **2.808 s** | 0 of 4 |
+
+(`t_sent` gaps: 3.083 / 2.811 / 3.703 / 2.915 s; `body_mtime_ns` gaps:
+2.814 / 2.824 / 2.808 / 2.808 s. The values are unchanged; only the
+denominator was wrong.) The corrupt-`t0` disclosure in §3 (seq 4,
+−0.610 s) and the 6 distinct body mtimes both stand.
