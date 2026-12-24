@@ -1,0 +1,5 @@
+2026-12-24T22:29:32.434Z BEGIN host=carelink.medtronic.com
+2026-12-24T22:29:34.966Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/getPatient status=200 exit=0 tag=ff-live-1
+2026-12-24T22:29:37.776Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/zz-ff-absent-1 status=404 exit=0 tag=ff-inpar-2
+2026-12-24T22:29:40.584Z seq=3 OPTIONS https://carelink.medtronic.com/hcp/probe-absent-ff-20261224 status=404 exit=0 tag=ff-outpar-3
+2026-12-24T22:29:40.587Z END host=carelink.medtronic.com

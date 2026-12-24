@@ -9,7 +9,7 @@ specific blocker.
 Priority is roughly: **cheapest-and-highest-value first**. Token-gated items are
 grouped at the end because they need something we don't have.
 
-**Ledger:** 16 open plus 143 closed — every open area is a `### XX.` heading
+**Ledger:** 16 open plus 144 closed — every open area is a `### XX.` heading
 below, every closed one a row in [Closed areas](#closed-areas). This sentence
 is the page's own count and is checked against both by
 `scripts/research-checks.py` (`check_prose_counts`); keep it current when an
@@ -5142,15 +5142,19 @@ DJ tested two extra names; EE asks what the host lists.
 
 **Assumptions (INFERRED):** that a vendor-added reader would appear in a new-id chunk rather than a rehashed one. **Non-duplicate:** EL censused AU's 211 offline; EV censused 8 of today's delta; FE is the remaining 213.
 
-### FF. Does a certainly-absent path outside `/hcp/patients/` return the same `404` object?
+### FM. Does a certainly-absent path at the `/hcp/` apex itself (no child segment) return the same `404` object, or the four-host SPA fallback?
 
-**What is known, labelled and cited.** On `carelink.medtronic.com`, empty-body `OPTIONS` to three DG unmounted literals and two certainly-absent paths inside `/hcp/patients/` return the identical 404 / 0 B object with 0 distinguishing headers (OBSERVED, 5 of a 6 cap) [source: findings-log/2026-12-24-area-eb-404-classes/FINDINGS.md].
+**What is known, labelled and cited.** On `carelink.medtronic.com`, empty-body `OPTIONS` to a certainly-absent `/hcp/patients/` child and to a certainly-absent `/hcp/<child>` outside that parent both return `404`, 0 B, no `Allow`, no `Content-Type`, identical on all 11 non-per-request header values, while `/hcp/patients/getPatient` answers `200`, 13 B, `Allow: POST, OPTIONS` (OBSERVED, 3 of a 3 cap) [source: findings-log/2026-12-24-area-ff-404-outside-patients/FINDINGS.md §2]. For `GET`, `CONTRIBUTING-research.md` §2 records the 5,518 B SPA fallback stopping at `/hcp/`: `/hcp/<absent>` is a real `404` on all four clinic hosts, while the apex and `/app/` paths fall back [source: findings-log/2026-11-10-area-ak-portal-spa-fallback/FINDINGS.md §8].
 
-**Blocker:** 1–2 `OPTIONS` requests on this host (one outside-parent absent path, optionally one in-parent repeat).
+**What is missing, and why it matters.** FF varied the *parent* of a child segment; it never requested bare `/hcp/`. The `/hcp/` boundary is where the SPA fallback stops, so the apex is the one cell where the fallback and the `404` oracle could meet; if bare `/hcp/` falls back on any host, "`status is an oracle under `/hcp/`" needs a prefix qualifier.
 
-**Closes when:** the outside-parent cell is compared against EB's. **A negative counts.**
+**Blocker:** 1–2 empty-body `OPTIONS` cells on `carelink.medtronic.com` and `carelinkhp.minimed.eu` (bare `/hcp/` and `/hcp/absent` on each), ≥2.5 s same-host inside the shared per-host lock.
 
-**Assumptions (INFERRED):** that an outside-parent path reaches the same edge handler. **Non-duplicate:** DG measured literals; EB compared literal-vs-absent inside one parent; FF varies the parent.
+**Closes when:** both hosts' bare `/hcp/` and `/hcp/absent` cells are compared on status, bytes, `Allow`, `Content-Type` and header-name set. **A negative counts** — identical `404` objects at apex and child close it.
+
+**Assumptions (INFERRED):** that the `/hcp/` prefix boundary is the same discriminator that `CONTRIBUTING-research.md` §2 records for `GET`, and that an apex `OPTIONS` reaches the same edge handler as a child.
+
+**Non-duplicate:** DG measured unmounted literals on four hosts; EB compared literal-vs-absent inside one parent; FF compared absent child-vs-absent child across two parents on one host; FM is the apex itself and adds `carelinkhp`.
 
 ### FG. With a valid token, what do `v12` tails `3.4` and `3.5` return?
 
@@ -5380,6 +5384,7 @@ being superseded — never silently. Letters are not reused.
 | EC — what do the four 237 B `400` texts say, and what is the `401`'s `error` string? | 2026-12-24 | **Closed.** Two bodies, one envelope: `.com` arg2-first (`c9481609…`), `.eu` arg0-first (`0a6863f9…`); `401` error **`InvalidToken`/`AUTH`**. DH's `.com?arg0=test` flip **did not reproduce** (6 of a 6 cap). Successor **FI**. | [findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md] | #406 |
 | ED — do the 104 B / 105 B `cua.crm.settings` bodies differ in content, and does the pairing reproduce? | 2026-12-24 | **Closed POSITIVE on both.** The byte is the `base.uri` region segment (value, not formatting); pairing {.eu, carelinkhp} / {.com, support} reproduces at **83 B / 84 B** — 21 B smaller than DB/DI, delta unattributed (8 of an 8 cap). Successor **FJ**. | [findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md] | #406 |
 | EE — which asset names does each entry document reference; do listed names serve JS while unlisted fall back? | 2026-12-24 | **Closed POSITIVE on tested pairs.** 3 scripts + 1 stylesheet per entry doc; listed `main.*` serves real JS on `.com`/support (`.eu` listed cell un-bought, INFERRED); unlisted falls back to the entry document on all three hosts (8 of an 8 cap). Successors **FK**/**FL**. | [findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md] | #406 |
+| FF — does a certainly-absent path outside `/hcp/patients/` return the same `404` object? | 2026-12-24 | **Closed SAME — no parent split (OBSERVED).** On `carelink.medtronic.com`, empty-body `OPTIONS` to `/hcp/probe-absent-ff-20261224` and to in-parent `/hcp/patients/zz-ff-absent-1` both answer `404` / 0 B / no `Allow`/`Content-Type`, identical on all 11 non-per-request header values, while `/hcp/patients/getPatient` answers `200` / 13 B / `Allow: POST, OPTIONS` / `16f1efa4…` (3 of a 3 cap, floor 2.810 s `t_sent` / 2.808 s body mtime). Successor **FM**. | [findings-log/2026-12-24-area-ff-404-outside-patients/FINDINGS.md] | #408 |
 
 
 ---
