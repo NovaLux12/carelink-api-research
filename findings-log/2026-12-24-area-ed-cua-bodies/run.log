@@ -1,0 +1,10 @@
+2026-12-24T13:12:28.803Z BEGIN
+2026-12-24T13:12:31.417Z seq=1 GET https://carelink.medtronic.eu/hcp/configuration/public/zz-ed-absent-4066 status=404 exit=0 tag=ed-eu-ctrl-absent
+2026-12-24T13:12:34.108Z seq=2 GET https://carelink.medtronic.eu/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=ed-eu-cua
+2026-12-24T13:12:36.813Z seq=3 GET https://carelink.medtronic.com/hcp/configuration/public/zz-ed-absent-4066 status=404 exit=0 tag=ed-com-ctrl-absent
+2026-12-24T13:12:39.618Z seq=4 GET https://carelink.medtronic.com/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=ed-com-cua
+2026-12-24T13:12:42.487Z seq=5 GET https://carelink-support.medtronic.com/hcp/configuration/public/zz-ed-absent-4066 status=404 exit=0 tag=ed-support-ctrl-absent
+2026-12-24T13:12:45.207Z seq=6 GET https://carelink-support.medtronic.com/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=ed-support-cua
+2026-12-24T13:12:47.848Z seq=7 GET https://carelinkhp.minimed.eu/hcp/configuration/public/zz-ed-absent-4066 status=404 exit=0 tag=ed-hp-ctrl-absent
+2026-12-24T13:12:50.486Z seq=8 GET https://carelinkhp.minimed.eu/hcp/configuration/public/cua.crm.settings status=200 exit=0 tag=ed-hp-cua
+2026-12-24T13:12:50.489Z END

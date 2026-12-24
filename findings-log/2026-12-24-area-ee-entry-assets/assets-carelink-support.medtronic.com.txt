@@ -1,0 +1,6 @@
+# script srcs (.js), in document order
+./assets/scripts/browser-warning.js
+runtime.43612d7b8b03a492.js
+main.c04f8488602bfc7a.js
+# stylesheet hrefs (.css), in document order
+styles.b00d67adf81dff65.css

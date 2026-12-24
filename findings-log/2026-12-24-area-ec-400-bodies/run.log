@@ -1,0 +1,8 @@
+2026-12-24T13:11:53.305Z BEGIN
+2026-12-24T13:11:56.146Z seq=1 GET https://carelink.medtronic.com/hcp/patients/zz-ec-absent-4066 status=404 exit=0 tag=ec-com-ctrl-absent
+2026-12-24T13:11:58.962Z seq=2 GET https://carelink.medtronic.com/hcp/patients/care-partner/search status=400 exit=0 tag=ec-com-search-bare
+2026-12-24T13:12:01.672Z seq=3 GET https://carelink.medtronic.com/hcp/patients/care-partner/search?arg0=test status=400 exit=0 tag=ec-com-search-arg0
+2026-12-24T13:12:04.328Z seq=4 GET https://carelink.medtronic.com/hcp/patients/otc-linking/allowed status=401 exit=0 tag=ec-com-otc-allowed
+2026-12-24T13:12:06.916Z seq=5 GET https://carelink.medtronic.eu/hcp/patients/zz-ec-absent-4066 status=404 exit=0 tag=ec-eu-ctrl-absent
+2026-12-24T13:12:09.516Z seq=6 GET https://carelink.medtronic.eu/hcp/patients/care-partner/search status=400 exit=0 tag=ec-eu-search-bare
+2026-12-24T13:12:09.518Z END

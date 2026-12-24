@@ -1,0 +1,15 @@
+2026-12-24T13:11:58.728Z run start cap=8 delay=2.5
+2026-12-24T13:12:01.531Z seq=1 GET https://carelink.medtronic.com/ status=200 exit=0 tag=ee-com-entry
+2026-12-24T13:12:04.140Z seq=2 GET https://carelink.medtronic.eu/ status=200 exit=0 tag=ee-eu-entry
+2026-12-24T13:12:07.524Z seq=3 GET https://carelink-support.medtronic.com/ status=200 exit=0 tag=ee-sup-entry
+scripts=3 styles=1 main=main.10afe8c8478e59b6.js
+scripts=3 styles=1 main=main.10afe8c8478e59b6.js
+scripts=3 styles=1 main=main.c04f8488602bfc7a.js
+2026-12-24T13:12:07.112Z listed main .com=/main.10afe8c8478e59b6.js support=/main.c04f8488602bfc7a.js
+2026-12-24T13:12:07.115Z unlisted candidate /main.0000000000000000.js absent from all three entry bodies (offline check)
+2026-12-24T13:12:10.596Z seq=4 GET https://carelink.medtronic.com/main.10afe8c8478e59b6.js status=200 exit=0 tag=ee-com-listed
+2026-12-24T13:12:14.664Z seq=5 GET https://carelink-support.medtronic.com/main.c04f8488602bfc7a.js status=200 exit=0 tag=ee-sup-listed
+2026-12-24T13:12:16.870Z seq=6 GET https://carelink.medtronic.com/main.0000000000000000.js status=200 exit=0 tag=ee-com-unlisted
+2026-12-24T13:12:19.458Z seq=7 GET https://carelink.medtronic.eu/main.0000000000000000.js status=200 exit=0 tag=ee-eu-unlisted
+2026-12-24T13:12:22.259Z seq=8 GET https://carelink-support.medtronic.com/main.0000000000000000.js status=200 exit=0 tag=ee-sup-unlisted
+2026-12-24T13:12:22.265Z run end rows=8 cap=8

@@ -1,0 +1,5 @@
+2026-12-24T13:10:38.251Z BEGIN
+2026-12-24T13:10:40.634Z seq=1 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/ZZ status=200 exit=0 tag=fc-zz-01
+2026-12-24T13:10:43.228Z seq=2 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/US status=200 exit=0 tag=fc-us-02
+2026-12-24T13:10:45.821Z seq=3 GET https://carelink.minimed.eu/patient/configuration/system/model-mapping/GB status=200 exit=0 tag=fc-gb-03
+2026-12-24T13:10:45.824Z END

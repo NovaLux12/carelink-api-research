@@ -1,0 +1,7 @@
+2026-12-24T13:10:48.535Z BEGIN host=carelink.medtronic.com
+2026-12-24T13:10:51.480Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/patients/getInviteToPersonalSubjectPlaceholder status=404 exit=0 tag=eb-lit1-01
+2026-12-24T13:10:54.306Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/patients/getInviteToPersonalTemplate status=404 exit=0 tag=eb-lit2-02
+2026-12-24T13:10:56.964Z seq=3 OPTIONS https://carelink.medtronic.com/hcp/patients/sendInviteToPersonal status=404 exit=0 tag=eb-lit3-03
+2026-12-24T13:10:59.618Z seq=4 OPTIONS https://carelink.medtronic.com/hcp/patients/zz-eb-absent-1 status=404 exit=0 tag=eb-abs1-04
+2026-12-24T13:11:02.275Z seq=5 OPTIONS https://carelink.medtronic.com/hcp/patients/zz-eb-absent-2 status=404 exit=0 tag=eb-abs2-05
+2026-12-24T13:11:02.277Z END host=carelink.medtronic.com

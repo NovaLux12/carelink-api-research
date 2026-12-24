@@ -9,7 +9,7 @@ specific blocker.
 Priority is roughly: **cheapest-and-highest-value first**. Token-gated items are
 grouped at the end because they need something we don't have.
 
-**Ledger:** 15 open plus 136 closed — every open area is a `### XX.` heading
+**Ledger:** 16 open plus 143 closed — every open area is a `### XX.` heading
 below, every closed one a row in [Closed areas](#closed-areas). This sentence
 is the page's own count and is checked against both by
 `scripts/research-checks.py` (`check_prose_counts`); keep it current when an
@@ -4426,7 +4426,9 @@ from AU's 211-name list, and does any new body read `bolusAmount` or
 `AUTO_BASAL_DELIVERY`?** Blocker: one runtime GET plus an offline diff and token
 scan. Closes when the emitted list is re-derived and any delta chunk censused.
 
-### EV. Does today's live runtime emit any lazy chunk absent from AU's 211-name list, and does any new body read `bolusAmount` or `AUTO_BASAL_DELIVERY`?
+### EV (closed 2026-12-24) — today's live runtime emits a moved population: 221 names, empty intersection with AU's 211; 8 new-id delta bodies carry neither token
+
+> **Area EV is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-ev-chunk-census/FINDINGS.md](findings-log/2026-12-24-area-ev-chunk-census/FINDINGS.md). **The population has moved comprehensively:** today's runtime emits **221** names against AU's **211**, sharing **zero** members (202 ids rehashed, 19 new, 9 dropped). The 8 new-id delta bodies fetched first in emitted order (10 of a 10 cap) contain **0 `bolusAmount` and 0 `AUTO_BASAL_DELIVERY`** (fabricated control also 0); the other **213 delta names were not fetched** and are not implied negative — carried as successor **FE** below.
 
 **What is known, labelled and cited.** The 211 committed chunk names from
 2026-11-11 contain no `bolusAmount` and no `dataValues`; the only
@@ -4714,7 +4716,9 @@ on any host. Per-host body-mtime floors 3.103–3.174 s, 0 gaps under 2.5 s.
 **Successor minted as EB — Does an unmounted-literal `404` differ in header or
 body from a certainly-absent path's `404` on the same host?** Blocker: 4 requests.
 
-### EB. Does an unmounted-literal `404` differ in any header or body from a certainly-absent path's `404` on the same host?
+### EB (closed 2026-12-24) — unmounted-literal and certainly-absent 404s are the same object on `carelink.medtronic.com`
+
+> **Area EB is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-eb-404-classes/FINDINGS.md](findings-log/2026-12-24-area-eb-404-classes/FINDINGS.md). **No split:** on `carelink.medtronic.com`, empty-body `OPTIONS` to the three DG unmounted literals and two certainly-absent paths all answer the identical **404 / 0 B** object — **11 of 14 header names identical in value**, the 3 per-request fields varying by construction, **0 distinguishing headers** (5 of a 6 cap). The edge cannot tell an unmounted literal from a fabricated path on this host. Successor **FF** varies the parent prefix.
 
 **What is known, labelled and cited.** The three AQ literals answer `404` 0 B
 with no `Allow`/`Content-Type` to OPTIONS, matching the absent-control shape
@@ -4855,7 +4859,9 @@ Floor 14.673 s over 3 gaps. [source: findings-log/2026-12-15-area-dk-v13-tails/F
 return on `.com`, and `.eu`/`-trials` `3.4` — is there a per-base table?**
 Blocker: a bounded 6-request GET budget.
 
-### EF. What do the remaining `v12`/`v13` tails `3.4`–`3.6` return on `.com`, and `.eu`/`-trials` `3.4` — is there a per-base table?
+### EF (closed 2026-12-24) — `v12` is token-gated at all three tails on `.com`; no per-base table on the anonymous leg
+
+> **Area EF is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-ef-v12-v13-tails/FINDINGS.md](findings-log/2026-12-24-area-ef-v12-v13-tails/FINDINGS.md). **Negative for a per-base table on the anonymous leg:** `v12` answers one **401 / 36 B** token-gated class at tails `3.4`, `3.5` and `3.6` on `.com` (the first measurement of `3.4`/`3.5` anywhere), while `v13 3.4` on `.eu` returns the shared 19,283 B `3.4` document with a digest for the first time (6 of a 6 cap). The authenticated `v12` half is successor **FG**.
 
 **What is known, labelled and cited.** Base-independent at `3.4`/`3.5`;
 base-specific at `3.6` on `.com` (`f8488626…` vs `2103b7e8…`)
@@ -4913,7 +4919,9 @@ GETs; the route path as recovered is `patient/configuration/system/model-mapping
 **Closed POSITIVE on the document, NEGATIVE on route keying (2 of a 2 cap, GET, anonymous, one host, min gap 2.80 s).** `GET /patient/configuration/system/model-mapping/MMT-1885` → **200 / 40,105 B / `7f73c467…`**, byte-identical to the `GB` control and to AM/CN's pinned GB digest. The path segment is a country code in the client call site, not a pump version: a pump code in the slot is not rejected and returns the default market document. The GB document has 194 entries (19/14/29/59/73), 65 `dataCalendar` / 125 `shortName` / 4 raw; `PUMP/MMT-1885` has `name "MiniMed™ 780G"`, `shortName "780G"`, `withSensor` for INSTINCT/SIMPLERA, **no `features` key** (no dataCalendar). US not fetched; authenticated variant unobserved. Successor **FC**.
 [source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md]
 
-### FC. Does `…/model-mapping/<certainly-absent-literal>` also return the default-country document, and what is the host's market default?
+### FC (closed 2026-12-24) — a certainly-absent `model-mapping/ZZ` returns the `GB` (default) document byte-for-byte
+
+> **Area FC is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md](findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md). **Positive:** `model-mapping/ZZ` returns the host default-country document **byte-for-byte** — identical to `GB`, distinct from `US` — so on `carelink.minimed.eu` the market default is `GB` and the fallback is generic across unrecognised literals, not `MMT-1885`-specific (3 of a 4 cap). Both documents also moved since EJ (GB 40,105 B → 50,476 B, US likewise +10,371 B each; recorded, unpinned). Successor **FH** asks what the bare path with no segment returns.
 
 **What is known.** A pump code in the country slot returns the GB document byte-identically; one unrecognised literal does not discriminate fallback from a specific value [source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md]. **What is missing:** an absent-literal cell and a US control. **Blocker:** 2 GETs (`…/model-mapping/ZZ` and `…/US` on `.eu`; `ZZ` must be added to a bounded candidate list by a human). **Closes when:** both statuses and digests are recorded and the fallback rule is stated. **Assumptions (INFERRED):** `ZZ` is not a namespace country code. **Non-duplicate:** EJ tested a non-country pump code; FC tests a certainly-absent literal.
 ### DA (closed 2026-12-15) — the 412 is the missing `X-System-ID`, and the gate lifts to 400/401, not a page
@@ -4949,7 +4957,9 @@ over 4 gaps. [source: findings-log/2026-12-15-area-dh-auth-challenge-search-400/
 **Successor minted as EC — What do the four 237 B `400` body texts say, and what
 is the `401`'s `error` string?** Blocker: 3 requests on `.com`, 6 with `.eu`.
 
-### EC. What do the four 237 B `400` body texts say, and what is the `401`'s `error` string?
+### EC (closed 2026-12-24) — the four 237 B `400` bodies are one envelope in two orders; the `401` error is `InvalidToken`/`AUTH`; DH's flip did not reproduce
+
+> **Area EC is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md](findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md). **The four 237 B `400` bodies are two:** one two-entry envelope (`searchCarePartners.arg0`/`arg2`, both "must not be null") in two deployment orders — `.com` arg2-first (`c9481609…`), `.eu` arg0-first (`0a6863f9…`) — and the `401` error string is **`InvalidToken` / `AUTH`** (6 of a 6 cap). DH's `.com?arg0=test` digest flip to the `.eu` value **did not reproduce**: byte-identical to `.com` bare. Successor **FI** tests order stability across dates.
 
 **What is known, labelled and cited.** Statuses, lengths and digests are recorded;
 the `.com` `?arg0=test` digest equals the `.eu` no-query digest
@@ -4996,7 +5006,9 @@ ACAH groups. `carelinkhp` sends the long ACAH but omits CSP/XCTO/HSTS. Floor
 differ in content, and does the host pairing reproduce on a second pass?**
 Blocker: 4–8 GETs with the header and body-text read.
 
-### ED. Do the 104 B and 105 B `cua.crm.settings` bodies differ in content, and does the host pairing reproduce on a second pass?
+### ED (closed 2026-12-24) — the `cua.crm.settings` byte is the `base.uri` region segment; the host pairing reproduces at 83 B / 84 B
+
+> **Area ED is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md](findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md). **POSITIVE on both halves:** the one-byte difference is a **value** — the `.eu`/`.com` segment of the `base.uri` pointer — not formatting; and the {`.eu`, `carelinkhp`} vs {`.com`, support} pairing **reproduces** (8 of an 8 cap). Both bodies are **21 bytes smaller** than DB/DI recorded (83 B / 84 B vs 104 B / 105 B), so sizes moved while pairing held; the delta is unattributed. Successor **FJ** asks what shrank and whether the pairing holds on a third date.
 
 **What is known, labelled and cited.** Pairing by digest: `.eu`+`carelinkhp`
 104 B, `.com`+support 105 B [source: findings-log/2026-12-15-area-di-header-slash-com-hp/FINDINGS.md].
@@ -5103,7 +5115,9 @@ controls carry CSP on `.com`. Floor 6.100 s; 0 gaps under 2.5 s.
 reference, and do listed names serve real JS while unlisted names fall back?**
 Blocker: one fetch each of three entry pages plus listed names (≤8).
 
-### EE. Which asset names does each host's entry document reference, and do listed names serve real JS while unlisted names fall back?
+### EE (closed 2026-12-24) — listed names serve real JS, the tested unlisted name falls back to the entry document
+
+> **Area EE is CLOSED (2026-12-24, claim #406)** — see the Closed table at the foot of this page and [findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md](findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md). **Positive on the tested pairs:** each entry document lists exactly 3 scripts + 1 stylesheet; a listed `main.*` serves real JS on `.com` and support (the `.eu` listed cell was priced out of the cap and stays INFERRED), while the tested unlisted name falls back to the host's own entry document on all three hosts (8 of an 8 cap). Successors **FK** (the un-bought `.eu` cell) and **FL** (the other listed names) below.
 
 **What is known, labelled and cited.** Two unlisted paths fall back to 5,518 B
 HTML on `.com`/`.eu`; support serves one listed bundle as real JS and falls back
@@ -5117,6 +5131,86 @@ names the entry document lists, the content type alone identifies unknown assets
 **Closes when:** the lists and their served forms are recorded. **Assumptions
 (INFERRED):** each entry document lists its real asset names. **Non-duplicate:**
 DJ tested two extra names; EE asks what the host lists.
+
+### FE. Token-census today's remaining 213 delta lazy-chunk names
+
+**What is known, labelled and cited.** Today's live patient runtime emits **221** chunk names against AU's **211**, sharing **zero** members — 202 ids rehashed, 19 new, 9 dropped (OBSERVED, 10 of a 10 cap) [source: findings-log/2026-12-24-area-ev-chunk-census/FINDINGS.md]. The 8 new-id bodies fetched carry 0 `bolusAmount` and 0 `AUTO_BASAL_DELIVERY`; EL's negative stands for AU's 211 bodies and does not transfer by id identity, since every hash has moved.
+
+**Blocker:** 213 requests at ≥2.5 s same-host — a multi-pass sweep on AU/EL's model. Fetch order: the 11 un-fetched new-id chunks first, then the 202 rehashed, on emitted names from EV's committed `chunks-today.txt`.
+
+**Closes when:** every emitted name has a recorded token count, or a hit is found and characterised. **A negative over all 221 counts.**
+
+**Assumptions (INFERRED):** that a vendor-added reader would appear in a new-id chunk rather than a rehashed one. **Non-duplicate:** EL censused AU's 211 offline; EV censused 8 of today's delta; FE is the remaining 213.
+
+### FF. Does a certainly-absent path outside `/hcp/patients/` return the same `404` object?
+
+**What is known, labelled and cited.** On `carelink.medtronic.com`, empty-body `OPTIONS` to three DG unmounted literals and two certainly-absent paths inside `/hcp/patients/` return the identical 404 / 0 B object with 0 distinguishing headers (OBSERVED, 5 of a 6 cap) [source: findings-log/2026-12-24-area-eb-404-classes/FINDINGS.md].
+
+**Blocker:** 1–2 `OPTIONS` requests on this host (one outside-parent absent path, optionally one in-parent repeat).
+
+**Closes when:** the outside-parent cell is compared against EB's. **A negative counts.**
+
+**Assumptions (INFERRED):** that an outside-parent path reaches the same edge handler. **Non-duplicate:** DG measured literals; EB compared literal-vs-absent inside one parent; FF varies the parent.
+
+### FG. With a valid token, what do `v12` tails `3.4` and `3.5` return?
+
+**What is known, labelled and cited.** Anonymously `v12` is one 401 / 36 B class at `3.4`/`3.5`/`3.6` on `.com` (OBSERVED, 6 of a 6 cap) [source: findings-log/2026-12-24-area-ef-v12-v13-tails/FINDINGS.md]. Authenticated at `3.6` on `.eu` it returns 200 carrying a 282 B S3 `NoSuchKey` document [source: findings-log/2026-11-28-account-gated-closures/CORRECTION-v12-discover.md].
+
+**Blocker:** an authenticated `clcloud.*` credential (the BK/DZ blocker).
+
+**Closes when:** the authenticated `3.4`/`3.5` cells are read with bodies, or a bounded attempt records the token still cannot be obtained. **A negative counts.** Joins **EN**, which asks the general authenticated absent-object question.
+
+**Assumptions (INFERRED):** that the anonymous 401 gate and the authenticated S3 miss are two faces of one absent `v12/discover` object. **Non-duplicate:** the 2026-11-28 correction read only `3.6` on `.eu` with a token; EF supplies the anonymous row.
+
+### FH. What does `model-mapping` with no segment at all return?
+
+**What is known, labelled and cited.** Any unrecognised segment — a pump code (EJ) or certainly-absent `ZZ` (FC) — returns the `.eu` host's default-country (`GB`) document byte-for-byte; a recognised code returns its own (OBSERVED) [source: findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md].
+
+**Blocker:** 1–2 unauthenticated `GET`s on `carelink.minimed.eu` (bare and trailing-slash forms).
+
+**Closes when:** both forms' statuses and digests are recorded. **A negative counts.**
+
+**Assumptions (INFERRED):** that the bare path reaches the same route. **Non-duplicate:** EJ tested a non-country literal, FC a certainly-absent one; neither tested the absent segment itself.
+
+### FI. Is the `validationErrors` entry order stable per deployment across time?
+
+**What is known, labelled and cited.** `.com` reads arg2-first and `.eu` arg0-first in both BA (2026-12-05) and EC (2026-12-24); DH's one flipped `.com?arg0=test` cell did not reproduce in EC (OBSERVED) [source: findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md].
+
+**Blocker:** a bounded `GET` budget with the `X-System-ID: ProWeb` header (2 hosts × {bare, `?arg0=test`} = 4) on a later date.
+
+**Closes when:** each cell's order is recorded on ≥2 dates, or a flip is observed and dated. **A negative counts.**
+
+**Assumptions (INFERRED):** that order is a serialisation choice rather than validator output. **Non-duplicate:** BA measured statuses/digests; DH added challenge cells; EC read the texts and tested the flip once.
+
+### FJ. What shrank by 21 bytes in `cua.crm.settings`, and does the pairing hold on a third date?
+
+**What is known, labelled and cited.** The 104/105 B split is the `base.uri` region segment (a value difference, OBSERVED); the pairing reproduced on 2026-12-24 at **83 B / 84 B** — 21 bytes smaller on every host than DB/DI's 2026-12-15 bodies, delta unattributed [source: findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md].
+
+**Blocker:** a bounded `GET` budget with the header (4 hosts × 1 = 4) on a later date, bodies kept in scratch long enough to diff.
+
+**Closes when:** the pairing is recorded on a third date (or a host changes pair), and the shrink is attributed or left explicitly open.
+
+**Assumptions (INFERRED):** that `base.uri` is a per-deployment pointer and `product` a constant. **Non-duplicate:** DB/DI recorded digests; ED read the content and dated the shrink.
+
+### FK. The un-bought `.eu` listed-asset cell
+
+**What is known, labelled and cited.** Each entry document lists 3 scripts + 1 stylesheet; a listed `main.*` serves real JS on `.com` and support, and the tested unlisted name falls back on all three hosts (OBSERVED, 8 of an 8 cap) [source: findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md]. The listed fetch on `carelink.medtronic.eu` was not sent.
+
+**Blocker:** one request — `GET /main.10afe8c8478e59b6.js` on `carelink.medtronic.eu`, name as listed in EE's committed asset list.
+
+**Closes when:** that cell's status/content-type/bytes/digest are recorded.
+
+**Assumptions (INFERRED):** that `.eu` behaves like `.com` for listed names. **Non-duplicate:** DJ tested unlisted names; EE tested listed on two hosts; FK is the third.
+
+### FL. Do the other listed names serve real JS, or fall back?
+
+**What is known, labelled and cited.** EE extracted but did not fetch the `runtime.*` and `styles.*` names each entry document lists; this run's entry documents carry no `polyfills.*` script (OBSERVED) [source: findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md].
+
+**Blocker:** one bounded pass (≤6 `GET`s): `runtime.*` and `styles.*` per present build (`runtime.3c7e52f67cdf58ca.js` clinic, `runtime.43612d7b8b03a492.js` support).
+
+**Closes when:** each listed name's served form is recorded per build.
+
+**Assumptions (INFERRED):** that listed-ness, not filename pattern, decides serving. **Non-duplicate:** EE fetched listed `main.*` only; FL is the remaining listed names and DJ's runtime question.
 
 ## Closed areas
 
@@ -5279,6 +5373,13 @@ being superseded — never silently. Letters are not reused.
 | EI — Which component produces `deviceDetails.sensorModel`? | 2026-12-15 | **Closed POSITIVE on producer.** 0 of a 0 cap: 0 writes in two bundles; single fill `dispatch(Rk({dashboardData:j}))` from authenticated `personalWebView` response; three reads in dashboard; key only, never rendered; wire presence INFERRED. Successor **FB**. | [source: findings-log/2026-12-15-area-ei-sensormodel-producer/FINDINGS.md] |
 | EJ — What does `model-mapping` return for `MMT-1885`, and is it `shortName`-only? | 2026-12-15 | **Closed POSITIVE document / NEGATIVE route keying.** 2 of a 2 cap: `…/MMT-1885` 200 / 40,105 B identical to GB control; route is country-keyed; GB doc 194 entries, `PUMP/MMT-1885` `shortName 780G`, no dataCalendar/features; US unobserved. Successor **FC**. | [source: findings-log/2026-12-15-area-ej-model-mapping-shortname/FINDINGS.md] |
 | EM — Snapshot rollover full-day Auto Insulin total | 2026-12-15 | **Closed BLOCKED.** 1 of a 1 cap ledgered: snapshot end still 2026-12-14T21:37:47Z at 14:38Z; no report generated. Successor **FA**. | [source: findings-log/2026-12-15-area-em-snapshot-recheck/FINDINGS.md] |
+| EV — does today's live runtime emit any lazy chunk absent from AU's 211-name list, and does any new body read `bolusAmount` or `AUTO_BASAL_DELIVERY`? | 2026-12-24 | **Closed POSITIVE on the population move, NEGATIVE on the 8 fetched delta bodies, UNDETERMINED on the other 213.** 221 names vs AU's 211, zero shared members (202 rehashed, 19 new, 9 dropped); 8 new-id bodies carry 0 `bolusAmount`, 0 `AUTO_BASAL_DELIVERY` (10 of a 10 cap). Successor **FE**. | [findings-log/2026-12-24-area-ev-chunk-census/FINDINGS.md] | #406 |
+| EB — does an unmounted-literal `404` differ from a certainly-absent path's `404` on the same host? | 2026-12-24 | **Closed SAME — no split.** Three DG literals and two certainly-absent paths, empty-body `OPTIONS` on `carelink.medtronic.com`, all 404 / 0 B with **0 distinguishing headers** (5 of a 6 cap). Successor **FF**. | [findings-log/2026-12-24-area-eb-404-classes/FINDINGS.md] | #406 |
+| EF — what do the remaining `v12`/`v13` tails `3.4`–`3.6` return on `.com`, and `.eu`/`-trials` `3.4`? | 2026-12-24 | **Closed NEGATIVE for a per-base table anonymously (OBSERVED).** `v12` one 401 / 36 B class at `3.4`/`3.5`/`3.6` on `.com` (3.4/3.5 first measured); `v13 3.4` on `.eu` shared 19,283 B document with digest (6 of a 6 cap). Successor **FG**. | [findings-log/2026-12-24-area-ef-v12-v13-tails/FINDINGS.md] | #406 |
+| FC — does `model-mapping/<certainly-absent>` return the default-country document, and what is the market default? | 2026-12-24 | **Closed POSITIVE (OBSERVED).** `ZZ` returns the `GB` document byte-for-byte (50,476 B); `US` differs (49,528 B). Fallback generic across unrecognised literals; `.eu` default `GB` (3 of a 4 cap). Both documents grew +10,371 B since EJ — recorded, unpinned. Successor **FH**. | [findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md] | #406 |
+| EC — what do the four 237 B `400` texts say, and what is the `401`'s `error` string? | 2026-12-24 | **Closed.** Two bodies, one envelope: `.com` arg2-first (`c9481609…`), `.eu` arg0-first (`0a6863f9…`); `401` error **`InvalidToken`/`AUTH`**. DH's `.com?arg0=test` flip **did not reproduce** (6 of a 6 cap). Successor **FI**. | [findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md] | #406 |
+| ED — do the 104 B / 105 B `cua.crm.settings` bodies differ in content, and does the pairing reproduce? | 2026-12-24 | **Closed POSITIVE on both.** The byte is the `base.uri` region segment (value, not formatting); pairing {.eu, carelinkhp} / {.com, support} reproduces at **83 B / 84 B** — 21 B smaller than DB/DI, delta unattributed (8 of an 8 cap). Successor **FJ**. | [findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md] | #406 |
+| EE — which asset names does each entry document reference; do listed names serve JS while unlisted fall back? | 2026-12-24 | **Closed POSITIVE on tested pairs.** 3 scripts + 1 stylesheet per entry doc; listed `main.*` serves real JS on `.com`/support (`.eu` listed cell un-bought, INFERRED); unlisted falls back to the entry document on all three hosts (8 of an 8 cap). Successors **FK**/**FL**. | [findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md] | #406 |
 
 
 ---

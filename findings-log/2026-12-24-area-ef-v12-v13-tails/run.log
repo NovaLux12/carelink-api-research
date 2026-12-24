@@ -1,0 +1,8 @@
+2026-12-24T13:11:57.997Z BEGIN
+2026-12-24T13:12:00.919Z seq=1 GET https://clcloud.minimed.com/connect/carepartner/v99/discover/android/3.6 status=403 exit=0 tag=ef-v99-com-01
+2026-12-24T13:12:09.382Z seq=2 GET https://clcloud.minimed.com/connect/carepartner/v11/discover/android/3.6 status=200 exit=0 tag=ef-v11-com-02
+2026-12-24T13:12:12.185Z seq=3 GET https://clcloud.minimed.com/connect/carepartner/v12/discover/android/3.4 status=401 exit=0 tag=ef-v12-com-03
+2026-12-24T13:12:14.986Z seq=4 GET https://clcloud.minimed.com/connect/carepartner/v12/discover/android/3.5 status=401 exit=0 tag=ef-v12-com-04
+2026-12-24T13:12:17.787Z seq=5 GET https://clcloud.minimed.com/connect/carepartner/v12/discover/android/3.6 status=401 exit=0 tag=ef-v12-com-05
+2026-12-24T13:12:20.445Z seq=6 GET https://clcloud.minimed.eu/connect/carepartner/v13/discover/android/3.4 status=200 exit=0 tag=ef-v13-eu-06
+2026-12-24T13:12:20.448Z END
