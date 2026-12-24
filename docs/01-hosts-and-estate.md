@@ -26,11 +26,11 @@ is the same file: `PROBE-FINDINGS` = `findings-log/probe-2026-10-08/PROBE-FINDIN
 
 ## 1. Three patient deployments — and no fourth
 
-| Deployment | Patient host | Cumulus host | Auth tenant | Country default |
-|---|---|---|---|---|
-| EU / OUS | `carelink.minimed.eu` | `clcloud.minimed.eu` | `carelink-login.minimed.eu` | `GB` |
-| US | `carelink.minimed.com` | `clcloud.minimed.com` | `carelink-login.minimed.com` | `US` |
-| Trials / clinical | `carelink-trials.minimed.com` | `clcloud-trials.minimed.com` | `carelink-login-trials.minimed.com` | `US` |
+| Deployment | Patient host | Cumulus host | Auth tenant | Country default | What this row does **not** establish |
+|---|---|---|---|---|---|
+| EU / OUS | `carelink.minimed.eu` | `clcloud.minimed.eu` | `carelink-login.minimed.eu` | `GB` | Authenticated behaviour on this tenant (token-gated, unobserved) |
+| US | `carelink.minimed.com` | `clcloud.minimed.com` | `carelink-login.minimed.com` | `US` | That `v13` here selects the patient API — that is `docs/03` §2's axis, not this row's |
+| Trials / clinical | `carelink-trials.minimed.com` | `clcloud-trials.minimed.com` | `carelink-login-trials.minimed.com` | `US` | A standing identity: its config converged to the EU/.com family map on 2026-12-24 after being distinct since 2026-12-10 — dated readings, not a permanent shape |
 
 **OBSERVED.** Each host sends a given country to **its own** `clcloud` sibling —
 `.eu → .eu`, `.com → .com`, symmetric, no anomaly. `GB` is `region: OUS` (Outside

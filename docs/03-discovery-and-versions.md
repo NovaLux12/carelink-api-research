@@ -112,13 +112,13 @@ orthogonal things [source: PROBE-FINDINGS deep §2]:
   → 204 (exists, empty). `v12` → 401. `v14/v15/v16/v20` → 403.
 - **App version = which cumulus the returned document references.**
 
-| base version | status | verdict |
-|---|---|---|
-| v1 – v9, v14 – v16 | 403 | **no route** — dead |
-| v10 | 204 | live, empty — exists, returns nothing |
-| v11 | 200 | live, public — **trials-tenant** doc (see §7) |
-| v12 | 401 | live, token-gated — body unreadable unauthenticated |
-| v13 | 200 | live, public — **the patient API** doc |
+| base version | status | verdict | What this row does **not** establish |
+|---|---|---|---|
+| v1 – v9, v14 – v16 | 403 | **no route** — dead | That the version never existed — `403` is the gateway's no-route error at probe time |
+| v10 | 204 | live, empty — exists, returns nothing | Any payload shape — the body is empty |
+| v11 | 200 | live, public — **trials-tenant** doc (see §7) | Patient-API behaviour — this is the trials tenant, not the patient API |
+| v12 | 401 | live, token-gated — body unreadable unauthenticated | The payload shape — a `401` is an auth gate, not a body |
+| v13 | 200 | live, public — **the patient API** doc | Authenticated behaviour — only the unauthenticated document is observed |
 
 `v10`'s 204 carries a distinctive `x-amzn-trace-id` with a `Lineage=` field and a
 security-header set (`strict-transport-security`, `x-frame-options: sameorigin`,

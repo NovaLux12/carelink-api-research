@@ -9,6 +9,12 @@ specific blocker.
 Priority is roughly: **cheapest-and-highest-value first**. Token-gated items are
 grouped at the end because they need something we don't have.
 
+**Ledger:** 15 open plus 136 closed — every open area is a `### XX.` heading
+below, every closed one a row in [Closed areas](#closed-areas). This sentence
+is the page's own count and is checked against both by
+`scripts/research-checks.py` (`check_prose_counts`); keep it current when an
+area mints or closes.
+
 ---
 
 ## Already blocked on a token — don't start here

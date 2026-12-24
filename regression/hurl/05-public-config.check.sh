@@ -180,11 +180,13 @@ check "inpen countries moved in lockstep" '.["personal.inpen.supported.countries
 # of the two lists (which silently failed and was a wrong claim about the data).
 check "eu reporting list excludes US (invariant)" '.["personal.common.core.reporting.enabled.countries"] | index("US") != null' 'false'
 
-# --- Device vocabulary: EU and .com identical globally; trials is its own map --
+# --- Device vocabulary: all three deployments on one map (converged 2026-12-24) --
 # CORRECTED 2026-12-10: carelink-trials.minimed.com drifted to a distinct
 # family map (fd3a41ffb7b8 vs 8ce419a22fd3) while EU and .com stayed identical.
-# See findings-log/2026-12-10-trials-config-drift/. CC880 is present on all
-# three hosts, so the #95 mapping remains a single authoritative answer.
+# CONVERGED 2026-12-24: EU and .com moved to trials' shape; all three now serve
+# 764fba10488b. See findings-log/2026-12-24-trials-map-convergence/. CC880 is
+# present on all three hosts, so the #95 mapping remains a single authoritative
+# answer.
 # NOTE: $BODY is a FILE PATH, so jq takes it as an argument, never on stdin.
 EUH=$(jq -S -c '.["personal.device.family.to.model.mapping"]' "$BODY" | sha256sum | cut -c1-12)
 if [ -z "$EUH" ] || [ "$EUH" = "e3b0c44298fc" ]; then
@@ -198,7 +200,7 @@ else
     rm -f "$other"
     # Trials is pinned to its own drifted map, not silently allowed to differ.
     if [ "$host" = "carelink-trials.minimed.com" ]; then
-      EXPECT="fd3a41ffb7b8"
+      EXPECT="764fba10488b"
     else
       EXPECT="$EUH"
     fi
