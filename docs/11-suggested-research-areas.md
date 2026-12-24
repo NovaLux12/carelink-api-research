@@ -9,7 +9,7 @@ specific blocker.
 Priority is roughly: **cheapest-and-highest-value first**. Token-gated items are
 grouped at the end because they need something we don't have.
 
-**Ledger:** 16 open plus 145 closed — every open area is a `### XX.` heading
+**Ledger:** 16 open plus 146 closed — every open area is a `### XX.` heading
 below, every closed one a row in [Closed areas](#closed-areas). This sentence
 is the page's own count and is checked against both by
 `scripts/research-checks.py` (`check_prose_counts`); keep it current when an
@@ -5166,15 +5166,17 @@ DJ tested two extra names; EE asks what the host lists.
 
 **Assumptions (INFERRED):** that the anonymous 401 gate and the authenticated S3 miss are two faces of one absent `v12/discover` object. **Non-duplicate:** the 2026-11-28 correction read only `3.6` on `.eu` with a token; EF supplies the anonymous row.
 
-### FH. What does `model-mapping` with no segment at all return?
+### FN. Does `model-mapping/<segment>` on `carelink.minimed.com` and `carelink-support.medtronic.com` fall back to `GB` for an unrecognised literal, or to a different per-host market default?
 
-**What is known, labelled and cited.** Any unrecognised segment — a pump code (EJ) or certainly-absent `ZZ` (FC) — returns the `.eu` host's default-country (`GB`) document byte-for-byte; a recognised code returns its own (OBSERVED) [source: findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md].
+**What is known, labelled and cited.** On `carelink.minimed.eu`, `…/model-mapping/ZZ` returns the in-run `GB` document byte-for-byte (50,476 B, `8f779f425f15ca91…`), `…/US` returns a different document (49,528 B), and both bare and trailing-slash forms return **404, 0 B, no `content-type`** — so the fallback is segment-conditional, not a prefix-level default (OBSERVED; 3 of a 4 cap in FC, 4 of a 4 cap in FH) [source: findings-log/2026-12-24-area-fh-model-mapping-bare/FINDINGS.md]; [source: findings-log/2026-12-24-area-fc-model-mapping-absent/FINDINGS.md]. No other host has been probed with an unrecognised literal (FC §6).
 
-**Blocker:** 1–2 unauthenticated `GET`s on `carelink.minimed.eu` (bare and trailing-slash forms).
+**What is missing, and why it matters.** Whether the generic unrecognised-segment fallback is the `.eu` market default `GB` or a per-host default that differs elsewhere; a client calling this route on another deployment cannot assume `GB`.
 
-**Closes when:** both forms' statuses and digests are recorded. **A negative counts.**
+**Blocker:** 2–4 anonymous `GET`s (`ZZ` + `GB` per host), ≥2.5 s same-host, controls first, `GET` only, no token; judge each segment-bearing cell by its digest against the in-run `GB` anchor.
 
-**Assumptions (INFERRED):** that the bare path reaches the same route. **Non-duplicate:** EJ tested a non-country literal, FC a certainly-absent one; neither tested the absent segment itself.
+**Closes when:** the in-run fallback digest is compared with `GB` on each host — **a negative counts** (`ZZ ≡ GB` on both hosts, or a host-specific default is named with its digest).
+
+**Assumptions (INFERRED):** that the fallback pattern generalises beyond `carelink.minimed.eu` (FC §6), and that each host's `GB` control is that host's default anchor. **Non-duplicate:** EJ tested a non-country literal, FC a certainly-absent one, FH the absent segment itself; all on `.eu` only.
 
 ### FI. Is the `validationErrors` entry order stable per deployment across time?
 
@@ -5387,6 +5389,7 @@ being superseded — never silently. Letters are not reused.
 | ED — do the 104 B / 105 B `cua.crm.settings` bodies differ in content, and does the pairing reproduce? | 2026-12-24 | **Closed POSITIVE on both.** The byte is the `base.uri` region segment (value, not formatting); pairing {.eu, carelinkhp} / {.com, support} reproduces at **83 B / 84 B** — 21 B smaller than DB/DI, delta unattributed (8 of an 8 cap). Successor **FJ**. | [findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md] | #406 |
 | EE — which asset names does each entry document reference; do listed names serve JS while unlisted fall back? | 2026-12-24 | **Closed POSITIVE on tested pairs.** 3 scripts + 1 stylesheet per entry doc; listed `main.*` serves real JS on `.com`/support (`.eu` listed cell un-bought, INFERRED); unlisted falls back to the entry document on all three hosts (8 of an 8 cap). Successors **FK**/**FL**. | [findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md] | #406 |
 | FF — does a certainly-absent path outside `/hcp/patients/` return the same `404` object? | 2026-12-24 | **Closed SAME — no parent split (OBSERVED).** On `carelink.medtronic.com`, empty-body `OPTIONS` to `/hcp/probe-absent-ff-20261224` and to in-parent `/hcp/patients/zz-ff-absent-1` both answer `404` / 0 B / no `Allow`/`Content-Type`, identical on all 11 non-per-request header values, while `/hcp/patients/getPatient` answers `200` / 13 B / `Allow: POST, OPTIONS` / `16f1efa4…` (3 of a 3 cap, floor 2.810 s `t_sent` / 2.808 s body mtime). Successor **FM**. | [findings-log/2026-12-24-area-ff-404-outside-patients/FINDINGS.md] | #408 |
+| FH — what does `model-mapping` with no segment at all return? | 2026-12-24 | **Closed POSITIVE — the route requires a segment.** On `carelink.minimed.eu`, both `…/model-mapping` and `…/model-mapping/` return **404 / 0 B / no `content-type` / `content-length: 0` / `x-cache: Error from cloudfront`**, while the in-run `GB` and `ZZ` controls return the byte-identical 50,476 B `8f779f425f15ca91…` `application/json` document. The `GB` fallback is segment-conditional, not a prefix-level default; EJ/FC's (a)-vs-(b) mechanism stays INFERRED (4 of a 4 cap, GET only, anonymous, kernel-mtime floor 2.596 s with 1 sub-declared `t_sent` gap of 2.333 s recorded verbatim). Successor **FN**. | [findings-log/2026-12-24-area-fh-model-mapping-bare/FINDINGS.md] | #409 |
 | FL — do the other listed names serve real JS, or fall back? | 2026-12-24 | **Closed POSITIVE on all four subject cells (OBSERVED), no listed-name exception.** Both builds' listed `runtime.*` answered `200 application/javascript`, 8,703 B, distinct digests (`227a4817…` clinic, `73e5241b…` support); the shared `styles.b00d67adf81dff65.css` answered `200 text/css`, 125,305 B, one byte-identical digest on `.com` and support (`8ddf12e2…`), none matching either host's entry HTML. In-run controls reproduced EE's listed-JS and certainly-absent-HTML classes first. **6 of a 6 cap**, `GET` only, `sleep 2.5` inside the shared per-host `flock`, kernel body-mtime floor 2.808 s over 4 same-host gaps (0 under 2.5 s) with one disclosed corrupt-`t0` row (seq 4, −0.610 s, no cause asserted). `browser-warning.js` and `.eu` listed cells unmeasured; successor **FP**. | [findings-log/2026-12-24-area-fl-other-listed-assets/FINDINGS.md] | #411 |
 
 

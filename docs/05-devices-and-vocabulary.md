@@ -104,6 +104,16 @@ SIMPLERACC  SIMPLERACCOLID  NMX7  CC840  CC880  NMX8  INSTINCT  EAGLE
 > [source: findings-log/2026-11-11-area-am-instinct-name-hunt/FINDINGS.md; `tail-names.tsv`;
 > `coverage-13.tsv`].
 >
+> **✓ Segment required (OBSERVED 2026-12-24, area FH, anonymous
+> `carelink.minimed.eu`):** both `…/model-mapping` and `…/model-mapping/` return
+> **404, 0 B, no `content-type`, `content-length: 0`**, while `…/model-mapping/GB`
+> and `…/model-mapping/ZZ` return the byte-identical **50,476 B** `8f779f42…`
+> document. The `.eu` `GB` fallback observed by EJ and FC is therefore
+> segment-conditional rather than a prefix-level default; on segment-bearing
+> cells status is not an oracle, and only the body digest against the in-run
+> `GB` anchor discriminates [source:
+> findings-log/2026-12-24-area-fh-model-mapping-bare/FINDINGS.md].
+>
 > **What that does and does not restore.** It gives the four a **display name**, not the
 > `Instinct™ Sensor` / `Instinct™ Go` split: in this document **`name` is constant
 > (`Instinct Sensor`) for all 13 family-map codes in both markets**, and the two products are
