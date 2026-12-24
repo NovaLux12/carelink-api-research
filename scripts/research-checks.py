@@ -60,8 +60,12 @@ What it enforces:
   8. LEDGER CENSUS — the committed-ledger population is derived from the tree
      (`git ls-files 'findings-log/*/results.jsonl'`), so no prose may state it
      without a commit anchor that RESOLVES and whose tree held that number.
-     The bare figure is false one merge later; nothing derived it before, so
-     area AA's ledger silently invalidated three hand-stated sites at once.
+  9. EVIDENCE LABELS — a cited live claim (status/byte/hash-shaped assertion
+     carrying a findings-log cite) must carry its OBSERVED/PUBLISHED/INFERRED
+     label; the broader unlabelled surface is counted as a warning census,
+     not failed (655 units on the clean tree — a hard rule there would flood
+     the gate). Blockquotes exempt: dated records quoting superseded wording
+     are evidence, not claims. (mutation-suite M3, 2026-12-24.)
 
 Deliberately NOT enforced: whether a claim is true. That is the human's, or a
 second pass'. (scripts/research-gate.sh header.)
@@ -307,16 +311,23 @@ def check_prose_counts():
     if not live:
         warn('docs/11: no live "N open plus M closed" prose — the page states '
              'no count for this check to read')
-        return
-    for i, m in live:
-        n, c = int(m.group(1)), int(m.group(2))
-        if (n, c) != (areas, closed):
-            fail(f'docs/11:{i} states {n} open plus {c} closed, measured '
-                 f'{areas} open + {closed} closed')
-        elif cfg is not None and n != cfg:
-            fail(f'docs/11:{i} states {n} open, but config.yml states {cfg}')
-        else:
-            ok(f'docs/11:{i} prose count {n} + {c} agrees with the page')
+        # DO NOT return here (fixed 2026-12-24, mutation-suite M7): this early
+        # return sat ABOVE the area-id uniqueness block below, so with no live
+        # prose the uniqueness check never ran at all — a duplicated area
+        # letter (`### EB.` -> `### EC.`) passed green. Measured by
+        # scripts/mutation-suite.py M7 (findings-log/2026-12-24-mutation-suite).
+        # The prose sentence now exists on the page; this path remains for a
+        # future edit that deletes it, and uniqueness must run regardless.
+    else:
+        for i, m in live:
+            n, c = int(m.group(1)), int(m.group(2))
+            if (n, c) != (areas, closed):
+                fail(f'docs/11:{i} states {n} open plus {c} closed, measured '
+                     f'{areas} open + {closed} closed')
+            elif cfg is not None and n != cfg:
+                fail(f'docs/11:{i} states {n} open, but config.yml states {cfg}')
+            else:
+                ok(f'docs/11:{i} prose count {n} + {c} agrees with the page')
 
     # Every area id must be UNIQUE across headings and closed rows. Letters are
     # never reused, and a duplicate makes every cross-reference on the page
@@ -826,6 +837,171 @@ def check_ledger_census():
            f'{stale} anchored-or-superseded statement(s) (warning-only, append-only tree)')
 
 
+def check_evidence_labels():
+    """A cited live claim must carry its evidence-class label. (Item 3, built
+    2026-12-24 on mutation-suite M3's evidence.)
+
+    M3 deleted `OBSERVED` from a cited sentence in docs/00 and every check
+    stayed green (findings-log/2026-12-24-mutation-suite §5). The reachable
+    failure is narrow and precisely definable: a paragraph that carries a
+    `[source: findings-log/…]` / `[findings-log/…]` cite AND asserts a live
+    observation in the same breath but no OBSERVED/PUBLISHED/INFERRED label.
+    That pattern fails.
+
+    What this deliberately does NOT do: require a label on every paragraph,
+    nor grandfather-free fail on all 113 currently-unlabelled cited-live
+    units. Measured 2026-12-24: 113 units in docs/ + README.md carry a cite
+    and a live shape but no in-unit label — the class lives in the page
+    legend, an adjacent paragraph, or the row's verb ("verified",
+    "answered"). Labelling all 113 is a docs pass of its own; what THIS
+    check enforces now is that the count cannot grow silently: violations
+    above the recorded baseline (113 at introduction, 2026-12-24) fail.
+    The baseline is a ratchet — it only ever moves down, as labelling
+    passes land. The broader unlabelled surface (655 prose units with
+    neither label nor cite: navigation, framing, cite-adjacent claims) is
+    counted as one warning census line. Blockquote paragraphs are exempt
+    entirely: a dated correction quoting superseded wording is evidence,
+    not a claim (the same distinction check_findings_log_cites makes for
+    exemptions). Table rows are scanned too — M3's sentence IS a table
+    row — with the row as the unit.
+
+    To lower the baseline: label a unit (OBSERVED/PUBLISHED/INFERRED in the
+    sentence) and decrement BASELINE by the number labelled. Never raise it.
+
+    Zero vendor requests — pure string analysis.
+    """
+    # Ratchet baseline at introduction (2026-12-24, measured on the tree this
+    # check landed on). See the docstring: only ever moves down.
+    BASELINE = 113
+    print('--- evidence labels ---')
+    label_pat = re.compile(r'\b(OBSERVED|PUBLISHED|INFERRED|SOURCE-OBSERVED|SOURCE-PUBLISHED)\b')
+    cite_pat = re.compile(r'(?:\[source:\s*)?findings-log/[A-Za-z0-9._/-]+\.md')
+    # A live-observation assertion: a status/byte/hash-shaped claim, the
+    # shapes a label exists to vouch for. Deliberately narrow — this is the
+    # M3 shape, not a general theory of what a claim is. A cited paragraph
+    # in this shape with no label is the failure; anything else is census.
+    live_pat = re.compile(
+        r'(\banswer(s|ed)?\b.{0,60}\b(200|204|400|401|403|404|405|412|502)\b'
+        r'|\b(200|204|400|401|403|404|405|412|502)\b.{0,60}\b(answer|return|serve|body)\b'
+        r'|\b\d{1,3}(,\d{3})+\s*B\b|\b\d+\s*bytes?\b'
+        r'|\bsha256\b|\bbyte-identical\b|\bidentical on\b)')
+    sites = ['README.md'] + sorted(glob.glob('docs/*.md'))
+    violations = 0
+    unlabelled = 0
+    for path in sites:
+        if not os.path.exists(path):
+            continue
+        lines = read(path).splitlines()
+        # Units: hard-wrap-joined paragraphs; a table row is its own unit.
+        units = []   # (start_line_no, text, is_blockquote)
+        cur, cur_start = [], 0
+        def flush():
+            if cur:
+                bq = all(re.match(r'\s*>', l) for l in cur)
+                units.append((cur_start, ' '.join(l.strip() for l in cur), bq))
+        for i, ln in enumerate(lines, 1):
+            if ln.strip() == '':
+                flush(); cur = []
+                continue
+            if re.match(r'\s*\|', ln):
+                flush(); cur = []
+                units.append((i, ln.strip(), bool(re.match(r'\s*>', ln))))
+                continue
+            if not cur:
+                cur_start = i
+            cur.append(ln)
+        flush()
+        for start, text, bq in units:
+            if bq:
+                continue  # dated record quoting superseded wording — exempt
+            if text.startswith('#') or text.startswith('---'):
+                continue
+            if '```' in text:
+                continue
+            has_label = bool(label_pat.search(text))
+            has_cite = bool(cite_pat.search(text))
+            if has_cite and not has_label and live_pat.search(text):
+                violations += 1
+                if violations <= 5:
+                    warn(f'{path}:{start}: cited live claim carries no '
+                         f'OBSERVED/PUBLISHED/INFERRED label — '
+                         f'{text[:90]!r}… (mutation-suite M3 shape)')
+            elif not has_label and not has_cite:
+                unlabelled += 1
+    if violations > BASELINE:
+        fail(f'evidence labels: {violations} cited-live unit(s) carry no '
+             f'label, baseline is {BASELINE} (2026-12-24) — a NEW unlabelled '
+             f'claim landed (mutation-suite M3 shape). Label it '
+             f'(OBSERVED/PUBLISHED/INFERRED in the sentence); the baseline '
+             f'only moves down, by labelling')
+    else:
+        ok(f'evidence labels: {violations} cited-live unlabelled unit(s), '
+           f'baseline {BASELINE} (ratchet: label to lower, never raise)')
+    warn(f'{unlabelled} prose unit(s) in docs/ + README.md carry neither a '
+         f'label nor a cite — counted, not failed: most are navigation/'
+         f'framing or cite-adjacent claims (census measured 2026-12-24; '
+         f'see the docstring)')
+
+
+def check_scrub_patterns():
+    """The scrub net itself must not silently lose a pattern. (M13, 2026-12-24.)
+
+    Mutation-suite M13 deletes one pattern line from
+    `scripts/scrub-patterns.txt` and injects a matching line: the gate's loop
+    stays green BECAUSE the net is gone (9 patterns, loop clean). Nothing
+    counted the nets. This check pins the SET of pattern names — not just a
+    count, which a renamed-away net would satisfy — against the recorded
+    baseline. Adding a pattern is a deliberate act: append the name here in
+    the same PR. Removing one requires deleting its name here too, in the
+    open, with the reason in the PR. (The pattern file is excluded from the
+    scan it feeds; this harness is `.py`, outside the gate's subject
+    extensions, but the names below are the list the gate runs.)
+
+    Zero vendor requests — pure string analysis.
+    """
+    # Recorded 2026-12-24 (mutation-suite M13). Keep sorted.
+    BASELINE = ['AWS VPC endpoint service name',
+                'credential prefixes',
+                'internal .corp host',
+                'internal Grafana/K8s/GitLab/DB/Prometheus host',
+                'live jsession values',
+                'live sessionData values',
+                'machine-specific paths',
+                'reCAPTCHA site keys',
+                'reports-broker key fragments',
+                'vendor API key literal']
+    print('--- scrub patterns ---')
+    path = 'scripts/scrub-patterns.txt'
+    if not os.path.exists(path):
+        fail(f'{path}: missing — the gate\'s leak scan reads zero patterns '
+             f'and passes vacuously')
+        return
+    names = []
+    for line in read(path).splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        name, sep, pat = line.partition('|')
+        if sep and name.strip() and pat.strip():
+            names.append(name.strip())
+    if not names:
+        fail(f'{path}: parsed 0 patterns — the leak scan would pass vacuously')
+        return
+    missing = [n for n in BASELINE if n not in names]
+    added = [n for n in names if n not in BASELINE]
+    if missing:
+        fail(f'scrub patterns: {len(missing)} net(s) deleted without record: '
+             f'{missing} — delete the name from check_scrub_patterns\' '
+             f'BASELINE in the same PR, with the reason stated '
+             f'(mutation-suite M13)')
+    if added:
+        fail(f'scrub patterns: {len(added)} new net(s) not recorded: '
+             f'{added} — add the name to check_scrub_patterns\' BASELINE '
+             f'in the same PR that adds the pattern')
+    if not missing and not added:
+        ok(f'scrub patterns: {len(names)} nets present, set matches the '
+           f'recorded baseline (mutation-suite M13)')
+
+
 def check_append_only():
     """findings-log/ is append-only: additions free, deletions forbidden,
     modifications require a Correction section. AGENTS.md §3 allows appending
@@ -880,6 +1056,8 @@ def main():
     check_prompt_parity()
     check_append_only()
     check_ledger_census()
+    check_evidence_labels()
+    check_scrub_patterns()
 
     print()
     if FAILED:

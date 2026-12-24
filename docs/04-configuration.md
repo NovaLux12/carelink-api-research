@@ -72,7 +72,7 @@ sha256 of canonical JSON on `carelink.minimed.eu` and `carelink.minimed.com`, id
 
 | key | digest |
 |---|---|
-| `personal.device.family.to.model.mapping` | `8ce419a22fd3` |
+| `personal.device.family.to.model.mapping` | `764fba10488b` |
 | `system.settings.transfer.feature.config.device.mapping` | `90a93c057aec` |
 | `logbook.supported.entry.types` | `98c562842920` |
 | `csr.control.codes.settings.predefined_control_codes` | `c7c0f04fb4b0` |
@@ -613,7 +613,10 @@ Every response is a Java-style config envelope:
   2026-12-10:** `-trials` has since drifted to 75 top-level keys and a distinct
   family map (`fd3a41ffb7b8` vs `8ce419a22fd3`); the key *set* is no longer
   identical. EU and `.com` still agree [source:
-  findings-log/2026-12-10-trials-config-drift/FINDINGS.md].
+  findings-log/2026-12-10-trials-config-drift/FINDINGS.md]. **CONVERGED
+  2026-12-24:** EU and `.com` moved to trials' shape — 75 top-level keys and the
+  single family map `764fba10488b` on all three hosts [source:
+  findings-log/2026-12-24-trials-map-convergence/FINDINGS.md].
 - Rejected grammars: no per-key form under `/patient/v2/`; no
   `/patient/configuration/public/<key>` on the patient host; no flat-name
   `captcha.<enabled|key|type|testKey>` form (all four 404 — `captcha` answers

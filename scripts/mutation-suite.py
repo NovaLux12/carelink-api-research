@@ -48,8 +48,12 @@ Y" — still a catch, but a different one than intended, and recorded as such.
             -> check_numbers (static sites)
     M2  change docs/00 "pins 217 of these facts" -> 218
             -> check_numbers (static sites, the map)
-    M3  delete an [OBSERVED] label, leave the sentence
-            -> NOTHING today (the point of running it)
+    M3  delete the evidence labels (OBSERVED + INFERRED) from a cited row,
+            sentence + cite left standing
+            -> check_evidence_labels (ratchet: cited-live unlabelled count
+               113 -> 114 > baseline fails). NOTE: deleting only ONE of the
+               row's two labels still leaves it labelled and correctly
+               reads green — measured 2026-12-24.
     M4  break a [source: ...] path in docs/ (one character)
             -> gate citation-integrity pass
     M5  break a findings-log cite inside a findings-log file
@@ -71,16 +75,19 @@ Y" — still a catch, but a different one than intended, and recorded as such.
     M12 change config.yml's open-area figure without the page
             -> check_numbers (areas) / check_prose_counts
     M13 delete a scrub-pattern line and inject one matching line
-            -> the scrub loop (pattern file) — diff AND all modes
+            -> check_scrub_patterns (net-set guard). The gate's leak LOOP
+               stays green by construction — the net is gone — so M13 is
+               caught by the guard that counts the nets (added 2026-12-24),
+               and the suite asserts exactly that, not loop-red.
 
-M13 is special: the fault is in the PATTERN FILE, and the "check" is the gate's
-own matching loop applied to the mutant pattern file. It is measured by
-applying the gate's loop construction (`grep -cEi "$pat"` over the added-lines
-blob) to the copy's own pattern file — the same bytes the gate evals, never a
-re-implementation with its own pattern list. The injected line is assembled
-from fragments at runtime so no committed artefact contains a complete
-instance (AGENTS_ixx §7; the pattern file itself is excluded from the scan it
-feeds, and this harness is not).
+M13 is special: the fault is in the PATTERN FILE, and the named check is
+`check_scrub_patterns` (the net-set guard in research-checks.py). The suite
+also runs the gate's loop construction (`grep -cEi "$pat"` over the subject
+blob) against the copy's own pattern file to show the loop itself stays green
+— the same bytes the gate evals, never a re-implementation with its own
+pattern list. The injected line is assembled from fragments at runtime so no
+committed artefact contains a complete instance (AGENTS_ixx §7; the pattern
+file itself is excluded from the scan it feeds, and this harness is not).
 
 `--self-test` proves the harness can fail: it runs the baseline, one known
 caught fault (M1) and one known uncaught fault (M3) in the scratch, and exits
@@ -237,10 +244,23 @@ def f_m2(dst):
 
 
 def f_m3(dst):
-    # Delete the OBSERVED label, keep the sentence and its [source:] cite.
-    return _sub_once(dst, 'docs/00-summary-the-map.md',
-                     'pass, OBSERVED, seq 5 and seq 7',
-                     'pass, seq 5 and seq 7')
+    # Delete BOTH evidence labels in the cited row, leave the sentence and
+    # its [findings-log/…] cite standing. (The row carries OBSERVED early and
+    # INFERRED later; deleting only the first still leaves the row labelled —
+    # measured 2026-12-24, the single-label mutant reads green even under
+    # check_evidence_labels, which is correct behaviour for a labelled row.)
+    rel = 'docs/00-summary-the-map.md'
+    t = read(dst, rel)
+    if t.count('pass, OBSERVED, seq 5 and seq 7') != 1:
+        raise RuntimeError(f'{rel}: M3 anchor (OBSERVED) not unique')
+    if t.count('gateway reconfiguration is **INFERRED and unresolved**') != 1:
+        raise RuntimeError(f'{rel}: M3 anchor (INFERRED) not unique')
+    t = t.replace('pass, OBSERVED, seq 5 and seq 7', 'pass, seq 5 and seq 7', 1)
+    t = t.replace('gateway reconfiguration is **INFERRED and unresolved**',
+                  'gateway reconfiguration is **unresolved**', 1)
+    write(dst, rel, t)
+    return (f'{rel}: deleted OBSERVED and INFERRED labels from the cited '
+            'commoncore row, sentence + cite left standing')
 
 
 def f_m4(dst):
@@ -347,8 +367,8 @@ FAULTS = [
      'check_numbers (static sites)', f_m1),
     ('M2', 'docs/00 "pins 217 of these facts" -> 218',
      'check_numbers (static sites, the map)', f_m2),
-    ('M3', 'delete an [OBSERVED] label, leave the sentence',
-     '— (nothing today)', f_m3),
+    ('M3', 'delete both evidence labels from a cited row, sentence standing',
+     'check_evidence_labels (ratchet 113 -> 114)', f_m3),
     ('M4', 'break a [source:] path in docs/ (one character)',
      'gate citation-integrity pass', f_m4),
     ('M5', 'break a findings-log cite inside a findings-log file',
@@ -368,7 +388,7 @@ FAULTS = [
     ('M12', 'config.yml open-area figure without the page (15 -> 16)',
      'check_numbers (areas)', f_m12),
     ('M13', 'delete a scrub pattern + inject a matching line',
-     'gate leak scan (pattern file, diff + all modes)', f_m13),
+     'check_scrub_patterns (net-set guard)', f_m13),
 ]
 
 
@@ -508,36 +528,28 @@ def measure_one(dst, fid, commit=False):
 def verdict_for(fid, named, rc, sections, cit, scrub):
     """Return (caught_by, note). A fault is caught if the named check — or,
     reported as such, any check — goes red."""
-    if fid == 'M3':
-        return ('NOTHING', 'no check fires') if rc == 0 else \
-               ('check_numbers/prose (unexpected)', sections)
     if fid == 'M4':
         n, lines = cit
         return (('gate citation-integrity', lines[:2]) if n > 0
                 else ('NOTHING — citation pass green', ''))
     if fid == 'M13':
-        # The fault's point is that the NET is gone: the loop stays green
-        # BECAUSE the pattern that would have fired was deleted. So "caught"
-        # is not the loop going red — it is the measurement showing the
-        # injected line present in the subject text the loop read, while the
-        # pattern that names it is absent from the file the loop parsed.
-        # Recorded as ❌ (uncaught) in the table: no check goes red, and that
-        # IS the result. The two modes are spelled out because the gate's
-        # subject construction differs per mode (cat vs diff '+'), and a
-        # pattern deleted from the file is invisible in both.
+        # Caught by the net-set guard, NOT by the leak loop: the loop stays
+        # green BECAUSE the pattern that would have fired was deleted — that
+        # fact is the note, measured in both modes below. The verdict is
+        # `check_scrub_patterns` going red (rc != 0 with its section in
+        # `sections`); without the guard this read NOTHING (2026-12-24 first
+        # measurement). The loop numbers are still measured and reported, so
+        # the table shows both halves: loop green, guard red.
         parts = []
-        present, gone = [], []
         for mode, (hits, nfiles) in scrub.items():
             parts.append(f'{mode}: {len(hits)} patterns parsed, '
-                         f'{nfiles} subject files')
-            if 'internal .corp host' not in hits:
-                gone.append(mode)
-            corp_hits = hits.get('internal .corp host', 0)
-            present.append(corp_hits)
-        if gone and all(h == 0 for h in present):
-            return ('NOTHING — net deleted, injected line in subject text, '
-                    'loop green because the net is gone', '; '.join(parts))
-        return ('gate leak scan', '; '.join(parts))
+                         f'{nfiles} subject files, loop green (net gone)')
+        note = '; '.join(parts)
+        if rc != 0 and any('scrub' in s for s in sections):
+            return ('check_scrub_patterns (net-set guard)', note)
+        if rc != 0:
+            return ('; '.join(sections) or 'research-checks.py', note)
+        return ('NOTHING — net deleted, guard green too', note)
     if rc != 0:
         return ('; '.join(sections) or 'research-checks.py (unsectioned)', '')
     return ('NOTHING', 'research-checks.py green')
@@ -599,13 +611,14 @@ def main():
             _, rc1, _, _, _ = measure_one(dst, 'M1')
             if rc1 == 0:
                 fails.append('M1 (prose count) was NOT caught — harness cannot fail')
-            # measure_one reverts; M3 must stay green.
+            # measure_one reverts; M3 must stay green only when the row keeps
+            # a label — with both labels deleted it must go red (ratchet).
             _, rc3, _, _, _ = measure_one(dst, 'M3')
-            if rc3 != 0:
-                fails.append('M3 (unlabelled claim) went red — the suite\'s '
-                             'headline expectation is wrong; re-read docs/00')
+            if rc3 == 0:
+                fails.append('M3 (both labels deleted from a cited row) was '
+                             'NOT caught — check_evidence_labels cannot fail')
             if not fails:
-                print('self-test passed (baseline green, M1 caught, M3 uncaught)')
+                print('self-test passed (baseline green, M1 caught, M3 caught)')
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         for f in fails:

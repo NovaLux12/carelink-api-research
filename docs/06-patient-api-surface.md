@@ -21,17 +21,17 @@ without a login · **INFERRED** = reasoned, not seen.
 Unauthenticated → `401 {"error":{"type":"InvalidToken","group":"AUTH"}}` on every
 data-bearing route [source: findings-log/probe-2026-10-08/PROBE-FINDINGS.md].
 
-| path | unauth status | note |
-|---|---|---|
-| `/patient/users/me` | 401 | **drift corrected** — August recorded 404; back to the documented 401 |
-| `/patient/monitor/data` | 401 | `Allow: HEAD, GET, OPTIONS` — GET works, the bridge POSTs |
-| `/patient/connect/data` | 401 | no `Allow` header |
-| `/patient/m2m/links/patients` | 401 | |
-| `/patient/users/me/profile` | 401 | newly confirmed live |
-| `/patient/m2m/connect/data/gc/patients/{username}` | 401 | live; the guardian-connect surface. The `/{username}/last24hours` suffix shape is 404 |
-| `/patient/dataUpload/recentUploads` | **405** | newly confirmed live, `Allow: POST, OPTIONS` |
-| `/patient/countries/settings?countryCode=GB` | 200 | unauthenticated — see `04-configuration.md` |
-| `/patient/configuration/system/<key>` | 200 | unauthenticated per-key projection — see `04-configuration.md` |
+| path | unauth status | note | What this row does **not** establish |
+|---|---|---|---|
+| `/patient/users/me` | 401 | **drift corrected** — August recorded 404; back to the documented 401 | The response shape behind a token — `401` is an auth gate |
+| `/patient/monitor/data` | 401 | `Allow: HEAD, GET, OPTIONS` — GET works, the bridge POSTs | The GET body — behind the token, unobserved |
+| `/patient/connect/data` | 401 | no `Allow` header | That the route lacks methods — no header is not no method |
+| `/patient/m2m/links/patients` | 401 | | Anything about the link payload |
+| `/patient/users/me/profile` | 401 | newly confirmed live | The profile fields — unobserved behind the token |
+| `/patient/m2m/connect/data/gc/patients/{username}` | 401 | live; the guardian-connect surface. The `/{username}/last24hours` suffix shape is 404 | The `/last24hours` 404 is the unauthenticated verdict only |
+| `/patient/dataUpload/recentUploads` | **405** | newly confirmed live, `Allow: POST, OPTIONS` | The upload body — gated, unobserved |
+| `/patient/countries/settings?countryCode=GB` | 200 | unauthenticated — see `04-configuration.md` | Per-country authenticated behaviour |
+| `/patient/configuration/system/<key>` | 200 | unauthenticated per-key projection — see `04-configuration.md` | That clients consume the key identically — published ≠ consumed |
 
 The hybrid `/api/carepartner/v2/patient/*` **404s**.
 

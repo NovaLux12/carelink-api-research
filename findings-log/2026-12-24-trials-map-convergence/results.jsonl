@@ -1,0 +1,3 @@
+{"host": "carelink.minimed.eu", "top_level_keys": 75, "family_map_sha256_12": "764fba10488b", "method": "GET /patient/v2/configuration/public", "measured_utc": "2026-12-24"}
+{"host": "carelink.minimed.com", "top_level_keys": 75, "family_map_sha256_12": "764fba10488b", "method": "GET /patient/v2/configuration/public", "measured_utc": "2026-12-24"}
+{"host": "carelink-trials.minimed.com", "top_level_keys": 75, "family_map_sha256_12": "764fba10488b", "method": "GET /patient/v2/configuration/public", "measured_utc": "2026-12-24"}
