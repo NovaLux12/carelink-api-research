@@ -8,7 +8,7 @@ Legend — **OBSERVED** = seen in a live response · **PUBLISHED** = in a vendor
 served without a login (live, or recovered from a public web archive) · **INFERRED** =
 reasoned, not seen.
 
-> **The set — 11 further pages.** This page is the entry point; every other page links
+> **The set — 14 further pages.** This page is the entry point; every other page links
 > back here.
 >
 > | | |
@@ -24,6 +24,7 @@ reasoned, not seen.
 > | [`09 methodology & oracles`](09-methodology-and-oracles.md) | how any of this was probed, and the four ways this project has been wrong |
 > | [`10 open questions`](10-open-questions.md) | what is unknown, what is closed, and exactly what would settle each |
 > | [`11 suggested research areas`](11-suggested-research-areas.md) | areas to pick up, each with a stated blocker and a definition of done |
+> | [`12 soundness`](12-soundness.md) | what the evidence rests on, and what no claim here covers — the trust boundary in one page |
 
 ---
 
