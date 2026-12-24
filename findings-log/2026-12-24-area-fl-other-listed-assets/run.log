@@ -1,0 +1,9 @@
+2026-12-24T22:30:27.517Z BEGIN cap=6 delay=2.5
+2026-12-24T22:30:27.524Z PREFLIGHT OK: 4 subjects from EE lists; absent control in none
+2026-12-24T22:30:30.950Z seq=1 GET https://carelink.medtronic.com/main.10afe8c8478e59b6.js status=200 exit=0 tag=fl-com-main-control
+2026-12-24T22:30:33.761Z seq=2 GET https://carelink.medtronic.com/main.0000000000000000.js status=200 exit=0 tag=fl-com-absent-control
+2026-12-24T22:30:36.583Z seq=3 GET https://carelink.medtronic.com/runtime.3c7e52f67cdf58ca.js status=200 exit=0 tag=fl-com-runtime
+2026-12-24T22:30:39.391Z seq=4 GET https://carelink.medtronic.com/styles.b00d67adf81dff65.css status=200 exit=0 tag=fl-com-styles
+2026-12-24T22:30:42.307Z seq=5 GET https://carelink-support.medtronic.com/runtime.43612d7b8b03a492.js status=200 exit=0 tag=fl-sup-runtime
+2026-12-24T22:30:45.116Z seq=6 GET https://carelink-support.medtronic.com/styles.b00d67adf81dff65.css status=200 exit=0 tag=fl-sup-styles
+2026-12-24T22:30:45.122Z END rows=6 cap=6

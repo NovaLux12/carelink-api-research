@@ -9,7 +9,7 @@ specific blocker.
 Priority is roughly: **cheapest-and-highest-value first**. Token-gated items are
 grouped at the end because they need something we don't have.
 
-**Ledger:** 16 open plus 143 closed — every open area is a `### XX.` heading
+**Ledger:** 16 open plus 144 closed — every open area is a `### XX.` heading
 below, every closed one a row in [Closed areas](#closed-areas). This sentence
 is the page's own count and is checked against both by
 `scripts/research-checks.py` (`check_prose_counts`); keep it current when an
@@ -5202,15 +5202,17 @@ DJ tested two extra names; EE asks what the host lists.
 
 **Assumptions (INFERRED):** that `.eu` behaves like `.com` for listed names. **Non-duplicate:** DJ tested unlisted names; EE tested listed on two hosts; FK is the third.
 
-### FL. Do the other listed names serve real JS, or fall back?
+### FP. Does `./assets/scripts/browser-warning.js` serve real JS on both builds, and do the `.eu` listed runtime and stylesheet names match `.com`?
 
-**What is known, labelled and cited.** EE extracted but did not fetch the `runtime.*` and `styles.*` names each entry document lists; this run's entry documents carry no `polyfills.*` script (OBSERVED) [source: findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md].
+**What is known, labelled and cited.** FL fetched four other listed names from EE's entry-document lists: both builds' `runtime.*` answered `200 application/javascript` at **8,703 B** with distinct digests (`227a4817…` clinic, `73e5241b…` support), and the shared `styles.b00d67adf81dff65.css` answered `200 text/css` at **125,305 B** with one byte-identical digest on `.com` and support, while the certainly-absent control returned the `.com` entry HTML (`ec708861…`, 2,828 B, `text/html; charset=UTF-8`) (OBSERVED, 6 of a 6 cap) [source: findings-log/2026-12-24-area-fl-other-listed-assets/FINDINGS.md]. EE extracted but did not fetch `./assets/scripts/browser-warning.js`, the third listed script on both builds, and bought no listed asset cell on `carelink.medtronic.eu` (OBSERVED) [source: findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md §1, §2].
 
-**Blocker:** one bounded pass (≤6 `GET`s): `runtime.*` and `styles.*` per present build (`runtime.3c7e52f67cdf58ca.js` clinic, `runtime.43612d7b8b03a492.js` support).
+**What is missing, and why it matters.** Two gaps, both derived from FL/EE. **(a)** The non-content-hashed listed script `./assets/scripts/browser-warning.js` was never fetched, so listed-ness is untested on a name without a hash. **(b)** `.eu`'s listed `runtime.*` and `styles.*` were never sent: FK buys only `.eu`'s listed `main.*`, and `.eu`'s entry document is byte-identical to `.com`'s (EE §1), so a divergence there would separate the two clinic deployments rather than the two builds.
 
-**Closes when:** each listed name's served form is recorded per build.
+**Blocker:** ≤4 anonymous `GET`s — `./assets/scripts/browser-warning.js` on `carelink.medtronic.com` and `carelink-support.medtronic.com` (2), plus `runtime.3c7e52f67cdf58ca.js` and `styles.b00d67adf81dff65.css` on `carelink.medtronic.eu` (2); ≥2.5 s same-host inside the shared lock, controls first per host, `content-type` + digest as the oracle (both classes are `200`).
 
-**Assumptions (INFERRED):** that listed-ness, not filename pattern, decides serving. **Non-duplicate:** EE fetched listed `main.*` only; FL is the remaining listed names and DJ's runtime question.
+**Closes when:** each of the four cells' status, `content-type`, byte length and digest is recorded and classified against its host's entry document and FL's `.com`/support cells. **A negative counts** — any listed name returning the entry HTML is a real exception to the listed-ness rule.
+
+**Assumptions (INFERRED):** that `.eu`'s clinic build behaves like `.com`'s, given their byte-identical entry documents (EE §1); that listed-ness, rather than filename pattern, decides serving (FL §2). **Non-duplicate:** EE fetched listed `main.*` only; FL fetched `runtime.*`/`styles.*` on `.com` and support; FK buys `.eu`'s `main.*` only; FP is the remaining listed script and the remaining `.eu` listed names.
 
 ## Closed areas
 
@@ -5380,6 +5382,7 @@ being superseded — never silently. Letters are not reused.
 | EC — what do the four 237 B `400` texts say, and what is the `401`'s `error` string? | 2026-12-24 | **Closed.** Two bodies, one envelope: `.com` arg2-first (`c9481609…`), `.eu` arg0-first (`0a6863f9…`); `401` error **`InvalidToken`/`AUTH`**. DH's `.com?arg0=test` flip **did not reproduce** (6 of a 6 cap). Successor **FI**. | [findings-log/2026-12-24-area-ec-400-bodies/FINDINGS.md] | #406 |
 | ED — do the 104 B / 105 B `cua.crm.settings` bodies differ in content, and does the pairing reproduce? | 2026-12-24 | **Closed POSITIVE on both.** The byte is the `base.uri` region segment (value, not formatting); pairing {.eu, carelinkhp} / {.com, support} reproduces at **83 B / 84 B** — 21 B smaller than DB/DI, delta unattributed (8 of an 8 cap). Successor **FJ**. | [findings-log/2026-12-24-area-ed-cua-bodies/FINDINGS.md] | #406 |
 | EE — which asset names does each entry document reference; do listed names serve JS while unlisted fall back? | 2026-12-24 | **Closed POSITIVE on tested pairs.** 3 scripts + 1 stylesheet per entry doc; listed `main.*` serves real JS on `.com`/support (`.eu` listed cell un-bought, INFERRED); unlisted falls back to the entry document on all three hosts (8 of an 8 cap). Successors **FK**/**FL**. | [findings-log/2026-12-24-area-ee-entry-assets/FINDINGS.md] | #406 |
+| FL — do the other listed names serve real JS, or fall back? | 2026-12-24 | **Closed POSITIVE on all four subject cells (OBSERVED), no listed-name exception.** Both builds' listed `runtime.*` answered `200 application/javascript`, 8,703 B, distinct digests (`227a4817…` clinic, `73e5241b…` support); the shared `styles.b00d67adf81dff65.css` answered `200 text/css`, 125,305 B, one byte-identical digest on `.com` and support (`8ddf12e2…`), none matching either host's entry HTML. In-run controls reproduced EE's listed-JS and certainly-absent-HTML classes first. **6 of a 6 cap**, `GET` only, `sleep 2.5` inside the shared per-host `flock`, kernel body-mtime floor 2.808 s over 5 same-host gaps (0 under 2.5 s) with one disclosed corrupt-`t0` row (seq 4, −0.610 s, no cause asserted). `browser-warning.js` and `.eu` listed cells unmeasured; successor **FP**. | [findings-log/2026-12-24-area-fl-other-listed-assets/FINDINGS.md] | #411 |
 
 
 ---
