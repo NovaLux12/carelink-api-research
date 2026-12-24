@@ -1,0 +1,35 @@
+emitted today (a.u re-derived 2026-12-24)   : 221
+AU committed list (2026-11-11)              : 211
+name-set delta (emitted today, not in AU)   : 221
+name-set missing (in AU, not emitted today) : 211
+ids in both, hash changed                   : 202
+ids only today (new-id names)               : 19
+  +newid 18.2fd26634518554c1.js
+  +newid 466.6cb45001777c7691.js
+  +newid 575.5cbdb26eb304ff28.js
+  +newid 576.a6bdcef2dfafe77c.js
+  +newid 1451.32cf7156b6c49b06.js
+  +newid 2391.39eebf8fe0fe284a.js
+  +newid 2867.e9ced61eb314f4aa.js
+  +newid 3401.a57eb39cd1945ba6.js
+  +newid 3657.4eaed5cb4a457a6f.js
+  +newid 4208.1ebc9c78b6bdc880.js
+  +newid 4526.d21824fd3632587d.js
+  +newid 4926.842a8e990343e164.js
+  +newid 5418.0d5a7773c19a88d1.js
+  +newid 5529.39a3c86f98ba5a3d.js
+  +newid 5697.6f401c25fc67ccc9.js
+  +newid 5875.068a191411a0bcca.js
+  +newid 7497.b94a3997933153ec.js
+  +newid 8271.8ae830a4b64270ec.js
+  +newid 9313.d1f6825c9c6a3a22.js
+ids only in AU (dropped)                    : 9
+  -dropped 47.5515f8032450b897.js
+  -dropped 270.e53d2319a4358b16.js
+  -dropped 985.47eb741416e9cd44.js
+  -dropped 4761.82fb0c2dc4728796.js
+  -dropped 7187.87daa49216a1a9ef.js
+  -dropped 7281.ba195ea095f46bff.js
+  -dropped 8699.84e9904e1d834c92.js
+  -dropped 9381.46d57a620ab8fcd0.js
+  -dropped 9799.ae484032a07c9d4f.js
