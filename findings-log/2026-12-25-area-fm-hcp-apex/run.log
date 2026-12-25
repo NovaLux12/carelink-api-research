@@ -1,0 +1,9 @@
+2026-12-25T01:20:45.478Z BEGIN cap=4 delay=2.5
+2026-12-25T01:20:45.510Z ABORT: certainly-absent literal probe-absent-fm-20261225 already present in committed tree
+2026-12-25T01:20:52.714Z BEGIN cap=4 delay=2.5
+2026-12-25T01:20:52.719Z PREFLIGHT OK: certainly-absent literal absent from tracked tree (0 hits)
+2026-12-25T01:20:55.631Z seq=1 OPTIONS https://carelink.medtronic.com/hcp/probe-absent-fm-20261225 status=404 exit=0 tag=fm-com-child-1
+2026-12-25T01:20:58.319Z seq=2 OPTIONS https://carelink.medtronic.com/hcp/ status=404 exit=0 tag=fm-com-apex-2
+2026-12-25T01:21:01.972Z seq=3 OPTIONS https://carelinkhp.minimed.eu/hcp/probe-absent-fm-20261225 status=404 exit=0 tag=fm-hp-child-3
+2026-12-25T01:21:03.704Z seq=4 OPTIONS https://carelinkhp.minimed.eu/hcp/ status=404 exit=0 tag=fm-hp-apex-4
+2026-12-25T01:21:03.709Z END rows=4 cap=4
