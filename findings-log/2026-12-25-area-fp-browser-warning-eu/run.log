@@ -1,0 +1,7 @@
+2026-12-25T01:21:01.331Z BEGIN cap=4 delay=2.5
+2026-12-25T01:21:01.337Z PREFLIGHT OK: 4 subjects from EE lists
+2026-12-25T01:21:04.150Z seq=1 GET https://carelink.medtronic.com/assets/scripts/browser-warning.js status=200 exit=0 tag=fp-com-browser-warning
+2026-12-25T01:21:06.952Z seq=2 GET https://carelink-support.medtronic.com/assets/scripts/browser-warning.js status=200 exit=0 tag=fp-sup-browser-warning
+2026-12-25T01:21:09.673Z seq=3 GET https://carelink.medtronic.eu/runtime.3c7e52f67cdf58ca.js status=200 exit=0 tag=fp-eu-runtime
+2026-12-25T01:21:12.322Z seq=4 GET https://carelink.medtronic.eu/styles.b00d67adf81dff65.css status=200 exit=0 tag=fp-eu-styles
+2026-12-25T01:21:12.328Z END rows=4 cap=4
