@@ -1,0 +1,6 @@
+2026-12-25T01:20:39.448Z BEGIN cap=4 delay=2.5
+2026-12-25T01:20:42.358Z seq=1 GET https://carelink.minimed.com/patient/configuration/system/model-mapping/GB status=200 exit=0 tag=fn-com-gb-01
+2026-12-25T01:20:45.308Z seq=2 GET https://carelink.minimed.com/patient/configuration/system/model-mapping/ZZ status=200 exit=0 tag=fn-com-zz-02
+2026-12-25T01:20:48.220Z seq=3 GET https://carelink-support.medtronic.com/patient/configuration/system/model-mapping/GB status=200 exit=0 tag=fn-sup-gb-03
+2026-12-25T01:20:51.203Z seq=4 GET https://carelink-support.medtronic.com/patient/configuration/system/model-mapping/ZZ status=200 exit=0 tag=fn-sup-zz-04
+2026-12-25T01:20:51.259Z END rows=4 cap=4
