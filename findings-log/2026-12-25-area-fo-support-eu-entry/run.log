@@ -1,0 +1,9 @@
+2026-12-25T01:20:45.999Z BEGIN cap=4 delay=2.5 host=carelink-support.medtronic.eu
+2026-12-25T01:20:46.552Z PREFLIGHT OK: clinic comparator in EE clinic list; absent control in none
+2026-12-25T01:20:48.826Z seq=1 GET https://carelink-support.medtronic.eu/ status=200 exit=0 tag=fo-eu-entry
+2026-12-25T01:20:48.831Z EXTRACTED listed main name from cell 1 body: main.c04f8488602bfc7a.js
+2026-12-25T01:20:48.837Z LISTED assets in cell 1 body: browser-warning.js main.c04f8488602bfc7a.js runtime.43612d7b8b03a492.js styles.b00d67adf81dff65.css 
+2026-12-25T01:20:51.643Z seq=2 GET https://carelink-support.medtronic.eu/main.c04f8488602bfc7a.js status=200 exit=0 tag=fo-eu-listed-main
+2026-12-25T01:20:54.255Z seq=3 GET https://carelink-support.medtronic.eu/main.10afe8c8478e59b6.js status=200 exit=0 tag=fo-eu-clinic-main
+2026-12-25T01:20:56.871Z seq=4 GET https://carelink-support.medtronic.eu/main.0000000000000000.js status=200 exit=0 tag=fo-eu-absent-control
+2026-12-25T01:20:56.877Z END rows=4 cap=4
